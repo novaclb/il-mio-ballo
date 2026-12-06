@@ -194,7 +194,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <button data-menu="badge">Pallino sull'icona <span class="meta" style="padding:0" id="menuBadge"></span></button>
   <button data-menu="nome">Il tuo nome <span class="meta" style="padding:0" id="menuNome"></span></button>
   <button data-menu="demo" id="menuDemo">Inizia con i miei dati</button>
-  <button data-menu="backup">Scarica backup dei dati <span class="meta" style="padding:0">.json</span></button>
+  <button data-menu="backup">Scarica backup dei dati <span class="meta" style="padding:0" id="menuSize">.json</span></button>
   <button data-menu="ripristina">Ripristina un backup</button>
   <input type="file" id="bkFile" accept="application/json,.json" hidden>
   <button data-menu="esci">Esci <span class="meta" style="padding:0" id="menuMail"></span></button>
@@ -668,6 +668,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .mstrip div{background:#fff;border-radius:16px;padding:10px 12px;border:1px solid var(--line);min-width:0}
 .mstrip b{display:block;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mstrip span{font-size:12px;color:var(--mut)}
+.prog{background:#f1fbf6;border:2px solid #0f8a5f;border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.prog pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.5;background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0 10px;user-select:text;-webkit-user-select:text}
+.sheet{position:fixed;inset:0;background:rgba(20,16,24,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheetin{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 .seg2[hidden],details[hidden],#smHint[hidden]{display:none!important}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seg3 button{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:40px;font:inherit;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
@@ -689,6 +694,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <p class="sub" id="iSub"></p>
   <div id="reqBox"></div>
   <div id="domBox"></div>
+  <div id="fullBox"></div>
   <div class="panel" style="margin-bottom:16px">
     <form id="fW" style="grid-template-columns:minmax(0,1fr)">
       <label>Com'è la giornata? Scrivi o detta come parleresti<textarea id="wTxt" required style="min-height:64px" placeholder="es. oggi scuola Pisa dalle 15 alle 21, private con Giovanna alle 16 e Pasqualina alle 17:30. Domani Livorno 17-20"></textarea></label>
@@ -765,6 +771,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
     </form></details>
   </div>
   <div class="panel step"><div class="stp">4</div><h3>Online lesson</h3><div id="psOnline"></div></div>
+  <div class="panel" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🧾 Ricevute</h3><button class="btn alt" type="button" data-rcv="new" style="min-height:40px;padding:6px 14px">Nuova</button></div><p class="meta" style="margin:6px 0 0;font-size:13px">Per le online la trovi anche sotto ogni lezione (tasto "ricevuta"), già compilata.</p><ul class="list" id="rcvList" style="margin-top:8px"></ul></div>
   <a class="btn alt" id="psPreview" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;text-decoration:none;margin-top:4px">Vedi la pagina come la vedono le allieve</a>
 </section>
 
@@ -1636,7 +1643,7 @@ function calHtml(k){const m=calM[k]||today().slice(0,7),[Y,M]=m.split('-').map(N
     const d=`${Y}-${String(M).padStart(2,'0')}-${String(dn).padStart(2,'0')}`,K=dayKind(d);
     g+=`<button class="cd ${K.gara?'cg':K.stage?'cs':K.mk==='festa'?'cfe':K.mk==='ballo'?'cba':K.np?'cnp':''} ${d===t?'ct':''} ${d===calSel[k]?'csel':''} ${d<t?'cp':''}" data-cal="${k}:${d}" aria-label="${dn}"><b>${dn}</b><span class="cdots">${K.gara?'<em>Gara</em>':K.stage?'<em>Stage</em>':K.mk==='festa'?'<em>Festa</em>':K.mk==='ballo'?'<em>Ballo</em>':''}${K.lav?'<i class="dl"></i>':''}${K.priv?`<small>${K.priv}p</small>`:''}${K.altro?'<i class="do"></i>':''}${K.scad?'<i class="ds"></i>':''}</span></button>`}
   const sel=calSel[k];let det='';if(sel){const it=itemsFor(sel),np=noPriv(sel);det=`<div class="day" style="margin-top:12px;border-top:1px solid var(--line)"><h4>${dayLabel(sel)}</h4>${(()=>{const m=(S.segna||{})[sel]||'';return`<div style="display:flex;gap:8px;margin:4px 0 8px"><button type="button" class="mk" data-mk="${sel}|ballo" style="${m==='ballo'?'background:#7c4dff;color:#fff;border-color:#7c4dff':'background:#ece6ff;color:#5b35c9;border-color:#7c4dff'}">${m==='ballo'?'✓ Impegno mio':'Impegno mio (ballo)'}</button><button type="button" class="mk" data-mk="${sel}|festa" style="${m==='festa'?'background:#d93025;color:#fff;border-color:#d93025':'background:#ffe1e1;color:#b3261e;border-color:#d93025'}">${m==='festa'?'✓ Giorno di festa':'Giorno di festa'}</button></div>`})()}${sel>=t?`<button class="btn ${np?'':'alt'}" data-nopr="${sel}" type="button" style="width:100%;margin:4px 0 8px">${np?'Riapri le private questo giorno':'Non disponibile per le private'}</button>`:''}${it.length?it.map(itHtml).join(''):'<div class="meta">Libero</div>'}</div>`}
-  if(sel&&k==='t'&&sel>=t)det+=dayEditor(sel);
+  if(sel&&k==='t'){det+=progBox(sel);if(sel>=t)det+=dayEditor(sel)}
   return`<div class="calh"><button class="x" data-calnav="${k}:-1" aria-label="Mese precedente">‹</button><b>${esc(first.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</b><button class="x" data-calnav="${k}:1" aria-label="Mese successivo">›</button></div><div class="calg">${['L','M','M','G','V','S','D'].map(x=>`<span class="cw">${x}</span>`).join('')}${g}</div><div class="calk"><span><i class="kg"></i>Gara</span><span><i class="ks"></i>Stage</span><span><i class="dl"></i>Lavoro</span><span><small style="color:#0f8a7e;font-weight:800">2p</small>private</span><span><i class="do"></i>Altro</span><span><i class="ds"></i>Scadenza</span><span><i class="kg" style="background:#7c4dff"></i>Impegno mio</span><span><i class="kg" style="background:#d93025"></i>Festa</span><span><i class="knp" style="width:12px;height:12px;border-radius:3px;border:1px solid #d9d4de"></i>Senza private</span></div>${det}`}
 function rCal(){$('calA').innerHTML=calHtml('a');$('calT').innerHTML=calHtml('t')}
 document.body.addEventListener('click',e=>{const n=e.target.closest('[data-calnav]');if(n){const[k,s]=n.dataset.calnav.split(':');const m=calM[k]||today().slice(0,7),[Y,M]=m.split('-').map(Number),x=new Date(Y,M-1+ +s,1);calM[k]=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`;rCal();return}
@@ -1735,6 +1742,7 @@ function rPset(){const link=me?location.origin+location.pathname+'?p='+me:'Acced
   const sh=$('reqShare');if(sh)sh.onclick=()=>{if(navigator.share)navigator.share({title:'Prenota una lezione',url:link}).catch(()=>{});else sh.textContent='Usa Copia link'};
   const po=$('prenOn');if(po)po.onchange=()=>{off();S.prenOn=po.checked;save()};
   const pu=$('ppUser');if(pu)pu.onchange=()=>{off();S.paypal=pu.value.trim().replace(/^.*paypal\.me\//i,'').replace(/[^A-Za-z0-9._-]/g,'');save()};
+  $('rcvList').innerHTML=[...(S.ricevute||[])].reverse().slice(0,15).map(x=>`<li><span class="badge">${x.num}</span><div><b>${esc(x.nome)}</b><div class="meta">${esc(fdate(x.data))} · ${esc(eur(x.imp))}</div></div></li>`).join('');
   const pp=$('ppPrice');if(pp)pp.onchange=()=>{off();S.prezzoOn=Math.max(0,+pp.value||0);save()};
   const pv=$('privOn');if(pv)pv.onchange=()=>{off();S.privOn=pv.checked;save()};
   const ol=$('onlOn');if(ol)ol.onchange=()=>{off();S.onlineOn=ol.checked;save()};
@@ -1864,6 +1872,7 @@ function rNav(){
   document.documentElement.classList.toggle('teach',mode==='insegnante');
   const n=myName();$('meBtn').textContent=(n||'D')[0].toUpperCase();$('menuNome').textContent=n||'';
   $('menuDemo').hidden=!S.demo;
+  const ms=$('menuSize');if(ms){const kb=new Blob([JSON.stringify(S)]).size/1024;ms.textContent=`· spazio usato ${kb<1000?Math.round(kb)+' KB':(kb/1024).toFixed(1)+' MB'} su 1 MB (${Math.max(1,Math.round(kb/10.24))}%)`}
   const mb=$('menuBadge');if(mb)mb.textContent=badgeOn()?'attivo':'attiva';upBadge();
 }
 function setMode(m,silent){mode=m;try{localStorage.setItem('ilmioballo.mode',m)}catch(e){}if(!silent)go(SCR[m][0][2][0],true)}
@@ -1901,8 +1910,104 @@ function workFor(d){const w=dow(d),L=S.lavoro.filter(l=>l.data===d).map(l=>({...
 function dayCard(d,wd){const P=[...(wd.private||[])].sort((a,b)=>(a.ora||'99').localeCompare(b.ora||'99'));const key=d+'|'+wd.luogo;
   return`<div class="wday"><div class="wplace"><b>${esc(wd.luogo)}</b><span class="wtime">${esc(wd.dalle||'')}${wd.alle?'–'+esc(wd.alle):''}</span></div>
   <div class="meta" style="margin:2px 0 6px">${wd.fisso?'fisso ogni '+GG[dow(d)]+' · ':''}${P.length?P.length+' privat'+(P.length===1?'a':'e'):'nessuna privata'}${wd.id&&!wd.fisso?` · <button class="link" data-wdel="${wd.id}" style="min-height:0;padding:0">elimina</button>`:''}</div>
-  ${P.map((p,i)=>`<div class="priv"><time>${esc(p.ora?p.ora+'–'+toT(toM(p.ora)+DUR):'—')}</time><span>${esc(p.nome)}${p.note?`<span class="meta" style="display:block;font-size:13px">📝 ${esc(p.note)}</span>`:''}<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="link" data-pnote="${esc(key)}#${esc(encodeURIComponent(p.nome))}#${esc(p.ora||'')}" style="min-height:0;padding:0;font-size:13px">${p.note?'modifica nota':'+ nota'}</button>${d<=today()?(()=>{const g=pagOf(p,wd);return`<button type="button" class="paych ${g==='dapagare'?'due':''}" data-pay="${esc(key)}#${esc(encodeURIComponent(p.nome))}#${esc(p.ora||'')}" aria-label="Pagamento: tocca per cambiare">${g==='contanti'?'💶 contanti':g==='carta'?'💳 carta':'⏳ da pagare'}</button>`})():''}</span></span><button class="x" data-pdel="${esc(key)}#${esc(encodeURIComponent(p.nome))}#${esc(p.ora||'')}" aria-label="Togli">×</button></div>`).join('')}
+  ${P.map((p,i)=>`<div class="priv"><time>${esc(p.ora?p.ora+'–'+toT(toM(p.ora)+DUR):'—')}</time><span>${esc(p.nome)}${p.note?`<span class="meta" style="display:block;font-size:13px">📝 ${esc(p.note)}</span>`:''}<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="link" data-pnote="${esc(key)}#${esc(encodeURIComponent(p.nome))}#${esc(p.ora||'')}" style="min-height:0;padding:0;font-size:13px">${p.note?'modifica nota':'+ nota'}</button>${d<=today()?(()=>{const g=pagOf(p,wd);return`${isOnline(p,wd)?`<button type="button" class="paych" data-rcv="${esc(key)}#${esc(encodeURIComponent(p.nome))}#${esc(p.ora||'')}">🧾 ricevuta</button>`:''}<button type="button" class="paych ${g==='dapagare'?'due':''}" data-pay="${esc(key)}#${esc(encodeURIComponent(p.nome))}#${esc(p.ora||'')}" aria-label="Pagamento: tocca per cambiare">${g==='contanti'?'💶 contanti':g==='carta'?'💳 carta':'⏳ da pagare'}</button>`})():''}</span></span><button class="x" data-pdel="${esc(key)}#${esc(encodeURIComponent(p.nome))}#${esc(p.ora||'')}" aria-label="Togli">×</button></div>`).join('')}
   <form class="addp" data-addp="${esc(key)}" data-alle="${esc(wd.alle||'')}" data-dalle="${esc(wd.dalle||'')}"><input name="n" required placeholder="+ privata, nome" aria-label="Nome allievo"><input name="o" type="time" aria-label="Ora"><button class="btn alt" style="min-height:42px;padding:6px 12px">Aggiungi</button></form></div>`}
+// ===================== programma della giornata =====================
+const nomeP=n=>String(n||'').replace(/\s*\(online[^)]*\)/i,'').trim();
+function progText(d){const W=workFor(d);if(!W.length)return'';const dl=parse(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  const on=W.filter(w=>/^online$/i.test(w.luogo)),sc=W.filter(w=>!/^online$/i.test(w.luogo));let out=`📅 Programma ${dl}`;
+  sc.forEach(w=>{const L=[];if(w.dalle&&w.alle)L.push([w.dalle,`${w.dalle}–${w.alle} Collettivo`]);
+    (w.private||[]).forEach(p=>L.push([p.ora||'99:99',`${p.ora?p.ora+'–'+toT(toM(p.ora)+DUR):'—'} ${nomeP(p.nome)}${isOnline(p,w)?' (online)':''}`]));
+    L.sort((a,b)=>a[0].localeCompare(b[0]));out+=`\n\n📍 ${w.luogo}\n`+L.map(x=>x[1]).join('\n')});
+  const OP=on.flatMap(w=>w.private||[]).sort((a,b)=>(a.ora||'99').localeCompare(b.ora||'99'));
+  if(OP.length)out+=`\n\n💻 Online\n`+OP.map(p=>`${p.ora?p.ora+'–'+toT(toM(p.ora)+DUR):'—'} ${nomeP(p.nome)}`).join('\n');
+  return out}
+function nPriv(d){return workFor(d).reduce((a,w)=>a+(w.private||[]).length,0)}
+function dayFull(d,D){if(!nPriv(d)||noPriv(d))return false;D=D||disp();const E={...D,slot:(D.slot||[]).filter(x=>!x.startsWith(d+' '))},T=[];if(D.privOn)T.push('Privata');if(D.onlineOn)T.push('Online');
+  // al completo = c'erano orari liberi per le allieve e ora sono tutti presi
+  const cap=T.reduce((a,t)=>a+planFor(E,d,t).free.length,0),fr=T.reduce((a,t)=>a+planFor(D,d,t).free.length,0);return cap>0&&fr===0}
+function progBox(d){if(!nPriv(d))return'';const full=dayFull(d);
+  return full?`<div class="prog"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>✅ Private al completo</b><span class="meta" style="font-size:13px">programma pronto</span></div><pre>${esc(progText(d))}</pre><div style="display:flex;gap:8px"><button class="btn" type="button" data-copy="${d}" style="flex:1;min-height:42px">Copia testo</button>${navigator.share?`<button class="btn alt" type="button" data-shtxt="${d}" style="min-height:42px">Invia…</button>`:''}</div></div>`
+    :`<button class="link" type="button" data-copy="${d}" style="min-height:0;padding:2px 0 8px;font-size:14px">📋 Copia il programma della giornata</button>`}
+async function copia(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+document.body.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]'),s=e.target.closest('[data-shtxt]');if(!b&&!s)return;
+  if(b){const ok=await copia(progText(b.dataset.copy));fatto(ok?'Copiato ✓':'Tieni premuto sul testo per copiarlo')}
+  else{try{await navigator.share({text:progText(s.dataset.shtxt)})}catch(_){}}});
+
+// ===================== ricevuta (PDF creato sul telefono, non salvato online) =====================
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const WIN={'€':128,'à':224,'á':225,'è':232,'é':233,'ì':236,'í':237,'ò':242,'ó':243,'ù':249,'ú':250,'À':192,'È':200,'É':201,'Ì':204,'Ò':210,'Ù':217,'°':176,'’':39,'‘':39,'“':34,'”':34,'–':45,'—':45,'•':149,'·':183,'ç':231};
+const BASE={'à':'a','á':'a','è':'e','é':'e','ì':'i','í':'i','ò':'o','ó':'o','ù':'u','ú':'u','À':'A','È':'E','É':'E','Ì':'I','Ò':'O','Ù':'U','ç':'c'};
+function pdfW(t,sz,b){let w=0;for(const ch of String(t)){const c=(BASE[ch]||ch).charCodeAt(0);w+=ch==='€'?556:(c>=32&&c<127?HW[c-32]:556)}return w*sz/1000*(b?1.06:1)}
+function pdfWrap(t,sz,max,b){const out=[];String(t).split('\n').forEach(par=>{let l='';par.split(' ').forEach(w=>{const c=l?l+' '+w:w;if(pdfW(c,sz,b)>max&&l){out.push(l);l=w}else l=c});out.push(l)});return out}
+function makePdf(ops){const enc=s=>{let o='';for(const ch of String(s)){let c=WIN[ch]!=null?WIN[ch]:ch.charCodeAt(0);if(c>255)c=63;const x=String.fromCharCode(c);o+=(x==='('||x===')'||x==='\\')?'\\'+x:x}return o};
+  let st='';ops.forEach(o=>{if(o.t!=null)st+=`BT /${o.b?'F2':'F1'} ${o.s} Tf ${o.c||'0 0 0'} rg ${o.x.toFixed(2)} ${o.y.toFixed(2)} Td (${enc(o.t)}) Tj ET\n`;else if(o.l)st+=`${o.c||'0.85 0.85 0.85'} RG ${o.w||0.8} w ${o.l[0]} ${o.l[1]} m ${o.l[2]} ${o.l[3]} l S\n`;else if(o.r)st+=`${o.c} rg ${o.r.join(' ')} re f\n`});
+  const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',`<< /Length ${st.length} >>\nstream\n${st}endstream`];
+  let pdf='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];objs.forEach((o,i)=>{off.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const x=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+  const u=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u[i]=pdf.charCodeAt(i)&255;return u}
+const eurP=n=>'€ '+(+n||0).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
+function ricevutaPdf(R){const M=56,Wd=595-2*M,ops=[];let y=842-64;const T=(t,o={})=>{ops.push({t,x:o.x!=null?o.x:M,y,s:o.s||10.5,b:o.b,c:o.c})};
+  const P=(t,o={})=>{pdfWrap(t,o.s||10.5,o.w||Wd,o.b).forEach(l=>{T(l,o);y-=(o.s||10.5)*1.45})};
+  T('RICEVUTA',{s:20,b:true});const nr=`N. ${R.num}/${R.anno}`;T(nr,{s:12,b:true,x:595-M-pdfW(nr,12,true)});y-=16;T('per prestazione occasionale',{s:10,c:'0.45 0.45 0.5'});y-=12;
+  ops.push({l:[M,y,595-M,y],c:'0.88 0.24 0.38',w:1.4});y-=24;
+  const col=(lab,lines,x)=>{let yy=y;ops.push({t:lab,x,y:yy,s:8.5,b:true,c:'0.45 0.45 0.5'});yy-=15;lines.filter(Boolean).forEach((l,i)=>{ops.push({t:l,x,y:yy,s:i?10:11,b:!i});yy-=14.5});return yy};
+  const y1=col('PRESTATORE',[R.pNome,R.pInd,R.pCitta,R.pCf&&'C.F. '+R.pCf],M),y2=col('COMMITTENTE',[R.cNome,R.cInd,R.cCf&&'C.F. '+R.cCf,R.cEmail],M+Wd/2+10);y=Math.min(y1,y2)-14;
+  T(`${R.luogo?R.luogo+', ':''}${R.dataEm}`,{s:10.5});y-=26;
+  ops.push({r:[M,y-6,Wd,22],c:'0.96 0.95 0.97'});T('DESCRIZIONE',{s:8.5,b:true,x:M+10,c:'0.35 0.35 0.4'});T('IMPORTO',{s:8.5,b:true,x:595-M-10-pdfW('IMPORTO',8.5,true),c:'0.35 0.35 0.4'});y-=28;
+  const dl=pdfWrap(R.descr,10.5,Wd-130);dl.forEach((l,i)=>{T(l,{x:M+10});if(!i){const a=eurP(R.imp);T(a,{x:595-M-10-pdfW(a,10.5)})}y-=15});y-=6;
+  ops.push({l:[M,y,595-M,y]});y-=18;
+  const row=(a,b,bold)=>{T(a,{x:M+10,b:bold,s:bold?11.5:10.5});T(b,{x:595-M-10-pdfW(b,bold?11.5:10.5,bold),b:bold,s:bold?11.5:10.5});y-=bold?20:16};
+  if(R.rit){row('Compenso lordo',eurP(R.imp));row("Ritenuta d'acconto 20%",'– '+eurP(R.imp*0.2));y-=2;ops.push({l:[M+300,y+10,595-M,y+10],c:'0.2 0.2 0.2',w:0.8});y-=4}
+  row(R.rit?'NETTO A PAGARE':'TOTALE',eurP(R.rit?R.imp*0.8:R.imp),true);y-=8;
+  if(R.pag)P(`Pagamento: ${R.pag}${R.cod?' · causale "Lezione Online ballo - '+R.cod+'"':''}${R.pagato?' · già ricevuto':''}`,{s:10});
+  y-=10;(R.dic||'').split('\n').filter(x=>x.trim()).forEach(l=>{P(l,{s:9,c:'0.25 0.25 0.3'});y-=3});
+  if(R.imp>77.47)P(`Marca da bollo da € 2,00 apposta sull'originale.`,{s:9,c:'0.25 0.25 0.3'});
+  y-=40;const fx=595-M-200;T('Firma',{x:fx,s:9,c:'0.45 0.45 0.5'});y-=28;ops.push({l:[fx,y,595-M,y],c:'0.3 0.3 0.3'});y-=14;T(R.pNome,{x:fx,s:10});
+  return makePdf(ops)}
+const DIC_DEF=`Prestazione occasionale non soggetta a IVA ai sensi dell'art. 5, comma 2, DPR 633/1972.`;
+const DIC_INPS=`Il sottoscritto dichiara che nell'anno solare in corso non ha superato € 5.000 di compensi da prestazioni occasionali (art. 44 DL 269/2003).`;
+function apriRicevuta(pre){pre=pre||{};const R=S.rcv||{},anno=new Date().getFullYear(),num=((S.ricN||{})[anno]||0)+1;
+  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='sheet';document.body.appendChild(ov)}
+  const io=!(R.nome&&R.cf&&R.ind&&R.citta);
+  ov.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true" aria-label="Ricevuta"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🧾 Ricevuta n. ${num}/${anno}</h3><button class="x" type="button" data-rcvx aria-label="Chiudi">×</button></div>
+  <form id="fRcv" style="margin-top:12px">
+    <details class="w" ${io?'open':''}><summary class="link" style="cursor:pointer">I tuoi dati ${io?'':'· '+esc(R.nome)}</summary><div style="display:grid;gap:8px;margin-top:8px">
+      <label>Nome e cognome<input name="pNome" required value="${esc(R.nome||'')}"></label><label>Codice fiscale<input name="pCf" required value="${esc(R.cf||'')}" style="text-transform:uppercase" maxlength="16"></label>
+      <label>Indirizzo<input name="pInd" required value="${esc(R.ind||'')}" placeholder="Via Roma 1"></label><label>CAP e città<input name="pCitta" required value="${esc(R.citta||'')}" placeholder="56100 Pisa"></label></div></details>
+    <label class="w">Allieva/o (nome e cognome)<input name="cNome" required value="${esc(pre.nome||'')}"></label>
+    <label>Data della lezione<input name="data" type="date" required value="${esc(pre.data||today())}"></label>
+    <label>Importo (€)<input name="imp" type="number" min="0" step="0.01" inputmode="decimal" required value="${esc(pre.imp!=null?pre.imp:(+S.prezzoOn||tarBase()))}"></label>
+    <label class="w">Descrizione<input name="descr" required value="${esc(pre.descr||'Lezione online di danza sportiva via Zoom (45 minuti)')}"></label>
+    <label class="w">Pagato con<select name="pag"><option>PayPal</option><option>Bonifico</option><option>Contanti</option><option>Carta</option></select></label>
+    <details class="w"><summary class="link" style="cursor:pointer;font-size:14px">Altro (facoltativo)</summary><div style="display:grid;gap:8px;margin-top:8px">
+      <label>Codice fiscale allieva/o<input name="cCf" value="" style="text-transform:uppercase" maxlength="16"></label>
+      <label>Email allieva/o<input name="cEmail" type="email" value="${esc(pre.email||'')}"></label>
+      <label>Codice lezione<input name="cod" value="${esc(pre.cod||'')}"></label>
+      <label class="chk"><input type="checkbox" name="inps"> Aggiungi la frase "non ho superato 5.000 € quest'anno"</label>
+      <label class="chk"><input type="checkbox" name="rit"> Il cliente è un'azienda (ritenuta 20%)</label>
+      <label>Frase in fondo<textarea name="dic" rows="3" style="font-size:13px">${esc(R.dic&&R.dic.length<200?R.dic:DIC_DEF)}</textarea></label></div></details>
+    <button class="btn w">Crea PDF e invia</button>
+    <p class="meta w" style="margin:0;font-size:12px">Il PDF si crea sul telefono e non resta online.</p>
+  </form></div>`;
+  ov.hidden=false;const f=$('fRcv');if(pre.pag)f.pag.value=pre.pag;
+  f.onsubmit=async ev=>{ev.preventDefault();const g=n=>f[n].value.trim();off();
+    S.rcv={nome:g('pNome'),cf:g('pCf').toUpperCase(),ind:g('pInd'),citta:g('pCitta'),dic:f.dic.value.trim(),noInps:!f.inps.checked};
+    S.ricN=S.ricN||{};S.ricN[anno]=num;S.ricevute=(S.ricevute||[]).concat({id:uid(),num,anno,nome:g('cNome'),data:g('data'),imp:+f.imp.value});
+    const citta=(S.rcv.citta.match(/[A-Za-zÀ-ù' ]+$/)||[''])[0].trim();
+    const bytes=ricevutaPdf({num,anno,pNome:S.rcv.nome,pCf:S.rcv.cf,pInd:S.rcv.ind,pCitta:S.rcv.citta,cNome:g('cNome'),cCf:g('cCf').toUpperCase(),cEmail:g('cEmail'),
+      dataEm:parse(today()).toLocaleDateString('it-IT'),luogo:citta,descr:`${g('descr')} svolta il ${parse(g('data')).toLocaleDateString('it-IT')}`,imp:+f.imp.value,rit:f.rit.checked,pag:f.pag.value,cod:g('cod'),pagato:true,
+      dic:(f.dic.value.trim())+(f.inps.checked?'\n'+DIC_INPS:'')});
+    save();const fn=`Ricevuta ${num}-${anno} ${g('cNome')}.pdf`.replace(/[^\w .-]/g,''),file=new File([bytes],fn,{type:'application/pdf'});
+    ov.hidden=true;
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});fatto();return}}catch(err){if(err&&err.name==='AbortError'){fatto('PDF creato');return}}
+    const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);fatto('PDF scaricato ✓')}}
+document.body.addEventListener('click',e=>{if(e.target.closest('[data-rcvx]')||e.target.id==='rcvOv'){$('rcvOv').hidden=true;return}
+  const b=e.target.closest('[data-rcv]');if(!b)return;if(b.dataset.rcv==='new'){apriRicevuta();return}
+  const pv=findPriv(b.dataset.rcv),[dl]=b.dataset.rcv.split('#'),[d,luogo]=dl.split('|'),l=S.lavoro.find(x=>x.data===d&&x.luogo===luogo);if(!pv)return;
+  const rq=pv.req&&reqs.find(r=>r.id===pv.req),cod=(rq&&rq.codice)||((pv.nome.match(/\(online\s+([^)]+)\)/i)||[])[1]||'');
+  apriRicevuta({nome:rq?`${rq.nome} ${rq.cognome}`:nomeP(pv.nome),email:rq?rq.email:'',data:d,imp:lezVal(pv,l),cod,pag:'PayPal'})});
 function ensureDay(d,luogo,dalle,alle){let l=S.lavoro.find(x=>x.data===d&&x.luogo.toLowerCase()===luogo.toLowerCase());if(!l){l={id:uid(),data:d,luogo,dalle,alle,private:[]};S.lavoro.push(l)}if(l.skip){l.skip=false;l.dalle=dalle;l.alle=alle}return l}
 // ===================== soldi (solo tuoi, mai pubblicati) =====================
 const tarBase=()=>+((S.tariffe||{}).base)||20,tarNota=()=>+((S.tariffe||{}).nota)||30;
@@ -1981,10 +2086,13 @@ document.body.addEventListener('click',e=>{if(!e.target.closest('[data-tar]'))re
   $('fTar').onsubmit=ev=>{ev.preventDefault();off();S.tariffe={base:+$('tB').value||0,nota:+$('tN').value||0};save();fatto()}});
 function rTeach(){
   const t=today(),W=workFor(t),np=W.reduce((s,w)=>s+(w.private||[]).length,0);
-  $('iTitle').textContent=W.length?`Oggi sei a ${W.map(w=>w.luogo).join(' e ')}`:'Oggi niente lavoro';
-  $('iSub').textContent=parse(t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+(W.length?` · ${W.map(w=>(w.dalle||'')+(w.alle?'–'+w.alle:'')).join(', ')}`:'')+(np?` · ${np} privat${np===1?'a':'e'}`:'');
-  let h=W.map(w=>dayCard(t,w)).join('')||'<div class="wday"><p class="meta" style="margin:0">Giornata libera dal lavoro. Scrivi sopra se hai qualcosa.</p></div>';
-  for(let i=1;i<=2;i++){const d=addD(t,i),X=workFor(d);h+=`<h3 style="margin:18px 0 8px">${i===1?'Domani':GG[dow(d)][0].toUpperCase()+GG[dow(d)].slice(1)} <span class="meta" style="font-weight:500">${esc(parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}</span></h3>`+(X.map(w=>dayCard(d,w)).join('')||'<p class="meta">Libero</p>')}
+  const Ws=W.filter(w=>!/^online$/i.test(w.luogo));$('iTitle').textContent=Ws.length?`Oggi sei a ${Ws.map(w=>w.luogo).join(' e ')}`:W.length?'Oggi lezioni online':'Oggi niente lavoro';
+  $('iSub').textContent=parse(t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+(W.some(w=>w.dalle)?` · ${W.filter(w=>w.dalle).map(w=>w.dalle+(w.alle?'–'+w.alle:'')).join(', ')}`:'')+(np?` · ${np} privat${np===1?'a':'e'}`:'');
+  let h=progBox(t)+W.map(w=>dayCard(t,w)).join('')||'<div class="wday"><p class="meta" style="margin:0">Giornata libera dal lavoro. Scrivi sopra se hai qualcosa.</p></div>';
+  for(let i=1;i<=2;i++){const d=addD(t,i),X=workFor(d);h+=`<h3 style="margin:18px 0 8px">${i===1?'Domani':GG[dow(d)][0].toUpperCase()+GG[dow(d)].slice(1)} <span class="meta" style="font-weight:500">${esc(parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}</span></h3>`+(X.length?progBox(d)+X.map(w=>dayCard(d,w)).join(''):'<p class="meta">Libero</p>')}
+  // giornate al completo nei prossimi 21 giorni
+  const FU=[],DD=disp();for(let i=0;i<=21;i++){const d=addD(t,i);if(dayFull(d,DD))FU.push(d)}
+  $('fullBox').innerHTML=FU.length?`<div class="panel" style="margin-bottom:16px;border:2px solid #0f8a5f;background:#f1fbf6"><h3 style="margin:0 0 6px;color:#0f6e4c">✅ Private al completo</h3><div class="meta" style="margin-bottom:6px">Copia il programma e incollalo dove vuoi.</div>${FU.map(d=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #cfeedd"><b style="font-weight:600">${dayLabel(d)} <span class="meta">· ${nPriv(d)} privat${nPriv(d)===1?'a':'e'}</span></b><button class="btn alt" type="button" data-copy="${d}" style="min-height:38px;padding:4px 12px;font-size:14px">Copia</button></div>`).join('')}</div>`:'';
   $('iDays').innerHTML=h;
   $('luoghi').innerHTML=[...new Set([...S.lavoro,...S.lavoroFissi].map(l=>l.luogo))].map(x=>`<option value="${esc(x)}">`).join('');
   // settimana
