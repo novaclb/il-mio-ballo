@@ -1534,16 +1534,17 @@ const aerr=e=>AERR[e?.code]||('Errore: '+(e?.message||e));
   auth.onAuthStateChanged(async u=>{
     unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];if(cunsub){cunsub();cunsub=null}
     if(!u){db=null;me=null;store=null;vref=null;cdoc=null;others={};spinte=[];lastV='';for(const k in W)delete W[k];lsKey='ilmioballo.anon';S=demo();$('auth').hidden=false;render();return}
-    $('auth').hidden=true;db=fdb;me=u.uid;names[me]=u.displayName||'';$('menuMail').textContent=u.email||'';
+    $('auth').hidden=true;db=fdb;me=u.uid;names[me]=(u.displayName||'').split(' ')[0];$('menuMail').textContent=u.email||'';
     lsKey='ilmioballo.v1.'+me;
-    try{const l=localStorage.getItem(lsKey);S=l?JSON.parse(l):demo()}catch(e){S=demo()}
-    if(!S.nome&&u.displayName&&!S.demo)S.nome=u.displayName.split(' ')[0];
+    const fresh=()=>{S={demo:true,nome:''};off();if(u.displayName)S.nome=u.displayName.split(' ')[0]};
+    try{const l=localStorage.getItem(lsKey);if(l)S=JSON.parse(l);else fresh()}catch(e){fresh()}
+    if(S.demo)fresh();
     norm();render();
     store=db.collection('data/users/'+me).doc('stato');vref=db.doc('vetrine/'+me);
     $('saveState').textContent='Sincronizzo…';
     try{const snap=await store.get();
       if(snap.exists){const v=snap.data();if(v&&v.gare){S=JSON.parse(JSON.stringify(v));norm();try{localStorage.setItem(lsKey,JSON.stringify(S))}catch(e){}}}
-      else if(!S.demo){put(store,S,'stato')}
+      else{put(store,S,'stato')}
       $('saveState').textContent='Dati salvati nel tuo account. Al partner arrivano solo risultati, ore, record e impegni di coppia.'}
     catch(e){$('saveState').textContent='Offline: i dati restano sul telefono e si sincronizzano appena torni online.'}
     unsubs.push(db.collection('vetrine').onSnapshot(s=>{const o={};s.docs.forEach(x=>{if(x.id!==me&&x.exists)o[x.id]=x.data()});others=o;render()},()=>{}));
