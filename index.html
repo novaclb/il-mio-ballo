@@ -236,6 +236,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:24px;padding:20px;background:linear-gradient(135deg,var(--ruby),#ff7a59);color:#fff;margin-bottom:16px;border:0;width:100%;text-align:left}
 .hero .num{font-size:clamp(48px,12vw,72px);line-height:.95}
 .hero .meta{color:rgba(255,255,255,.9)}
+.hero.hs{padding:14px 18px;border-radius:20px;background:linear-gradient(135deg,#ffc83d,#ffe08a);color:#3a2a00;margin-top:-6px}
+.hero.hs .meta{color:#6b5000}
+.hero.hs .num{font-size:clamp(34px,9vw,46px)}
 .check{display:flex;gap:6px;margin-top:6px}
 .check button{flex:1;border:0;border-radius:14px;min-height:52px;cursor:pointer;color:#fff;font-weight:800;font-size:13px}
 .hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -1235,6 +1238,9 @@ function rOggi(){
   const sk=streak();$('oSub').textContent=parse(t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+(sk?` · ${sk} giorn${sk===1?'o':'i'} di allenamento di fila`:'');
   const nv=nx||S.prossime.filter(p=>p.data>=t&&p.stato!=='Non vado').sort(byDate)[0];
   $('oNext').innerHTML=nv?`<button class="hero" data-go="prossime"><div><div class="meta">${nx?'Prossima gara':'Gara in valutazione'}</div><div style="font-size:22px;font-weight:800;line-height:1.2;margin:2px 0">${esc(nv.nome)}</div><div class="meta">${esc(parse(nv.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}${nv.citta?' · '+esc(nv.citta):''}</div></div><div style="text-align:right"><div class="num">${diffD(t,nv.data)}</div><div class="meta">giorni</div></div></button>`:`<button class="hero" data-go="prossime"><div><div style="font-size:20px;font-weight:800">Nessuna gara in programma</div><div class="meta">Tocca per cercare la prossima</div></div><div class="num">+</div></button>`;
+  {const sl=S.stage.filter(s=>s.stato!=='Non vado'&&stEnd(s)>=t).sort((a,b)=>a.dal<b.dal?-1:1),ns=sl.find(s=>s.stato==='Iscritto'||s.stato==='Pagato')||sl[0];
+   if(ns){const inCorso=ns.dal<=t,g=diffD(t,ns.dal),fmt=d=>parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'long'}),per=ns.al&&ns.al!==ns.dal?(ns.al.slice(0,7)===ns.dal.slice(0,7)?`${+ns.dal.slice(8)}–${fmt(ns.al)}`:`${fmt(ns.dal)} – ${fmt(ns.al)}`):parse(ns.dal).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+     $('oNext').innerHTML+=`<button class="hero hs" data-go="stage"><div><div class="meta">${inCorso?'Stage in corso':ns.stato==='Valuto'?'Stage in valutazione':'Prossimo stage'}</div><div style="font-size:18px;font-weight:800;line-height:1.2;margin:2px 0">${esc(ns.nome)}</div><div class="meta">${esc(per)}${ns.luogo?' · '+esc(ns.luogo):''}${ns.maestri?' · '+esc(ns.maestri):''}</div></div><div style="text-align:right">${inCorso?'<div style="font-weight:800;font-size:18px">oggi</div>':`<div class="num">${g}</div><div class="meta">${g===1?'giorno':'giorni'}</div>`}</div></button>`}}
   $('oRings').innerHTML=ringsHtml();
   $('oCheck').innerHTML=MOODS.map(([v,l,c])=>`<button type="button" data-ck="${v}" style="background:${c}">${l}</button>`).join('');
   const LZ=allLez()[0];$('oRip').innerHTML=`<div style="display:flex;justify-content:space-between"><h3 style="margin:0">Ripasso ultima lezione</h3><span class="link" style="padding:0">Lezioni ›</span></div>`+(LZ?`<div class="meta" style="margin:4px 0 6px">${esc(LZ.maestro||'')} · ${esc(fdate(LZ.data))}</div><ol style="margin:0;padding-left:20px">${(LZ.punti||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="meta">Dopo una lezione privata, qui trovi i tre punti da ricordare.</p>');
