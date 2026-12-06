@@ -59,6 +59,8 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .ct{outline:2px solid var(--ink);outline-offset:-2px}
 .csel{box-shadow:0 0 0 3px #f5b301}
 .cp{opacity:.45}
+.cnp{background:repeating-linear-gradient(135deg,#f3f1f5 0 6px,#e6e2ea 6px 8px);color:#8b8492}
+.knp{background:repeating-linear-gradient(135deg,#f3f1f5 0 3px,#d9d4de 3px 5px)}
 .calk{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--mut)}
 .calk span{display:flex;align-items:center;gap:4px}
 .calk .kg,.calk .ks{width:10px;height:10px;border-radius:3px}
@@ -674,37 +676,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 </section>
 
 <section id="lsett" hidden>
-  <h2 id="sTitle">La settimana</h2>
+  <h2 id="sTitle">Calendario</h2>
   <p class="sub" id="sSub"></p>
-  <div class="panel" style="margin-bottom:16px"><div id="calT"></div></div>
-  <div class="wk7" id="sDays"></div>
-  <div class="panel" style="margin-top:16px" id="noPanel">
-    <h3>Giorni senza private</h3>
-    <p class="meta" style="margin-top:0">Tocca i giorni della settimana in cui non fai private (né in sala né online). Le allieve non potranno prenotarli.</p>
-    <div class="chips" id="noGg"></div>
-    <h3 style="margin-top:16px">Ferie e giorni liberi</h3>
-    <form id="fNo">
-      <label>Dal<input type="date" id="noDal" required></label>
-      <label>Al (se più giorni)<input type="date" id="noAl"></label>
-      <button class="btn alt w">Aggiungi giorni liberi</button>
-    </form>
-    <ul class="list" id="noList" style="margin-top:8px"></ul>
-  </div>
-  <div class="panel" style="margin-top:16px" id="fascePanel">
-    <h3>Fasce orarie per le prenotazioni</h3>
-    <p class="meta" style="margin-top:0">Se imposti delle fasce, le allieve possono prenotare solo dentro queste ore. Senza fasce valgono gli orari delle tue scuole.</p>
-    <form id="fFa">
-      <div class="w"><label>Per</label><div class="chips" id="faTipo"><button type="button" class="chip" data-ft="Privata" aria-pressed="true">Private in sala</button><button type="button" class="chip" data-ft="Online" aria-pressed="false">Online</button><button type="button" class="chip" data-ft="Entrambe" aria-pressed="false">Entrambe</button></div></div>
-      <label>Giorno<input type="date" id="faData" required></label>
-      <label class="chk" style="align-self:end;min-height:46px"><input type="checkbox" id="faFisso"> Ogni settimana</label>
-      <label>Dalle<input type="time" id="faDa" required step="900" value="15:00"></label>
-      <label>Alle<input type="time" id="faA" required step="900" value="18:00"></label>
-      <label class="w" id="faLuogoL">Scuola<input id="faLuogo" list="luoghi" placeholder="es. DIMENSIONE MUSICA"></label>
-      <button class="btn w">Aggiungi fascia</button>
-    </form>
-    <ul class="list" id="faList" style="margin-top:10px"></ul>
-  </div>
-  <div class="panel" style="margin-top:16px"><h3>Impegni fissi ogni settimana</h3><ul class="list" id="sFissi"></ul></div>
+  <div class="panel" style="margin-bottom:16px"><div id="calT"></div><p class="meta" style="margin:10px 0 0">Tocca un giorno per vedere gli impegni o per chiuderlo alle private.</p></div>
+  <details class="panel" style="margin-bottom:16px"><summary class="link" style="cursor:pointer">Prossimi 7 giorni in lista</summary><div class="wk7" id="sDays" style="margin-top:10px"></div></details>
+  <div class="panel"><h3>Orari di lavoro fissi</h3><p class="meta" style="margin-top:0">Le tue lezioni a scuola ogni settimana. Le private si incastrano prima o dopo.</p><ul class="list" id="sFissi"></ul></div>
 </section>
 
 <style>
@@ -715,6 +691,47 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .due{font-size:13px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap;background:var(--ruby2);color:var(--ruby)}
 .due.late{background:#ffe2e2;color:#c0262d}
 </style>
+<style>
+.step{position:relative;padding-left:62px;margin-bottom:14px}
+.stp{position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--ruby);color:#fff;display:grid;place-items:center;font-weight:800}
+.step>h3{margin-top:4px}
+.step details summary{list-style:none}
+</style>
+<section id="pset" hidden>
+  <h2>Private</h2>
+  <p class="sub">Come le allieve prenotano, in quattro passi. Le richieste arrivano in <b>Oggi</b>.</p>
+  <div class="panel step"><div class="stp">1</div><h3>Il tuo link e cosa si può prenotare</h3><div id="psLink"></div></div>
+  <div class="panel step" id="fascePanel"><div class="stp">2</div><h3>Quando fai private</h3>
+    <p class="meta" style="margin-top:0">Accendi i giorni in cui fai private (in sala e online).</p>
+    <div class="chips" id="noGg"></div>
+    <h3 style="margin:18px 0 4px;font-size:15px">Fasce orarie precise <span class="meta" style="font-weight:400">(facoltative)</span></h3>
+    <p class="meta" style="margin:0 0 8px">Senza fasce: in sala prima e dopo le lezioni a scuola, online dalle 9 alle 22. Con le fasce: solo dentro quelle ore.</p>
+    <ul class="list" id="faList"></ul>
+    <details style="margin-top:8px"><summary class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">+ Aggiungi fascia</summary>
+    <form id="fFa" style="margin-top:10px">
+      <div class="w"><div class="chips" id="faTipo"><button type="button" class="chip" data-ft="Privata" aria-pressed="true">In sala</button><button type="button" class="chip" data-ft="Online" aria-pressed="false">Online</button><button type="button" class="chip" data-ft="Entrambe" aria-pressed="false">Entrambe</button></div></div>
+      <label>Giorno<input type="date" id="faData" required></label>
+      <label class="chk" style="align-self:end;min-height:46px"><input type="checkbox" id="faFisso" checked> Ogni settimana</label>
+      <label>Dalle<input type="time" id="faDa" required step="900" value="15:00"></label>
+      <label>Alle<input type="time" id="faA" required step="900" value="18:00"></label>
+      <label class="w" id="faLuogoL">Scuola<input id="faLuogo" list="luoghi" placeholder="es. DIMENSIONE MUSICA"></label>
+      <button class="btn w">Salva fascia</button>
+    </form></details>
+  </div>
+  <div class="panel step" id="noPanel"><div class="stp">3</div><h3>Ferie e giorni liberi</h3>
+    <p class="meta" style="margin-top:0">Per un giorno solo è più veloce dal <b>Calendario</b>: tocchi il giorno e premi "Non disponibile".</p>
+    <ul class="list" id="noList"></ul>
+    <details style="margin-top:8px"><summary class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">+ Aggiungi periodo</summary>
+    <form id="fNo" style="margin-top:10px">
+      <label>Dal<input type="date" id="noDal" required></label>
+      <label>Al<input type="date" id="noAl"></label>
+      <button class="btn w">Salva periodo</button>
+    </form></details>
+  </div>
+  <div class="panel step"><div class="stp">4</div><h3>Online lesson</h3><div id="psOnline"></div></div>
+  <a class="btn alt" id="psPreview" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;text-decoration:none;margin-top:4px">Vedi la pagina come la vedono le allieve</a>
+</section>
+
 <section id="todo" hidden>
   <h2 id="tdTitle">Da fare</h2>
   <p class="sub" id="tdSub">Scrivi o detta tutto quello che ti viene in mente, anche più cose insieme. Le divido io.</p>
@@ -865,7 +882,7 @@ function render(){
   $('aList').innerHTML=[...S.all].sort(byDate).reverse().slice(0,12).map(a=>`<li><span class="badge">${a.int}</span><div><b>${esc(a.tipo)}</b> · ${a.min} min${a.chi==='Coppia'?'<span class="tag c">coppia</span>':''}<div class="meta">${esc(fdate(a.data))}${a.balli.length?' · '+esc(a.balli.join(', ')):''}</div>${a.note?`<div>${esc(a.note)}</div>`:''}</div><button class="x" data-del="all:${a.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna sessione.</li>';
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
-  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rCal();rReq();rFasce();rNo();rNav();
+  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rCal();rReq();rFasce();rNo();rPset();rNav();
   // money
   const tot=S.spese.reduce((s,x)=>s+x.imp,0),bu=+S.budget||0;$('budget').value=bu||'';
   const pc=bu?Math.min(1,tot/bu):0,over=bu&&tot>bu;
@@ -1556,9 +1573,9 @@ function dayKind(d){const it=itemsFor(d);return{np:noPriv(d),gara:it.some(x=>x.t
 function calHtml(k){const m=calM[k]||today().slice(0,7),[Y,M]=m.split('-').map(Number),first=new Date(Y,M-1,1),o0=(first.getDay()+6)%7,nd=new Date(Y,M,0).getDate(),cells=Math.ceil((o0+nd)/7)*7,t=today();
   let g='';for(let i=0;i<cells;i++){const dn=i-o0+1;if(dn<1||dn>nd){g+='<span></span>';continue}
     const d=`${Y}-${String(M).padStart(2,'0')}-${String(dn).padStart(2,'0')}`,K=dayKind(d);
-    g+=`<button class="cd ${K.gara?'cg':K.stage?'cs':''} ${d===t?'ct':''} ${d===calSel[k]?'csel':''} ${d<t?'cp':''}" data-cal="${k}:${d}" aria-label="${dn}"><b>${dn}</b><span class="cdots">${K.gara?'<em>Gara</em>':K.stage?'<em>Stage</em>':''}${K.lav?'<i class="dl"></i>':''}${K.priv?`<small>${K.priv}p</small>`:''}${K.altro?'<i class="do"></i>':''}${K.scad?'<i class="ds"></i>':''}${K.np&&!K.gara&&!K.stage?'<em style="color:#9a93a1">no priv</em>':''}</span></button>`}
+    g+=`<button class="cd ${K.gara?'cg':K.stage?'cs':K.np?'cnp':''} ${d===t?'ct':''} ${d===calSel[k]?'csel':''} ${d<t?'cp':''}" data-cal="${k}:${d}" aria-label="${dn}"><b>${dn}</b><span class="cdots">${K.gara?'<em>Gara</em>':K.stage?'<em>Stage</em>':''}${K.lav?'<i class="dl"></i>':''}${K.priv?`<small>${K.priv}p</small>`:''}${K.altro?'<i class="do"></i>':''}${K.scad?'<i class="ds"></i>':''}</span></button>`}
   const sel=calSel[k];let det='';if(sel){const it=itemsFor(sel),np=noPriv(sel);det=`<div class="day" style="margin-top:12px;border-top:1px solid var(--line)"><h4>${dayLabel(sel)}</h4>${sel>=t?`<button class="btn ${np?'':'alt'}" data-nopr="${sel}" type="button" style="width:100%;margin:4px 0 8px">${np?'Riapri le private questo giorno':'Non disponibile per le private'}</button>`:''}${it.length?it.map(itHtml).join(''):'<div class="meta">Libero</div>'}</div>`}
-  return`<div class="calh"><button class="x" data-calnav="${k}:-1" aria-label="Mese precedente">‹</button><b>${esc(first.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</b><button class="x" data-calnav="${k}:1" aria-label="Mese successivo">›</button></div><div class="calg">${['L','M','M','G','V','S','D'].map(x=>`<span class="cw">${x}</span>`).join('')}${g}</div><div class="calk"><span><i class="kg"></i>Gara</span><span><i class="ks"></i>Stage</span><span><i class="dl"></i>Lavoro</span><span><small style="color:#0f8a7e;font-weight:800">2p</small>private</span><span><i class="do"></i>Altro</span><span><i class="ds"></i>Scadenza</span></div>${det}`}
+  return`<div class="calh"><button class="x" data-calnav="${k}:-1" aria-label="Mese precedente">‹</button><b>${esc(first.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</b><button class="x" data-calnav="${k}:1" aria-label="Mese successivo">›</button></div><div class="calg">${['L','M','M','G','V','S','D'].map(x=>`<span class="cw">${x}</span>`).join('')}${g}</div><div class="calk"><span><i class="kg"></i>Gara</span><span><i class="ks"></i>Stage</span><span><i class="dl"></i>Lavoro</span><span><small style="color:#0f8a7e;font-weight:800">2p</small>private</span><span><i class="do"></i>Altro</span><span><i class="ds"></i>Scadenza</span><span><i class="knp" style="width:12px;height:12px;border-radius:3px;border:1px solid #d9d4de"></i>Senza private</span></div>${det}`}
 function rCal(){$('calA').innerHTML=calHtml('a');$('calT').innerHTML=calHtml('t')}
 document.body.addEventListener('click',e=>{const n=e.target.closest('[data-calnav]');if(n){const[k,s]=n.dataset.calnav.split(':');const m=calM[k]||today().slice(0,7),[Y,M]=m.split('-').map(Number),x=new Date(Y,M-1+ +s,1);calM[k]=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`;rCal();return}
   const c=e.target.closest('[data-cal]');if(c){const[k,d]=c.dataset.cal.split(':');calSel[k]=calSel[k]===d?'':d;rCal()}});
@@ -1590,20 +1607,21 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('[data-rcan]
 function rReq(){const box=$('reqBox');if(!box)return;const t=today();
   const P=reqs.filter(r=>r.stato==='attesa'&&r.data>=t).sort((a,b)=>(a.data+a.ora)<(b.data+b.ora)?-1:1);
   const link=me?location.origin+location.pathname+'?p='+me:'Accedi per avere il link';const occ=new Set(disp().occupati.map(o=>o.data));
-  box.innerHTML=`<div class="panel" style="margin-bottom:16px;${P.length?'border:2px solid var(--ruby)':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">${P.length?`${P.length} richiest${P.length===1?'a':'e'} da confermare`:'Prenotazioni delle allieve'}</h3><button class="link" id="reqLinkBtn" type="button">${reqOpen?'Chiudi':'Link per le allieve'}</button></div>
+  box.innerHTML=`<div class="panel" style="margin-bottom:16px;${P.length?'border:2px solid var(--ruby)':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">${P.length?`${P.length} richiest${P.length===1?'a':'e'} da confermare`:'Prenotazioni delle allieve'}</h3><button class="link" id="reqLinkBtn" type="button">Impostazioni ›</button></div>
   ${P.map(r=>{const busy=occ.has(r.data)&&!noPriv(r.data),np=noPriv(r.data),dup=workFor(r.data).some(l=>(l.private||[]).some(p=>p.ora&&Math.abs(toM(p.ora)-toM(r.ora))<DUR));return`<div class="wday" style="margin:10px 0 0;padding:12px"><b>${esc(r.nome)} ${esc(r.cognome)}</b> <span class="tag ${r.tipo==='Online'?'':'c'}">${r.tipo==='Online'?'Online lesson':'Lezione privata'}</span><div class="meta">${esc(parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · ore ${esc(r.ora)}${r.tipo!=='Online'&&r.scuola?' · '+esc(r.scuola):''}</div>${r.email?`<div class="meta">${esc(r.email)}</div>`:''}${r.codice?`<div class="meta">Codice pagamento <b>${esc(r.codice)}</b></div>`:''}${r.contatto?`<div class="meta">${esc(r.contatto)}</div>`:''}${r.note?`<div style="font-size:15px">${esc(r.note)}</div>`:''}${busy?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 6px 0 0">giorno di gara o stage</span>':''}${np?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 6px 0 0">giorno senza private</span>':''}${dup?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 0 0">si sovrappone a un\'altra privata</span>':''}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-racc="${esc(r.id)}" style="flex:1">Accetta</button><button class="btn alt" data-rrif="${esc(r.id)}" style="flex:1">Rifiuta</button></div></div>`}).join('')||'<p class="meta" style="margin:6px 0 0">Nessuna richiesta in attesa. Manda il link alle allieve: scelgono giorno e orario, tu confermi e la lezione entra da sola nelle tue private.</p>'}
   ${(()=>{const C=reqs.filter(r=>r.stato==='confermata'&&r.data>=t).sort((a,b)=>(a.data+a.ora)<(b.data+b.ora)?-1:1);return C.length?`<details style="margin-top:12px"><summary class="link" style="cursor:pointer">Lezioni confermate in arrivo (${C.length})</summary>${C.map(r=>`<div class="list"><li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 0;border-top:1px solid var(--line)"><div><b>${esc(r.nome)} ${esc(r.cognome)}</b> <span class="meta">${r.tipo==='Online'?'online':esc(r.scuola||'')}</span><div class="meta">${esc(parse(r.data).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}))} · ${esc(r.ora)}</div></div><button class="btn alt" data-rcan="${esc(r.id)}" style="min-height:40px;padding:6px 12px">Annulla</button></li></div>`).join('')}</details>`:''})()}
-  <div ${reqOpen?'':'hidden'} style="margin-top:12px"><input readonly value="${esc(link)}" aria-label="Link prenotazioni" onclick="this.select()"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn alt" id="reqCopy" type="button">Copia link</button><button class="btn alt" id="reqShare" type="button">Condividi</button></div>
-  <h3 style="margin:16px 0 6px">Cosa possono prenotare</h3>
+</div>`;
+  $('reqLinkBtn').onclick=()=>go('pset',true);
+}
+function rPset(){const link=me?location.origin+location.pathname+'?p='+me:'Accedi per avere il link';
+  $('psLink').innerHTML=`<input readonly value="${esc(link)}" aria-label="Link prenotazioni" onclick="this.select()"><div style="display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap"><button class="btn alt" id="reqCopy" type="button">Copia link</button><button class="btn alt" id="reqShare" type="button">Condividi</button></div>
   <label class="chk"><input type="checkbox" id="prenOn" ${S.prenOn!==false?'checked':''}> Prenotazioni aperte</label>
-  <label class="chk" style="margin-top:6px"><input type="checkbox" id="privOn" ${S.privOn!==false?'checked':''}> Lezioni private in sala</label>
+  <label class="chk" style="margin-top:6px"><input type="checkbox" id="privOn" ${S.privOn!==false?'checked':''}> Private in sala</label>
   <label class="chk" style="margin-top:6px"><input type="checkbox" id="onlOn" ${S.onlineOn!==false?'checked':''}> Online lesson via Zoom</label>
-  <p class="meta" style="margin:4px 0 0">Quello che spegni compare alle allieve come "Servizio attualmente non disponibile".</p><button class="link" type="button" data-gofa="noPanel" style="padding:6px 0;display:block">Giorni senza private e ferie ›</button><button class="link" type="button" data-gofa="fascePanel" style="padding:6px 0;display:block">Fasce orarie disponibili ›</button>
-  <h3 style="margin:16px 0 6px">Online lesson</h3>
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:8px"><label>PayPal.me (solo il nome)<input id="ppUser" value="${esc(S.paypal||'')}" placeholder="es. domenicopaolella"></label><label>Prezzo (€)<input type="number" id="ppPrice" min="0" step="1" value="${S.prezzoOn||''}"></label></div>
-  <label style="margin-top:8px">Il tuo link Zoom (resta privato, va solo nelle email di conferma)<input id="zoomL" value="${esc(S.zoom||'')}" placeholder="https://zoom.us/j/..."></label>
-  <p class="meta" style="margin-bottom:0">Le allieve vedono solo i giorni in cui sei occupato (gare, stage), le scuole e gli orari già presi: mai i nomi delle altre allieve.</p></div></div>`;
-  $('reqLinkBtn').onclick=()=>{reqOpen=!reqOpen;rReq()};
+  <p class="meta" style="margin:6px 0 0">Quello che spegni le allieve lo vedono come "non disponibile".</p>`;
+  $('psOnline').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:8px"><label>PayPal.me (solo il nome)<input id="ppUser" value="${esc(S.paypal||'')}" placeholder="es. domenicopaolella"></label><label>Prezzo (€)<input type="number" id="ppPrice" min="0" step="1" value="${S.prezzoOn||''}"></label></div>
+  <label style="margin-top:8px">Link Zoom (va solo nell'email di conferma)<input id="zoomL" value="${esc(S.zoom||'')}" placeholder="https://zoom.us/j/..."></label>`;
+  if(me)$('psPreview').href=link;else $('psPreview').removeAttribute('href');
   const cp=$('reqCopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);cp.textContent='Copiato'}catch(e){cp.textContent='Tieni premuto sul link per copiarlo'}};
   const sh=$('reqShare');if(sh)sh.onclick=()=>{if(navigator.share)navigator.share({title:'Prenota una lezione',url:link}).catch(()=>{});else sh.textContent='Usa Copia link'};
   const po=$('prenOn');if(po)po.onchange=()=>{off();S.prenOn=po.checked;save()};
@@ -1695,9 +1713,9 @@ function togglePriv(d){off();if(!S.siPriv)S.siPriv=[];
   S.siPriv=S.siPriv.filter(x=>x>=today());save()}
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-nopr]');if(b)togglePriv(b.dataset.nopr)});
 $('noDal').value=today();
-function rNo(){$('noGg').innerHTML=GG.map((g,i)=>`<button type="button" class="chip" data-nogg="${i}" aria-pressed="${S.noGg.includes(i)}">${g[0].toUpperCase()+g.slice(1,3)}</button>`).join('');
+function rNo(){$('noGg').innerHTML=GG.map((g,i)=>`<button type="button" class="chip" data-nogg="${i}" aria-pressed="${!S.noGg.includes(i)}">${g[0].toUpperCase()+g.slice(1,3)}</button>`).join('');
   const t=today();S.noPer=S.noPer.filter(x=>(x.al||x.dal)>=t);
-  $('noList').innerHTML=[...S.noPer].sort((a,b)=>a.dal<b.dal?-1:1).map(x=>`<li><span class="badge" style="font-size:15px;min-width:64px">${x.al&&x.al!==x.dal?diffD(x.dal,x.al)+1+'g':'1g'}</span><div><b>${esc(fdate(x.dal))}${x.al&&x.al!==x.dal?' → '+esc(fdate(x.al)):''}</b><div class="meta">niente private</div></div><button class="x" data-del="noPer:${x.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun periodo. Aggiungi ferie, viaggi o singoli giorni liberi.</li>'}
+  $('noList').innerHTML=[...S.noPer].sort((a,b)=>a.dal<b.dal?-1:1).map(x=>`<li><span class="badge" style="font-size:15px;min-width:64px">${x.al&&x.al!==x.dal?diffD(x.dal,x.al)+1+'g':'1g'}</span><div><b>${esc(fdate(x.dal))}${x.al&&x.al!==x.dal?' → '+esc(fdate(x.al)):''}</b><div class="meta">niente private</div></div><button class="x" data-del="noPer:${x.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun periodo di ferie.</li>'}
 $('noGg').onclick=e=>{const b=e.target.closest('[data-nogg]');if(!b)return;off();const i=+b.dataset.nogg;S.noGg=S.noGg.includes(i)?S.noGg.filter(x=>x!==i):[...S.noGg,i];save()};
 $('fNo').onsubmit=e=>{e.preventDefault();off();const d=$('noDal').value,a=$('noAl').value;S.noPer.push({id:uid(),dal:d,al:a&&a>d?a:''});$('noAl').value='';save()};
 // ===================== fasce orarie =====================
@@ -1708,13 +1726,13 @@ $('fFa').onsubmit=e=>{e.preventDefault();const da=$('faDa').value,a=$('faA').val
   off();const d=$('faData').value,fx=$('faFisso').checked;S.fasce.push({id:uid(),tipo:faTipo,fisso:fx,gg:dow(d),data:fx?'':d,dalle:da,alle:a,luogo:faTipo==='Online'?'':$('faLuogo').value.trim().slice(0,60)});$('faFisso').checked=false;save()};
 function rFasce(){const t=today();S.fasce=S.fasce.filter(f=>f.fisso||f.data>=addD(t,-1));
   const L=[...S.fasce].sort((a,b)=>(a.fisso?'0'+a.gg:'1'+a.data).localeCompare(b.fisso?'0'+b.gg:'1'+b.data)||a.dalle.localeCompare(b.dalle));
-  $('faList').innerHTML=L.map(f=>`<li><span class="badge" style="font-size:15px;min-width:74px">${f.fisso?'ogni '+GG[f.gg].slice(0,3):esc(fdate(f.data).replace(/ \d\d$/,''))}</span><div><b>${esc(f.dalle)}–${esc(f.alle)}</b> <span class="tag ${f.tipo==='Online'?'':'c'}">${f.tipo==='Entrambe'?'privata e online':f.tipo==='Online'?'online':'in sala'}</span>${f.luogo?`<div class="meta">${esc(f.luogo)}</div>`:''}</div><button class="x" data-del="fasce:${f.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna fascia: le allieve vedono gli orari delle tue scuole.</li>'}
+  $('faList').innerHTML=L.map(f=>`<li><span class="badge" style="font-size:15px;min-width:74px">${f.fisso?'ogni '+GG[f.gg].slice(0,3):esc(fdate(f.data).replace(/ \d\d$/,''))}</span><div><b>${esc(f.dalle)}–${esc(f.alle)}</b> <span class="tag ${f.tipo==='Online'?'':'c'}">${f.tipo==='Entrambe'?'privata e online':f.tipo==='Online'?'online':'in sala'}</span>${f.luogo?`<div class="meta">${esc(f.luogo)}</div>`:''}</div><button class="x" data-del="fasce:${f.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna fascia impostata.</li>'}
 // ===================== navigazione =====================
-const IC={oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'};
+const IC={oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',pset:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 10-4.5"/><circle cx="17" cy="16" r="4.5"/><path d="M17 14v2l1.5 1"/>'};
 const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','coach']],['allena','Allenamento',['allena','fisico','lezioni']],['coppia','Coppia',['coppia']],['testa','Testa',['mente']]],
-  insegnante:[['oggi','Oggi',['ioggi']],['agenda','Settimana',['lsett']],['todo','Da fare',['todo']]]};
+  insegnante:[['oggi','Oggi',['ioggi']],['agenda','Calendario',['lsett']],['pset','Private',['pset']],['todo','Da fare',['todo']]]};
 const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni private'};
-const ALLSEC=['stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo'];
+const ALLSEC=['pset','stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo'];
 let mode='ballerino',curSec='oggi',urgCount=0,unlocked=false,lockT=null;
 try{mode=localStorage.getItem('ilmioballo.mode')||'ballerino'}catch(e){}
 function screenOf(sec,m){return SCR[m].find(s=>s[2].includes(sec))}
