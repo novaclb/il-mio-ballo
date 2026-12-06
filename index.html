@@ -83,6 +83,7 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
     <label>Cognome<input id="bkCogn" required maxlength="40" autocomplete="family-name"></label>
     <label class="w" id="bkScuolaL">Scuola<input id="bkScuola" list="bkScuole" maxlength="60" placeholder="Scrivi la scuola"><datalist id="bkScuole"></datalist></label>
     <label class="w" id="bkMailL" hidden>Email (ti arriva il link Zoom)<input type="email" id="bkMail" maxlength="80" autocomplete="email"><span id="bkPrice" style="color:var(--ink);font-size:15px"></span></label>
+    <div class="w" id="bkDays"></div>
     <label>Giorno<input type="date" id="bkData" required></label>
     <label>Orario<input type="time" id="bkOra" required step="900"></label>
     <div class="w" id="bkInfo"></div>
@@ -677,6 +678,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <p class="sub" id="sSub"></p>
   <div class="panel" style="margin-bottom:16px"><div id="calT"></div></div>
   <div class="wk7" id="sDays"></div>
+  <div class="panel" style="margin-top:16px" id="fascePanel">
+    <h3>Fasce orarie per le prenotazioni</h3>
+    <p class="meta" style="margin-top:0">Se imposti delle fasce, le allieve possono prenotare solo dentro queste ore. Senza fasce valgono gli orari delle tue scuole.</p>
+    <form id="fFa">
+      <div class="w"><label>Per</label><div class="chips" id="faTipo"><button type="button" class="chip" data-ft="Privata" aria-pressed="true">Private in sala</button><button type="button" class="chip" data-ft="Online" aria-pressed="false">Online</button><button type="button" class="chip" data-ft="Entrambe" aria-pressed="false">Entrambe</button></div></div>
+      <label>Giorno<input type="date" id="faData" required></label>
+      <label class="chk" style="align-self:end;min-height:46px"><input type="checkbox" id="faFisso"> Ogni settimana</label>
+      <label>Dalle<input type="time" id="faDa" required step="900" value="15:00"></label>
+      <label>Alle<input type="time" id="faA" required step="900" value="18:00"></label>
+      <label class="w" id="faLuogoL">Scuola<input id="faLuogo" list="luoghi" placeholder="es. DIMENSIONE MUSICA"></label>
+      <button class="btn w">Aggiungi fascia</button>
+    </form>
+    <ul class="list" id="faList" style="margin-top:10px"></ul>
+  </div>
   <div class="panel" style="margin-top:16px"><h3>Impegni fissi ogni settimana</h3><ul class="list" id="sFissi"></ul></div>
 </section>
 
@@ -838,7 +853,7 @@ function render(){
   $('aList').innerHTML=[...S.all].sort(byDate).reverse().slice(0,12).map(a=>`<li><span class="badge">${a.int}</span><div><b>${esc(a.tipo)}</b> · ${a.min} min${a.chi==='Coppia'?'<span class="tag c">coppia</span>':''}<div class="meta">${esc(fdate(a.data))}${a.balli.length?' · '+esc(a.balli.join(', ')):''}</div>${a.note?`<div>${esc(a.note)}</div>`:''}</div><button class="x" data-del="all:${a.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna sessione.</li>';
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
-  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rCal();rReq();rNav();
+  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rCal();rReq();rFasce();rNav();
   // money
   const tot=S.spese.reduce((s,x)=>s+x.imp,0),bu=+S.budget||0;$('budget').value=bu||'';
   const pc=bu?Math.min(1,tot/bu):0,over=bu&&tot>bu;
@@ -858,7 +873,7 @@ $('oBallo').innerHTML=BALLI.map(b=>`<option>${b}</option>`).join('');
 $('sCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 ['gData','aData','sData'].forEach(i=>$(i).value=today());
 $('aBalli').onclick=e=>{const b=e.target.closest('[data-b]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
-const off=()=>{if(S.demo){S={demo:false,budget:0,nome:S.nome||'',gare:[],all:[],obi:[],mente:[],spese:[],prossime:[],fissi:[],eventi:[],lezioni:[],lettere:[],wg:[],nascoste:[],lavoro:[],lavoroFissi:[],todo:[],stage:[],prefs:{},target:{cop:8,ind:6,atl:3}};norm()}};
+const off=()=>{if(S.demo){S={demo:false,budget:0,nome:S.nome||'',gare:[],all:[],obi:[],mente:[],spese:[],prossime:[],fissi:[],eventi:[],lezioni:[],lettere:[],wg:[],nascoste:[],lavoro:[],lavoroFissi:[],todo:[],stage:[],fasce:[],prefs:{},target:{cop:8,ind:6,atl:3}};norm()}};
 $('clearDemo').onclick=()=>{off();save()};
 document.body.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;const[k,id]=d.dataset.del.split(':');S[k]=S[k].filter(x=>x.id!==id);if(k==='gare')S.spese.forEach(x=>{if(x.gara===id)x.gara=''});save()});
 document.body.addEventListener('change',e=>{const id=e.target.dataset?.ok;if(id){const o=S.obi.find(x=>x.id===id);o.ok=e.target.checked;save()}});
@@ -900,7 +915,7 @@ $('impGo').onclick=()=>{const t=$('impTxt').value.trim();if(t)impParse(t)};
 function defEs(){return[{id:'stacchi',nome:'Stacchi',meglio:'meno'},{id:'sprint',nome:'Scatto 0 → veloce',meglio:'meno'},{id:'jive',nome:'Jive a tutta (fiato)',meglio:'piu'},{id:'plank',nome:'Plank',meglio:'piu'}]}
 const ft=ms=>{const t=Math.max(0,ms)/1000,m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2)};
 const fs=ms=>(Math.abs(ms)/1000).toFixed(2)+' s';
-function norm(){if(!S.target)S.target={cop:8,ind:6,atl:3};['gare','all','obi','mente','spese','prossime','fissi','eventi','lezioni','lettere','wg','nascoste','lavoro','lavoroFissi','todo','stage'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.prefs)S.prefs={};if(!S.fis)S.fis={es:defEs(),prove:[]};if(!S.fis.es.length)S.fis.es=defEs()}
+function norm(){if(!S.target)S.target={cop:8,ind:6,atl:3};['gare','all','obi','mente','spese','prossime','fissi','eventi','lezioni','lettere','wg','nascoste','lavoro','lavoroFissi','todo','stage','fasce'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.prefs)S.prefs={};if(!S.fis)S.fis={es:defEs(),prove:[]};if(!S.fis.es.length)S.fis.es=defEs()}
 let cur=null,run=null,last=null,raf=0;
 const curEs=()=>S.fis.es.find(e=>e.id===cur)||S.fis.es[0];
 const prove=id=>S.fis.prove.filter(p=>p.es===id).sort((a,b)=>a.t-b.t);
@@ -1546,6 +1561,7 @@ function disp(){const t=today(),end=addD(t,180),occ={};
   return{nome:(myName()||'').slice(0,40),occupati:Object.entries(occ).map(([data,m])=>({data,m})),slot:slot.slice(0,500),scuole,
     giorni:S.lavoroFissi.map(f=>({gg:f.gg,luogo:f.luogo,dalle:f.dalle||'',alle:f.alle||''})),
     lav:S.lavoro.filter(l=>l.data>=t&&l.data<=addD(t,90)&&!/^online$/i.test(l.luogo)).map(l=>({data:l.data,luogo:l.luogo,dalle:l.dalle||'',alle:l.alle||''})),
+    fasce:S.fasce.filter(f=>f.fisso||f.data>=t).map(f=>({tipo:f.tipo,fisso:!!f.fisso,gg:f.fisso?f.gg:-1,data:f.fisso?'':f.data,dalle:f.dalle,alle:f.alle,luogo:f.tipo==='Online'?'':(f.luogo||'')})).slice(0,200),
     attivo:S.prenOn!==false,privOn:S.privOn!==false,onlineOn:S.onlineOn!==false,paypal:(S.paypal||'').slice(0,40),prezzo:+S.prezzoOn||0}}
 function pubDisp(){if(!db||!me||S.demo)return;const v=disp(),j=JSON.stringify(v);if(j===lastD)return;lastD=j;put(db.doc('disponibilita/'+me),{...v,t:Date.now()},'disp')}
 function askCancel(r){showConfirm(`Annullare la lezione con ${r.nome} ${r.cognome}, ${parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})} alle ${r.ora}? Sul suo link vedrà "Annullata"${r.email?' e ti preparo l\'email per avvisarla':''}.`,()=>cancelReq(r),'Annulla lezione')}
@@ -1566,7 +1582,7 @@ function rReq(){const box=$('reqBox');if(!box)return;const t=today();
   <label class="chk"><input type="checkbox" id="prenOn" ${S.prenOn!==false?'checked':''}> Prenotazioni aperte</label>
   <label class="chk" style="margin-top:6px"><input type="checkbox" id="privOn" ${S.privOn!==false?'checked':''}> Lezioni private in sala</label>
   <label class="chk" style="margin-top:6px"><input type="checkbox" id="onlOn" ${S.onlineOn!==false?'checked':''}> Online lesson via Zoom</label>
-  <p class="meta" style="margin:4px 0 0">Quello che spegni compare alle allieve come "Servizio attualmente non disponibile".</p>
+  <p class="meta" style="margin:4px 0 0">Quello che spegni compare alle allieve come "Servizio attualmente non disponibile".</p><button class="link" type="button" data-gofa="1" style="padding:6px 0">Imposta le fasce orarie disponibili ›</button>
   <h3 style="margin:16px 0 6px">Online lesson</h3>
   <div style="display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:8px"><label>PayPal.me (solo il nome)<input id="ppUser" value="${esc(S.paypal||'')}" placeholder="es. domenicopaolella"></label><label>Prezzo (€)<input type="number" id="ppPrice" min="0" step="1" value="${S.prezzoOn||''}"></label></div>
   <label style="margin-top:8px">Il tuo link Zoom (resta privato, va solo nelle email di conferma)<input id="zoomL" value="${esc(S.zoom||'')}" placeholder="https://zoom.us/j/..."></label>
@@ -1609,22 +1625,30 @@ async function startBook(fdb){document.body.classList.add('booking');$('book').h
   const occ=Object.fromEntries((D.occupati||[]).map(o=>[o.data,o.m])),slot=new Set(D.slot||[]);
   $('bkScuole').innerHTML=(D.scuole||[]).map(s=>`<option value="${esc(s)}">`).join('');document.documentElement.classList.remove('teach');
   $('bkData').min=today();$('bkData').max=addD(today(),180);
+  const FA=D.fasce||[],strict=t=>FA.some(f=>f.tipo===t||f.tipo==='Entrambe');
+  const plan=(d)=>{const L=(D.lav||[]).filter(l=>l.data===d),F=L.length?[]:(D.giorni||[]).filter(g=>g.gg===dow(d)),W=[...L,...F];
+    const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();let ranges,busyW=[],where=[];
+    if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo)}
+    else{ranges=tipo==='Privata'&&W.length?W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]):[[9*60,22*60]];if(!ranges.length)ranges=[[9*60,22*60]];busyW=tipo==='Online'?W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]):[];if(tipo==='Privata')where=W.map(w=>w.luogo)}
+    const now=d===today()?new Date().getHours()*60+new Date().getMinutes()+60:0,free=[];
+    if(!occ[d])ranges.forEach(([s,e])=>{for(let m=Math.ceil(s/15)*15;m+DUR<=e;m+=15){if(m<now)continue;const t=toT(m);if(clash(t,taken)||free.includes(t))continue;if(busyW.some(([a,b])=>m<b&&m+DUR>a))continue;free.push(t)}});
+    return{W,taken,ranges,free:free.sort(),where}};
+  const days=()=>{if(!strict(tipo))return'';const out=[];for(let i=0;i<42&&out.length<10;i++){const d=addD(today(),i);if(plan(d).free.length)out.push(d)}
+    return`<p class="meta" style="margin:0 0 6px">Prossimi giorni disponibili:</p>`+(out.length?`<div class="chips" style="margin-bottom:8px">${out.map(d=>`<button type="button" class="chip" data-day="${d}" aria-pressed="${d===$('bkData').value}">${esc(parse(d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}))}</button>`).join('')}</div>`:'<p style="color:#c0262d;margin:0 0 8px">Al momento non ci sono giorni disponibili. Riprova più avanti.</p>')};
   const info=()=>{const d=$('bkData').value,o=$('bkOra').value,b=$('bkInfo');let h='',ok=true;
-    if(off2[tipo]){b.innerHTML=`<p style="color:#c0262d;font-weight:700;margin:0">${tipo==='Online'?'Online lesson':'Lezione privata in sala'}: servizio attualmente non disponibile.</p>`;$('bkGo').disabled=true;return false}
+    if(off2[tipo]){b.innerHTML=`<p style="color:#c0262d;font-weight:700;margin:0">${tipo==='Online'?'Online lesson':'Lezione privata in sala'}: servizio attualmente non disponibile.</p>`;$('bkDays').innerHTML='';$('bkGo').disabled=true;return false}
+    $('bkDays').innerHTML=days();
     if(d){if(occ[d]){h+=`<p style="color:#c0262d;font-weight:700;margin:0">Quel giorno ${esc(nm||'il maestro')} è impegnato ${occ[d]==='gara'?'in gara':'a uno stage'}. Scegli un altro giorno.</p>`;ok=false}
-      else{const L=(D.lav||[]).filter(l=>l.data===d),F=L.length?[]:(D.giorni||[]).filter(g=>g.gg===dow(d)),W=[...L,...F];
-        if(W.length&&tipo==='Privata'){h+=`<p class="meta" style="margin:0">Quel giorno è a ${W.map(w=>`<b>${esc(w.luogo)}</b>${w.dalle?` ${esc(w.dalle)}${w.alle?'–'+esc(w.alle):''}`:''}`).join(' e ')}</p>`;if(!$('bkScuola').value)$('bkScuola').value=W[0].luogo}
-        const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();
-        let ranges=tipo==='Privata'&&W.length?W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]):[[9*60,22*60]];
-        const busyW=tipo==='Online'?W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]):[];
-        if(!ranges.length)ranges=[[9*60,22*60]];
-        const now=d===today()?new Date().getHours()*60+new Date().getMinutes()+60:0,free=[];
-        ranges.forEach(([s,e])=>{for(let m=Math.ceil(s/15)*15;m+DUR<=e;m+=15){if(m<now)continue;const t=toT(m);if(clash(t,taken))continue;if(busyW.some(([a,b])=>m<b&&m+DUR>a))continue;free.push(t)}});
-        h+=`<p class="meta" style="margin:8px 0 6px">Orari liberi (lezione di ${DUR} minuti):</p>`+(free.length?`<div class="chips">${free.slice(0,40).map(t=>`<button type="button" class="chip" data-slot="${t}" aria-pressed="${t===o}">${t}</button>`).join('')}</div>`:'<p style="color:#c0262d;margin:0">Nessun orario libero quel giorno. Prova un altro giorno.</p>');
-        if(o&&clash(o,taken)){h+=`<p style="color:#c0262d;font-weight:700;margin:6px 0 0">Questo orario si sovrappone a un'altra lezione (ogni lezione dura ${DUR} minuti).</p>`;ok=false}
-        else if(o&&tipo==='Privata'&&W.length&&ranges.every(([s,e])=>toM(o)<s||toM(o)+DUR>e))h+='<p style="color:#8a6200;font-weight:700;margin:6px 0 0">Questo orario è fuori dagli orari in cui è a scuola: la conferma non è sicura.</p>';}}
+      else{const P=plan(d);
+        if(tipo==='Privata'&&P.where.length){h+=`<p class="meta" style="margin:0">Quel giorno è a <b>${P.where.map(esc).join('</b> e <b>')}</b></p>`;if(!$('bkScuola').value)$('bkScuola').value=P.where[0]}
+        h+=`<p class="meta" style="margin:8px 0 6px">Orari liberi (lezione di ${DUR} minuti):</p>`+(P.free.length?`<div class="chips">${P.free.slice(0,48).map(t=>`<button type="button" class="chip" data-slot="${t}" aria-pressed="${t===o}">${t}</button>`).join('')}</div>`:`<p style="color:#c0262d;margin:0">Nessun orario libero quel giorno.${strict(tipo)?' Scegli uno dei giorni disponibili qui sopra.':' Prova un altro giorno.'}</p>`);
+        if(!P.free.length&&strict(tipo))ok=false;
+        if(o&&clash(o,P.taken)){h+=`<p style="color:#c0262d;font-weight:700;margin:6px 0 0">Questo orario si sovrappone a un'altra lezione (ogni lezione dura ${DUR} minuti).</p>`;ok=false}
+        else if(o&&!P.free.includes(o)){if(strict(tipo)){h+='<p style="color:#c0262d;font-weight:700;margin:6px 0 0">Questo orario non è tra quelli disponibili: scegline uno qui sopra.</p>';ok=false}else if(tipo==='Privata'&&P.W.length)h+='<p style="color:#8a6200;font-weight:700;margin:6px 0 0">Questo orario è fuori dagli orari in cui è a scuola: la conferma non è sicura.</p>'}}}
     b.innerHTML=h;$('bkGo').disabled=!ok;return ok};
   $('bkData').onchange=info;$('bkOra').onchange=info;
+  $('bkDays').onclick=e=>{const c=e.target.closest('[data-day]');if(!c)return;$('bkData').value=c.dataset.day;$('bkOra').value='';info()};
+  info();
   $('bkMail').oninput=()=>{const ok=/.+@.+\..+/.test($('bkMail').value.trim());$('bkPrice').innerHTML=ok&&+D.prezzo?`Costo della lezione online: <b>${+D.prezzo} €</b> · si paga con PayPal dopo l'invio`:''};
   $('bkInfo').onclick=e=>{const c=e.target.closest('[data-slot]');if(!c)return;$('bkOra').value=c.dataset.slot;info()};
   document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{tipo=b.dataset.bt;document.querySelectorAll('[data-bt]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('bkScuolaL').hidden=tipo==='Online';$('bkMailL').hidden=tipo!=='Online';$('bkMail').required=tipo==='Online';info()});
@@ -1641,6 +1665,15 @@ async function startBook(fdb){document.body.classList.add('booking');$('book').h
     b.disabled=false};
 }
 
+// ===================== fasce orarie =====================
+document.body.addEventListener('click',e=>{if(!e.target.closest('[data-gofa]'))return;go('lsett',true);setTimeout(()=>$('fascePanel').scrollIntoView({behavior:'smooth',block:'start'}),80)});
+let faTipo='Privata';$('faData').value=today();
+$('faTipo').onclick=e=>{const b=e.target.closest('[data-ft]');if(!b)return;faTipo=b.dataset.ft;$('faTipo').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('faLuogoL').hidden=faTipo==='Online'};
+$('fFa').onsubmit=e=>{e.preventDefault();const da=$('faDa').value,a=$('faA').value;if(toM(a)-toM(da)<DUR){$('faA').setCustomValidity('La fascia deve durare almeno 45 minuti');$('faA').reportValidity();setTimeout(()=>$('faA').setCustomValidity(''),2000);return}
+  off();const d=$('faData').value,fx=$('faFisso').checked;S.fasce.push({id:uid(),tipo:faTipo,fisso:fx,gg:dow(d),data:fx?'':d,dalle:da,alle:a,luogo:faTipo==='Online'?'':$('faLuogo').value.trim().slice(0,60)});$('faFisso').checked=false;save()};
+function rFasce(){const t=today();S.fasce=S.fasce.filter(f=>f.fisso||f.data>=addD(t,-1));
+  const L=[...S.fasce].sort((a,b)=>(a.fisso?'0'+a.gg:'1'+a.data).localeCompare(b.fisso?'0'+b.gg:'1'+b.data)||a.dalle.localeCompare(b.dalle));
+  $('faList').innerHTML=L.map(f=>`<li><span class="badge" style="font-size:15px;min-width:74px">${f.fisso?'ogni '+GG[f.gg].slice(0,3):esc(fdate(f.data).replace(/ \d\d$/,''))}</span><div><b>${esc(f.dalle)}–${esc(f.alle)}</b> <span class="tag ${f.tipo==='Online'?'':'c'}">${f.tipo==='Entrambe'?'privata e online':f.tipo==='Online'?'online':'in sala'}</span>${f.luogo?`<div class="meta">${esc(f.luogo)}</div>`:''}</div><button class="x" data-del="fasce:${f.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna fascia: le allieve vedono gli orari delle tue scuole.</li>'}
 // ===================== navigazione =====================
 const IC={oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'};
 const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','coach']],['allena','Allenamento',['allena','fisico','lezioni']],['coppia','Coppia',['coppia']],['testa','Testa',['mente']]],
