@@ -311,6 +311,36 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   </div>
 </section>
 
+<section id="stage" hidden>
+  <h2 id="stTitle">Stage</h2>
+  <p class="sub">Segna gli stage che ti interessano: dove, quando e con chi. Ti avviso quando chiudono le iscrizioni e finiscono in agenda da soli.</p>
+  <div class="alerts" id="stAlerts"></div>
+  <div class="grid">
+    <div>
+      <div id="stList"></div>
+      <details class="panel" id="stPastBox" style="margin-top:4px"><summary class="link" style="cursor:pointer" id="stPastSum">Stage fatti</summary><div id="stPast" style="margin-top:10px"></div></details>
+    </div>
+    <div class="panel">
+      <h3>Aggiungi stage</h3>
+      <form id="fStQ" style="grid-template-columns:minmax(0,1fr);margin-bottom:12px">
+        <textarea id="stTxt" style="min-height:60px" placeholder="es. stage con Rossi e Bianchi a Roma dal 12 al 14 gennaio, iscrizioni entro il 20 dicembre" aria-label="Descrivi lo stage"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn alt mic" data-mic="stTxt" hidden>Detta</button><button class="btn alt" style="flex:1 1 8em">Compila da qui</button></div>
+      </form>
+      <form id="fSt">
+        <label class="w">Nome<input id="stNome" required placeholder="es. Stage Latino Invernale"></label>
+        <label class="w">Dove<input id="stLuogo" placeholder="es. Roma"></label>
+        <label>Dal<input type="date" id="stDal" required></label>
+        <label>Al<input type="date" id="stAl"></label>
+        <label class="w">Maestri<input id="stMae" placeholder="es. Rossi, Bianchi"></label>
+        <label>Iscrizioni entro<input type="date" id="stScad"></label>
+        <label>Costo (€) <span style="font-weight:400">· solo area privata</span><input type="number" id="stCosto" min="0" step="10"></label>
+        <label class="w chk"><input type="checkbox" id="stCop" checked> Di coppia (lo vede anche il partner)</label>
+        <button class="btn w">Salva stage</button>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section id="gare" hidden>
   <div class="kpis" id="kpis"></div>
   <h2 id="gareTitle">Andamento gare</h2>
@@ -655,7 +685,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 <script>
 {
 const BALLI=['Samba','Cha cha','Rumba','Paso doble','Jive'];
-const CATS=['Iscrizione gara','Viaggio','Hotel','Lezione privata','Abiti','Scarpe','Trucco e capelli','Altro'];
+const CATS=['Iscrizione gara','Stage','Viaggio','Hotel','Lezione privata','Abiti','Scarpe','Trucco e capelli','Altro'];
 const MOODS=[['1','A terra','#7c5cc4'],['2','Giù','#c2477f'],['3','Così così','#e86a8e'],['4','Bene','#f08a3c'],['5','Carico','#f5b301']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -747,7 +777,7 @@ function render(){
   $('aList').innerHTML=[...S.all].sort(byDate).reverse().slice(0,12).map(a=>`<li><span class="badge">${a.int}</span><div><b>${esc(a.tipo)}</b> · ${a.min} min${a.chi==='Coppia'?'<span class="tag c">coppia</span>':''}<div class="meta">${esc(fdate(a.data))}${a.balli.length?' · '+esc(a.balli.join(', ')):''}</div>${a.note?`<div>${esc(a.note)}</div>`:''}</div><button class="x" data-del="all:${a.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna sessione.</li>';
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
-  rMente();rLezioni();rGoals();rTeach();rTodo();rNav();
+  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rNav();
   // money
   const tot=S.spese.reduce((s,x)=>s+x.imp,0),bu=+S.budget||0;$('budget').value=bu||'';
   const pc=bu?Math.min(1,tot/bu):0,over=bu&&tot>bu;
@@ -767,7 +797,7 @@ $('oBallo').innerHTML=BALLI.map(b=>`<option>${b}</option>`).join('');
 $('sCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 ['gData','aData','sData'].forEach(i=>$(i).value=today());
 $('aBalli').onclick=e=>{const b=e.target.closest('[data-b]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
-const off=()=>{if(S.demo){S={demo:false,budget:0,nome:S.nome||'',gare:[],all:[],obi:[],mente:[],spese:[],prossime:[],fissi:[],eventi:[],lezioni:[],lettere:[],wg:[],nascoste:[],lavoro:[],lavoroFissi:[],todo:[],prefs:{},target:{cop:8,ind:6,atl:3}};norm()}};
+const off=()=>{if(S.demo){S={demo:false,budget:0,nome:S.nome||'',gare:[],all:[],obi:[],mente:[],spese:[],prossime:[],fissi:[],eventi:[],lezioni:[],lettere:[],wg:[],nascoste:[],lavoro:[],lavoroFissi:[],todo:[],stage:[],prefs:{},target:{cop:8,ind:6,atl:3}};norm()}};
 $('clearDemo').onclick=()=>{off();save()};
 document.body.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;const[k,id]=d.dataset.del.split(':');S[k]=S[k].filter(x=>x.id!==id);if(k==='gare')S.spese.forEach(x=>{if(x.gara===id)x.gara=''});save()});
 document.body.addEventListener('change',e=>{const id=e.target.dataset?.ok;if(id){const o=S.obi.find(x=>x.id===id);o.ok=e.target.checked;save()}});
@@ -809,7 +839,7 @@ $('impGo').onclick=()=>{const t=$('impTxt').value.trim();if(t)impParse(t)};
 function defEs(){return[{id:'stacchi',nome:'Stacchi',meglio:'meno'},{id:'sprint',nome:'Scatto 0 → veloce',meglio:'meno'},{id:'jive',nome:'Jive a tutta (fiato)',meglio:'piu'},{id:'plank',nome:'Plank',meglio:'piu'}]}
 const ft=ms=>{const t=Math.max(0,ms)/1000,m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2)};
 const fs=ms=>(Math.abs(ms)/1000).toFixed(2)+' s';
-function norm(){if(!S.target)S.target={cop:8,ind:6,atl:3};['gare','all','obi','mente','spese','prossime','fissi','eventi','lezioni','lettere','wg','nascoste','lavoro','lavoroFissi','todo'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.prefs)S.prefs={};if(!S.fis)S.fis={es:defEs(),prove:[]};if(!S.fis.es.length)S.fis.es=defEs()}
+function norm(){if(!S.target)S.target={cop:8,ind:6,atl:3};['gare','all','obi','mente','spese','prossime','fissi','eventi','lezioni','lettere','wg','nascoste','lavoro','lavoroFissi','todo','stage'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.prefs)S.prefs={};if(!S.fis)S.fis={es:defEs(),prove:[]};if(!S.fis.es.length)S.fis.es=defEs()}
 let cur=null,run=null,last=null,raf=0;
 const curEs=()=>S.fis.es.find(e=>e.id===cur)||S.fis.es[0];
 const prove=id=>S.fis.prove.filter(p=>p.es===id).sort((a,b)=>a.t-b.t);
@@ -885,6 +915,7 @@ function vetrina(){
     lezioni:S.lezioni.filter(l=>l.coppia).slice(-40),wk:weekMins(),target:S.target,
     records:S.fis.es.map(e=>{const p=prove(e.id);return p.length?{nome:e.nome,meglio:e.meglio,ms:best(e).ms,prima:p[0].ms,n:p.length}:null}).filter(Boolean),
     prossime:S.prossime.filter(p=>p.data>=t&&(p.stato==='Iscritto'||p.stato==='Pagato')).map(p=>({nome:p.nome,data:p.data,citta:p.citta||''})),
+    stage:S.stage.filter(s=>s.coppia&&stEnd(s)>=t&&s.stato!=='Non vado').map(s=>({nome:s.nome,dal:s.dal,al:s.al||'',luogo:s.luogo||'',maestri:s.maestri||'',stato:s.stato})),
     eventi:S.eventi.filter(e=>e.coppia&&e.data>=t&&e.data<=addD(t,30)).map(e=>({titolo:e.titolo,data:e.data,ora:e.ora,fine:e.fine||'',tipo:e.tipo})),
     fissi:S.fissi.filter(f=>f.coppia).map(f=>({titolo:f.titolo,gg:f.gg,ora:f.ora,fine:f.fine||'',tipo:f.tipo})),
     sos:S.sos&&Date.now()-S.sos<36*36e5?S.sos:0};
@@ -912,11 +943,14 @@ function itemsFor(d){
   S.fissi.forEach(f=>{if(f.gg===w)out.push({ora:f.ora,fine:f.fine,tit:f.titolo,tipo:f.tipo,c:f.coppia,fisso:1})});
   S.eventi.forEach(e=>{if(e.data===d)out.push({ora:e.ora,fine:e.fine,tit:e.titolo,tipo:e.tipo,c:e.coppia,id:e.id})});
   workFor(d).forEach(l=>{out.push({ora:l.dalle||'',fine:l.alle,tit:l.luogo,tipo:'Lavoro',fisso:l.fisso});(l.private||[]).forEach(p=>out.push({ora:p.ora||l.dalle||'',tit:'Privata con '+p.nome,tipo:'Lavoro · '+l.luogo}))});
+  S.stage.forEach(s=>{if(s.stato==='Non vado')return;if(s.dal<=d&&stEnd(s)>=d&&s.stato!=='Valuto')out.push({ora:'Stage',tit:s.nome+(s.luogo?' · '+s.luogo:''),tipo:'Stage'+(s.maestri?' con '+s.maestri:''),c:s.coppia,top:1});
+    if(s.scad===d&&s.stato==='Valuto')out.push({ora:'Scade',tit:'Iscrizione: '+s.nome,tipo:'Scadenza iscrizione stage',top:1,al:1})});
   S.prossime.forEach(p=>{if(p.stato==='Non vado')return;
     if(p.data===d&&(p.stato==='Iscritto'||p.stato==='Pagato'))out.push({ora:'Gara',tit:p.nome+(p.citta?' · '+p.citta:''),tipo:'Gara',top:1});
     if(p.scad===d&&(p.stato==='Valuto'||p.stato==='Da iscrivere'))out.push({ora:'Scade',tit:'Iscrizione: '+p.nome,tipo:'Scadenza iscrizione',top:1,al:1})});
   if(P){(P.fissi||[]).forEach(f=>{if(f.gg===w&&!S.fissi.some(x=>x.coppia&&x.gg===w&&x.ora===f.ora))out.push({ora:f.ora,fine:f.fine,tit:f.titolo,tipo:f.tipo,da:pname(P)})});
     (P.eventi||[]).forEach(e=>{if(e.data===d&&!S.eventi.some(x=>x.coppia&&x.data===d&&x.ora===e.ora))out.push({ora:e.ora,fine:e.fine,tit:e.titolo,tipo:e.tipo,da:pname(P)})});
+    (P.stage||[]).forEach(s=>{const e=s.al&&s.al>=s.dal?s.al:s.dal;if(s.dal<=d&&e>=d&&!S.stage.some(x=>x.dal===s.dal&&x.nome.toLowerCase()===s.nome.toLowerCase()))out.push({ora:'Stage',tit:s.nome+(s.luogo?' · '+s.luogo:''),tipo:s.stato==='Valuto'?'Stage in valutazione':'Stage',da:pname(P),top:1})});
     (P.prossime||[]).forEach(g=>{if(g.data===d&&!S.prossime.some(x=>x.data===d&&x.nome.toLowerCase()===g.nome.toLowerCase()))out.push({ora:'Gara',tit:g.nome,tipo:'Gara',da:pname(P),top:1})})}
   return out.sort((a,b)=>(a.top?'0':a.ora||'').localeCompare(b.top?'0':b.ora||''));
 }
@@ -948,6 +982,9 @@ function alerts(){
     if(p.scad&&(p.stato==='Valuto'||p.stato==='Da iscrivere')){const d=diffD(t,p.scad);if(d>=0&&d<=7)a.push({n:d,u:d<=2?'':'warn',txt:`Attenzione: l'iscrizione a ${p.nome} scade ${d===0?'oggi':d===1?'domani':'tra '+d+' giorni'}`,sub:'Scadenza '+fdate(p.scad),id:p.id,act:'Iscritto'})}
     const g=diffD(t,p.data);
     if((p.stato==='Iscritto'||p.stato==='Pagato')&&g>=0&&g<=14)a.push({n:g,u:'ok',txt:`${p.nome} ${g===0?'è oggi, spacca tutto':g===1?'è domani':'tra '+g+' giorni'}`,sub:(p.citta||'')+(p.stato==='Iscritto'?(p.citta?' · ':'')+'ricordati di pagare la quota':''),id:p.id,act:p.stato==='Iscritto'?'Pagato':''})});
+  S.stage.forEach(s=>{if(s.stato==='Non vado')return;
+    if(s.scad&&s.stato==='Valuto'){const d=diffD(t,s.scad);if(d>=0&&d<=7)a.push({n:d,u:d<=2?'':'warn',txt:`Iscrizioni a ${/^stage/i.test(s.nome)?'':'stage '}${s.nome} chiudono ${d===0?'oggi':d===1?'domani':'tra '+d+' giorni'}`,sub:stRange(s)+(s.luogo?' · '+s.luogo:''),id:s.id,act:'Iscritto',k:'stage'})}
+    const g=diffD(t,s.dal);if((s.stato==='Iscritto'||s.stato==='Pagato')&&g>=0&&g<=10)a.push({n:g,u:'ok',txt:`${/^stage/i.test(s.nome)?'':'Stage '}${s.nome} ${g===0?'inizia oggi':g===1?'inizia domani':'tra '+g+' giorni'}`,sub:(s.luogo||'')+(s.stato==='Iscritto'?(s.luogo?' · ':'')+'ricordati di pagare':''),id:s.id,act:s.stato==='Iscritto'?'Pagato':'',k:'stage'})});
   return a.sort((x,y)=>x.n-y.n);
 }
 const alHtml=a=>a.map(x=>`<div class="alert ${x.u||''}"><b class="num">${x.n==null?'!':x.n+'g'}</b><div><b>${esc(x.txt)}</b>${x.sub?`<div class="meta">${esc(x.sub)}</div>`:''}</div>${x.act?`<button class="btn alt" data-stato="${x.id}:${x.act}">${x.act==='Pagato'?'Ho pagato':'Mi sono iscritto'}</button>`:x.go?`<button class="btn alt" data-go="${x.go}">${esc(x.btn)}</button>`:'<span></span>'}</div>`).join('');
@@ -990,7 +1027,7 @@ $('consiglia').onclick=async()=>{
   b.disabled=false;
 };
 document.body.addEventListener('change',e=>{const id=e.target.dataset?.st;if(!id)return;const p=S.prossime.find(x=>x.id===id);if(p){p.stato=e.target.value;save()}});
-document.body.addEventListener('click',e=>{const s=e.target.closest('[data-stato]');if(s){const[id,st]=s.dataset.stato.split(':');const p=S.prossime.find(x=>x.id===id);if(p){off();p.stato=st;save()}return}
+document.body.addEventListener('click',e=>{const s=e.target.closest('[data-stato]');if(s){const[id,st]=s.dataset.stato.split(':');const p=S.prossime.find(x=>x.id===id);if(p){off();p.stato=st;save()}else{const s=S.stage.find(x=>x.id===id);if(s){setStStato(s,st);save()}}return}
   const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 
 // ---- coppia ----
@@ -1384,12 +1421,53 @@ function makeDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
     rec.onend=()=>st({state:'idle'});rec.onerror=()=>st({state:'idle'});rec.start();st({state:'listening'});return Promise.resolve()},
     stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}}
 
+// ===================== stage =====================
+const STST=['Valuto','Iscritto','Pagato','Non vado'];
+const stEnd=s=>s.al&&s.al>=s.dal?s.al:s.dal;
+const stRange=s=>{const a=parse(s.dal),b=parse(stEnd(s));if(s.dal===stEnd(s))return a.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'long'});return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${b.toLocaleDateString('it-IT',{month:'long'})}`:`${a.toLocaleDateString('it-IT',{day:'numeric',month:'short'})} – ${b.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}`};
+function setStStato(s,st){s.stato=st;if(st==='Pagato'&&s.costo&&!s.speso){S.spese.push({id:uid(),data:today(),imp:+s.costo,cat:'Stage',gara:'',note:s.nome});s.speso=1}}
+function stCard(s){const t=today(),g=diffD(t,s.dal),now=s.dal<=t&&stEnd(s)>=t;
+  return`<div class="wday"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><b style="font-size:19px">${esc(s.nome)}</b>${s.coppia?'<span class="tag c">coppia</span>':''}<div class="meta">${esc(stRange(s))}${s.luogo?' · '+esc(s.luogo):''}</div>${s.maestri?`<div style="margin-top:2px">Con <b>${esc(s.maestri)}</b></div>`:''}${s.scad&&s.stato==='Valuto'?`<div class="meta">Iscrizioni entro ${esc(fdate(s.scad))}</div>`:''}</div><div style="text-align:right;flex:none"><div class="num" style="font-size:30px;color:var(--ruby)">${now?'ora':g<0?'':g}</div><div class="meta">${now?'in corso':g<0?'':g===1?'giorno':'giorni'}</div></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px"><select data-stst="${s.id}" style="width:auto;min-height:40px;padding:6px 10px" aria-label="Stato">${STST.map(x=>`<option ${x===s.stato?'selected':''}>${x}</option>`).join('')}</select><button class="link" data-stnote="${s.id}" style="min-height:40px">${s.appunti?'Appunti':'+ Appunti'}</button><span style="flex:1"></span><button class="x" data-del="stage:${s.id}" aria-label="Elimina">×</button></div>
+  <div data-stbox="${s.id}" ${s.appunti||now?'':'hidden'} style="margin-top:8px"><textarea data-stapp="${s.id}" style="min-height:70px" placeholder="Cosa hai imparato: figure, correzioni, esercizi…">${esc(s.appunti||'')}</textarea><button type="button" class="btn alt mic" data-mic="stapp-${s.id}" ${dict?'':'hidden'} style="margin-top:6px;min-height:40px">Detta</button></div></div>`}
+function rStage(){const t=today(),A=S.stage.filter(s=>stEnd(s)>=t&&s.stato!=='Non vado').sort((a,b)=>a.dal<b.dal?-1:1),D=S.stage.filter(s=>stEnd(s)<t||s.stato==='Non vado').sort((a,b)=>a.dal>b.dal?-1:1);
+  const isc=A.filter(s=>s.stato==='Iscritto'||s.stato==='Pagato').length;
+  $('stTitle').textContent=A.length?`${A.length} stage in vista${isc?`, ${isc} confermat${isc===1?'o':'i'}`:''}`:'Stage';
+  $('stAlerts').innerHTML=alHtml(alerts().filter(x=>x.k==='stage'));
+  $('stList').innerHTML=A.map(stCard).join('')||'<div class="wday"><p class="meta" style="margin:0">Nessuno stage in programma. Aggiungine uno qui accanto.</p></div>';
+  $('stPastBox').hidden=!D.length;$('stPastSum').textContent=`Stage fatti (${D.length})`;$('stPast').innerHTML=D.map(stCard).join('');
+  document.querySelectorAll('[data-stapp]').forEach(x=>{x.id='stapp-'+x.dataset.stapp});
+}
+$('stDal').value=today();
+$('fSt').onsubmit=e=>{e.preventDefault();off();const dal=$('stDal').value,al=$('stAl').value;
+  S.stage.push({id:uid(),nome:$('stNome').value.trim(),luogo:$('stLuogo').value.trim(),dal,al:al&&al>=dal?al:'',maestri:$('stMae').value.trim(),scad:$('stScad').value,costo:+$('stCosto').value||0,stato:'Valuto',coppia:$('stCop').checked,appunti:''});
+  ['stNome','stLuogo','stAl','stMae','stScad','stCosto','stTxt'].forEach(i=>$(i).value='');$('stDal').value=today();save()};
+$('fStQ').onsubmit=e=>{e.preventDefault();const t=$('stTxt').value.trim();if(!t)return;
+  const MZ='gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic';const MI={gen:1,feb:2,mar:3,apr:4,mag:5,giu:6,lug:7,ago:8,set:9,ott:10,nov:11,dic:12};
+  const mkD=(d,m,y)=>{const T=parse(today());let Y=y?+y:T.getFullYear();if(Y<100)Y+=2000;let s=`${Y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;if(!y&&s<today())s=`${Y+1}${s.slice(4)}`;return s};
+  let dal='',al='',m,rest=t;
+  const sc=t.match(new RegExp(`(?:iscrizion\\w*|entro|scadenza)[^0-9]*(\\d{1,2})(?:\\s*(${MZ})\\w*|[\\/.](\\d{1,2}))`,'i'));
+  if(sc){$('stScad').value=mkD(+sc[1],sc[2]?MI[sc[2].toLowerCase().slice(0,3)]:+sc[3]);rest=t.replace(sc[0],' ')}
+  if((m=rest.match(new RegExp(`(?:dal\\s+)?(\\d{1,2})\\s*(?:-|–|al|e)\\s*(\\d{1,2})\\s+(${MZ})\\w*(?:\\s+(\\d{4}))?`,'i')))){const mo=MI[m[3].toLowerCase().slice(0,3)];dal=mkD(+m[1],mo,m[4]);al=mkD(+m[2],mo,m[4])}
+  else if((m=rest.match(new RegExp(`(?:dal\\s+)?(\\d{1,2})\\s+(${MZ})\\w*\\s*(?:-|–|al)\\s*(\\d{1,2})\\s+(${MZ})\\w*`,'i')))){dal=mkD(+m[1],MI[m[2].toLowerCase().slice(0,3)]);al=mkD(+m[3],MI[m[4].toLowerCase().slice(0,3)])}
+  else if((m=rest.match(/(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?(?:\s*(?:-|–|al)\s*(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?)?/))){dal=mkD(+m[1],+m[2],m[3]);if(m[4])al=mkD(+m[4],+m[5],m[6])}
+  else if((m=rest.match(new RegExp(`(\\d{1,2})\\s+(${MZ})\\w*`,'i')))){dal=mkD(+m[1],MI[m[2].toLowerCase().slice(0,3)])}
+  if(m)rest=rest.replace(m[0],' ');
+  const mae=rest.match(/\bcon\s+(?:i\s+maestri\s+|il\s+maestro\s+|la\s+maestra\s+)?([A-ZÀ-Ü][^,.;]*?)(?=\s+(?:a|ad|in|presso|dal|il|,)\s|[,.;]|$)/);
+  const luo=rest.match(/\b(?:a|ad|in|presso)\s+([A-ZÀ-Ü][\wà-ù' ]*?)(?=\s+(?:con|dal|il|,)\s|[,.;]|$)/);
+  if(dal)$('stDal').value=dal;if(al)$('stAl').value=al;if(mae)$('stMae').value=mae[1].trim();if(luo)$('stLuogo').value=luo[1].trim();
+  if(!$('stNome').value)$('stNome').value='Stage'+(mae?' con '+mae[1].trim():'')+(luo?' a '+luo[1].trim():'');
+  $('fSt').scrollIntoView({behavior:'smooth',block:'center'})};
+document.body.addEventListener('change',e=>{const id=e.target.dataset?.stst;if(id){const s=S.stage.find(x=>x.id===id);if(s){setStStato(s,e.target.value);save()}return}
+  const a=e.target.dataset?.stapp;if(a){const s=S.stage.find(x=>x.id===a);if(s){s.appunti=e.target.value.slice(0,4000);save()}}});
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-stnote]');if(!b)return;const box=document.querySelector(`[data-stbox="${b.dataset.stnote}"]`);if(box){box.hidden=!box.hidden;if(!box.hidden)box.querySelector('textarea').focus()}});
+
 // ===================== navigazione =====================
 const IC={oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'};
-const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','gare','coach']],['allena','Allenamento',['allena','fisico','lezioni']],['coppia','Coppia',['coppia']],['testa','Testa',['mente']]],
+const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','coach']],['allena','Allenamento',['allena','fisico','lezioni']],['coppia','Coppia',['coppia']],['testa','Testa',['mente']]],
   insegnante:[['oggi','Oggi',['ioggi']],['agenda','Settimana',['lsett']],['todo','Da fare',['todo']]]};
-const SEGL={prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni private'};
-const ALLSEC=['oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo'];
+const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni private'};
+const ALLSEC=['stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo'];
 let mode='ballerino',curSec='oggi',urgCount=0,unlocked=false,lockT=null;
 try{mode=localStorage.getItem('ilmioballo.mode')||'ballerino'}catch(e){}
 function screenOf(sec,m){return SCR[m].find(s=>s[2].includes(sec))}
