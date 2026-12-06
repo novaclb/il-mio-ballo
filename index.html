@@ -1575,11 +1575,37 @@ function calHtml(k){const m=calM[k]||today().slice(0,7),[Y,M]=m.split('-').map(N
     const d=`${Y}-${String(M).padStart(2,'0')}-${String(dn).padStart(2,'0')}`,K=dayKind(d);
     g+=`<button class="cd ${K.gara?'cg':K.stage?'cs':K.np?'cnp':''} ${d===t?'ct':''} ${d===calSel[k]?'csel':''} ${d<t?'cp':''}" data-cal="${k}:${d}" aria-label="${dn}"><b>${dn}</b><span class="cdots">${K.gara?'<em>Gara</em>':K.stage?'<em>Stage</em>':''}${K.lav?'<i class="dl"></i>':''}${K.priv?`<small>${K.priv}p</small>`:''}${K.altro?'<i class="do"></i>':''}${K.scad?'<i class="ds"></i>':''}</span></button>`}
   const sel=calSel[k];let det='';if(sel){const it=itemsFor(sel),np=noPriv(sel);det=`<div class="day" style="margin-top:12px;border-top:1px solid var(--line)"><h4>${dayLabel(sel)}</h4>${sel>=t?`<button class="btn ${np?'':'alt'}" data-nopr="${sel}" type="button" style="width:100%;margin:4px 0 8px">${np?'Riapri le private questo giorno':'Non disponibile per le private'}</button>`:''}${it.length?it.map(itHtml).join(''):'<div class="meta">Libero</div>'}</div>`}
+  if(sel&&k==='t'&&sel>=t)det+=dayEditor(sel);
   return`<div class="calh"><button class="x" data-calnav="${k}:-1" aria-label="Mese precedente">‹</button><b>${esc(first.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</b><button class="x" data-calnav="${k}:1" aria-label="Mese successivo">›</button></div><div class="calg">${['L','M','M','G','V','S','D'].map(x=>`<span class="cw">${x}</span>`).join('')}${g}</div><div class="calk"><span><i class="kg"></i>Gara</span><span><i class="ks"></i>Stage</span><span><i class="dl"></i>Lavoro</span><span><small style="color:#0f8a7e;font-weight:800">2p</small>private</span><span><i class="do"></i>Altro</span><span><i class="ds"></i>Scadenza</span><span><i class="knp" style="width:12px;height:12px;border-radius:3px;border:1px solid #d9d4de"></i>Senza private</span></div>${det}`}
 function rCal(){$('calA').innerHTML=calHtml('a');$('calT').innerHTML=calHtml('t')}
 document.body.addEventListener('click',e=>{const n=e.target.closest('[data-calnav]');if(n){const[k,s]=n.dataset.calnav.split(':');const m=calM[k]||today().slice(0,7),[Y,M]=m.split('-').map(Number),x=new Date(Y,M-1+ +s,1);calM[k]=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`;rCal();return}
   const c=e.target.closest('[data-cal]');if(c){const[k,d]=c.dataset.cal.split(':');calSel[k]=calSel[k]===d?'':d;rCal()}});
 
+// ===================== modifica del singolo giorno =====================
+function dayEditor(d){const W=workFor(d).filter(w=>!/^online$/i.test(w.luogo));
+  const fd=S.fasce.filter(f=>!f.fisso&&f.data===d),fw=S.fasce.filter(f=>f.fisso&&f.gg===dow(d));
+  const tl=f=>f.tipo==='Entrambe'?'in sala e online':f.tipo==='Online'?'online':'in sala';
+  const row=(w)=>`<div style="margin-bottom:10px"><div style="font-weight:700;font-size:15px;line-height:1.25;margin-bottom:4px">${esc(w.luogo)}${w.fisso?' <span class="meta" style="font-weight:400;font-size:12px">· fisso, qui cambi solo questo giorno</span>':''}</div><div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center"><input type="time" step="900" value="${esc(w.dalle||'')}" data-wde="${esc(d+'|'+w.luogo+'|dalle')}" aria-label="Dalle" style="min-height:40px;padding:6px"><input type="time" step="900" value="${esc(w.alle||'')}" data-wde="${esc(d+'|'+w.luogo+'|alle')}" aria-label="Alle" style="min-height:40px;padding:6px"><button class="x" data-wdx="${esc(d+'|'+w.luogo)}" aria-label="Togli per questo giorno">×</button></div></div>`;
+  return`<div style="background:var(--bg);border-radius:16px;padding:14px;margin-top:10px">
+  <h4 style="margin:0 0 8px">Lezioni a scuola</h4>${W.map(row).join('')||'<p class="meta" style="margin:0 0 6px">Nessuna lezione a scuola.</p>'}
+  <details><summary class="link" style="cursor:pointer;padding:4px 0">+ Aggiungi lezione a scuola</summary><form data-wadd="${d}" style="grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input class="w" name="l" list="luoghi" required placeholder="Scuola" aria-label="Scuola" style="min-height:40px"><input name="a" type="time" step="900" required value="17:00" aria-label="Dalle" style="min-height:40px;padding:6px"><input name="b" type="time" step="900" required value="18:30" aria-label="Alle" style="min-height:40px;padding:6px"><button class="btn alt w" style="min-height:40px">Aggiungi</button></form></details>
+  <h4 style="margin:14px 0 4px">Private disponibili</h4>
+  ${noPriv(d)?'<p class="meta" style="margin:0">Giorno chiuso alle private.</p>':`
+  ${fd.map(f=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><b>${esc(f.dalle)}–${esc(f.alle)}</b><span class="tag ${f.tipo==='Online'?'':'c'}">${tl(f)}</span><span style="flex:1"></span><button class="x" data-del="fasce:${f.id}" aria-label="Togli">×</button></div>`).join('')}
+  ${!fd.length&&fw.length?`<p class="meta" style="margin:0 0 4px">Settimanale: ${fw.map(f=>`${esc(f.dalle)}–${esc(f.alle)} ${tl(f)}`).join(', ')}. Aggiungi una fascia qui sotto per cambiare solo questo giorno.</p>`:''}
+  ${!fd.length&&!fw.length?`<p class="meta" style="margin:0 0 4px">${W.length?'In sala: prima e dopo le lezioni a scuola. Online: dalle 9 alle 22, tranne le ore a scuola.':'In sala e online: dalle 9 alle 22.'}</p>`:''}
+  <form data-fadd="${d}" style="grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><select class="w" name="t" aria-label="Tipo" style="min-height:40px;padding:6px"><option value="Privata">In sala</option><option value="Online">Online</option><option value="Entrambe">Entrambe</option></select><input name="a" type="time" step="900" required value="15:30" aria-label="Dalle" style="min-height:40px;padding:6px"><input name="b" type="time" step="900" required value="17:00" aria-label="Alle" style="min-height:40px;padding:6px"><button class="btn w" style="min-height:40px">Imposta per questo giorno</button></form>`}
+  </div>`}
+document.body.addEventListener('change',e=>{const k=e.target.dataset?.wde;if(!k)return;const[d,luogo,f]=k.split('|'),v=e.target.value;if(!v)return;off();const cur=workFor(d).find(w=>w.luogo===luogo)||{};const l=ensureDay(d,luogo,cur.dalle||'',cur.alle||'');l[f]=v;save()});
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-wdx]');if(!b)return;const[d,luogo]=b.dataset.wdx.split('|');off();
+  let l=S.lavoro.find(x=>x.data===d&&x.luogo===luogo);const fixed=S.lavoroFissi.some(f=>f.gg===dow(d)&&f.luogo.toLowerCase()===luogo.toLowerCase());
+  if(l&&(l.private||[]).length){l.dalle='';l.alle=''}else if(fixed){if(!l){l={id:uid(),data:d,luogo,dalle:'',alle:'',private:[]};S.lavoro.push(l)}l.skip=true}else if(l)S.lavoro=S.lavoro.filter(x=>x!==l);save()});
+document.body.addEventListener('submit',e=>{const w=e.target.closest('[data-wadd]'),f=e.target.closest('[data-fadd]');if(!w&&!f)return;e.preventDefault();const F=e.target;
+  if(toM(F.b.value)<=toM(F.a.value)){F.b.setCustomValidity('Deve finire dopo l\'inizio');F.b.reportValidity();setTimeout(()=>F.b.setCustomValidity(''),2000);return}off();
+  if(w){ensureDay(w.dataset.wadd,F.l.value.trim().slice(0,60),F.a.value,F.b.value)}
+  else{const d=f.dataset.fadd;if(toM(F.b.value)-toM(F.a.value)<DUR){F.b.setCustomValidity('Almeno 45 minuti');F.b.reportValidity();setTimeout(()=>F.b.setCustomValidity(''),2000);return}
+    const sc=workFor(d).find(x=>!/^online$/i.test(x.luogo));S.fasce.push({id:uid(),tipo:F.t.value,fisso:false,gg:dow(d),data:d,dalle:F.a.value,alle:F.b.value,luogo:F.t.value==='Online'?'':(sc?sc.luogo:'')})}
+  save()});
 // ===================== disponibilità pubblica + richieste allieve =====================
 let lastD='',reqs=[],reqOpen=false;
 function disp(){const t=today(),end=addD(t,180),occ={};
@@ -1590,7 +1616,7 @@ function disp(){const t=today(),end=addD(t,180),occ={};
   const scuole=[...new Set([...S.lavoroFissi,...S.lavoro].map(l=>l.luogo).filter(x=>x&&!/^online$/i.test(x)))].slice(0,20);
   return{nome:(myName()||'').slice(0,40),occupati:Object.entries(occ).map(([data,m])=>({data,m})),slot:slot.slice(0,500),scuole,
     giorni:S.lavoroFissi.map(f=>({gg:f.gg,luogo:f.luogo,dalle:f.dalle||'',alle:f.alle||''})),
-    lav:S.lavoro.filter(l=>l.data>=t&&l.data<=addD(t,90)&&!/^online$/i.test(l.luogo)).map(l=>({data:l.data,luogo:l.luogo,dalle:l.dalle||'',alle:l.alle||''})),
+    lav:S.lavoro.filter(l=>l.data>=t&&l.data<=addD(t,90)&&!/^online$/i.test(l.luogo)).map(l=>({data:l.data,luogo:l.luogo,dalle:l.dalle||'',alle:l.alle||'',skip:!!l.skip})),
     fasce:S.fasce.filter(f=>f.fisso||f.data>=t).map(f=>({tipo:f.tipo,fisso:!!f.fisso,gg:f.fisso?f.gg:-1,data:f.fisso?'':f.data,dalle:f.dalle,alle:f.alle,luogo:f.tipo==='Online'?'':(f.luogo||'')})).slice(0,200),
     attivo:S.prenOn!==false,privOn:S.privOn!==false,onlineOn:S.onlineOn!==false,paypal:(S.paypal||'').slice(0,40),prezzo:+S.prezzoOn||0}}
 function pubDisp(){if(!db||!me||S.demo)return;const v=disp(),j=JSON.stringify(v);if(j===lastD)return;lastD=j;put(db.doc('disponibilita/'+me),{...v,t:Date.now()},'disp')}
@@ -1660,7 +1686,7 @@ async function startBook(fdb){document.body.classList.add('booking');$('book').h
   $('bkScuole').innerHTML=(D.scuole||[]).map(s=>`<option value="${esc(s)}">`).join('');document.documentElement.classList.remove('teach');
   $('bkData').min=today();$('bkData').max=addD(today(),180);
   const FA=D.fasce||[],strict=t=>FA.some(f=>f.tipo===t||f.tipo==='Entrambe');
-  const plan=(d)=>{const L=(D.lav||[]).filter(l=>l.data===d),F=L.length?[]:(D.giorni||[]).filter(g=>g.gg===dow(d)),W=[...L,...F];
+  const plan=(d)=>{const L=(D.lav||[]).filter(l=>l.data===d),F=(D.giorni||[]).filter(g=>g.gg===dow(d)&&!L.some(l=>l.luogo.toLowerCase()===g.luogo.toLowerCase())),W=[...L,...F].filter(w=>!w.skip);
     const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();let ranges,busyW=[],where=[];
     if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo);busyW=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)])}
     else{const blocks=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]);busyW=blocks;
@@ -1783,13 +1809,13 @@ const hm=s=>{const[a,b]=(s||'0:0').split(':').map(Number);return a*60+(b||0)};
 const normT=s=>{const m=String(s||'').match(/^(\d{1,2})(?:[:.](\d{2}))?$/);return m?String(Math.min(23,+m[1])).padStart(2,'0')+':'+(m[2]||'00'):''};
 function workFor(d){const w=dow(d),L=S.lavoro.filter(l=>l.data===d).map(l=>({...l}));
   S.lavoroFissi.forEach(f=>{if(f.gg===w&&!L.some(l=>l.luogo.toLowerCase()===f.luogo.toLowerCase()))L.push({...f,data:d,private:[],fisso:1})});
-  return L.sort((a,b)=>(a.dalle||'').localeCompare(b.dalle||''))}
+  return L.filter(l=>!l.skip).sort((a,b)=>(a.dalle||'').localeCompare(b.dalle||''))}
 function dayCard(d,wd){const P=[...(wd.private||[])].sort((a,b)=>(a.ora||'99').localeCompare(b.ora||'99'));const key=d+'|'+wd.luogo;
   return`<div class="wday"><div class="wplace"><b>${esc(wd.luogo)}</b><span class="wtime">${esc(wd.dalle||'')}${wd.alle?'–'+esc(wd.alle):''}</span></div>
   <div class="meta" style="margin:2px 0 6px">${wd.fisso?'fisso ogni '+GG[dow(d)]+' · ':''}${P.length?P.length+' privat'+(P.length===1?'a':'e'):'nessuna privata'}${wd.id&&!wd.fisso?` · <button class="link" data-wdel="${wd.id}" style="min-height:0;padding:0">elimina</button>`:''}</div>
   ${P.map((p,i)=>`<div class="priv"><time>${esc(p.ora?p.ora+'–'+toT(toM(p.ora)+DUR):'—')}</time><span>${esc(p.nome)}</span><button class="x" data-pdel="${esc(key)}#${esc(encodeURIComponent(p.nome))}#${esc(p.ora||'')}" aria-label="Togli">×</button></div>`).join('')}
   <form class="addp" data-addp="${esc(key)}" data-alle="${esc(wd.alle||'')}" data-dalle="${esc(wd.dalle||'')}"><input name="n" required placeholder="+ privata, nome" aria-label="Nome allievo"><input name="o" type="time" aria-label="Ora"><button class="btn alt" style="min-height:42px;padding:6px 12px">Aggiungi</button></form></div>`}
-function ensureDay(d,luogo,dalle,alle){let l=S.lavoro.find(x=>x.data===d&&x.luogo.toLowerCase()===luogo.toLowerCase());if(!l){l={id:uid(),data:d,luogo,dalle,alle,private:[]};S.lavoro.push(l)}return l}
+function ensureDay(d,luogo,dalle,alle){let l=S.lavoro.find(x=>x.data===d&&x.luogo.toLowerCase()===luogo.toLowerCase());if(!l){l={id:uid(),data:d,luogo,dalle,alle,private:[]};S.lavoro.push(l)}if(l.skip){l.skip=false;l.dalle=dalle;l.alle=alle}return l}
 function rTeach(){
   const t=today(),W=workFor(t),np=W.reduce((s,w)=>s+(w.private||[]).length,0);
   $('iTitle').textContent=W.length?`Oggi sei a ${W.map(w=>w.luogo).join(' e ')}`:'Oggi niente lavoro';
