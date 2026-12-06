@@ -1644,12 +1644,15 @@ async function startBook(fdb){document.body.classList.add('booking');$('book').h
   const FA=D.fasce||[],strict=t=>FA.some(f=>f.tipo===t||f.tipo==='Entrambe');
   const plan=(d)=>{const L=(D.lav||[]).filter(l=>l.data===d),F=L.length?[]:(D.giorni||[]).filter(g=>g.gg===dow(d)),W=[...L,...F];
     const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();let ranges,busyW=[],where=[];
-    if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo)}
+    if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo);busyW=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)])}
     else{const blocks=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]);busyW=blocks;
       if(tipo==='Privata'&&blocks.length){ranges=[];blocks.forEach(([s,e])=>{ranges.push([Math.max(9*60,s-120),s],[e,Math.min(22*60,e+120)])})}else ranges=[[9*60,22*60]];
       if(tipo==='Privata')where=W.map(w=>w.luogo)}
     const now=d===today()?new Date().getHours()*60+new Date().getMinutes()+60:0,free=[];
-    if(!occ[d])ranges.forEach(([s,e])=>{for(let m=Math.ceil(s/15)*15;m+DUR<=e;m+=15){if(m<now)continue;const t=toT(m);if(clash(t,taken)||free.includes(t))continue;if(busyW.some(([a,b])=>m<b&&m+DUR>a))continue;free.push(t)}});
+    if(!occ[d])ranges.forEach(([s,e])=>{let m=Math.ceil(Math.max(s,now)/15)*15,g=0;while(m+DUR<=e&&g++<100){
+        const tk=taken.find(t=>Math.abs(toM(t)-m)<DUR),bw=busyW.find(([a,b])=>m<b&&m+DUR>a);
+        if(tk){m=Math.max(m+15,toM(tk)+DUR);continue}if(bw){m=Math.max(m+15,bw[1]);continue}
+        const t=toT(m);if(!free.includes(t))free.push(t);m+=DUR}});
     return{W,taken,ranges,free:free.sort(),where}};
   const days=()=>{const out=[];for(let i=0;i<42&&out.length<10;i++){const d=addD(today(),i);if(plan(d).free.length)out.push(d)}
     return`<p class="meta" style="margin:0 0 6px">Prossimi giorni disponibili:</p>`+(out.length?`<div class="chips" style="margin-bottom:8px">${out.map(d=>`<button type="button" class="chip" data-day="${d}" aria-pressed="${d===$('bkData').value}">${esc(parse(d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}))}</button>`).join('')}</div>`:'<p style="color:#c0262d;margin:0 0 8px">Al momento non ci sono giorni disponibili. Riprova più avanti.</p>')};
