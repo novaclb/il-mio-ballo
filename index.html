@@ -1565,7 +1565,10 @@ function disp(){const t=today(),end=addD(t,180),occ={};
     attivo:S.prenOn!==false,privOn:S.privOn!==false,onlineOn:S.onlineOn!==false,paypal:(S.paypal||'').slice(0,40),prezzo:+S.prezzoOn||0}}
 function pubDisp(){if(!db||!me||S.demo)return;const v=disp(),j=JSON.stringify(v);if(j===lastD)return;lastD=j;put(db.doc('disponibilita/'+me),{...v,t:Date.now()},'disp')}
 function askCancel(r){showConfirm(`Annullare la lezione con ${r.nome} ${r.cognome}, ${parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})} alle ${r.ora}? Sul suo link vedrà "Annullata"${r.email?' e ti preparo l\'email per avvisarla':''}.`,()=>cancelReq(r),'Annulla lezione')}
-async function cancelReq(r){off();S.lavoro.forEach(l=>{l.private=(l.private||[]).filter(p=>p.req!==r.id)});save();
+const reqMatch=(r,l,p)=>p.req===r.id||(l.data===r.data&&p.ora===r.ora&&p.nome.toLowerCase().startsWith(`${r.nome} ${r.cognome}`.trim().toLowerCase()));
+function purgeReq(list){let ch=false;S.lavoro.forEach(l=>{const n=(l.private||[]).length;l.private=(l.private||[]).filter(p=>!list.some(r=>reqMatch(r,l,p)));if(l.private.length!==n)ch=true});
+  const before=S.lavoro.length;S.lavoro=S.lavoro.filter(l=>!(/^online$/i.test(l.luogo)&&!(l.private||[]).length));return ch||S.lavoro.length!==before}
+async function cancelReq(r){off();purgeReq([r]);save();
   try{await db.doc('prenotazioni/'+r.id).update({stato:'annullata'})}catch(e){}
   const when=parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
   if(r.email)location.href=`mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('Lezione annullata · '+when+' '+r.ora)}&body=${encodeURIComponent(`Ciao ${r.nome},\n\npurtroppo per un imprevisto devo annullare la lezione di ${when} alle ${r.ora}. Mi dispiace!${r.tipo==='Online'&&r.codice?'\n\nSe hai già pagato (codice '+r.codice+') ti rimborso oppure spostiamo la lezione, come preferisci.':''}\n\nPuoi prenotare un nuovo orario dallo stesso link.\n\nA presto,\n${myName()||''}`)}`;
@@ -1629,7 +1632,9 @@ async function startBook(fdb){document.body.classList.add('booking');$('book').h
   const plan=(d)=>{const L=(D.lav||[]).filter(l=>l.data===d),F=L.length?[]:(D.giorni||[]).filter(g=>g.gg===dow(d)),W=[...L,...F];
     const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();let ranges,busyW=[],where=[];
     if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo)}
-    else{ranges=tipo==='Privata'&&W.length?W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]):[[9*60,22*60]];if(!ranges.length)ranges=[[9*60,22*60]];busyW=tipo==='Online'?W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]):[];if(tipo==='Privata')where=W.map(w=>w.luogo)}
+    else{const blocks=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]);busyW=blocks;
+      if(tipo==='Privata'&&blocks.length){ranges=[];blocks.forEach(([s,e])=>{ranges.push([Math.max(9*60,s-120),s],[e,Math.min(22*60,e+120)])})}else ranges=[[9*60,22*60]];
+      if(tipo==='Privata')where=W.map(w=>w.luogo)}
     const now=d===today()?new Date().getHours()*60+new Date().getMinutes()+60:0,free=[];
     if(!occ[d])ranges.forEach(([s,e])=>{for(let m=Math.ceil(s/15)*15;m+DUR<=e;m+=15){if(m<now)continue;const t=toT(m);if(clash(t,taken)||free.includes(t))continue;if(busyW.some(([a,b])=>m<b&&m+DUR>a))continue;free.push(t)}});
     return{W,taken,ranges,free:free.sort(),where}};
@@ -1640,11 +1645,11 @@ async function startBook(fdb){document.body.classList.add('booking');$('book').h
     $('bkDays').innerHTML=days();
     if(d){if(occ[d]){h+=`<p style="color:#c0262d;font-weight:700;margin:0">Quel giorno ${esc(nm||'il maestro')} è impegnato ${occ[d]==='gara'?'in gara':'a uno stage'}. Scegli un altro giorno.</p>`;ok=false}
       else{const P=plan(d);
-        if(tipo==='Privata'&&P.where.length){h+=`<p class="meta" style="margin:0">Quel giorno è a <b>${P.where.map(esc).join('</b> e <b>')}</b></p>`;if(!$('bkScuola').value)$('bkScuola').value=P.where[0]}
+        if(tipo==='Privata'&&P.where.length){const bl=P.W.filter(w=>w.dalle&&w.alle);h+=`<p class="meta" style="margin:0">Quel giorno è a <b>${P.where.map(esc).join('</b> e <b>')}</b>${bl.length&&!strict(tipo)?` con le lezioni ${bl.map(w=>esc(w.dalle)+'–'+esc(w.alle)).join(' e ')}: le private sono prima o dopo.`:''}</p>`;if(!$('bkScuola').value)$('bkScuola').value=P.where[0]}
         h+=`<p class="meta" style="margin:8px 0 6px">Orari liberi (lezione di ${DUR} minuti):</p>`+(P.free.length?`<div class="chips">${P.free.slice(0,48).map(t=>`<button type="button" class="chip" data-slot="${t}" aria-pressed="${t===o}">${t}</button>`).join('')}</div>`:`<p style="color:#c0262d;margin:0">Nessun orario libero quel giorno.${strict(tipo)?' Scegli uno dei giorni disponibili qui sopra.':' Prova un altro giorno.'}</p>`);
         if(!P.free.length&&strict(tipo))ok=false;
         if(o&&clash(o,P.taken)){h+=`<p style="color:#c0262d;font-weight:700;margin:6px 0 0">Questo orario si sovrappone a un'altra lezione (ogni lezione dura ${DUR} minuti).</p>`;ok=false}
-        else if(o&&!P.free.includes(o)){if(strict(tipo)){h+='<p style="color:#c0262d;font-weight:700;margin:6px 0 0">Questo orario non è tra quelli disponibili: scegline uno qui sopra.</p>';ok=false}else if(tipo==='Privata'&&P.W.length)h+='<p style="color:#8a6200;font-weight:700;margin:6px 0 0">Questo orario è fuori dagli orari in cui è a scuola: la conferma non è sicura.</p>'}}}
+        else if(o&&!P.free.includes(o)){if(strict(tipo)){h+='<p style="color:#c0262d;font-weight:700;margin:6px 0 0">Questo orario non è tra quelli disponibili: scegline uno qui sopra.</p>';ok=false}else if(P.W.some(w=>w.dalle&&w.alle&&toM(o)<toM(w.alle)&&toM(o)+DUR>toM(w.dalle))){h+='<p style="color:#c0262d;font-weight:700;margin:6px 0 0">In quell\'orario ci sono già le sue lezioni a scuola: scegli un orario prima o dopo.</p>';ok=false}else if(tipo==='Privata'&&P.W.length)h+='<p style="color:#8a6200;font-weight:700;margin:6px 0 0">Orario lontano da quando è a scuola: la conferma non è sicura.</p>'}}}
     b.innerHTML=h;$('bkGo').disabled=!ok;return ok};
   $('bkData').onchange=info;$('bkOra').onchange=info;
   $('bkDays').onclick=e=>{const c=e.target.closest('[data-day]');if(!c)return;$('bkData').value=c.dataset.day;$('bkOra').value='';info()};
@@ -1853,7 +1858,7 @@ const aerr=e=>AERR[e?.code]||('Errore: '+(e?.message||e));
     unsubs.push(db.collection('spinte').where('a','==',me).onSnapshot(s=>{sA=s.docs.map(x=>({id:x.id,...x.data()}));mergeS()},()=>{}));
     unsubs.push(db.collection('spinte').where('da','==',me).onSnapshot(s=>{sB=s.docs.map(x=>({id:x.id,...x.data()}));mergeS();
       if(!pruned){pruned=true;const old=Date.now()-60*864e5;sB.forEach(v=>{if(v.t<old)db.doc('spinte/'+v.id).delete().catch(()=>{})})}},()=>{}));
-    unsubs.push(db.collection('prenotazioni').where('coach','==',me).onSnapshot(s=>{reqs=s.docs.map(x=>({id:x.id,...x.data()}));render();
+    unsubs.push(db.collection('prenotazioni').where('coach','==',me).onSnapshot(s=>{reqs=s.docs.map(x=>({id:x.id,...x.data()}));if(!S.demo&&purgeReq(reqs.filter(r=>r.stato==='annullata'||r.stato==='rifiutata')))save();render();
       const old=addD(today(),-30);reqs.forEach(r=>{if(r.data<old)db.doc('prenotazioni/'+r.id).delete().catch(()=>{})})},()=>{}));
     listenCouple();render();pubVetrina();pubDisp();
   });
