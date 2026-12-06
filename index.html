@@ -39,6 +39,59 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:14px;min-height:52px;font-weight:700;cursor:pointer}
 .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 </style>
+<style>
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.calh b{font-size:18px;text-transform:capitalize}
+.calh .x{font-size:28px;color:var(--ruby)}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cw{text-align:center;font-size:12px;color:var(--mut);font-weight:700;padding:2px 0}
+.cd{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:56px;padding:4px 2px;display:grid;align-content:start;justify-items:center;gap:3px;cursor:pointer;font:inherit;color:var(--ink)}
+.cd b{font-size:14px}
+.cdots{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-items:center;min-height:10px}
+.cd em{font-style:normal;font-size:10px;font-weight:800}
+.cd small{font-size:10px;font-weight:800;color:#0f8a7e}
+.cd i,.calk i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dl{background:#0f8a7e}.do{background:#9a93a1}.ds{background:#f5b301}
+.cg{background:#e0245e;border-color:#e0245e;color:#fff}
+.cg small{color:#fff}
+.cs{background:#fff3cc;border-color:#f5b301}
+.cs em{color:#8a6200}
+.ct{outline:2px solid var(--ink);outline-offset:-2px}
+.csel{box-shadow:0 0 0 3px #f5b301}
+.cp{opacity:.45}
+.calk{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--mut)}
+.calk span{display:flex;align-items:center;gap:4px}
+.calk .kg,.calk .ks{width:10px;height:10px;border-radius:3px}
+.kg{background:#e0245e}.ks{background:#f5b301}
+body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.booking>.menu{display:none!important}
+#book{min-height:100vh;background:linear-gradient(170deg,#fde8ef,#f7f6f8 45%);padding:28px 16px 60px}
+#book[hidden]{display:none}
+.bk{max-width:520px;margin:0 auto;background:#fff;border-radius:28px;padding:24px 18px;box-shadow:0 20px 60px rgba(23,19,28,.1)}
+.bk h1{font-size:28px;margin:10px 0 4px}
+.bkt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bkt button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px;min-height:70px;cursor:pointer;display:grid;gap:2px;text-align:left;font:inherit}
+.bkt button span{font-size:13px;color:var(--mut)}
+.bkt button[aria-pressed=true]{border-color:var(--ruby);background:var(--ruby2);color:var(--ruby)}
+</style>
+<div id="book" hidden><div class="bk">
+  <div class="logo" style="width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#e0245e,#ff7a59);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px">B</div>
+  <h1 id="bkTitle">Prenota una lezione</h1>
+  <p class="meta" id="bkSub" style="margin:0 0 16px">Scegli giorno e orario. La lezione è prenotata quando arriva la conferma.</p>
+  <form id="fBk">
+    <div class="w bkt" role="group" aria-label="Tipo di lezione"><button type="button" data-bt="Privata" aria-pressed="true"><b>Lezione privata</b><span>in sala</span></button><button type="button" data-bt="Online" aria-pressed="false"><b>Online lesson</b><span>in videochiamata</span></button></div>
+    <label>Nome<input id="bkNome" required maxlength="40" autocomplete="given-name"></label>
+    <label>Cognome<input id="bkCogn" required maxlength="40" autocomplete="family-name"></label>
+    <label class="w" id="bkScuolaL">Scuola<select id="bkScuola"></select></label>
+    <label>Giorno<input type="date" id="bkData" required></label>
+    <label>Orario<input type="time" id="bkOra" required step="900"></label>
+    <div class="w" id="bkInfo"></div>
+    <label class="w">Telefono o Instagram (facoltativo)<input id="bkCont" maxlength="60"></label>
+    <label class="w">Note (facoltativo)<textarea id="bkNote" maxlength="300" style="min-height:60px"></textarea></label>
+    <button class="btn w" id="bkGo">Invia richiesta</button>
+  </form>
+  <p class="meta" id="bkMsg"></p>
+  <div id="bkMine"></div>
+</div></div>
 <div class="auth" id="auth"><div class="card">
   <div class="logo">B</div>
   <h1 style="margin:4px 0 0;font-size:30px">Il mio ballo</h1>
@@ -202,6 +255,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 <section id="agenda" hidden>
   <h2>Agenda</h2>
   <p class="sub">Scrivi l'impegno come lo diresti a voce, oppure usa il modulo. Gli impegni fissi si ripetono ogni settimana da soli. Le gare a cui sei iscritto e le scadenze entrano in agenda in automatico.</p>
+  <div class="panel" style="margin-bottom:16px"><div id="calA"></div></div>
   <div class="grid">
     <div class="panel"><h3>Prossimi 7 giorni</h3><div id="week"></div></div>
     <div>
@@ -590,6 +644,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 <section id="ioggi" hidden>
   <h2 id="iTitle">Oggi</h2>
   <p class="sub" id="iSub"></p>
+  <div id="reqBox"></div>
   <div class="panel" style="margin-bottom:16px">
     <form id="fW" style="grid-template-columns:minmax(0,1fr)">
       <label>Com'è la giornata? Scrivi o detta come parleresti<textarea id="wTxt" required style="min-height:64px" placeholder="es. oggi scuola Pisa dalle 15 alle 21, private con Giovanna alle 16 e Pasqualina alle 17:30. Domani Livorno 17-20"></textarea></label>
@@ -615,6 +670,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 <section id="lsett" hidden>
   <h2 id="sTitle">La settimana</h2>
   <p class="sub" id="sSub"></p>
+  <div class="panel" style="margin-bottom:16px"><div id="calT"></div></div>
   <div class="wk7" id="sDays"></div>
   <div class="panel" style="margin-top:16px"><h3>Impegni fissi ogni settimana</h3><ul class="list" id="sFissi"></ul></div>
 </section>
@@ -731,7 +787,7 @@ let saveT;
 function save(){
   try{localStorage.setItem(lsKey,JSON.stringify(S))}catch(e){}
   clearTimeout(saveT);
-  saveT=setTimeout(()=>{if(!store)return;put(store,S,'stato').then(ok=>{$('saveState').textContent=ok?'Salvato nel tuo account.':'Salvato solo su questo dispositivo.'});pubVetrina()},600);
+  saveT=setTimeout(()=>{if(!store)return;put(store,S,'stato').then(ok=>{$('saveState').textContent=ok?'Salvato nel tuo account.':'Salvato solo su questo dispositivo.'});pubVetrina();pubDisp()},600);
   render();
 }
 const rel=g=>g.tot>1?Math.round((1-(g.pos-1)/(g.tot-1))*100):100;
@@ -777,7 +833,7 @@ function render(){
   $('aList').innerHTML=[...S.all].sort(byDate).reverse().slice(0,12).map(a=>`<li><span class="badge">${a.int}</span><div><b>${esc(a.tipo)}</b> · ${a.min} min${a.chi==='Coppia'?'<span class="tag c">coppia</span>':''}<div class="meta">${esc(fdate(a.data))}${a.balli.length?' · '+esc(a.balli.join(', ')):''}</div>${a.note?`<div>${esc(a.note)}</div>`:''}</div><button class="x" data-del="all:${a.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna sessione.</li>';
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
-  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rNav();
+  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rCal();rReq();rNav();
   // money
   const tot=S.spese.reduce((s,x)=>s+x.imp,0),bu=+S.budget||0;$('budget').value=bu||'';
   const pc=bu?Math.min(1,tot/bu):0,over=bu&&tot>bu;
@@ -1462,6 +1518,78 @@ document.body.addEventListener('change',e=>{const id=e.target.dataset?.stst;if(i
   const a=e.target.dataset?.stapp;if(a){const s=S.stage.find(x=>x.id===a);if(s){s.appunti=e.target.value.slice(0,4000);save()}}});
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-stnote]');if(!b)return;const box=document.querySelector(`[data-stbox="${b.dataset.stnote}"]`);if(box){box.hidden=!box.hidden;if(!box.hidden)box.querySelector('textarea').focus()}});
 
+// ===================== calendario a mesi =====================
+const calM={},calSel={};
+function dayKind(d){const it=itemsFor(d);return{gara:it.some(x=>x.tipo==='Gara'),stage:it.some(x=>/^Stage/.test(x.tipo)),lav:it.some(x=>x.tipo==='Lavoro'),priv:it.filter(x=>/^Privata con/.test(x.tit)).length,altro:it.some(x=>x.tipo!=='Gara'&&x.tipo!=='Lavoro'&&!/^Stage/.test(x.tipo)&&!/^Privata con/.test(x.tit)&&!/Scadenza/.test(x.tipo)),scad:it.some(x=>/Scadenza/.test(x.tipo))}}
+function calHtml(k){const m=calM[k]||today().slice(0,7),[Y,M]=m.split('-').map(Number),first=new Date(Y,M-1,1),o0=(first.getDay()+6)%7,nd=new Date(Y,M,0).getDate(),cells=Math.ceil((o0+nd)/7)*7,t=today();
+  let g='';for(let i=0;i<cells;i++){const dn=i-o0+1;if(dn<1||dn>nd){g+='<span></span>';continue}
+    const d=`${Y}-${String(M).padStart(2,'0')}-${String(dn).padStart(2,'0')}`,K=dayKind(d);
+    g+=`<button class="cd ${K.gara?'cg':K.stage?'cs':''} ${d===t?'ct':''} ${d===calSel[k]?'csel':''} ${d<t?'cp':''}" data-cal="${k}:${d}" aria-label="${dn}"><b>${dn}</b><span class="cdots">${K.gara?'<em>Gara</em>':K.stage?'<em>Stage</em>':''}${K.lav?'<i class="dl"></i>':''}${K.priv?`<small>${K.priv}p</small>`:''}${K.altro?'<i class="do"></i>':''}${K.scad?'<i class="ds"></i>':''}</span></button>`}
+  const sel=calSel[k];let det='';if(sel){const it=itemsFor(sel);det=`<div class="day" style="margin-top:12px;border-top:1px solid var(--line)"><h4>${dayLabel(sel)}</h4>${it.length?it.map(itHtml).join(''):'<div class="meta">Libero</div>'}</div>`}
+  return`<div class="calh"><button class="x" data-calnav="${k}:-1" aria-label="Mese precedente">‹</button><b>${esc(first.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</b><button class="x" data-calnav="${k}:1" aria-label="Mese successivo">›</button></div><div class="calg">${['L','M','M','G','V','S','D'].map(x=>`<span class="cw">${x}</span>`).join('')}${g}</div><div class="calk"><span><i class="kg"></i>Gara</span><span><i class="ks"></i>Stage</span><span><i class="dl"></i>Lavoro</span><span><small style="color:#0f8a7e;font-weight:800">2p</small>private</span><span><i class="do"></i>Altro</span><span><i class="ds"></i>Scadenza</span></div>${det}`}
+function rCal(){$('calA').innerHTML=calHtml('a');$('calT').innerHTML=calHtml('t')}
+document.body.addEventListener('click',e=>{const n=e.target.closest('[data-calnav]');if(n){const[k,s]=n.dataset.calnav.split(':');const m=calM[k]||today().slice(0,7),[Y,M]=m.split('-').map(Number),x=new Date(Y,M-1+ +s,1);calM[k]=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`;rCal();return}
+  const c=e.target.closest('[data-cal]');if(c){const[k,d]=c.dataset.cal.split(':');calSel[k]=calSel[k]===d?'':d;rCal()}});
+
+// ===================== disponibilità pubblica + richieste allieve =====================
+let lastD='',reqs=[],reqOpen=false;
+function disp(){const t=today(),end=addD(t,180),occ={};
+  S.prossime.forEach(p=>{if((p.stato==='Iscritto'||p.stato==='Pagato')&&p.data>=t&&p.data<=end)occ[p.data]='gara'});
+  S.stage.forEach(s=>{if(s.stato==='Iscritto'||s.stato==='Pagato'){let d=s.dal;const e=stEnd(s);let n=0;while(d<=e&&n<31){if(d>=t&&d<=end&&!occ[d])occ[d]='stage';d=addD(d,1);n++}}});
+  const slot=[];S.lavoro.forEach(l=>{if(l.data>=t&&l.data<=end)(l.private||[]).forEach(p=>{if(p.ora)slot.push(l.data+' '+p.ora)})});
+  const scuole=[...new Set([...S.lavoroFissi,...S.lavoro].map(l=>l.luogo).filter(x=>x&&!/^online$/i.test(x)))].slice(0,20);
+  return{nome:(myName()||'').slice(0,40),occupati:Object.entries(occ).map(([data,m])=>({data,m})),slot:slot.slice(0,500),scuole,
+    giorni:S.lavoroFissi.map(f=>({gg:f.gg,luogo:f.luogo,dalle:f.dalle||'',alle:f.alle||''})),
+    lav:S.lavoro.filter(l=>l.data>=t&&l.data<=addD(t,90)&&!/^online$/i.test(l.luogo)).map(l=>({data:l.data,luogo:l.luogo,dalle:l.dalle||'',alle:l.alle||''})),
+    attivo:S.prenOn!==false}}
+function pubDisp(){if(!db||!me||S.demo)return;const v=disp(),j=JSON.stringify(v);if(j===lastD)return;lastD=j;put(db.doc('disponibilita/'+me),{...v,t:Date.now()},'disp')}
+function rReq(){const box=$('reqBox');if(!box)return;const t=today();
+  const P=reqs.filter(r=>r.stato==='attesa'&&r.data>=t).sort((a,b)=>(a.data+a.ora)<(b.data+b.ora)?-1:1);
+  const link=me?location.origin+location.pathname+'?p='+me:'Accedi per avere il link';const occ=new Set(disp().occupati.map(o=>o.data));
+  box.innerHTML=`<div class="panel" style="margin-bottom:16px;${P.length?'border:2px solid var(--ruby)':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">${P.length?`${P.length} richiest${P.length===1?'a':'e'} da confermare`:'Prenotazioni delle allieve'}</h3><button class="link" id="reqLinkBtn" type="button">${reqOpen?'Chiudi':'Link per le allieve'}</button></div>
+  ${P.map(r=>{const busy=occ.has(r.data),dup=workFor(r.data).some(l=>(l.private||[]).some(p=>p.ora===r.ora));return`<div class="wday" style="margin:10px 0 0;padding:12px"><b>${esc(r.nome)} ${esc(r.cognome)}</b> <span class="tag ${r.tipo==='Online'?'':'c'}">${r.tipo==='Online'?'Online lesson':'Lezione privata'}</span><div class="meta">${esc(parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · ore ${esc(r.ora)}${r.tipo!=='Online'&&r.scuola?' · '+esc(r.scuola):''}</div>${r.contatto?`<div class="meta">${esc(r.contatto)}</div>`:''}${r.note?`<div style="font-size:15px">${esc(r.note)}</div>`:''}${busy?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 6px 0 0">giorno di gara o stage</span>':''}${dup?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 0 0">orario già occupato</span>':''}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-racc="${esc(r.id)}" style="flex:1">Accetta</button><button class="btn alt" data-rrif="${esc(r.id)}" style="flex:1">Rifiuta</button></div></div>`}).join('')||'<p class="meta" style="margin:6px 0 0">Nessuna richiesta in attesa. Manda il link alle allieve: scelgono giorno e orario, tu confermi e la lezione entra da sola nelle tue private.</p>'}
+  <div ${reqOpen?'':'hidden'} style="margin-top:12px"><input readonly value="${esc(link)}" aria-label="Link prenotazioni" onclick="this.select()"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><button class="btn alt" id="reqCopy" type="button">Copia link</button><button class="btn alt" id="reqShare" type="button">Condividi</button><label class="chk" style="font-size:14px"><input type="checkbox" id="prenOn" ${S.prenOn!==false?'checked':''}> Prenotazioni aperte</label></div><p class="meta" style="margin-bottom:0">Le allieve vedono solo i giorni in cui sei occupato (gare, stage), le scuole e gli orari già presi: mai i nomi delle altre allieve.</p></div></div>`;
+  $('reqLinkBtn').onclick=()=>{reqOpen=!reqOpen;rReq()};
+  const cp=$('reqCopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);cp.textContent='Copiato'}catch(e){cp.textContent='Tieni premuto sul link per copiarlo'}};
+  const sh=$('reqShare');if(sh)sh.onclick=()=>{if(navigator.share)navigator.share({title:'Prenota una lezione',url:link}).catch(()=>{});else sh.textContent='Usa Copia link'};
+  const po=$('prenOn');if(po)po.onchange=()=>{off();S.prenOn=po.checked;save()};
+}
+document.body.addEventListener('click',async e=>{const a=e.target.closest('[data-racc]'),f=e.target.closest('[data-rrif]');if(!a&&!f)return;const id=(a||f).dataset[a?'racc':'rrif'],r=reqs.find(x=>x.id===id);if(!r||!db)return;
+  if(a){off();const luogo=r.tipo==='Online'?'Online':(r.scuola||'Lezione');const fx=S.lavoroFissi.find(x=>x.gg===dow(r.data)&&x.luogo.toLowerCase()===luogo.toLowerCase());
+    const l=ensureDay(r.data,luogo,fx?fx.dalle:'',fx?fx.alle:'');const nm=`${r.nome} ${r.cognome}`.trim()+(r.tipo==='Online'?' (online)':'');if(!l.private.some(p=>p.nome===nm&&p.ora===r.ora))l.private.push({nome:nm,ora:r.ora});save()}
+  try{await db.doc('prenotazioni/'+id).update({stato:a?'confermata':'rifiutata'})}catch(err){}});
+
+// ===================== pagina prenotazione (allieve, senza account) =====================
+const BOOK=new URLSearchParams(location.search).get('p');
+async function startBook(fdb){document.body.classList.add('booking');$('book').hidden=false;
+  const msg=$('bkMsg'),key='ilmioballo.req.'+BOOK;let D=null,tipo='Privata';
+  try{const x=await fdb.doc('disponibilita/'+BOOK).get();D=x.exists?x.data():null}catch(e){}
+  if(!D||D.attivo===false){$('fBk').hidden=true;$('bkSub').textContent='Le prenotazioni online non sono aperte in questo momento. Contatta direttamente il maestro.';return}
+  const nm=D.nome||'';$('bkTitle').textContent=nm?`Prenota una lezione con ${nm}`:'Prenota una lezione';
+  const occ=Object.fromEntries((D.occupati||[]).map(o=>[o.data,o.m])),slot=new Set(D.slot||[]);
+  $('bkScuola').innerHTML=(D.scuole||[]).map(s=>`<option>${esc(s)}</option>`).join('')+'<option value="">Altro / da concordare</option>';
+  $('bkData').min=today();$('bkData').max=addD(today(),180);
+  const info=()=>{const d=$('bkData').value,o=$('bkOra').value,b=$('bkInfo');let h='',ok=true;
+    if(d){if(occ[d]){h+=`<p style="color:#c0262d;font-weight:700;margin:0">Quel giorno ${esc(nm||'il maestro')} è impegnato ${occ[d]==='gara'?'in gara':'a uno stage'}. Scegli un altro giorno.</p>`;ok=false}
+      else{const L=(D.lav||[]).filter(l=>l.data===d),F=L.length?[]:(D.giorni||[]).filter(g=>g.gg===dow(d)),W=[...L,...F];
+        if(W.length&&tipo==='Privata'){h+=`<p class="meta" style="margin:0">Quel giorno è a ${W.map(w=>`<b>${esc(w.luogo)}</b>${w.dalle?` ${esc(w.dalle)}${w.alle?'–'+esc(w.alle):''}`:''}`).join(' e ')}</p>`;const sc=[...$('bkScuola').options].find(op=>op.value===W[0].luogo);if(sc)$('bkScuola').value=W[0].luogo}
+        const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();if(taken.length)h+=`<p class="meta" style="margin:4px 0 0">Orari già occupati: ${taken.map(esc).join(', ')}</p>`;
+        if(o&&slot.has(d+' '+o)){h+='<p style="color:#c0262d;font-weight:700;margin:4px 0 0">Questo orario è già preso.</p>';ok=false}}}
+    b.innerHTML=h;$('bkGo').disabled=!ok;return ok};
+  $('bkData').onchange=info;$('bkOra').onchange=info;
+  document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{tipo=b.dataset.bt;document.querySelectorAll('[data-bt]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('bkScuolaL').hidden=tipo==='Online';info()});
+  const mine=async()=>{let ids=[];try{ids=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}if(!ids.length){$('bkMine').innerHTML='';return}
+    const R=[];for(const id of ids.slice(-8)){try{const x=await fdb.doc('prenotazioni/'+id).get();if(x.exists)R.push(x.data())}catch(e){}}
+    $('bkMine').innerHTML=R.length?`<h3 style="margin:18px 0 6px;font-size:17px">Le tue richieste</h3>${R.reverse().map(r=>`<div class="wday" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${esc(parse(r.data).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'long'}))} · ${esc(r.ora)}</b><div class="meta">${r.tipo==='Online'?'Online lesson':'Lezione privata'}${r.scuola?' · '+esc(r.scuola):''}</div></div><span class="tag" style="${r.stato==='confermata'?'background:#dff5ea;color:#1d7a4e':r.stato==='rifiutata'?'background:#ffe2e2;color:#c0262d':''}">${r.stato==='confermata'?'Confermata':r.stato==='rifiutata'?'Non disponibile':'In attesa'}</span></div>`).join('')}`:''};
+  mine();
+  $('fBk').onsubmit=async e=>{e.preventDefault();if(!info())return;const b=$('bkGo');b.disabled=true;msg.textContent='Invio…';
+    try{const r=await fdb.collection('prenotazioni').add({coach:BOOK,nome:$('bkNome').value.trim().slice(0,40),cognome:$('bkCogn').value.trim().slice(0,40),tipo,scuola:tipo==='Online'?'':$('bkScuola').value.slice(0,60),data:$('bkData').value,ora:$('bkOra').value.slice(0,5),contatto:$('bkCont').value.trim().slice(0,60),note:$('bkNote').value.trim().slice(0,300),stato:'attesa',t:Date.now()});
+      let ids=[];try{ids=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}ids.push(r.id);try{localStorage.setItem(key,JSON.stringify(ids.slice(-20)))}catch(e){}
+      msg.textContent=`Richiesta inviata. ${nm||'Il maestro'} la conferma appena può: riapri questa pagina per vedere se è confermata.`;$('bkData').value='';$('bkOra').value='';$('bkNote').value='';$('bkInfo').innerHTML='';mine()}
+    catch(err){msg.textContent='Non sono riuscito a inviare la richiesta. Controlla la connessione e riprova.'}
+    b.disabled=false};
+}
+
 // ===================== navigazione =====================
 const IC={oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'};
 const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','coach']],['allena','Allenamento',['allena','fisico','lezioni']],['coppia','Coppia',['coppia']],['testa','Testa',['mente']]],
@@ -1481,7 +1609,7 @@ function go(sec,keep){
 }
 function rNav(){
   const sc=screenOf(curSec,mode);
-  $('tabs').innerHTML=SCR[mode].map(([k,l,secs])=>`<button data-tab="${k}" ${sc&&sc[0]===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}${(k==='gare'&&urgCount)||(k==='todo'&&tdUrg())?'<span class="dot"></span>':''}${k==='coppia'&&spinte.some(s=>s.a===me&&s.t>(S.letto||0))?'<span class="dot"></span>':''}</button>`).join('');
+  $('tabs').innerHTML=SCR[mode].map(([k,l,secs])=>`<button data-tab="${k}" ${sc&&sc[0]===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}${(k==='gare'&&urgCount)||(k==='todo'&&tdUrg())||(k==='oggi'&&mode==='insegnante'&&reqs.some(r=>r.stato==='attesa'&&r.data>=today()))?'<span class="dot"></span>':''}${k==='coppia'&&spinte.some(s=>s.a===me&&s.t>(S.letto||0))?'<span class="dot"></span>':''}</button>`).join('');
   const seg=$('seg');if(sc&&sc[2].length>1){seg.hidden=false;seg.innerHTML=sc[2].map(s=>`<button data-sec="${s}" aria-pressed="${s===curSec}">${SEGL[s]}${s==='prossime'&&urgCount?` · ${urgCount}`:''}</button>`).join('')}else seg.hidden=true;
   $('rB').setAttribute('aria-pressed',mode==='ballerino');$('rI').setAttribute('aria-pressed',mode==='insegnante');
   document.documentElement.classList.toggle('teach',mode==='insegnante');
@@ -1600,7 +1728,9 @@ const aerr=e=>AERR[e?.code]||('Errore: '+(e?.message||e));
 (function boot(){
   const FB=window.FIREBASE_CONFIG;
   if(!window.firebase||!FB||!FB.apiKey||/INCOLLA/.test(FB.apiKey)){$('authForms').hidden=true;$('authSub').textContent='Manca la configurazione di Firebase. Apri il file firebase-config.js e incolla i dati del tuo progetto (trovi i passaggi nel file LEGGIMI).';return}
-  firebase.initializeApp(FB);const auth=firebase.auth(),fdb=firebase.firestore();
+  firebase.initializeApp(FB);const fdb=firebase.firestore();
+  if(BOOK){startBook(fdb);return}
+  const auth=firebase.auth();
   try{fdb.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
   auth.getRedirectResult().catch(e=>authMsg(aerr(e)));
@@ -1630,7 +1760,9 @@ const aerr=e=>AERR[e?.code]||('Errore: '+(e?.message||e));
     unsubs.push(db.collection('spinte').where('a','==',me).onSnapshot(s=>{sA=s.docs.map(x=>({id:x.id,...x.data()}));mergeS()},()=>{}));
     unsubs.push(db.collection('spinte').where('da','==',me).onSnapshot(s=>{sB=s.docs.map(x=>({id:x.id,...x.data()}));mergeS();
       if(!pruned){pruned=true;const old=Date.now()-60*864e5;sB.forEach(v=>{if(v.t<old)db.doc('spinte/'+v.id).delete().catch(()=>{})})}},()=>{}));
-    listenCouple();render();pubVetrina();
+    unsubs.push(db.collection('prenotazioni').where('coach','==',me).onSnapshot(s=>{reqs=s.docs.map(x=>({id:x.id,...x.data()}));render();
+      const old=addD(today(),-30);reqs.forEach(r=>{if(r.data<old)db.doc('prenotazioni/'+r.id).delete().catch(()=>{})})},()=>{}));
+    listenCouple();render();pubVetrina();pubDisp();
   });
 })();
 }
