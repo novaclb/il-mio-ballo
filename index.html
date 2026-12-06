@@ -1594,6 +1594,7 @@ function dayEditor(d){const W=workFor(d).filter(w=>!/^online$/i.test(w.luogo));
   ${fd.map(f=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><b>${esc(f.dalle)}–${esc(f.alle)}</b><span class="tag ${f.tipo==='Online'?'':'c'}">${tl(f)}</span><span style="flex:1"></span><button class="x" data-del="fasce:${f.id}" aria-label="Togli">×</button></div>`).join('')}
   ${!fd.length&&fw.length?`<p class="meta" style="margin:0 0 4px">Settimanale: ${fw.map(f=>`${esc(f.dalle)}–${esc(f.alle)} ${tl(f)}`).join(', ')}. Aggiungi una fascia qui sotto per cambiare solo questo giorno.</p>`:''}
   ${!fd.length&&!fw.length?`<p class="meta" style="margin:0 0 4px">${W.length?'In sala: prima e dopo le lezioni a scuola. Online: dalle 9 alle 22, tranne le ore a scuola.':'In sala e online: dalle 9 alle 22.'}</p>`:''}
+  ${(()=>{const D=disp(),a=planFor(D,d,'Privata').free,o=planFor(D,d,'Online').free,ch=x=>x.length?x.map(t=>`<span class="tag c" style="margin:2px 4px 2px 0">${t}</span>`).join(''):'<span class="meta">nessun orario</span>';return`<div style="background:var(--card,#fff);border-radius:12px;padding:10px;margin:6px 0"><div class="meta" style="margin-bottom:4px">Le allieve vedranno (le ore a scuola sono già tolte):</div><div style="margin-bottom:4px"><b style="font-size:13px">In sala</b><br>${ch(a)}</div><div><b style="font-size:13px">Online</b><br>${ch(o)}</div></div>`})()}
   <form data-fadd="${d}" style="grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><select class="w" name="t" aria-label="Tipo" style="min-height:40px;padding:6px"><option value="Privata">In sala</option><option value="Online">Online</option><option value="Entrambe">Entrambe</option></select><input name="a" type="time" step="900" required value="15:30" aria-label="Dalle" style="min-height:40px;padding:6px"><input name="b" type="time" step="900" required value="17:00" aria-label="Alle" style="min-height:40px;padding:6px"><button class="btn w" style="min-height:40px">Imposta per questo giorno</button></form>`}
   </div>`}
 document.body.addEventListener('change',e=>{const k=e.target.dataset?.wde;if(!k)return;const[d,luogo,f]=k.split('|'),v=e.target.value;if(!v)return;off();const cur=workFor(d).find(w=>w.luogo===luogo)||{};const l=ensureDay(d,luogo,cur.dalle||'',cur.alle||'');l[f]=v;save()});
@@ -1606,6 +1607,19 @@ document.body.addEventListener('submit',e=>{const w=e.target.closest('[data-wadd
   else{const d=f.dataset.fadd;if(toM(F.b.value)-toM(F.a.value)<DUR){F.b.setCustomValidity('Almeno 45 minuti');F.b.reportValidity();setTimeout(()=>F.b.setCustomValidity(''),2000);return}
     const sc=workFor(d).find(x=>!/^online$/i.test(x.luogo));S.fasce.push({id:uid(),tipo:F.t.value,fisso:false,gg:dow(d),data:d,dalle:F.a.value,alle:F.b.value,luogo:F.t.value==='Online'?'':(sc?sc.luogo:'')})}
   save()});
+// calcolo orari liberi (uguale per te e per le allieve)
+function planFor(D,d,tipo){const FA=D.fasce||[],strict=t=>FA.some(f=>f.tipo===t||f.tipo==='Entrambe'),occ=Object.fromEntries((D.occupati||[]).map(o=>[o.data,o.m])),slot=new Set(D.slot||[]);const L=(D.lav||[]).filter(l=>l.data===d),F=(D.giorni||[]).filter(g=>g.gg===dow(d)&&!L.some(l=>l.luogo.toLowerCase()===g.luogo.toLowerCase())),W=[...L,...F].filter(w=>!w.skip);
+    const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();let ranges,busyW=[],where=[];
+    if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo);busyW=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)])}
+    else{const blocks=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]);busyW=blocks;
+      if(tipo==='Privata'&&blocks.length){ranges=[];blocks.forEach(([s,e])=>{ranges.push([Math.max(9*60,s-120),s],[e,Math.min(22*60,e+120)])})}else ranges=[[9*60,22*60]];
+      if(tipo==='Privata')where=W.map(w=>w.luogo)}
+    const now=d===today()?new Date().getHours()*60+new Date().getMinutes()+60:0,free=[];
+    if(!occ[d])ranges.forEach(([s,e])=>{let m=Math.ceil(Math.max(s,now)/15)*15,g=0;while(m+DUR<=e&&g++<100){
+        const tk=taken.find(t=>Math.abs(toM(t)-m)<DUR),bw=busyW.find(([a,b])=>m<b&&m+DUR>a);
+        if(tk){m=Math.max(m+15,toM(tk)+DUR);continue}if(bw){m=Math.max(m+15,bw[1]);continue}
+        const t=toT(m);if(!free.includes(t))free.push(t);m+=DUR}});
+    return{W,taken,ranges,free:free.sort(),where}}
 // ===================== disponibilità pubblica + richieste allieve =====================
 let lastD='',reqs=[],reqOpen=false;
 function disp(){const t=today(),end=addD(t,180),occ={};
@@ -1686,18 +1700,7 @@ async function startBook(fdb){document.body.classList.add('booking');$('book').h
   $('bkScuole').innerHTML=(D.scuole||[]).map(s=>`<option value="${esc(s)}">`).join('');document.documentElement.classList.remove('teach');
   $('bkData').min=today();$('bkData').max=addD(today(),180);
   const FA=D.fasce||[],strict=t=>FA.some(f=>f.tipo===t||f.tipo==='Entrambe');
-  const plan=(d)=>{const L=(D.lav||[]).filter(l=>l.data===d),F=(D.giorni||[]).filter(g=>g.gg===dow(d)&&!L.some(l=>l.luogo.toLowerCase()===g.luogo.toLowerCase())),W=[...L,...F].filter(w=>!w.skip);
-    const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();let ranges,busyW=[],where=[];
-    if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo);busyW=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)])}
-    else{const blocks=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]);busyW=blocks;
-      if(tipo==='Privata'&&blocks.length){ranges=[];blocks.forEach(([s,e])=>{ranges.push([Math.max(9*60,s-120),s],[e,Math.min(22*60,e+120)])})}else ranges=[[9*60,22*60]];
-      if(tipo==='Privata')where=W.map(w=>w.luogo)}
-    const now=d===today()?new Date().getHours()*60+new Date().getMinutes()+60:0,free=[];
-    if(!occ[d])ranges.forEach(([s,e])=>{let m=Math.ceil(Math.max(s,now)/15)*15,g=0;while(m+DUR<=e&&g++<100){
-        const tk=taken.find(t=>Math.abs(toM(t)-m)<DUR),bw=busyW.find(([a,b])=>m<b&&m+DUR>a);
-        if(tk){m=Math.max(m+15,toM(tk)+DUR);continue}if(bw){m=Math.max(m+15,bw[1]);continue}
-        const t=toT(m);if(!free.includes(t))free.push(t);m+=DUR}});
-    return{W,taken,ranges,free:free.sort(),where}};
+  const plan=d=>planFor(D,d,tipo);
   const days=()=>{const out=[];for(let i=0;i<42&&out.length<10;i++){const d=addD(today(),i);if(plan(d).free.length)out.push(d)}
     return`<p class="meta" style="margin:0 0 6px">Prossimi giorni disponibili:</p>`+(out.length?`<div class="chips" style="margin-bottom:8px">${out.map(d=>`<button type="button" class="chip" data-day="${d}" aria-pressed="${d===$('bkData').value}">${esc(parse(d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}))}</button>`).join('')}</div>`:'<p style="color:#c0262d;margin:0 0 8px">Al momento non ci sono giorni disponibili. Riprova più avanti.</p>')};
   const info=()=>{const d=$('bkData').value,o=$('bkOra').value,b=$('bkInfo');let h='',ok=true;
