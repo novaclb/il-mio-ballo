@@ -78,10 +78,11 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
   <h1 id="bkTitle">Prenota una lezione</h1>
   <p class="meta" id="bkSub" style="margin:0 0 16px">Scegli giorno e orario. La lezione è prenotata quando arriva la conferma.</p>
   <form id="fBk">
-    <div class="w bkt" role="group" aria-label="Tipo di lezione"><button type="button" data-bt="Privata" aria-pressed="true"><b>Lezione privata</b><span>in sala</span></button><button type="button" data-bt="Online" aria-pressed="false"><b>Online lesson</b><span>in videochiamata</span></button></div>
+    <div class="w bkt" role="group" aria-label="Tipo di lezione"><button type="button" data-bt="Privata" aria-pressed="true"><b>Lezione privata</b><span>in sala</span></button><button type="button" data-bt="Online" aria-pressed="false"><b>Online lesson</b><span>via Zoom</span></button></div>
     <label>Nome<input id="bkNome" required maxlength="40" autocomplete="given-name"></label>
     <label>Cognome<input id="bkCogn" required maxlength="40" autocomplete="family-name"></label>
-    <label class="w" id="bkScuolaL">Scuola<select id="bkScuola"></select></label>
+    <label class="w" id="bkScuolaL">Scuola<input id="bkScuola" list="bkScuole" maxlength="60" placeholder="Scrivi la scuola"><datalist id="bkScuole"></datalist></label>
+    <label class="w" id="bkMailL" hidden>Email (ti arriva il link Zoom)<input type="email" id="bkMail" maxlength="80" autocomplete="email"></label>
     <label>Giorno<input type="date" id="bkData" required></label>
     <label>Orario<input type="time" id="bkOra" required step="900"></label>
     <div class="w" id="bkInfo"></div>
@@ -144,10 +145,11 @@ h2{font-size:clamp(28px,4vw,36px);margin:2px 0 4px}
 svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:13px;fill:var(--mut)}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 form .w{grid-column:1/-1}
-form[hidden],.panel[hidden]{display:none}
+form[hidden],.panel[hidden],label[hidden]{display:none}
 label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
 input,select,textarea{border:1px solid var(--line);background:#fbfafc;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
 textarea{min-height:90px;resize:vertical}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-offset:1px;background:#fff}
 .btn{background:var(--ruby);color:#fff;border:0;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:700;cursor:pointer}
 .btn.alt{background:var(--ruby2);color:var(--ruby)}
@@ -186,6 +188,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <button data-menu="coach">Analisi della stagione <span class="meta" style="padding:0">›</span></button>
   <button data-menu="nome">Il tuo nome <span class="meta" style="padding:0" id="menuNome"></span></button>
   <button data-menu="demo" id="menuDemo">Inizia con i miei dati</button>
+  <button data-menu="backup">Scarica backup dei dati <span class="meta" style="padding:0">.json</span></button>
+  <button data-menu="ripristina">Ripristina un backup</button>
+  <input type="file" id="bkFile" accept="application/json,.json" hidden>
   <button data-menu="esci">Esci <span class="meta" style="padding:0" id="menuMail"></span></button>
   <p class="meta" id="saveState"></p>
 </div></div>
@@ -634,7 +639,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .wplace{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .wplace b{font-size:20px;letter-spacing:-.01em}
 .wtime{font-weight:800;color:var(--ruby);white-space:nowrap}
-.priv{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.priv{display:grid;grid-template-columns:6.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
 .priv:first-of-type{border-top:0}
 .priv time{font-weight:800;white-space:nowrap}
 .addp{display:grid;grid-template-columns:minmax(0,1fr) 6.5em auto;gap:6px;margin-top:8px}
@@ -998,7 +1003,7 @@ function itemsFor(d){
   const out=[],w=dow(d),P=partner();
   S.fissi.forEach(f=>{if(f.gg===w)out.push({ora:f.ora,fine:f.fine,tit:f.titolo,tipo:f.tipo,c:f.coppia,fisso:1})});
   S.eventi.forEach(e=>{if(e.data===d)out.push({ora:e.ora,fine:e.fine,tit:e.titolo,tipo:e.tipo,c:e.coppia,id:e.id})});
-  workFor(d).forEach(l=>{out.push({ora:l.dalle||'',fine:l.alle,tit:l.luogo,tipo:'Lavoro',fisso:l.fisso});(l.private||[]).forEach(p=>out.push({ora:p.ora||l.dalle||'',tit:'Privata con '+p.nome,tipo:'Lavoro · '+l.luogo}))});
+  workFor(d).forEach(l=>{out.push({ora:l.dalle||'',fine:l.alle,tit:l.luogo,tipo:'Lavoro',fisso:l.fisso});(l.private||[]).forEach(p=>out.push({ora:p.ora||l.dalle||'',fine:p.ora?toT(toM(p.ora)+DUR):'',tit:'Privata con '+p.nome,tipo:'Lavoro · '+l.luogo}))});
   S.stage.forEach(s=>{if(s.stato==='Non vado')return;if(s.dal<=d&&stEnd(s)>=d&&s.stato!=='Valuto')out.push({ora:'Stage',tit:s.nome+(s.luogo?' · '+s.luogo:''),tipo:'Stage'+(s.maestri?' con '+s.maestri:''),c:s.coppia,top:1});
     if(s.scad===d&&s.stato==='Valuto')out.push({ora:'Scade',tit:'Iscrizione: '+s.nome,tipo:'Scadenza iscrizione stage',top:1,al:1})});
   S.prossime.forEach(p=>{if(p.stato==='Non vado')return;
@@ -1541,51 +1546,88 @@ function disp(){const t=today(),end=addD(t,180),occ={};
   return{nome:(myName()||'').slice(0,40),occupati:Object.entries(occ).map(([data,m])=>({data,m})),slot:slot.slice(0,500),scuole,
     giorni:S.lavoroFissi.map(f=>({gg:f.gg,luogo:f.luogo,dalle:f.dalle||'',alle:f.alle||''})),
     lav:S.lavoro.filter(l=>l.data>=t&&l.data<=addD(t,90)&&!/^online$/i.test(l.luogo)).map(l=>({data:l.data,luogo:l.luogo,dalle:l.dalle||'',alle:l.alle||''})),
-    attivo:S.prenOn!==false}}
+    attivo:S.prenOn!==false,privOn:S.privOn!==false,onlineOn:S.onlineOn!==false,paypal:(S.paypal||'').slice(0,40),prezzo:+S.prezzoOn||0}}
 function pubDisp(){if(!db||!me||S.demo)return;const v=disp(),j=JSON.stringify(v);if(j===lastD)return;lastD=j;put(db.doc('disponibilita/'+me),{...v,t:Date.now()},'disp')}
 function rReq(){const box=$('reqBox');if(!box)return;const t=today();
   const P=reqs.filter(r=>r.stato==='attesa'&&r.data>=t).sort((a,b)=>(a.data+a.ora)<(b.data+b.ora)?-1:1);
   const link=me?location.origin+location.pathname+'?p='+me:'Accedi per avere il link';const occ=new Set(disp().occupati.map(o=>o.data));
   box.innerHTML=`<div class="panel" style="margin-bottom:16px;${P.length?'border:2px solid var(--ruby)':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">${P.length?`${P.length} richiest${P.length===1?'a':'e'} da confermare`:'Prenotazioni delle allieve'}</h3><button class="link" id="reqLinkBtn" type="button">${reqOpen?'Chiudi':'Link per le allieve'}</button></div>
-  ${P.map(r=>{const busy=occ.has(r.data),dup=workFor(r.data).some(l=>(l.private||[]).some(p=>p.ora===r.ora));return`<div class="wday" style="margin:10px 0 0;padding:12px"><b>${esc(r.nome)} ${esc(r.cognome)}</b> <span class="tag ${r.tipo==='Online'?'':'c'}">${r.tipo==='Online'?'Online lesson':'Lezione privata'}</span><div class="meta">${esc(parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · ore ${esc(r.ora)}${r.tipo!=='Online'&&r.scuola?' · '+esc(r.scuola):''}</div>${r.contatto?`<div class="meta">${esc(r.contatto)}</div>`:''}${r.note?`<div style="font-size:15px">${esc(r.note)}</div>`:''}${busy?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 6px 0 0">giorno di gara o stage</span>':''}${dup?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 0 0">orario già occupato</span>':''}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-racc="${esc(r.id)}" style="flex:1">Accetta</button><button class="btn alt" data-rrif="${esc(r.id)}" style="flex:1">Rifiuta</button></div></div>`}).join('')||'<p class="meta" style="margin:6px 0 0">Nessuna richiesta in attesa. Manda il link alle allieve: scelgono giorno e orario, tu confermi e la lezione entra da sola nelle tue private.</p>'}
-  <div ${reqOpen?'':'hidden'} style="margin-top:12px"><input readonly value="${esc(link)}" aria-label="Link prenotazioni" onclick="this.select()"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><button class="btn alt" id="reqCopy" type="button">Copia link</button><button class="btn alt" id="reqShare" type="button">Condividi</button><label class="chk" style="font-size:14px"><input type="checkbox" id="prenOn" ${S.prenOn!==false?'checked':''}> Prenotazioni aperte</label></div><p class="meta" style="margin-bottom:0">Le allieve vedono solo i giorni in cui sei occupato (gare, stage), le scuole e gli orari già presi: mai i nomi delle altre allieve.</p></div></div>`;
+  ${P.map(r=>{const busy=occ.has(r.data),dup=workFor(r.data).some(l=>(l.private||[]).some(p=>p.ora&&Math.abs(toM(p.ora)-toM(r.ora))<DUR));return`<div class="wday" style="margin:10px 0 0;padding:12px"><b>${esc(r.nome)} ${esc(r.cognome)}</b> <span class="tag ${r.tipo==='Online'?'':'c'}">${r.tipo==='Online'?'Online lesson':'Lezione privata'}</span><div class="meta">${esc(parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · ore ${esc(r.ora)}${r.tipo!=='Online'&&r.scuola?' · '+esc(r.scuola):''}</div>${r.email?`<div class="meta">${esc(r.email)}</div>`:''}${r.codice?`<div class="meta">Codice pagamento <b>${esc(r.codice)}</b></div>`:''}${r.contatto?`<div class="meta">${esc(r.contatto)}</div>`:''}${r.note?`<div style="font-size:15px">${esc(r.note)}</div>`:''}${busy?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 6px 0 0">giorno di gara o stage</span>':''}${dup?'<span class="tag" style="background:#ffe2e2;color:#c0262d;margin:4px 0 0">si sovrappone a un\'altra privata</span>':''}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-racc="${esc(r.id)}" style="flex:1">Accetta</button><button class="btn alt" data-rrif="${esc(r.id)}" style="flex:1">Rifiuta</button></div></div>`}).join('')||'<p class="meta" style="margin:6px 0 0">Nessuna richiesta in attesa. Manda il link alle allieve: scelgono giorno e orario, tu confermi e la lezione entra da sola nelle tue private.</p>'}
+  <div ${reqOpen?'':'hidden'} style="margin-top:12px"><input readonly value="${esc(link)}" aria-label="Link prenotazioni" onclick="this.select()"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn alt" id="reqCopy" type="button">Copia link</button><button class="btn alt" id="reqShare" type="button">Condividi</button></div>
+  <h3 style="margin:16px 0 6px">Cosa possono prenotare</h3>
+  <label class="chk"><input type="checkbox" id="prenOn" ${S.prenOn!==false?'checked':''}> Prenotazioni aperte</label>
+  <label class="chk" style="margin-top:6px"><input type="checkbox" id="privOn" ${S.privOn!==false?'checked':''}> Lezioni private in sala</label>
+  <label class="chk" style="margin-top:6px"><input type="checkbox" id="onlOn" ${S.onlineOn!==false?'checked':''}> Online lesson via Zoom</label>
+  <p class="meta" style="margin:4px 0 0">Quello che spegni compare alle allieve come "Servizio attualmente non disponibile".</p>
+  <h3 style="margin:16px 0 6px">Online lesson</h3>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:8px"><label>PayPal.me (solo il nome)<input id="ppUser" value="${esc(S.paypal||'')}" placeholder="es. domenicopaolella"></label><label>Prezzo (€)<input type="number" id="ppPrice" min="0" step="1" value="${S.prezzoOn||''}"></label></div>
+  <label style="margin-top:8px">Il tuo link Zoom (resta privato, va solo nelle email di conferma)<input id="zoomL" value="${esc(S.zoom||'')}" placeholder="https://zoom.us/j/..."></label>
+  <p class="meta" style="margin-bottom:0">Le allieve vedono solo i giorni in cui sei occupato (gare, stage), le scuole e gli orari già presi: mai i nomi delle altre allieve.</p></div></div>`;
   $('reqLinkBtn').onclick=()=>{reqOpen=!reqOpen;rReq()};
   const cp=$('reqCopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);cp.textContent='Copiato'}catch(e){cp.textContent='Tieni premuto sul link per copiarlo'}};
   const sh=$('reqShare');if(sh)sh.onclick=()=>{if(navigator.share)navigator.share({title:'Prenota una lezione',url:link}).catch(()=>{});else sh.textContent='Usa Copia link'};
   const po=$('prenOn');if(po)po.onchange=()=>{off();S.prenOn=po.checked;save()};
+  const pu=$('ppUser');if(pu)pu.onchange=()=>{off();S.paypal=pu.value.trim().replace(/^.*paypal\.me\//i,'').replace(/[^A-Za-z0-9._-]/g,'');save()};
+  const pp=$('ppPrice');if(pp)pp.onchange=()=>{off();S.prezzoOn=Math.max(0,+pp.value||0);save()};
+  const pv=$('privOn');if(pv)pv.onchange=()=>{off();S.privOn=pv.checked;save()};
+  const ol=$('onlOn');if(ol)ol.onchange=()=>{off();S.onlineOn=ol.checked;save()};
+  const zl=$('zoomL');if(zl)zl.onchange=()=>{off();S.zoom=/^https:\/\//.test(zl.value.trim())?zl.value.trim().slice(0,300):'';zl.value=S.zoom;save()};
 }
 document.body.addEventListener('click',async e=>{const a=e.target.closest('[data-racc]'),f=e.target.closest('[data-rrif]');if(!a&&!f)return;const id=(a||f).dataset[a?'racc':'rrif'],r=reqs.find(x=>x.id===id);if(!r||!db)return;
   if(a){off();const luogo=r.tipo==='Online'?'Online':(r.scuola||'Lezione');const fx=S.lavoroFissi.find(x=>x.gg===dow(r.data)&&x.luogo.toLowerCase()===luogo.toLowerCase());
-    const l=ensureDay(r.data,luogo,fx?fx.dalle:'',fx?fx.alle:'');const nm=`${r.nome} ${r.cognome}`.trim()+(r.tipo==='Online'?' (online)':'');if(!l.private.some(p=>p.nome===nm&&p.ora===r.ora))l.private.push({nome:nm,ora:r.ora});save()}
-  try{await db.doc('prenotazioni/'+id).update({stato:a?'confermata':'rifiutata'})}catch(err){}});
+    const l=ensureDay(r.data,luogo,fx?fx.dalle:'',fx?fx.alle:'');const nm=`${r.nome} ${r.cognome}`.trim()+(r.tipo==='Online'?` (online${r.codice?' '+r.codice:''})`:'');if(!l.private.some(p=>p.nome===nm&&p.ora===r.ora))l.private.push({nome:nm,ora:r.ora});save()}
+  try{await db.doc('prenotazioni/'+id).update({stato:a?'confermata':'rifiutata'})}catch(err){}
+  if(a&&r.tipo==='Online'&&r.email){const when=parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+    const body=`Ciao ${r.nome},\n\nla tua lezione online è confermata: ${when} alle ${r.ora} (45 minuti).\n\n${S.zoom?'Link Zoom: '+S.zoom+'\n\n':''}${r.codice?'Codice lezione: '+r.codice+(S.paypal?' (ricordati di indicarlo nella nota del pagamento PayPal)':'')+'\n\n':''}A presto!\n${myName()||''}`;
+    location.href=`mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('Lezione online confermata · '+when+' '+r.ora)}&body=${encodeURIComponent(body)}`}});
 
 // ===================== pagina prenotazione (allieve, senza account) =====================
 const BOOK=new URLSearchParams(location.search).get('p');
+const DUR=45;const toM=s=>{const[a,b]=(s||'0:0').split(':').map(Number);return a*60+(b||0)};const toT=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const clash=(o,list)=>list.some(t=>Math.abs(toM(t)-toM(o))<DUR);
+let PAY={};
+function payHtml(code){if(!PAY.paypal)return'';const u=`https://www.paypal.me/${encodeURIComponent(PAY.paypal)}${PAY.prezzo?'/'+PAY.prezzo+'EUR':''}`;
+  return`<div style="background:#f0f6ff;border-radius:14px;padding:12px;margin:10px 0"><div style="font-weight:700">Pagamento${PAY.prezzo?' · '+esc(PAY.prezzo)+' €':''}</div><div class="meta" style="margin:2px 0 8px">Su PayPal scrivi nella nota il codice <b>${esc(code)}</b>, così il pagamento è collegato alla tua lezione.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener" style="background:#0070ba;text-decoration:none;display:inline-flex;align-items:center">Paga con PayPal</a><button class="btn alt" type="button" data-copy="${esc(code)}">Copia codice</button></div></div>`}
+document.body.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copiato'}catch(err){b.textContent=b.dataset.copy}});
 async function startBook(fdb){document.body.classList.add('booking');$('book').hidden=false;
   const msg=$('bkMsg'),key='ilmioballo.req.'+BOOK;let D=null,tipo='Privata';
   try{const x=await fdb.doc('disponibilita/'+BOOK).get();D=x.exists?x.data():null}catch(e){}
-  if(!D||D.attivo===false){$('fBk').hidden=true;$('bkSub').textContent='Le prenotazioni online non sono aperte in questo momento. Contatta direttamente il maestro.';return}
+  if(!D||D.attivo===false||(D.privOn===false&&D.onlineOn===false)){$('fBk').hidden=true;$('bkSub').textContent='Le prenotazioni online non sono aperte in questo momento. Contatta direttamente il maestro.';return}
+  const off2={Privata:D.privOn===false,Online:D.onlineOn===false};
+  document.querySelectorAll('[data-bt]').forEach(b=>{const s=b.querySelector('span');if(off2[b.dataset.bt])s.textContent='non disponibile';else if(b.dataset.bt==='Online'&&+D.prezzo)s.textContent='via Zoom · '+(+D.prezzo)+' €'});
+  if(off2.Privata&&!off2.Online){const ob=document.querySelector('[data-bt=Online]');setTimeout(()=>ob.click())}
+  PAY={paypal:(D.paypal||'').replace(/[^A-Za-z0-9._-]/g,''),prezzo:+D.prezzo||0};
   const nm=D.nome||'';$('bkTitle').textContent=nm?`Prenota una lezione con ${nm}`:'Prenota una lezione';
   const occ=Object.fromEntries((D.occupati||[]).map(o=>[o.data,o.m])),slot=new Set(D.slot||[]);
-  $('bkScuola').innerHTML=(D.scuole||[]).map(s=>`<option>${esc(s)}</option>`).join('')+'<option value="">Altro / da concordare</option>';
+  $('bkScuole').innerHTML=(D.scuole||[]).map(s=>`<option value="${esc(s)}">`).join('');document.documentElement.classList.remove('teach');
   $('bkData').min=today();$('bkData').max=addD(today(),180);
   const info=()=>{const d=$('bkData').value,o=$('bkOra').value,b=$('bkInfo');let h='',ok=true;
+    if(off2[tipo]){b.innerHTML=`<p style="color:#c0262d;font-weight:700;margin:0">${tipo==='Online'?'Online lesson':'Lezione privata in sala'}: servizio attualmente non disponibile.</p>`;$('bkGo').disabled=true;return false}
     if(d){if(occ[d]){h+=`<p style="color:#c0262d;font-weight:700;margin:0">Quel giorno ${esc(nm||'il maestro')} è impegnato ${occ[d]==='gara'?'in gara':'a uno stage'}. Scegli un altro giorno.</p>`;ok=false}
       else{const L=(D.lav||[]).filter(l=>l.data===d),F=L.length?[]:(D.giorni||[]).filter(g=>g.gg===dow(d)),W=[...L,...F];
-        if(W.length&&tipo==='Privata'){h+=`<p class="meta" style="margin:0">Quel giorno è a ${W.map(w=>`<b>${esc(w.luogo)}</b>${w.dalle?` ${esc(w.dalle)}${w.alle?'–'+esc(w.alle):''}`:''}`).join(' e ')}</p>`;const sc=[...$('bkScuola').options].find(op=>op.value===W[0].luogo);if(sc)$('bkScuola').value=W[0].luogo}
-        const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();if(taken.length)h+=`<p class="meta" style="margin:4px 0 0">Orari già occupati: ${taken.map(esc).join(', ')}</p>`;
-        if(o&&slot.has(d+' '+o)){h+='<p style="color:#c0262d;font-weight:700;margin:4px 0 0">Questo orario è già preso.</p>';ok=false}}}
+        if(W.length&&tipo==='Privata'){h+=`<p class="meta" style="margin:0">Quel giorno è a ${W.map(w=>`<b>${esc(w.luogo)}</b>${w.dalle?` ${esc(w.dalle)}${w.alle?'–'+esc(w.alle):''}`:''}`).join(' e ')}</p>`;if(!$('bkScuola').value)$('bkScuola').value=W[0].luogo}
+        const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();
+        let ranges=tipo==='Privata'&&W.length?W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]):[[9*60,22*60]];
+        const busyW=tipo==='Online'?W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle)]):[];
+        if(!ranges.length)ranges=[[9*60,22*60]];
+        const now=d===today()?new Date().getHours()*60+new Date().getMinutes()+60:0,free=[];
+        ranges.forEach(([s,e])=>{for(let m=Math.ceil(s/15)*15;m+DUR<=e;m+=15){if(m<now)continue;const t=toT(m);if(clash(t,taken))continue;if(busyW.some(([a,b])=>m<b&&m+DUR>a))continue;free.push(t)}});
+        h+=`<p class="meta" style="margin:8px 0 6px">Orari liberi (lezione di ${DUR} minuti):</p>`+(free.length?`<div class="chips">${free.slice(0,40).map(t=>`<button type="button" class="chip" data-slot="${t}" aria-pressed="${t===o}">${t}</button>`).join('')}</div>`:'<p style="color:#c0262d;margin:0">Nessun orario libero quel giorno. Prova un altro giorno.</p>');
+        if(o&&clash(o,taken)){h+=`<p style="color:#c0262d;font-weight:700;margin:6px 0 0">Questo orario si sovrappone a un'altra lezione (ogni lezione dura ${DUR} minuti).</p>`;ok=false}
+        else if(o&&tipo==='Privata'&&W.length&&ranges.every(([s,e])=>toM(o)<s||toM(o)+DUR>e))h+='<p style="color:#8a6200;font-weight:700;margin:6px 0 0">Questo orario è fuori dagli orari in cui è a scuola: la conferma non è sicura.</p>';}}
     b.innerHTML=h;$('bkGo').disabled=!ok;return ok};
   $('bkData').onchange=info;$('bkOra').onchange=info;
-  document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{tipo=b.dataset.bt;document.querySelectorAll('[data-bt]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('bkScuolaL').hidden=tipo==='Online';info()});
+  $('bkInfo').onclick=e=>{const c=e.target.closest('[data-slot]');if(!c)return;$('bkOra').value=c.dataset.slot;info()};
+  document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{tipo=b.dataset.bt;document.querySelectorAll('[data-bt]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('bkScuolaL').hidden=tipo==='Online';$('bkMailL').hidden=tipo!=='Online';$('bkMail').required=tipo==='Online';info()});
   const mine=async()=>{let ids=[];try{ids=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}if(!ids.length){$('bkMine').innerHTML='';return}
     const R=[];for(const id of ids.slice(-8)){try{const x=await fdb.doc('prenotazioni/'+id).get();if(x.exists)R.push(x.data())}catch(e){}}
-    $('bkMine').innerHTML=R.length?`<h3 style="margin:18px 0 6px;font-size:17px">Le tue richieste</h3>${R.reverse().map(r=>`<div class="wday" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${esc(parse(r.data).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'long'}))} · ${esc(r.ora)}</b><div class="meta">${r.tipo==='Online'?'Online lesson':'Lezione privata'}${r.scuola?' · '+esc(r.scuola):''}</div></div><span class="tag" style="${r.stato==='confermata'?'background:#dff5ea;color:#1d7a4e':r.stato==='rifiutata'?'background:#ffe2e2;color:#c0262d':''}">${r.stato==='confermata'?'Confermata':r.stato==='rifiutata'?'Non disponibile':'In attesa'}</span></div>`).join('')}`:''};
+    $('bkMine').innerHTML=R.length?`<h3 style="margin:18px 0 6px;font-size:17px">Le tue richieste</h3>${R.reverse().map(r=>`<div class="wday" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${esc(parse(r.data).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'long'}))} · ${esc(r.ora)}</b><div class="meta">${r.tipo==='Online'?'Online lesson':'Lezione privata'}${r.scuola?' · '+esc(r.scuola):''}${r.codice?' · codice <b>'+esc(r.codice)+'</b>':''}</div>${r.tipo==='Online'&&r.stato!=='rifiutata'?payHtml(r.codice):''}</div><span class="tag" style="${r.stato==='confermata'?'background:#dff5ea;color:#1d7a4e':r.stato==='rifiutata'?'background:#ffe2e2;color:#c0262d':''}">${r.stato==='confermata'?'Confermata':r.stato==='rifiutata'?'Non disponibile':'In attesa'}</span></div>`).join('')}`:''};
   mine();
   $('fBk').onsubmit=async e=>{e.preventDefault();if(!info())return;const b=$('bkGo');b.disabled=true;msg.textContent='Invio…';
-    try{const r=await fdb.collection('prenotazioni').add({coach:BOOK,nome:$('bkNome').value.trim().slice(0,40),cognome:$('bkCogn').value.trim().slice(0,40),tipo,scuola:tipo==='Online'?'':$('bkScuola').value.slice(0,60),data:$('bkData').value,ora:$('bkOra').value.slice(0,5),contatto:$('bkCont').value.trim().slice(0,60),note:$('bkNote').value.trim().slice(0,300),stato:'attesa',t:Date.now()});
+    const codice='L-'+Array.from({length:5},()=>CODE[Math.floor(Math.random()*CODE.length)]).join('');
+    try{const r=await fdb.collection('prenotazioni').add({coach:BOOK,nome:$('bkNome').value.trim().slice(0,40),cognome:$('bkCogn').value.trim().slice(0,40),tipo,scuola:tipo==='Online'?'':$('bkScuola').value.trim().slice(0,60),email:tipo==='Online'?$('bkMail').value.trim().slice(0,80):'',codice,data:$('bkData').value,ora:$('bkOra').value.slice(0,5),contatto:$('bkCont').value.trim().slice(0,60),note:$('bkNote').value.trim().slice(0,300),stato:'attesa',t:Date.now()});
       let ids=[];try{ids=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}ids.push(r.id);try{localStorage.setItem(key,JSON.stringify(ids.slice(-20)))}catch(e){}
-      msg.textContent=`Richiesta inviata. ${nm||'Il maestro'} la conferma appena può: riapri questa pagina per vedere se è confermata.`;$('bkData').value='';$('bkOra').value='';$('bkNote').value='';$('bkInfo').innerHTML='';mine()}
+      msg.innerHTML=tipo==='Online'?`<b>Richiesta inviata.</b> Codice lezione: <b style="font-size:20px;color:var(--ruby)">${esc(codice)}</b>${payHtml(codice)}<br>${esc(nm||'Il maestro')} conferma la lezione e ti manda il link Zoom per email.`:`Richiesta inviata. ${esc(nm||'Il maestro')} la conferma appena può: riapri questa pagina per vedere se è confermata.`;$('bkData').value='';$('bkOra').value='';$('bkNote').value='';$('bkInfo').innerHTML='';mine()}
     catch(err){msg.textContent='Non sono riuscito a inviare la richiesta. Controlla la connessione e riprova.'}
     b.disabled=false};
 }
@@ -1621,7 +1663,14 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const 
 $('seg').onclick=e=>{const b=e.target.closest('[data-sec]');if(b)go(b.dataset.sec,true)};
 $('rB').onclick=()=>setMode('ballerino');$('rI').onclick=()=>setMode('insegnante');
 $('meBtn').onclick=()=>{$('menu').hidden=false};
+$('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());const st=j.stato||j;if(!st||!Array.isArray(st.gare))throw 0;
+  showConfirm(`Ripristinare il backup del ${j.data?new Date(j.data).toLocaleDateString('it-IT'):'file'}? I dati attuali verranno sostituiti.`,()=>{S=st;S.demo=false;norm();save()})}catch(err){showConfirm('Questo file non è un backup di Il Mio Ballo.',null)}};
+function showConfirm(txt,ok){let d=$('cfm');if(!d){d=document.createElement('div');d.id='cfm';d.className='menu';d.style.alignItems='center';d.style.justifyContent='center';document.body.appendChild(d)}
+  d.hidden=false;d.innerHTML=`<div style="background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(23,19,28,.18);padding:18px;width:min(340px,100%)"><p style="margin:0 0 14px;font-weight:600">${esc(txt)}</p><div style="display:flex;gap:8px;justify-content:flex-end">${ok?'<button class="btn alt" id="cfmNo" style="width:auto">Annulla</button><button class="btn" id="cfmOk" style="width:auto">Ripristina</button>':'<button class="btn" id="cfmNo" style="width:auto">Ok</button>'}</div></div>`;
+  $('cfmNo').onclick=()=>{d.hidden=true};if(ok)$('cfmOk').onclick=()=>{d.hidden=true;ok()}}
 $('menu').onclick=e=>{if(e.target===$('menu')){$('menu').hidden=true;return}const b=e.target.closest('[data-menu]');if(!b)return;$('menu').hidden=true;const k=b.dataset.menu;
+  if(k==='backup'){const blob=new Blob([JSON.stringify({app:'il-mio-ballo',v:1,data:new Date().toISOString(),stato:S},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`il-mio-ballo-backup-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);return}
+  if(k==='ripristina'){$('bkFile').click();return}
   if(k==='esci'){if(window.firebase&&firebase.apps.length)firebase.auth().signOut();return}
   if(k==='nome'){go('coppia');setTimeout(()=>$('mioNome').focus(),300)}else if(k==='demo'){off();save()}else go(k,true)};
 document.body.addEventListener('click',e=>{const c=e.target.closest('[data-ck]');if(!c)return;go('mente');const b=$('mMood').querySelector(`[data-m="${c.dataset.ck}"]`);if(b)b.click()});
@@ -1643,7 +1692,7 @@ function workFor(d){const w=dow(d),L=S.lavoro.filter(l=>l.data===d).map(l=>({...
 function dayCard(d,wd){const P=[...(wd.private||[])].sort((a,b)=>(a.ora||'99').localeCompare(b.ora||'99'));const key=d+'|'+wd.luogo;
   return`<div class="wday"><div class="wplace"><b>${esc(wd.luogo)}</b><span class="wtime">${esc(wd.dalle||'')}${wd.alle?'–'+esc(wd.alle):''}</span></div>
   <div class="meta" style="margin:2px 0 6px">${wd.fisso?'fisso ogni '+GG[dow(d)]+' · ':''}${P.length?P.length+' privat'+(P.length===1?'a':'e'):'nessuna privata'}${wd.id&&!wd.fisso?` · <button class="link" data-wdel="${wd.id}" style="min-height:0;padding:0">elimina</button>`:''}</div>
-  ${P.map((p,i)=>`<div class="priv"><time>${esc(p.ora||'—')}</time><span>${esc(p.nome)}</span><button class="x" data-pdel="${esc(key)}#${i}" aria-label="Togli">×</button></div>`).join('')}
+  ${P.map((p,i)=>`<div class="priv"><time>${esc(p.ora?p.ora+'–'+toT(toM(p.ora)+DUR):'—')}</time><span>${esc(p.nome)}</span><button class="x" data-pdel="${esc(key)}#${i}" aria-label="Togli">×</button></div>`).join('')}
   <form class="addp" data-addp="${esc(key)}" data-alle="${esc(wd.alle||'')}" data-dalle="${esc(wd.dalle||'')}"><input name="n" required placeholder="+ privata, nome" aria-label="Nome allievo"><input name="o" type="time" aria-label="Ora"><button class="btn alt" style="min-height:42px;padding:6px 12px">Aggiungi</button></form></div>`}
 function ensureDay(d,luogo,dalle,alle){let l=S.lavoro.find(x=>x.data===d&&x.luogo.toLowerCase()===luogo.toLowerCase());if(!l){l={id:uid(),data:d,luogo,dalle,alle,private:[]};S.lavoro.push(l)}return l}
 function rTeach(){
@@ -1680,7 +1729,7 @@ $('fW').onsubmit=async e=>{e.preventDefault();const txt=$('wTxt').value.trim(),o
     const j=jsonOf(r.text);
     wFound=(j.giorni||[]).filter(g=>/^\d{4}-\d{2}-\d{2}$/.test(g.data)&&g.luogo).map(g=>({data:g.data,luogo:String(g.luogo).slice(0,60),dalle:normT(g.dalle),alle:normT(g.alle),fisso:!!g.fisso,private:(g.private||[]).filter(p=>p&&p.nome).map(p=>({nome:String(p.nome).slice(0,60),ora:normT(p.ora)}))}));
     if(!wFound.length){o.innerHTML='<p class="meta">Non ho capito dove e quando. Prova così: "oggi scuola Pisa 15-21, private con Giovanna alle 16".</p>';return}
-    o.innerHTML=`<div style="margin-top:12px">${wFound.map(g=>`<div class="wday" style="background:var(--ruby2);border:0"><div class="wplace"><b>${esc(g.luogo)}</b><span class="wtime">${esc(g.dalle)}${g.alle?'–'+esc(g.alle):''}</span></div><div class="meta">${g.fisso?'ogni '+GG[dow(g.data)]:esc(parse(g.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</div>${g.private.map(p=>`<div class="priv"><time>${esc(p.ora||'—')}</time><span>${esc(p.nome)}</span><span></span></div>`).join('')}</div>`).join('')}<div style="display:flex;gap:8px"><button class="btn" id="wOk" type="button">Salva</button><button class="btn alt" id="wNo" type="button">Annulla</button></div></div>`;
+    o.innerHTML=`<div style="margin-top:12px">${wFound.map(g=>`<div class="wday" style="background:var(--ruby2);border:0"><div class="wplace"><b>${esc(g.luogo)}</b><span class="wtime">${esc(g.dalle)}${g.alle?'–'+esc(g.alle):''}</span></div><div class="meta">${g.fisso?'ogni '+GG[dow(g.data)]:esc(parse(g.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</div>${g.private.map(p=>`<div class="priv"><time>${esc(p.ora?p.ora+'–'+toT(toM(p.ora)+DUR):'—')}</time><span>${esc(p.nome)}</span><span></span></div>`).join('')}</div>`).join('')}<div style="display:flex;gap:8px"><button class="btn" id="wOk" type="button">Salva</button><button class="btn alt" id="wNo" type="button">Annulla</button></div></div>`;
     $('wOk').onclick=()=>{off();wFound.forEach(addWork);wFound=[];o.innerHTML='';$('wTxt').value='';save()};
     $('wNo').onclick=()=>{wFound=[];o.innerHTML=''};
   }catch(err){o.innerHTML=`<p class="meta">${esc(errMsg(err))} Puoi usare "Oppure inserisci a mano".</p>`}};
