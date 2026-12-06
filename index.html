@@ -655,6 +655,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <h2 id="iTitle">Oggi</h2>
   <p class="sub" id="iSub"></p>
   <div id="reqBox"></div>
+  <div id="domBox"></div>
   <div class="panel" style="margin-bottom:16px">
     <form id="fW" style="grid-template-columns:minmax(0,1fr)">
       <label>Com'è la giornata? Scrivi o detta come parleresti<textarea id="wTxt" required style="min-height:64px" placeholder="es. oggi scuola Pisa dalle 15 alle 21, private con Giovanna alle 16 e Pasqualina alle 17:30. Domani Livorno 17-20"></textarea></label>
@@ -884,7 +885,7 @@ function render(){
   $('aList').innerHTML=[...S.all].sort(byDate).reverse().slice(0,12).map(a=>`<li><span class="badge">${a.int}</span><div><b>${esc(a.tipo)}</b> · ${a.min} min${a.chi==='Coppia'?'<span class="tag c">coppia</span>':''}<div class="meta">${esc(fdate(a.data))}${a.balli.length?' · '+esc(a.balli.join(', ')):''}</div>${a.note?`<div>${esc(a.note)}</div>`:''}</div><button class="x" data-del="all:${a.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna sessione.</li>';
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
-  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rCal();rReq();rFasce();rNo();rPset();rNav();
+  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
   // money
   const tot=S.spese.reduce((s,x)=>s+x.imp,0),bu=+S.budget||0;$('budget').value=bu||'';
   const pc=bu?Math.min(1,tot/bu):0,over=bu&&tot>bu;
@@ -1646,6 +1647,12 @@ async function cancelReq(r){off();purgeReq([r]);save();
   if(r.email)location.href=`mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('Lezione annullata · '+when+' '+r.ora)}&body=${encodeURIComponent(`Ciao ${r.nome},\n\npurtroppo per un imprevisto devo annullare la lezione di ${when} alle ${r.ora}. Mi dispiace!${r.tipo==='Online'&&r.codice?'\n\nSe hai già pagato (codice '+r.codice+') ti rimborso oppure spostiamo la lezione, come preferisci.':''}\n\nPuoi prenotare un nuovo orario dallo stesso link.\n\nA presto,\n${myName()||''}`)}`;
   else if(r.contatto)showConfirm(`Lezione annullata. Avvisa ${r.nome}: ${r.contatto}`,null)}
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-rcan]');if(!b)return;const r=reqs.find(x=>x.id===b.dataset.rcan);if(r)askCancel(r)});
+function rDomani(){const box=$('domBox');if(!box)return;const d=addD(today(),1),m=(S.segna||{})[d];
+  const it=itemsFor(d).filter(x=>!x.da),td=S.todo.filter(x=>!x.ok&&x.scad===d);
+  const row=(o,t,sub)=>`<div style="display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #f3c4c4"><b style="color:#b3261e">${esc(o)}</b><div><b style="font-weight:600">${esc(t)}</b>${sub?`<div style="font-size:13px;color:#8a4a4a">${esc(sub)}</div>`:''}</div></div>`;
+  const rows=it.map(x=>row(x.ora||'—',x.tit,[x.fine?'fino alle '+x.fine:'',x.tipo&&x.tipo!=='Lavoro'?x.tipo.replace(/^Lavoro · /,''):''].filter(Boolean).join(' · '))).join('')+td.map(x=>row('Da fare',x.txt,'')).join('');
+  const when=parse(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  box.innerHTML=rows||m?`<div class="panel" style="margin-bottom:16px;background:#fff1f1;border:2px solid #d93025"><h3 style="margin:0;color:#b3261e">Domani devi fare questo</h3><div style="font-size:14px;color:#8a4a4a;margin:2px 0 6px">${esc(when)}${m==='festa'?' · giorno di festa':m==='ballo'?' · impegno tuo di ballo':''}</div>${rows||'<div style="padding:6px 0;color:#8a4a4a">Niente lezioni né cose da fare.</div>'}</div>`:`<div class="panel" style="margin-bottom:16px"><b>Domani</b> <span class="meta">${esc(when)} · niente in programma</span></div>`}
 function rReq(){const box=$('reqBox');if(!box)return;const t=today();
   const P=reqs.filter(r=>r.stato==='attesa'&&r.data>=t).sort((a,b)=>(a.data+a.ora)<(b.data+b.ora)?-1:1);
   const link=me?location.origin+location.pathname+'?p='+me:'Accedi per avere il link';const occ=new Set(disp().occupati.map(o=>o.data));
