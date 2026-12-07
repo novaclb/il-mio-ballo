@@ -687,6 +687,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .allp{border:0;background:#e9f7f0;color:#0f6e4c;font:inherit;font-weight:800;font-size:13px;border-radius:99px;padding:7px 12px;cursor:pointer}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
 .prc .prow:first-of-type,.prc .plbl+.prow{border-top:0}
+.edp{border:1px solid var(--line);background:#fff;border-radius:99px;min-width:38px;height:32px;padding:0 10px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink)}
+.edp[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pedit{grid-template-columns:minmax(0,1fr) auto}
+.pedit input{min-height:44px;font-size:16px;font-weight:600}
+.pdel{border:0;background:#fdecea;color:#c0262d;font:inherit;font-weight:800;font-size:14px;border-radius:12px;height:44px;padding:0 14px;cursor:pointer}
 .plbl{padding:0;font-size:10.5px;font-weight:700;color:var(--mut);text-align:center;text-transform:uppercase;letter-spacing:.02em}
 .prn{background:none;border:0;padding:6px 0;text-align:left;font:inherit;font-weight:600;font-size:16px;cursor:pointer;min-width:0;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sq{width:46px;height:46px;border-radius:12px;border:2px solid;background:#fff;cursor:pointer;padding:0;display:inline-block;vertical-align:middle}
@@ -2049,7 +2054,7 @@ function makePdf(ops,dim){dim=dim||[595,842];const pages=Array.isArray(ops[0])?o
   const x=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
   const u=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u[i]=pdf.charCodeAt(i)&255;return u}
 // ===================== presenze (scuole e classi create da te) =====================
-let prSc=null,prD=null,prEdit=false;
+let prSc=null,prD=null,prEdit=null;
 const prKey=(d,id)=>d+'|'+id;
 function prMigra(){if(S.scuolePres&&S.scuolePres.length||!S.allievi.length)return;const m={};S.scuolePres=[];
   S.allievi.forEach(a=>{if(a.scuolaId)return;const k=lk(a.scuola||'Scuola');if(!m[k]){m[k]={id:uid(),nome:a.scuola||'Scuola',classi:[]};S.scuolePres.push(m[k])}const sc=m[k],gn=(a.gruppo||'medie');let c=sc.classi.find(c=>lk(c.nome)===gn);if(!c){c={id:uid(),nome:gn[0].toUpperCase()+gn.slice(1)};sc.classi.push(c)}
@@ -2064,13 +2069,14 @@ function rPres(){if(!$('prBody'))return;if(!S.scuolePres)S.scuolePres=[];prMigra
   $('prTop').innerHTML=`<div class="prhead"><select data-prsel aria-label="Scuola">${SC.map(x=>`<option value="${x.id}" ${x.id===sc.id?'selected':''}>${esc(x.nome)}</option>`).join('')}<option value="__new">+ Nuova scuola…</option></select>
     <div class="prday"><button type="button" data-prstep="-1" aria-label="Giorno prima">‹</button><span><b>${prD===t?'Oggi':esc(dl.split(' ')[0])}</b> ${esc(prD===t?dl:dl.split(' ').slice(1).join(' '))}</span><button type="button" data-prstep="1" aria-label="Giorno dopo">›</button></div></div>
     ${A.length?`<div class="prtot"><span class="pl">● ${tp} present${tp===1?'e':'i'}</span><span style="color:#d93025">● ${ta} assent${ta===1?'e':'i'}</span>${prD!==t?`<button class="link" type="button" data-prtoday style="min-height:0;padding:0">torna a oggi</button>`:''}</div>`:''}`;
+  const erow=a=>`<div class="prow pedit"><input data-pren="${a.id}" value="${esc(a.nome)}" aria-label="Nome"><button type="button" class="pdel" data-prdel="${a.id}" aria-label="Togli ${esc(a.nome)}">✕ Togli</button></div>`;
   const row=a=>{const v=R[a.id];return`<div class="prow"><button type="button" class="prn" data-pred="${a.id}">${esc(a.nome)}</button><button type="button" class="sq g" data-pr="${a.id}|p" aria-pressed="${v==='p'}" aria-label="Presente"></button><button type="button" class="sq r" data-pr="${a.id}|a" aria-pressed="${v==='a'}" aria-label="Assente"></button><button type="button" class="sq y" data-prw="${a.id}" aria-pressed="${!!a.sett}" aria-label="Viene una volta a settimana"></button></div>`};
   $('prBody').innerHTML=sc.classi.map(c=>{const G=A.filter(a=>a.classeId===c.id).sort((x,y)=>x.nome.localeCompare(y.nome)),nn=G.filter(a=>!R[a.id]&&!a.sett).length,p=G.filter(a=>R[a.id]==='p').length;
-    return`<div class="panel prc"><div class="prch"><h3>${esc(c.nome)} <span class="meta">${G.length?p+'/'+G.length:''}</span></h3>${nn?`<button type="button" class="allp" data-prall="${c.id}">✓ Tutte presenti</button>`:''}</div>
-      ${G.length?'<div class="prow plbl"><span></span><span>presente</span><span>assente</span><span>1×/sett</span></div>':''}${G.map(row).join('')||'<p class="meta" style="margin:4px 0">Ancora nessuna allieva.</p>'}
+    return`<div class="panel prc"><div class="prch"><h3>${esc(c.nome)} <span class="meta">${G.length?p+'/'+G.length:''}</span></h3><span style="display:flex;gap:6px;align-items:center">${nn&&prEdit!==c.id?`<button type="button" class="allp" data-prall="${c.id}">✓ Tutte presenti</button>`:''}${G.length?`<button type="button" class="edp" data-predit="${c.id}" aria-pressed="${prEdit===c.id}">${prEdit===c.id?'Fatto':'✏️'}</button>`:''}</span></div>
+      ${prEdit===c.id?`<p class="meta" style="font-size:13px;margin:2px 0 6px">Correggi il nome o tocca ✕ Togli. Poi premi Fatto.</p>${G.map(erow).join('')}`:(G.length?'<div class="prow plbl"><span></span><span>presente</span><span>assente</span><span>1×/sett</span></div>':'')+(G.map(row).join('')||'<p class="meta" style="margin:4px 0">Ancora nessuna allieva.</p>')}
       <form data-pradd="${c.id}" class="pradd"><input name="n" placeholder="+ Scrivi i nomi, separati da virgola" aria-label="Nuove allieve ${esc(c.nome)}"><button class="btn alt" aria-label="Aggiungi">+</button></form></div>`}).join('')
     +`<div class="panel prc" style="text-align:center">${sc.classi.length?'':'<p style="margin:0 0 10px"><b>Crea le classi</b></p>'}<div class="newcl">${['Piccole','Medie','Grandi'].filter(n=>!sc.classi.some(c=>lk(c.nome)===lk(n))).map(n=>`<button type="button" class="btn alt" data-prcl="${n}">+ ${n}</button>`).join('')}<button type="button" class="btn alt" data-prcl="">+ Altra classe</button></div></div>`
-    +`<p class="meta" style="font-size:13px;text-align:center;margin:4px 0 14px"><span class="sq g mini2"></span> presente &nbsp; <span class="sq r mini2"></span> assente &nbsp; <span class="sq y mini2"></span> viene 1 volta a settimana · tocca un nome per modificarlo</p>`;
+    +`<p class="meta" style="font-size:13px;text-align:center;margin:4px 0 14px"><span class="sq g mini2"></span> presente &nbsp; <span class="sq r mini2"></span> assente &nbsp; <span class="sq y mini2"></span> viene 1 volta a settimana · ✏️ per correggere o togliere nomi</p>`;
   const mm=prD.slice(0,7);$('prPdf').innerHTML=A.length?`<button class="btn" type="button" data-prpdf="${mm}" style="width:100%">📄 PDF di ${esc(parse(mm+'-01').toLocaleDateString('it-IT',{month:'long'}))}</button>`:''}
 document.body.addEventListener('change',e=>{const s=e.target.closest('[data-prsel]');if(!s)return;if(s.value==='__new'){s.value=prSc;nuovaScuola();return}prSc=s.value;S.presScuola=prSc;rPres()});
 function nuovaScuola(){const box=$('prTop');box.insertAdjacentHTML('afterbegin',`<form data-prnewsc class="panel" style="display:flex;gap:8px;grid-template-columns:none;margin-bottom:12px"><input name="n" required placeholder="Nome della nuova scuola" style="flex:1;min-width:0"><button class="btn">Crea</button></form>`);box.querySelector('[data-prnewsc] input').focus()}
@@ -2078,7 +2084,10 @@ document.body.addEventListener('submit',e=>{let f=e.target.closest('[data-prnews
   f=e.target.closest('[data-pradd]');if(!f)return;e.preventDefault();const L=f.n.value.split(/[,\n;]+/).map(x=>x.trim()).filter(Boolean);if(!L.length)return;off();
   L.forEach(n=>S.allievi.push({id:uid(),nome:n.slice(0,60).replace(/(^|\s)\S/g,c=>c.toUpperCase()),scuolaId:prSc,classeId:f.dataset.pradd,sett:false}));save();fatto(L.length>1?`Aggiunte ${L.length} ✓`:'Aggiunta ✓');
   setTimeout(()=>{const g=document.querySelector(`[data-pradd="${f.dataset.pradd}"] input`);if(g)g.focus()},50)});
+document.body.addEventListener('change',e=>{const i=e.target.closest('[data-pren]');if(!i)return;const a=S.allievi.find(x=>x.id===i.dataset.pren),v=i.value.trim().slice(0,60);if(!a||!v||v===a.nome)return;off();a.nome=v;save()});
 document.body.addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-predit]')){const ae=document.activeElement;if(ae&&ae.dataset&&ae.dataset.pren)ae.blur();prEdit=prEdit===b.dataset.predit?null:b.dataset.predit;rPres();return}
+  if(b=t.closest('[data-prdel]')){const id=b.dataset.prdel,a=S.allievi.find(x=>x.id===id);if(!a)return;const u=snap();off();S.allievi=S.allievi.filter(x=>x.id!==id);save();fatto(`${a.nome} tolta`,u);return}
   if(b=t.closest('[data-prstep]')){prD=addD(prD,+b.dataset.prstep);rPres();return}
   if(t.closest('[data-prtoday]')){prD=today();rPres();return}
   if(b=t.closest('[data-pr]')){const[id,v]=b.dataset.pr.split('|'),k=prKey(prD,prSc);off();const R=S.pres[k]=S.pres[k]||{};if(R[id]===v)delete R[id];else R[id]=v;if(!Object.keys(R).length)delete S.pres[k];save();return}
