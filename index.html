@@ -1731,7 +1731,7 @@ function dayEditor(d){const W=workFor(d).filter(w=>!/^online$/i.test(w.luogo));
   <h4 style="margin:0 0 8px">Lezioni a scuola</h4>${W.map(row).join('')||'<p class="meta" style="margin:0 0 6px">Nessuna lezione a scuola.</p>'}
   <details><summary class="link" style="cursor:pointer;padding:4px 0">+ Aggiungi lezione a scuola</summary><form data-wadd="${d}" style="grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input class="w" name="l" list="luoghi" required placeholder="Scuola" aria-label="Scuola" style="min-height:40px"><input name="a" type="time" step="900" required value="17:00" aria-label="Dalle" style="min-height:40px;padding:6px"><input name="b" type="time" step="900" required value="18:30" aria-label="Alle" style="min-height:40px;padding:6px"><button class="btn alt w" style="min-height:40px">Aggiungi</button></form></details>
   <h4 style="margin:14px 0 4px">Private disponibili</h4>
-  ${noPriv(d)?'<p class="meta" style="margin:0">Giorno chiuso alle private.</p>':`
+  ${noPriv(d)&&!fd.length?'<p class="meta" style="margin:0">Giorno chiuso alle private.</p>':`
   ${(()=>{const hasOn=fd.some(f=>f.tipo!=='Privata'),hasIn=fd.some(f=>f.tipo!=='Online');return(hasOn&&hasIn)?'':`<div class="tybtn">${hasOn?'':`<button type="button" class="onbtn" data-onday="${d}">💻 Lezioni online</button>`}${hasIn?'':`<button type="button" class="onbtn insala" data-inday="${d}">🏫 Private in sala</button>`}</div>`})()}
   ${fd.map(f=>`<div class="frw ${f.tipo!=='Privata'?'fon':''}"><span class="tag ${f.tipo==='Online'?'':'c'}">${f.tipo==='Online'?'💻 online':f.tipo==='Privata'?'🏫 in sala':tl(f)}</span><input type="time" step="900" value="${esc(f.dalle)}" data-fe="${f.id}|dalle" aria-label="Dalle"><input type="time" step="900" value="${esc(f.alle)}" data-fe="${f.id}|alle" aria-label="Alle"><button class="x" data-del="fasce:${f.id}" aria-label="Togli">×</button></div>`).join('')}
   ${!fd.length&&fw.length?`<p class="meta" style="margin:0 0 4px;font-size:13px">Di solito il ${GG[dow(d)]}: ${fw.map(f=>`${esc(f.dalle)}–${esc(f.alle)} ${tl(f)}`).join(', ')}. Tocca un tasto qui sopra per cambiare solo questo giorno.</p>`:''}
@@ -1762,7 +1762,10 @@ const TRAV=60,lk=x=>String(x||'').toLowerCase().replace(/\b(scuola|accademia|asd
 function planFor(D,d,tipo){const FA=D.fasce||[],strict=t=>FA.some(f=>f.tipo===t||f.tipo==='Entrambe'),occ=Object.fromEntries((D.occupati||[]).map(o=>[o.data,o.m])),slot=new Set(D.slot||[]);const L=(D.lav||[]).filter(l=>l.data===d),F=(D.giorni||[]).filter(g=>g.gg===dow(d)&&!L.some(l=>l.luogo.toLowerCase()===g.luogo.toLowerCase())),W=[...L,...F].filter(w=>!w.skip);
     const taken=[...slot].filter(s=>s.startsWith(d+' ')).map(s=>s.slice(11)).sort();let ranges,where=[];
     const busyW=W.filter(w=>w.dalle&&w.alle).map(w=>[toM(w.dalle),toM(w.alle),lk(w.luogo)]),one=W.length===1?lk(W[0].luogo):'';
-    if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle),tipo==='Online'?'online':(lk(f.luogo)||one)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo)}
+    // giorno programmato a mano: valgono solo le fasce di quel giorno (es. solo online = niente in sala)
+    const dated=FA.filter(f=>!f.fisso&&f.data===d);
+    if(dated.length){const m=f=>f.tipo===tipo||f.tipo==='Entrambe',fd=dated.filter(m);ranges=fd.map(f=>[toM(f.dalle),toM(f.alle),tipo==='Online'?'online':(lk(f.luogo)||one)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo)}
+    else if(strict(tipo)){const m=f=>f.tipo===tipo||f.tipo==='Entrambe';let fd=FA.filter(f=>m(f)&&f.data===d);if(!fd.length)fd=FA.filter(f=>m(f)&&f.fisso&&f.gg===dow(d));ranges=fd.map(f=>[toM(f.dalle),toM(f.alle),tipo==='Online'?'online':(lk(f.luogo)||one)]);where=fd.filter(f=>f.luogo).map(f=>f.luogo)}
     else{if(tipo==='Privata'&&busyW.length){ranges=[];busyW.forEach(([s,e,l])=>{ranges.push([Math.max(9*60,s-120),s,l],[e,Math.min(22*60,e+120),l])})}else ranges=[[9*60,22*60,tipo==='Online'?'online':'']];
       if(tipo==='Privata')where=W.map(w=>w.luogo)}
     const now=d===today()?new Date().getHours()*60+new Date().getMinutes()+60:0,free=[];
@@ -1777,7 +1780,7 @@ let lastD='',reqs=[],reqOpen=false;
 function disp(){const t=today(),end=addD(t,180),occ={};
   S.prossime.forEach(p=>{if((p.stato==='Iscritto'||p.stato==='Pagato')&&p.data>=t&&p.data<=end)occ[p.data]='gara'});
   S.stage.forEach(s=>{if(s.stato==='Iscritto'||s.stato==='Pagato'){let d=s.dal;const e=stEnd(s);let n=0;while(d<=e&&n<31){if(d>=t&&d<=end&&!occ[d])occ[d]='stage';d=addD(d,1);n++}}});
-  for(let i=0;i<=180;i++){const d=addD(t,i);if(!occ[d]&&noPriv(d))occ[d]='nopriv'}
+  for(let i=0;i<=180;i++){const d=addD(t,i);if(!occ[d]&&noPriv(d)&&!S.fasce.some(f=>!f.fisso&&f.data===d))occ[d]='nopriv'}
   const slot=[];S.lavoro.forEach(l=>{if(l.data>=t&&l.data<=end)(l.private||[]).forEach(p=>{if(p.ora)slot.push(l.data+' '+p.ora)})});
   const scuole=[...new Set([...S.lavoroFissi,...S.lavoro].map(l=>l.luogo).filter(x=>x&&!/^online$/i.test(x)))].slice(0,20);
   return{nome:(myName()||'').slice(0,40),occupati:Object.entries(occ).map(([data,m])=>({data,m})),slot:slot.slice(0,500),scuole,
@@ -2057,7 +2060,7 @@ function progText(d){const W=workFor(d);if(!W.length)return'';const dl=parse(d).
   if(OP.length)out+=`\n\n💻 Online\n`+OP.map(p=>`${p.ora?p.ora+'–'+toT(toM(p.ora)+DUR):'—'} ${nomeP(p.nome)}`).join('\n');
   return out}
 function nPriv(d){return workFor(d).reduce((a,w)=>a+(w.private||[]).length,0)}
-function dayFull(d,D){if(!nPriv(d)||noPriv(d))return false;D=D||disp();const E={...D,slot:(D.slot||[]).filter(x=>!x.startsWith(d+' '))},T=[];if(D.privOn)T.push('Privata');if(D.onlineOn)T.push('Online');
+function dayFull(d,D){if(!nPriv(d)||(noPriv(d)&&!S.fasce.some(f=>!f.fisso&&f.data===d)))return false;D=D||disp();const E={...D,slot:(D.slot||[]).filter(x=>!x.startsWith(d+' '))},T=[];if(D.privOn)T.push('Privata');if(D.onlineOn)T.push('Online');
   // al completo = c'erano orari liberi per le allieve e ora sono tutti presi
   const cap=T.reduce((a,t)=>a+planFor(E,d,t).free.length,0),fr=T.reduce((a,t)=>a+planFor(D,d,t).free.length,0);return cap>0&&fr===0}
 function progBox(d){if(!nPriv(d))return'';const full=dayFull(d);
