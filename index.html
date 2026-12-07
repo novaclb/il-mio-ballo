@@ -687,6 +687,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .allp{border:0;background:#e9f7f0;color:#0f6e4c;font:inherit;font-weight:800;font-size:13px;border-radius:99px;padding:7px 12px;cursor:pointer}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
 .prc .prow:first-of-type,.prc .plbl+.prow{border-top:0}
+.prtog{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;font:inherit;cursor:pointer;text-align:left;min-width:0;flex:1;color:var(--ink);flex-wrap:wrap}
+.prtog h3{margin:0;font-size:18px}
+.prtog .meta{font-size:13px}
+.chv{display:inline-block;font-size:22px;line-height:1;color:var(--mut);transition:transform .2s;width:14px}
+.prtog[aria-expanded=true] .chv{transform:rotate(90deg)}
 .edp{border:1px solid var(--line);background:#fff;border-radius:99px;min-width:38px;height:32px;padding:0 10px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink)}
 .edp[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pedit{grid-template-columns:minmax(0,1fr) auto}
@@ -1975,15 +1980,18 @@ function rNav(){
   document.documentElement.classList.toggle('teach',mode==='insegnante');
   const n=myName();$('meBtn').textContent=(n||'D')[0].toUpperCase();$('menuNome').textContent=n||'';
   $('menuDemo').hidden=!S.demo;
-  const ms=$('menuSize');if(ms){const kb=new Blob([JSON.stringify(S)]).size/1024;ms.textContent=`· spazio usato ${kb<1000?Math.round(kb)+' KB':(kb/1024).toFixed(1)+' MB'} su 1 MB (${Math.max(1,Math.round(kb/10.24))}%)`}
-  const ma=$('menuArch');if(ma)ma.hidden=!(new Blob([JSON.stringify(S)]).size>500*1024);
   const mb=$('menuBadge');if(mb)mb.textContent=badgeOn()?'attivo':'attiva';upBadge();
 }
 function setMode(m,silent){mode=m;try{localStorage.setItem('ilmioballo.mode',m)}catch(e){}if(!silent)go(SCR[m][0][2][0],true)}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const sc=SCR[mode].find(s=>s[0]===b.dataset.tab);go(sc[2][0],true)};
 $('seg').onclick=e=>{const b=e.target.closest('[data-sec]');if(b)go(b.dataset.sec,true)};
 $('rB').onclick=()=>setMode('ballerino');$('rI').onclick=()=>setMode('insegnante');
-$('meBtn').onclick=()=>{$('menu').hidden=false};
+$('meBtn').onclick=()=>{$('menu').hidden=false;
+  // spazio usato: calcolato solo quando apri il menu
+  const kb=new Blob([JSON.stringify(S)]).size/1024,ms=$('menuSize'),ma=$('menuArch');
+  if(ms)ms.textContent=`· spazio usato ${kb<1000?Math.round(kb)+' KB':(kb/1024).toFixed(1)+' MB'} su 1 MB (${Math.max(1,Math.round(kb/10.24))}%)`;if(ma)ma.hidden=kb<=500};
+// Esc chiude menu, finestre e schede
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['menu','rcvOv'].forEach(id=>{const el=$(id);if(el&&!el.hidden)el.hidden=true});const c=$('cfm');if(c&&!c.hidden)c.hidden=true});
 $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());const st=j.stato||j;if(!st||!Array.isArray(st.gare))throw 0;
   showConfirm(`Ripristinare il backup del ${j.data?new Date(j.data).toLocaleDateString('it-IT'):'file'}? I dati attuali verranno sostituiti.`,()=>{S=st;S.demo=false;norm();save()})}catch(err){showConfirm('Questo file non è un backup di Il Mio Ballo.',null)}};
 function showConfirm(txt,ok,lbl){let d=$('cfm');if(!d){d=document.createElement('div');d.id='cfm';d.className='menu';d.style.alignItems='center';d.style.justifyContent='center';document.body.appendChild(d)}
@@ -2054,7 +2062,8 @@ function makePdf(ops,dim){dim=dim||[595,842];const pages=Array.isArray(ops[0])?o
   const x=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
   const u=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u[i]=pdf.charCodeAt(i)&255;return u}
 // ===================== presenze (scuole e classi create da te) =====================
-let prSc=null,prD=null,prEdit=null;
+let prSc=null,prD=null,prEdit=null,prOpen=new Set();try{prOpen=new Set(JSON.parse(localStorage.getItem('ilmioballo.prOpen')||'[]'))}catch(e){}
+const prSaveOpen=()=>{try{localStorage.setItem('ilmioballo.prOpen',JSON.stringify([...prOpen]))}catch(e){}};
 const prKey=(d,id)=>d+'|'+id;
 function prMigra(){if(S.scuolePres&&S.scuolePres.length||!S.allievi.length)return;const m={};S.scuolePres=[];
   S.allievi.forEach(a=>{if(a.scuolaId)return;const k=lk(a.scuola||'Scuola');if(!m[k]){m[k]={id:uid(),nome:a.scuola||'Scuola',classi:[]};S.scuolePres.push(m[k])}const sc=m[k],gn=(a.gruppo||'medie');let c=sc.classi.find(c=>lk(c.nome)===gn);if(!c){c={id:uid(),nome:gn[0].toUpperCase()+gn.slice(1)};sc.classi.push(c)}
@@ -2066,27 +2075,38 @@ function rPres(){if(!$('prBody'))return;if(!S.scuolePres)S.scuolePres=[];prMigra
   const R=S.pres[prKey(prD,sc.id)]||{},A=S.allievi.filter(a=>a.scuolaId===sc.id);
   const dl=parse(prD).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
   const tp=A.filter(a=>R[a.id]==='p').length,ta=A.filter(a=>R[a.id]==='a').length;
-  $('prTop').innerHTML=`<div class="prhead"><select data-prsel aria-label="Scuola">${SC.map(x=>`<option value="${x.id}" ${x.id===sc.id?'selected':''}>${esc(x.nome)}</option>`).join('')}<option value="__new">+ Nuova scuola…</option></select>
+  $('prTop').innerHTML=`<div class="prhead"><select data-prsel aria-label="Scuola">${SC.map(x=>`<option value="${x.id}" ${x.id===sc.id?'selected':''}>${esc(x.nome)}</option>`).join('')}<option value="__new">+ Nuova scuola…</option><option value="__edit">✏️ Rinomina o elimina questa scuola…</option></select>
     <div class="prday"><button type="button" data-prstep="-1" aria-label="Giorno prima">‹</button><span><b>${prD===t?'Oggi':esc(dl.split(' ')[0])}</b> ${esc(prD===t?dl:dl.split(' ').slice(1).join(' '))}</span><button type="button" data-prstep="1" aria-label="Giorno dopo">›</button></div></div>
     ${A.length?`<div class="prtot"><span class="pl">● ${tp} present${tp===1?'e':'i'}</span><span style="color:#d93025">● ${ta} assent${ta===1?'e':'i'}</span>${prD!==t?`<button class="link" type="button" data-prtoday style="min-height:0;padding:0">torna a oggi</button>`:''}</div>`:''}`;
   const erow=a=>`<div class="prow pedit"><input data-pren="${a.id}" value="${esc(a.nome)}" aria-label="Nome"><button type="button" class="pdel" data-prdel="${a.id}" aria-label="Togli ${esc(a.nome)}">✕ Togli</button></div>`;
   const row=a=>{const v=R[a.id];return`<div class="prow"><button type="button" class="prn" data-pred="${a.id}">${esc(a.nome)}</button><button type="button" class="sq g" data-pr="${a.id}|p" aria-pressed="${v==='p'}" aria-label="Presente"></button><button type="button" class="sq r" data-pr="${a.id}|a" aria-pressed="${v==='a'}" aria-label="Assente"></button><button type="button" class="sq y" data-prw="${a.id}" aria-pressed="${!!a.sett}" aria-label="Viene una volta a settimana"></button></div>`};
   $('prBody').innerHTML=sc.classi.map(c=>{const G=A.filter(a=>a.classeId===c.id).sort((x,y)=>x.nome.localeCompare(y.nome)),nn=G.filter(a=>!R[a.id]&&!a.sett).length,p=G.filter(a=>R[a.id]==='p').length;
-    return`<div class="panel prc"><div class="prch"><h3>${esc(c.nome)} <span class="meta">${G.length?p+'/'+G.length:''}</span></h3><span style="display:flex;gap:6px;align-items:center">${nn&&prEdit!==c.id?`<button type="button" class="allp" data-prall="${c.id}">✓ Tutte presenti</button>`:''}${G.length?`<button type="button" class="edp" data-predit="${c.id}" aria-pressed="${prEdit===c.id}">${prEdit===c.id?'Fatto':'✏️'}</button>`:''}</span></div>
-      ${prEdit===c.id?`<p class="meta" style="font-size:13px;margin:2px 0 6px">Correggi il nome o tocca ✕ Togli. Poi premi Fatto.</p>${G.map(erow).join('')}`:(G.length?'<div class="prow plbl"><span></span><span>presente</span><span>assente</span><span>1×/sett</span></div>':'')+(G.map(row).join('')||'<p class="meta" style="margin:4px 0">Ancora nessuna allieva.</p>')}
-      <form data-pradd="${c.id}" class="pradd"><input name="n" placeholder="+ Scrivi i nomi, separati da virgola" aria-label="Nuove allieve ${esc(c.nome)}"><button class="btn alt" aria-label="Aggiungi">+</button></form></div>`}).join('')
+    const op=prOpen.has(c.id)||prEdit===c.id||!G.length,ab=G.filter(a=>R[a.id]==='a').length;
+    return`<div class="panel prc"><div class="prch"><button type="button" class="prtog" data-prtog="${c.id}" aria-expanded="${op}"><span class="chv">›</span><h3>${esc(c.nome)}</h3><span class="meta">${G.length?`${G.length} allieve${p||ab?` · <b class="pl">${p}</b> / <b style="color:#d93025">${ab}</b>`:''}`:''}</span></button><span style="display:flex;gap:6px;align-items:center">${nn&&prEdit!==c.id?`<button type="button" class="allp" data-prall="${c.id}">✓ Tutte presenti</button>`:''}${G.length?`<button type="button" class="edp" data-predit="${c.id}" aria-pressed="${prEdit===c.id}">${prEdit===c.id?'Fatto':'✏️'}</button>`:''}</span></div>
+      ${op?`<div>${prEdit===c.id?`<div class="prow pedit" style="border-top:0;margin-bottom:4px"><input data-prcln="${c.id}" value="${esc(c.nome)}" aria-label="Nome classe" style="font-weight:800"><button type="button" class="pdel" data-prcldel="${c.id}">Elimina classe</button></div><p class="meta" style="font-size:13px;margin:2px 0 6px">Correggi i nomi o tocca ✕ Togli. Poi premi Fatto.</p>${G.map(erow).join('')}`:(G.length?'<div class="prow plbl"><span></span><span>pres.</span><span>ass.</span><span>1×/sett</span></div>':'')+(G.map(row).join('')||'<p class="meta" style="margin:4px 0">Ancora nessuna allieva.</p>')}
+      <form data-pradd="${c.id}" class="pradd"><input name="n" placeholder="+ Scrivi i nomi, separati da virgola" aria-label="Nuove allieve ${esc(c.nome)}"><button class="btn alt" aria-label="Aggiungi">+</button></form></div>`:''}</div>`}).join('')
     +`<div class="panel prc" style="text-align:center">${sc.classi.length?'':'<p style="margin:0 0 10px"><b>Crea le classi</b></p>'}<div class="newcl">${['Piccole','Medie','Grandi'].filter(n=>!sc.classi.some(c=>lk(c.nome)===lk(n))).map(n=>`<button type="button" class="btn alt" data-prcl="${n}">+ ${n}</button>`).join('')}<button type="button" class="btn alt" data-prcl="">+ Altra classe</button></div></div>`
     +`<p class="meta" style="font-size:13px;text-align:center;margin:4px 0 14px"><span class="sq g mini2"></span> presente &nbsp; <span class="sq r mini2"></span> assente &nbsp; <span class="sq y mini2"></span> viene 1 volta a settimana · ✏️ per correggere o togliere nomi</p>`;
   const mm=prD.slice(0,7);$('prPdf').innerHTML=A.length?`<button class="btn" type="button" data-prpdf="${mm}" style="width:100%">📄 PDF di ${esc(parse(mm+'-01').toLocaleDateString('it-IT',{month:'long'}))}</button>`:''}
-document.body.addEventListener('change',e=>{const s=e.target.closest('[data-prsel]');if(!s)return;if(s.value==='__new'){s.value=prSc;nuovaScuola();return}prSc=s.value;S.presScuola=prSc;rPres()});
+document.body.addEventListener('change',e=>{const s=e.target.closest('[data-prsel]');if(!s)return;if(s.value==='__new'){s.value=prSc;nuovaScuola();return}if(s.value==='__edit'){s.value=prSc;modScuola();return}prSc=s.value;S.presScuola=prSc;rPres()});
+function modScuola(){const sc=S.scuolePres.find(x=>x.id===prSc);if(!sc)return;let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='sheet';document.body.appendChild(ov)}
+  const n=S.allievi.filter(a=>a.scuolaId===sc.id).length;
+  ov.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true" aria-label="Scuola"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Scuola</h3><button class="x" type="button" data-rcvx aria-label="Chiudi">×</button></div>
+    <form id="fSc" style="margin-top:12px;grid-template-columns:minmax(0,1fr)"><label>Nome<input name="n" required value="${esc(sc.nome)}"></label><button class="btn">Salva</button>
+    <button class="link" type="button" data-scdel style="color:#c0262d">Elimina la scuola${n?` (e le sue ${n} allieve)`:''}</button></form></div>`;ov.hidden=false;const f=$('fSc');
+  f.onsubmit=ev=>{ev.preventDefault();off();sc.nome=f.n.value.trim().slice(0,60)||sc.nome;ov.hidden=true;save();fatto()};
+  ov.querySelector('[data-scdel]').onclick=()=>{const u=snap();off();S.scuolePres=S.scuolePres.filter(x=>x.id!==sc.id);S.allievi=S.allievi.filter(a=>a.scuolaId!==sc.id);Object.keys(S.pres).forEach(k=>{if(k.endsWith('|'+sc.id))delete S.pres[k]});prSc=null;ov.hidden=true;save();fatto('Scuola eliminata',u)}}
 function nuovaScuola(){const box=$('prTop');box.insertAdjacentHTML('afterbegin',`<form data-prnewsc class="panel" style="display:flex;gap:8px;grid-template-columns:none;margin-bottom:12px"><input name="n" required placeholder="Nome della nuova scuola" style="flex:1;min-width:0"><button class="btn">Crea</button></form>`);box.querySelector('[data-prnewsc] input').focus()}
 document.body.addEventListener('submit',e=>{let f=e.target.closest('[data-prnewsc]');if(f){e.preventDefault();const n=f.n.value.trim().slice(0,60);if(!n)return;off();S.scuolePres=S.scuolePres||[];const sc={id:uid(),nome:n,classi:[]};S.scuolePres.push(sc);prSc=sc.id;S.presScuola=sc.id;save();fatto('Scuola creata ✓');return}
   f=e.target.closest('[data-pradd]');if(!f)return;e.preventDefault();const L=f.n.value.split(/[,\n;]+/).map(x=>x.trim()).filter(Boolean);if(!L.length)return;off();
   L.forEach(n=>S.allievi.push({id:uid(),nome:n.slice(0,60).replace(/(^|\s)\S/g,c=>c.toUpperCase()),scuolaId:prSc,classeId:f.dataset.pradd,sett:false}));save();fatto(L.length>1?`Aggiunte ${L.length} ✓`:'Aggiunta ✓');
   setTimeout(()=>{const g=document.querySelector(`[data-pradd="${f.dataset.pradd}"] input`);if(g)g.focus()},50)});
+document.body.addEventListener('change',e=>{const i=e.target.closest('[data-prcln]');if(!i)return;const sc=S.scuolePres.find(x=>x.id===prSc),c=sc&&sc.classi.find(x=>x.id===i.dataset.prcln),v=i.value.trim().slice(0,40);if(!c||!v||v===c.nome)return;off();c.nome=v;save()});
 document.body.addEventListener('change',e=>{const i=e.target.closest('[data-pren]');if(!i)return;const a=S.allievi.find(x=>x.id===i.dataset.pren),v=i.value.trim().slice(0,60);if(!a||!v||v===a.nome)return;off();a.nome=v;save()});
 document.body.addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-prtog]')){const id=b.dataset.prtog;if(prOpen.has(id))prOpen.delete(id);else prOpen.add(id);prSaveOpen();rPres();return}
   if(b=t.closest('[data-predit]')){const ae=document.activeElement;if(ae&&ae.dataset&&ae.dataset.pren)ae.blur();prEdit=prEdit===b.dataset.predit?null:b.dataset.predit;rPres();return}
+  if(b=t.closest('[data-prcldel]')){const sc=S.scuolePres.find(x=>x.id===prSc),id=b.dataset.prcldel;if(!sc)return;const u=snap();off();sc.classi=sc.classi.filter(x=>x.id!==id);S.allievi=S.allievi.filter(a=>!(a.scuolaId===sc.id&&a.classeId===id));prEdit=null;save();fatto('Classe eliminata',u);return}
   if(b=t.closest('[data-prdel]')){const id=b.dataset.prdel,a=S.allievi.find(x=>x.id===id);if(!a)return;const u=snap();off();S.allievi=S.allievi.filter(x=>x.id!==id);save();fatto(`${a.nome} tolta`,u);return}
   if(b=t.closest('[data-prstep]')){prD=addD(prD,+b.dataset.prstep);rPres();return}
   if(t.closest('[data-prtoday]')){prD=today();rPres();return}
