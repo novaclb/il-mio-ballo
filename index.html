@@ -674,6 +674,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .sheet{position:fixed;inset:0;background:rgba(20,16,24,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
 .sheetin{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.prsc{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;flex-wrap:wrap}
+.prsc button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;color:var(--mut);cursor:pointer;white-space:nowrap}
+.prsc button[aria-pressed=true]{border-color:var(--teal,#0f8a7e);background:#e6f5f2;color:#0b6b62}
+.prdate{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px;margin:10px 0 14px}
+.prdate:empty{display:none}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.prg .prow:first-of-type{border-top:0}
+.prn{background:none;border:0;padding:4px 0;text-align:left;font:inherit;cursor:pointer;min-width:0;color:var(--ink)}
+.prn b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prn .meta{font-size:12px}
+.pb{height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:800;font-size:16px;color:#b6b1bb;cursor:pointer}
+.pb.p[aria-pressed=true]{background:#0f8a5f;border-color:#0f8a5f;color:#fff}
+.pb.a[aria-pressed=true]{background:#d93025;border-color:#d93025;color:#fff}
 .seg2[hidden],details[hidden],#smHint[hidden]{display:none!important}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seg3 button{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:40px;font:inherit;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
@@ -789,6 +802,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <a class="btn alt" id="psPreview" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;text-decoration:none;margin-top:4px">Vedi la pagina come la vedono le allieve</a>
 </section>
 
+<section id="pres" hidden>
+  <h2 style="margin:0">Presenze</h2>
+  <div class="prsc" id="prScuole"></div>
+  <div class="prdate" id="prDate"></div>
+  <div id="prSum" style="font-size:14px;font-weight:700;text-align:center;margin:-6px 0 12px"></div>
+  <div id="prBody"></div>
+  <div id="prPdf" style="margin:4px 0 20px"></div>
+</section>
 <section id="todo" hidden>
   <h2 id="tdTitle">Da fare</h2>
   <p class="sub" id="tdSub">Scrivi o detta tutto quello che ti viene in mente, anche più cose insieme. Le divido io.</p>
@@ -945,7 +966,7 @@ function render(){
   $('aList').innerHTML=[...S.all].sort(byDate).reverse().slice(0,12).map(a=>`<li><span class="badge">${a.int}</span><div><b>${esc(a.tipo)}</b> · ${a.min} min${a.chi==='Coppia'?'<span class="tag c">coppia</span>':''}<div class="meta">${esc(fdate(a.data))}${a.balli.length?' · '+esc(a.balli.join(', ')):''}</div>${a.note?`<div>${esc(a.note)}</div>`:''}</div><button class="x" data-del="all:${a.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessuna sessione.</li>';
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
-  rMente();rLezioni();rGoals();rTeach();rTodo();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
+  rMente();rLezioni();rGoals();rTeach();rTodo();rPres();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
   // money
   rSoldi();
 }
@@ -1024,7 +1045,7 @@ $('impGo').onclick=()=>{const t=$('impTxt').value.trim();if(t)impParse(t)};
 function defEs(){return[{id:'stacchi',nome:'Stacchi',meglio:'meno'},{id:'sprint',nome:'Scatto 0 → veloce',meglio:'meno'},{id:'jive',nome:'Jive a tutta (fiato)',meglio:'piu'},{id:'plank',nome:'Plank',meglio:'piu'}]}
 const ft=ms=>{const t=Math.max(0,ms)/1000,m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2)};
 const fs=ms=>(Math.abs(ms)/1000).toFixed(2)+' s';
-function norm(){if(!S.target)S.target={cop:8,ind:6,atl:3};['gare','all','obi','mente','spese','prossime','fissi','eventi','lezioni','lettere','wg','nascoste','lavoro','lavoroFissi','todo','stage','fasce','noGg','noPer','siPriv','entrate'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.segna||typeof S.segna!=='object'||Array.isArray(S.segna))S.segna={};if(!S.prefs)S.prefs={};if(!S.fis)S.fis={es:defEs(),prove:[]};if(!S.fis.es.length)S.fis.es=defEs()}
+function norm(){if(!S.pres||typeof S.pres!=='object'||Array.isArray(S.pres))S.pres={};if(!S.target)S.target={cop:8,ind:6,atl:3};['gare','all','obi','mente','spese','prossime','fissi','eventi','lezioni','lettere','wg','nascoste','lavoro','lavoroFissi','todo','stage','fasce','noGg','noPer','siPriv','entrate','allievi'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.segna||typeof S.segna!=='object'||Array.isArray(S.segna))S.segna={};if(!S.prefs)S.prefs={};if(!S.fis)S.fis={es:defEs(),prove:[]};if(!S.fis.es.length)S.fis.es=defEs()}
 let cur=null,run=null,last=null,raf=0;
 const curEs=()=>S.fis.es.find(e=>e.id===cur)||S.fis.es[0];
 const prove=id=>S.fis.prove.filter(p=>p.es===id).sort((a,b)=>a.t-b.t);
@@ -1899,11 +1920,11 @@ function rAcc(){const set=(n,t)=>{const e=$('aSum'+n);if(e)e.textContent=t};cons
   set(4,S.onlineOn===false?'Online spento':`${+S.prezzoOn?eur(+S.prezzoOn):'Prezzo da impostare'}${S.paypal?' · PayPal '+S.paypal:''}`);
   const rn=(S.ricevute||[]).length;set(5,rn?`${rn} ricevut${rn===1?'a':'e'} · ultima n. ${S.ricevute[rn-1].num}/${S.ricevute[rn-1].anno}`:'Nessuna ancora')}
 // ===================== navigazione =====================
-const IC={oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',pset:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 10-4.5"/><circle cx="17" cy="16" r="4.5"/><path d="M17 14v2l1.5 1"/>'};
+const IC={pres:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',pset:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 10-4.5"/><circle cx="17" cy="16" r="4.5"/><path d="M17 14v2l1.5 1"/>'};
 const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','spese','coach']],['allena','Allenamento',['allena','fisico','lezioni']],['coppia','Coppia',['coppia']]],
-  insegnante:[['oggi','Oggi',['ioggi']],['agenda','Calendario',['lsett']],['pset','Private',['pset']],['todo','Da fare',['todo']]]};
+  insegnante:[['oggi','Oggi',['ioggi']],['agenda','Calendario',['lsett']],['pset','Private',['pset']],['pres','Presenze',['pres']],['todo','Da fare',['todo']]]};
 const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni private',spese:'Budget'};
-const ALLSEC=['pset','stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo'];
+const ALLSEC=['pset','stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo','pres'];
 let mode='ballerino',curSec='oggi',urgCount=0,unlocked=false,lockT=null;
 try{mode=localStorage.getItem('ilmioballo.mode')||'ballerino'}catch(e){}
 function screenOf(sec,m){return SCR[m].find(s=>s[2].includes(sec))}
@@ -2005,14 +2026,85 @@ const WIN={'€':128,'à':224,'á':225,'è':232,'é':233,'ì':236,'í':237,'ò':
 const BASE={'à':'a','á':'a','è':'e','é':'e','ì':'i','í':'i','ò':'o','ó':'o','ù':'u','ú':'u','À':'A','È':'E','É':'E','Ì':'I','Ò':'O','Ù':'U','ç':'c'};
 function pdfW(t,sz,b){let w=0;for(const ch of String(t)){const c=(BASE[ch]||ch).charCodeAt(0);w+=ch==='€'?556:(c>=32&&c<127?HW[c-32]:556)}return w*sz/1000*(b?1.06:1)}
 function pdfWrap(t,sz,max,b){const out=[];String(t).split('\n').forEach(par=>{let l='';par.split(' ').forEach(w=>{const c=l?l+' '+w:w;if(pdfW(c,sz,b)>max&&l){out.push(l);l=w}else l=c});out.push(l)});return out}
-function makePdf(ops){const pages=Array.isArray(ops[0])?ops:[ops];const enc=s=>{let o='';for(const ch of String(s)){let c=WIN[ch]!=null?WIN[ch]:ch.charCodeAt(0);if(c>255)c=63;const x=String.fromCharCode(c);o+=(x==='('||x===')'||x==='\\')?'\\'+x:x}return o};
+function makePdf(ops,dim){dim=dim||[595,842];const pages=Array.isArray(ops[0])?ops:[ops];const enc=s=>{let o='';for(const ch of String(s)){let c=WIN[ch]!=null?WIN[ch]:ch.charCodeAt(0);if(c>255)c=63;const x=String.fromCharCode(c);o+=(x==='('||x===')'||x==='\\')?'\\'+x:x}return o};
   const stream=P=>{let st='';P.forEach(o=>{if(o.t!=null)st+=`BT /${o.b?'F2':'F1'} ${o.s} Tf ${o.c||'0 0 0'} rg ${o.x.toFixed(2)} ${o.y.toFixed(2)} Td (${enc(o.t)}) Tj ET\n`;else if(o.l)st+=`${o.c||'0.85 0.85 0.85'} RG ${o.w||0.8} w ${o.l[0]} ${o.l[1]} m ${o.l[2]} ${o.l[3]} l S\n`;else if(o.r)st+=`${o.c} rg ${o.r.join(' ')} re f\n`});return st};
   const n=pages.length,objs=['<< /Type /Catalog /Pages 2 0 R >>',`<< /Type /Pages /Kids [${pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')}] /Count ${n} >>`,
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
-  pages.forEach((P,i)=>{const st=stream(P);objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6+i*2} 0 R >>`,`<< /Length ${st.length} >>\nstream\n${st}endstream`)});
+  pages.forEach((P,i)=>{const st=stream(P);objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${dim[0]} ${dim[1]}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6+i*2} 0 R >>`,`<< /Length ${st.length} >>\nstream\n${st}endstream`)});
   let pdf='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];objs.forEach((o,i)=>{off.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
   const x=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
   const u=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u[i]=pdf.charCodeAt(i)&255;return u}
+// ===================== presenze ai collettivi =====================
+const GRP=[['piccole','Piccole'],['medie','Medie'],['grandi','Grandi']];
+let prSc=null,prD=null;
+const prKey=(d,sc)=>d+'|'+lk(sc);
+function scuole(){const m=new Map();[...S.lavoroFissi,...S.lavoro].forEach(w=>{if(w.luogo&&!/^online$/i.test(w.luogo)&&!m.has(lk(w.luogo)))m.set(lk(w.luogo),w.luogo)});S.allievi.forEach(a=>{if(a.scuola&&!m.has(lk(a.scuola)))m.set(lk(a.scuola),a.scuola)});(S.scuoleExtra||[]).forEach(x=>{if(!m.has(lk(x)))m.set(lk(x),x)});return[...m.values()]}
+const giorniScuola=sc=>[...new Set(S.lavoroFissi.filter(w=>lk(w.luogo)===lk(sc)&&!w.skip).map(w=>w.gg))].sort();
+const prevista=(a,d)=>!a.giorni||!a.giorni.length||a.giorni.includes(dow(d));
+const freqTxt=a=>a.giorni&&a.giorni.length?`${a.giorni.length}×/sett · ${a.giorni.map(g=>GG[g].slice(0,3)).join(', ')}`:'';
+function prStep(dir){const gs=giorniScuola(prSc);let d=prD;for(let i=0;i<14;i++){d=addD(d,dir);if(!gs.length||gs.includes(dow(d)))break}prD=d;rPres()}
+function rPres(){if(!$('prBody'))return;const SC=scuole(),t=today();
+  if(!prSc||!SC.some(x=>lk(x)===lk(prSc))){const oggi=workFor(t).find(w=>!/^online$/i.test(w.luogo));prSc=S.presScuola&&SC.some(x=>lk(x)===lk(S.presScuola))?S.presScuola:oggi?oggi.luogo:SC[0]||null}
+  if(!prD)prD=t;
+  $('prScuole').innerHTML=SC.map(x=>`<button type="button" data-prsc="${esc(x)}" aria-pressed="${lk(x)===lk(prSc||'')}">${esc(x.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()))}</button>`).join('')+`<button type="button" data-prnew style="border-style:dashed">+ Scuola</button>`;
+  if(!prSc){$('prBody').innerHTML=`<div class="panel"><p style="margin:0">Aggiungi la scuola dove fai i collettivi con <b>+ Scuola</b>.</p></div>`;$('prDate').innerHTML='';return}
+  const gs=giorniScuola(prSc),isLez=!gs.length||gs.includes(dow(prD)),R=S.pres[prKey(prD,prSc)]||{};
+  $('prDate').innerHTML=`<button class="x" type="button" data-prstep="-1" aria-label="Lezione precedente" style="font-size:22px">‹</button><div style="text-align:center;min-width:0"><b style="font-size:17px">${esc(parse(prD).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</b><div class="meta" style="font-size:13px">${prD===t?'oggi':`<button class="link" type="button" data-prtoday style="min-height:0;padding:0;font-size:13px">torna a oggi</button>`}${isLez?'':' · di solito non hai lezione'}</div></div><button class="x" type="button" data-prstep="1" aria-label="Lezione successiva" style="font-size:22px">›</button>`;
+  const A=S.allievi.filter(a=>lk(a.scuola)===lk(prSc));let tp=0,ta=0,tn=0;
+  const row=a=>{const v=R[a.id];return`<div class="prow"><button type="button" class="prn" data-pred="${a.id}"><b>${esc(a.nome)}</b>${freqTxt(a)?`<span class="meta">${esc(freqTxt(a))}</span>`:''}</button><button type="button" class="pb p" data-pr="${a.id}|p" aria-pressed="${v==='p'}" aria-label="Presente">P</button><button type="button" class="pb a" data-pr="${a.id}|a" aria-pressed="${v==='a'}" aria-label="Assente">A</button></div>`};
+  $('prBody').innerHTML=GRP.map(([g,lab])=>{const G=A.filter(a=>(a.gruppo||'medie')===g).sort((x,y)=>x.nome.localeCompare(y.nome)),inn=G.filter(a=>prevista(a,prD)),out=G.filter(a=>!prevista(a,prD));
+    const p=inn.filter(a=>R[a.id]==='p').length+out.filter(a=>R[a.id]==='p').length,ab=inn.filter(a=>R[a.id]==='a').length,nn=inn.filter(a=>!R[a.id]).length;tp+=p;ta+=ab;tn+=nn;
+    return`<div class="panel prg" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">${lab} <span class="meta" style="font-weight:600">${G.length?`· ${p}/${inn.length}`:''}</span></h3>${nn?`<button class="link" type="button" data-prall="${g}" style="min-height:0;padding:0;font-size:14px">Tutte presenti</button>`:''}</div>
+      ${inn.map(row).join('')}${out.length?`<details style="margin-top:6px"><summary class="meta" style="cursor:pointer;font-size:13px">Non vengono di ${GG[dow(prD)]} (${out.length})</summary>${out.map(row).join('')}</details>`:''}
+      <form data-pradd="${g}" style="display:flex;gap:8px;margin-top:10px;grid-template-columns:none"><input name="n" placeholder="Aggiungi nome… (es. Giulia, Sara)" aria-label="Nuova allieva ${lab}" style="min-height:42px;flex:1;min-width:0"><button class="btn alt" style="min-height:42px;padding:4px 14px">+</button></form></div>`}).join('');
+  $('prSum').innerHTML=A.length?`<span class="pl">${tp} present${tp===1?'e':'i'}</span> · <span style="color:#c0262d">${ta} assent${ta===1?'e':'i'}</span>${tn?` · <span class="meta">${tn} da segnare</span>`:' · <span class="pl">✓ appello completo</span>'}`:'';
+  const mm=prD.slice(0,7);$('prPdf').innerHTML=`<button class="btn" type="button" data-prpdf="${mm}" style="width:100%">📄 PDF presenze di ${esc(parse(mm+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</button>`}
+document.body.addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-prsc]')){prSc=b.dataset.prsc;S.presScuola=prSc;rPres();return}
+  if(t.closest('[data-prnew]')){const box=$('prScuole');box.insertAdjacentHTML('beforeend',`<form id="fPrSc" style="display:flex;gap:6px;width:100%;grid-template-columns:none"><input name="n" placeholder="Nome scuola" style="min-height:40px;flex:1"><button class="btn alt" style="min-height:40px;padding:4px 12px">OK</button></form>`);const f=$('fPrSc');f.n.focus();f.onsubmit=ev=>{ev.preventDefault();const v=f.n.value.trim().slice(0,60);if(!v)return;off();S.scuoleExtra=[...(S.scuoleExtra||[]),v];prSc=v;S.presScuola=v;save()};return}
+  if(b=t.closest('[data-prstep]')){prStep(+b.dataset.prstep);return}
+  if(t.closest('[data-prtoday]')){prD=today();rPres();return}
+  if(b=t.closest('[data-pr]')){const[id,v]=b.dataset.pr.split('|'),k=prKey(prD,prSc);off();const R=S.pres[k]=S.pres[k]||{};if(R[id]===v)delete R[id];else R[id]=v;if(!Object.keys(R).length)delete S.pres[k];save();return}
+  if(b=t.closest('[data-prall]')){const k=prKey(prD,prSc);off();const R=S.pres[k]=S.pres[k]||{};S.allievi.filter(a=>lk(a.scuola)===lk(prSc)&&(a.gruppo||'medie')===b.dataset.prall&&prevista(a,prD)&&!R[a.id]).forEach(a=>R[a.id]='p');save();fatto('Segnate presenti ✓');return}
+  if(b=t.closest('[data-pred]')){apriAllieva(b.dataset.pred);return}
+  if(b=t.closest('[data-prpdf]')){const m=b.dataset.prpdf;condividiPdf(presPdf(prSc,m),`Presenze ${parse(m+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'})} ${prSc}.pdf`.replace(/[^\w .-]/g,''));return}});
+document.body.addEventListener('submit',e=>{const f=e.target.closest('[data-pradd]');if(!f)return;e.preventDefault();const L=f.n.value.split(/[,\n]+/).map(x=>x.trim()).filter(Boolean);if(!L.length)return;off();
+  L.forEach(n=>S.allievi.push({id:uid(),nome:n.slice(0,60).replace(/(^|\s)\S/g,c=>c.toUpperCase()),scuola:prSc,gruppo:f.dataset.pradd,giorni:[]}));save();fatto(L.length>1?`Aggiunte ${L.length} ✓`:'Aggiunta ✓');setTimeout(()=>{const g=document.querySelector(`[data-pradd="${f.dataset.pradd}"] input`);if(g)g.focus()},50)});
+function apriAllieva(id){const a=S.allievi.find(x=>x.id===id);if(!a)return;const gs=giorniScuola(a.scuola);
+  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='sheet';document.body.appendChild(ov)}
+  ov.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true" aria-label="Allieva"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(a.nome)}</h3><button class="x" type="button" data-rcvx aria-label="Chiudi">×</button></div>
+    <form id="fAl" style="margin-top:12px;grid-template-columns:minmax(0,1fr)">
+      <label>Nome<input name="n" required value="${esc(a.nome)}"></label>
+      <div><b style="font-size:14px">Gruppo</b><div class="seg2" style="margin-top:6px">${GRP.map(([g,l])=>`<button type="button" data-alg="${g}" aria-pressed="${(a.gruppo||'medie')===g}">${l}</button>`).join('')}</div></div>
+      <div><b style="font-size:14px">Quando viene</b><div class="meta" style="font-size:13px;margin:2px 0 6px">Nessun giorno scelto = viene a tutte le lezioni. Se viene una volta a settimana, scegli il giorno.</div><div class="chips">${(gs.length?gs:[0,1,2,3,4,5,6]).map(g=>`<button type="button" class="chip" data-alday="${g}" aria-pressed="${(a.giorni||[]).includes(g)}">${GG[g].slice(0,3)}</button>`).join('')}</div></div>
+      <button class="btn">Salva</button>
+      <button class="link" type="button" data-aldel style="color:#c0262d">Togli dall'elenco</button>
+    </form></div>`;
+  ov.hidden=false;let grp=a.gruppo||'medie',days=[...(a.giorni||[])];const f=$('fAl');
+  ov.querySelectorAll('[data-alg]').forEach(b=>b.onclick=()=>{grp=b.dataset.alg;ov.querySelectorAll('[data-alg]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  ov.querySelectorAll('[data-alday]').forEach(b=>b.onclick=()=>{const g=+b.dataset.alday;days=days.includes(g)?days.filter(x=>x!==g):[...days,g].sort();b.setAttribute('aria-pressed',days.includes(g))});
+  f.onsubmit=ev=>{ev.preventDefault();off();a.nome=f.n.value.trim().slice(0,60)||a.nome;a.gruppo=grp;a.giorni=days;ov.hidden=true;save();fatto()};
+  ov.querySelector('[data-aldel]').onclick=()=>{const u=snap();off();S.allievi=S.allievi.filter(x=>x.id!==id);ov.hidden=true;save();fatto('Tolta',u)}}
+// PDF del mese: griglia giorni × allieve, divisa per gruppo
+function presPdf(sc,m){const W=842,H=595,M=36,pages=[];let ops,y;const T=(t,o={})=>ops.push({t,x:o.x!=null?o.x:M,y,s:o.s||9,b:o.b,c:o.c});
+  const days=Object.keys(S.pres).filter(k=>k.startsWith(m)&&k.slice(11)===lk(sc)).map(k=>k.slice(0,10)).sort();
+  const A=S.allievi.filter(a=>lk(a.scuola)===lk(sc)),mt=parse(m+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  const nameW=150,tail=3*36,cw=Math.min(28,days.length?(W-2*M-nameW-tail)/days.length:28),x0=M+nameW,xt=x0+cw*Math.max(days.length,1);
+  const np=()=>{ops=[];pages.push(ops);y=H-44;T(`Presenze · ${sc} · ${mt}`,{s:14,b:true});const r=(S.rcv&&S.rcv.nome)||myName()||'';if(r)T(r,{s:9,x:W-M-pdfW(r,9),c:'0.45 0.45 0.5'});y-=22};
+  const head=()=>{ops.push({r:[M,y-5,W-2*M,16],c:'0.95 0.94 0.96'});T('Allieva',{b:true,x:M+4,s:8.5});days.forEach((d,i)=>{const s=String(+d.slice(8))+' '+GG[dow(d)][0].toUpperCase();T(s,{x:x0+i*cw+(cw-pdfW(s,7.5,true))/2,s:7.5,b:true})});
+    [['P','0.06 0.54 0.37'],['A','0.75 0.15 0.18'],['%','0.3 0.3 0.35']].forEach(([l,c],i)=>T(l,{x:xt+i*36+14,b:true,s:8.5,c}));y-=18};
+  np();if(!days.length){T('Nessun appello registrato in questo mese.',{s:11});return makePdf(pages,[W,H])}
+  let TP=0,TA=0;
+  GRP.forEach(([g,lab])=>{const G=A.filter(a=>(a.gruppo||'medie')===g).sort((x,z)=>x.nome.localeCompare(z.nome));if(!G.length)return;
+    if(y<110)np();y-=6;T(lab.toUpperCase(),{s:10,b:true,c:'0.88 0.24 0.38'});y-=16;head();
+    G.forEach((a,ri)=>{if(y<50){np();T(lab.toUpperCase()+' (segue)',{s:10,b:true,c:'0.88 0.24 0.38'});y-=16;head()}
+      if(ri%2)ops.push({r:[M,y-4,W-2*M,14],c:'0.985 0.98 0.99'});
+      T(a.nome.slice(0,28)+(a.giorni&&a.giorni.length?` (${a.giorni.length}×)`:''),{x:M+4,s:8.5});let p=0,ab=0;
+      days.forEach((d,i)=>{const v=(S.pres[prKey(d,sc)]||{})[a.id],cx=x0+i*cw+cw/2;if(v==='p'){p++;T('P',{x:cx-3,s:8.5,b:true,c:'0.06 0.54 0.37'})}else if(v==='a'){ab++;T('A',{x:cx-3,s:8.5,b:true,c:'0.75 0.15 0.18'})}else T(prevista(a,d)?'·':'–',{x:cx-2,s:8.5,c:'0.7 0.7 0.72'})});
+      TP+=p;TA+=ab;T(String(p),{x:xt+14,s:8.5,b:true});T(String(ab),{x:xt+36+14,s:8.5,b:true});const pc=p+ab?Math.round(p/(p+ab)*100)+'%':'–';T(pc,{x:xt+72+10,s:8.5});y-=14});
+    ops.push({l:[M,y+8,W-M,y+8],c:'0.85 0.85 0.88',w:0.5});y-=8});
+  if(y<60)np();y-=6;T(`Lezioni del mese: ${days.length}  ·  Presenze: ${TP}  ·  Assenze: ${TA}  ·  P = presente, A = assente, · = non segnato, – = non viene quel giorno`,{s:8.5,c:'0.35 0.35 0.4'});
+  return makePdf(pages,[W,H])}
 // riepilogo dell'anno per il commercialista
 function riepilogoPdf(Y){const M=56,Wd=595-2*M,pages=[];let ops=[],y=0;const R=S.rcv||{};
   const np=()=>{ops=[];pages.push(ops);y=842-60;if(pages.length>1){ops.push({t:`Riepilogo ${Y} · pagina ${pages.length}`,x:M,y,s:9,c:'0.45 0.45 0.5'});y-=24}};
