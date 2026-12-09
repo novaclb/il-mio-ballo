@@ -682,6 +682,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .prday button{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer;color:var(--mut)}
 .prday span{flex:1;color:var(--mut)}
 .prtot{display:flex;gap:14px;align-items:center;font-weight:700;font-size:14px;margin:0 0 12px;flex-wrap:wrap}
+.ricf{display:grid;gap:10px;margin-top:10px;background:#f7f6f9;border-radius:14px;padding:12px}
+#ricBox[open] summary .meta+.meta{}
 .prmon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .prmon span{font-weight:800;text-transform:capitalize}
 .prmon button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--mut)}
@@ -892,6 +894,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
         <button class="btn w">Salva</button>
       </form></details>
   </div>
+  <details class="panel" style="margin-bottom:16px" id="ricBox"></details>
   <div class="panel" style="margin-bottom:16px" id="lezBox"></div>
   <div class="panel" style="margin-bottom:16px" id="budBox"></div>
   <div class="panel" style="margin-bottom:16px"><h3 style="margin:0 0 4px">Movimenti</h3><div id="sList"></div></div>
@@ -997,7 +1000,7 @@ function gChart(){
 let gMore=false;
 document.addEventListener('click',e=>{if(e.target.closest('[data-gmore]')){gMore=true;render()}});
 function render(){
-  $('demo').hidden=!S.demo;norm();kpis();gChart();fRender();rAgenda();rProssime();rCoppia();rOggi();
+  $('demo').hidden=!S.demo;norm();if(!S.demo&&applyRic()){save();return}kpis();gChart();fRender();rAgenda();rProssime();rCoppia();rOggi();
   const gs=[...S.gare].sort(byDate).reverse(),gall=[...G()].sort(byDate).reverse();
   $('gList').innerHTML=gall.slice(0,gMore?9999:25).map(g=>{const d=g.diario||{};const has=d.bene||d.male||d.altri;return`<li><span class="badge ${g.turno==='Finale'?'gold':''}">${g.pos}°</span><div><b>${esc(g.nome)}</b>${g.ext?`<span class="tag c">da ${esc(g.ext)}</span>`:''}<div class="meta">${esc(fdate(g.data))} · ${esc(g.turno)} · su ${g.tot} coppie${g.cat?' · '+esc(g.cat):''}${d.en?' · energia '+d.en+'/5':''}</div>${g.note?`<div>${esc(g.note)}</div>`:''}${d.bene?`<div style="font-size:15px"><b style="color:#2e9e6a">Bene:</b> ${esc(d.bene)}</div>`:''}${d.male?`<div style="font-size:15px"><b style="color:var(--ruby)">Da migliorare:</b> ${esc(d.male)}</div>`:''}<button class="btn alt" data-dg="${esc(g.id)}" style="margin-top:6px;min-height:38px;padding:6px 12px">${has?'Apri diario gara':'Scrivi il diario gara'}</button></div>${g.ext?`<button class="x" data-hide="${esc(g.id)}" aria-label="Nascondi">×</button>`:`<button class="x" data-del="gare:${g.id}" aria-label="Elimina">×</button>`}</li>`}).join('')+(gall.length>25&&!gMore?`<li style="display:block;text-align:center"><button class="link" type="button" data-gmore>Mostra tutte le ${gall.length} gare</button></li>`:'')||'<li class="meta">Nessuna gara ancora.</li>';
   const AL=gall.filter(g=>g.diario?.altri);$('altriList').innerHTML=AL.map(g=>`<div style="border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin:10px 0"><div class="meta">${esc(g.nome)} · ${esc(fdate(g.data))}</div><div>${esc(g.diario.altri)}</div></div>`).join('')||'<p class="meta">Dopo ogni gara, nel diario gara, segna cosa avete visto di interessante negli altri.</p>';
@@ -1091,7 +1094,7 @@ $('impGo').onclick=()=>{const t=$('impTxt').value.trim();if(t)impParse(t)};
 function defEs(){return[{id:'stacchi',nome:'Stacchi',meglio:'meno'},{id:'sprint',nome:'Scatto 0 → veloce',meglio:'meno'},{id:'jive',nome:'Jive a tutta (fiato)',meglio:'piu'},{id:'plank',nome:'Plank',meglio:'piu'}]}
 const ft=ms=>{const t=Math.max(0,ms)/1000,m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2)};
 const fs=ms=>(Math.abs(ms)/1000).toFixed(2)+' s';
-function norm(){if(!S.dueMig){S.dueMig=1;(S.lavoro||[]).forEach(l=>(l.private||[]).forEach(p=>{if((p.note||'').trim())p.due=true}))}if(!S.pres||typeof S.pres!=='object'||Array.isArray(S.pres))S.pres={};if(!S.target)S.target={cop:8,ind:6,atl:3};['gare','all','obi','mente','spese','prossime','fissi','eventi','lezioni','lettere','wg','nascoste','lavoro','lavoroFissi','todo','stage','fasce','noGg','noPer','siPriv','entrate','allievi','scuolePres'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.segna||typeof S.segna!=='object'||Array.isArray(S.segna))S.segna={};if(!S.prefs)S.prefs={};if(!S.fis)S.fis={es:defEs(),prove:[]};if(!S.fis.es.length)S.fis.es=defEs()}
+function norm(){if(!S.dueMig){S.dueMig=1;(S.lavoro||[]).forEach(l=>(l.private||[]).forEach(p=>{if((p.note||'').trim())p.due=true}))}if(!S.pres||typeof S.pres!=='object'||Array.isArray(S.pres))S.pres={};if(!S.target)S.target={cop:8,ind:6,atl:3};['gare','all','obi','mente','spese','prossime','fissi','eventi','lezioni','lettere','wg','nascoste','lavoro','lavoroFissi','todo','stage','fasce','noGg','noPer','siPriv','entrate','allievi','scuolePres','ricorrenti'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.segna||typeof S.segna!=='object'||Array.isArray(S.segna))S.segna={};if(!S.prefs)S.prefs={};if(!S.fis)S.fis={es:defEs(),prove:[]};if(!S.fis.es.length)S.fis.es=defEs()}
 let cur=null,run=null,last=null,raf=0;
 const curEs=()=>S.fis.es.find(e=>e.id===cur)||S.fis.es[0];
 const prove=id=>S.fis.prove.filter(p=>p.es===id).sort((a,b)=>a.t-b.t);
@@ -2322,7 +2325,49 @@ function rMode(){document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribut
   $('sqTxt').placeholder=spM==='entrata'?'es. 150 € collettivo Dimensione Musica, 40 € rimborso':spM==='prelievo'?'Quanto hai prelevato? es. 100 €':'Scrivi o detta: 50 € iscrizione gara Roma, 100 € casa in UK';
   $('sqTxt').rows=spM==='prelievo'?1:2;
   const h=$('smHint');h.hidden=spM==='spesa';h.textContent=spM==='prelievo'?'Le carte scendono e i contanti salgono: il totale resta uguale.':'Soldi che ricevi oltre alle private (le private entrano già da sole).'}
-function rSoldi(){if(!$('wHero'))return;const t=today(),m0=t.slice(0,8)+'01',sl=saldo();
+// ===================== entrate e uscite fisse ogni mese =====================
+let ricEdit=null;
+function applyRic(){if(!S.ricorrenti||!S.ricorrenti.length)return false;const t=today(),cm=t.slice(0,7);S.ricGen=S.ricGen||[];let ch=false;
+  S.ricorrenti.forEach(r=>{if(r.off)return;let m=r.dal||cm;let g=0;while(m<=cm&&g++<36){const k=r.id+'|'+m;if(!S.ricGen.includes(k)){const last=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),d=`${m}-${String(Math.min(r.giorno||1,last)).padStart(2,'0')}`;
+      if(d<=t){const ts=parse(d).getTime()+12*36e5;S.ricGen.push(k);ch=true;
+        if(r.tipo==='entrata')S.entrate.push({id:uid(),t:ts,data:d,imp:+r.imp,note:r.nome,tipo:'entrata',pag:r.pag==='contanti'?'contanti':'carta',rid:r.id});
+        else S.spese.push({id:uid(),t:ts,data:d,imp:+r.imp,cat:r.vita?'Vita':'Altro',note:r.nome,tipo:r.vita?'vita':'ballo',pag:r.pag==='contanti'?'contanti':'carta',rid:r.id})}}
+    m=addD(m+'-15',31).slice(0,7)}});
+  return ch}
+function rRic(){const b=$('ricBox');if(!b)return;const R=S.ricorrenti||[],E=R.filter(r=>r.tipo==='entrata'&&!r.off),U=R.filter(r=>r.tipo!=='entrata'&&!r.off),te=E.reduce((a,r)=>a+ +r.imp,0),tu=U.reduce((a,r)=>a+ +r.imp,0);
+  const row=r=>ricEdit===r.id?ricForm(r):`<div class="srow" data-ricrow="${r.id}" style="cursor:pointer${r.off?';opacity:.5':''}"><div style="min-width:0"><div style="font-weight:600">${esc(r.nome)}</div><div class="meta" style="font-size:13px">🔁 ogni mese il ${r.giorno} · ${r.pag==='contanti'?'💶':'💳'}${r.tipo!=='entrata'?' · '+(r.vita?'vita':'ballo'):''}${r.off?' · in pausa':''}</div></div><b class="num ${r.tipo==='entrata'?'pl':''}" style="white-space:nowrap">${r.tipo==='entrata'?'+':'−'}${esc(eur(+r.imp))}</b><span class="meta" style="font-size:18px">›</span></div>`;
+  b.innerHTML=`<summary style="cursor:pointer;list-style:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🔁 Fisse ogni mese</h3><span class="meta" style="font-size:20px" class="chv2">›</span></div>
+    <div class="meta" style="font-size:13px;margin-top:2px">${R.length?`<span class="pl">+${esc(eur(te))}</span> entrate · −${esc(eur(tu))} uscite · ${te-tu>=0?'restano':'mancano'} <b>${esc(eur(Math.abs(te-tu)))}</b> al mese`:'Stipendio, contratti, affitto, abbonamenti: li segni una volta e si aggiungono da soli ogni mese.'}</div></summary>
+    <div style="margin-top:10px">${E.length||R.some(r=>r.tipo==='entrata')?`<div class="smon"><span>Entrate fisse</span><span class="pl">+${esc(eur(te))}</span></div>${R.filter(r=>r.tipo==='entrata').map(row).join('')}`:''}
+    ${U.length||R.some(r=>r.tipo!=='entrata')?`<div class="smon"><span>Uscite fisse</span><span>−${esc(eur(tu))}</span></div>${R.filter(r=>r.tipo!=='entrata').map(row).join('')}`:''}
+    ${ricEdit==='new'?ricForm(null):`<button class="btn alt" type="button" data-ricnew style="width:100%;margin-top:10px">+ Aggiungi entrata o uscita fissa</button>`}</div>`;
+  if(ricEdit){const f=b.querySelector('#fRic');if(f)bindRic(f)}}
+function ricForm(r){const n=!r;r=r||{tipo:'entrata',nome:'',imp:'',giorno:+today().slice(8)>28?28:+today().slice(8),pag:'carta',vita:true};
+  return`<form id="fRic" class="ricf" data-id="${n?'':r.id}">
+    <div class="seg2"><button type="button" data-rt="entrata" aria-pressed="${r.tipo==='entrata'}">+ Entrata</button><button type="button" data-rt="uscita" aria-pressed="${r.tipo!=='entrata'}">− Uscita</button></div>
+    <label>Cos'è<input name="nome" required maxlength="60" value="${esc(r.nome)}" placeholder="${r.tipo==='entrata'?'es. Collaborazione Dimensione Musica':'es. Affitto, palestra, telefono'}"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Importo (€)<input name="imp" type="number" min="0" step="0.01" inputmode="decimal" required value="${esc(r.imp)}"></label><label>Giorno del mese<input name="giorno" type="number" min="1" max="31" inputmode="numeric" required value="${esc(r.giorno)}"></label></div>
+    <div class="seg2 sm"><button type="button" data-rp="carta" aria-pressed="${r.pag!=='contanti'}">💳 Carta / conto</button><button type="button" data-rp="contanti" aria-pressed="${r.pag==='contanti'}">💶 Contanti</button></div>
+    <div class="seg2 sm" data-rvg ${r.tipo==='entrata'?'hidden':''}><button type="button" data-rv="0" aria-pressed="${!r.vita}">💃 Ballo</button><button type="button" data-rv="1" aria-pressed="${!!r.vita}">🏠 Vita</button></div>
+    ${n?`<div class="seg2 sm"><button type="button" data-rs="0" aria-pressed="true">Da questo mese</button><button type="button" data-rs="1" aria-pressed="false">Dal prossimo mese</button></div><p class="meta" style="margin:0;font-size:12px">"Da questo mese": se il giorno è già passato la segno subito. Scegli "dal prossimo" se l'hai già contata nel saldo.</p>`:''}
+    <div style="display:flex;gap:8px"><button class="btn" style="flex:1">Salva</button><button class="btn alt" type="button" data-ricx>Annulla</button></div>
+    ${n?'':`<div style="display:flex;gap:8px;justify-content:space-between"><button class="link" type="button" data-ricoff style="font-size:14px">${r.off?'▶ Riattiva':'⏸ Metti in pausa'}</button><button class="link" type="button" data-ricdel style="color:#c0262d;font-size:14px">Elimina</button></div><p class="meta" style="margin:0;font-size:12px">Le modifiche valgono dai prossimi mesi: quelle già segnate restano nei movimenti.</p>`}</form>`}
+function bindRic(f){let tp=f.querySelector('[data-rt][aria-pressed=true]').dataset.rt,pg=f.querySelector('[data-rp][aria-pressed=true]').dataset.rp,vt=f.querySelector('[data-rv][aria-pressed=true]').dataset.rv==='1',nx=false;
+  const sel=(a,b)=>f.querySelectorAll(a).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  f.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{tp=b.dataset.rt;sel('[data-rt]',b);f.querySelector('[data-rvg]').hidden=tp==='entrata';f.nome.placeholder=tp==='entrata'?'es. Collaborazione Dimensione Musica':'es. Affitto, palestra, telefono'});
+  f.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{pg=b.dataset.rp;sel('[data-rp]',b)});
+  f.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{vt=b.dataset.rv==='1';sel('[data-rv]',b)});
+  f.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{nx=b.dataset.rs==='1';sel('[data-rs]',b)});
+  f.onsubmit=e=>{e.preventDefault();off();S.ricorrenti=S.ricorrenti||[];const id=f.dataset.id,g=Math.max(1,Math.min(31,+f.giorno.value||1)),cm=today().slice(0,7);
+    const o={tipo:tp,nome:f.nome.value.trim().slice(0,60),imp:Math.round((+f.imp.value||0)*100)/100,giorno:g,pag:pg,vita:tp!=='entrata'&&vt};
+    if(id){Object.assign(S.ricorrenti.find(x=>x.id===id),o)}else{const r={id:uid(),...o,dal:nx?addD(cm+'-15',31).slice(0,7):cm};S.ricorrenti.push(r)}
+    ricEdit=null;applyRic();save();fatto()};
+  const x=f.querySelector('[data-ricx]');if(x)x.onclick=()=>{ricEdit=null;rRic()};
+  const d=f.querySelector('[data-ricdel]');if(d)d.onclick=()=>{const u=snap();off();S.ricorrenti=S.ricorrenti.filter(r=>r.id!==f.dataset.id);ricEdit=null;save();fatto('Eliminata',u)};
+  const p=f.querySelector('[data-ricoff]');if(p)p.onclick=()=>{const r=S.ricorrenti.find(x=>x.id===f.dataset.id);off();r.off=!r.off;if(!r.off){r.dal=today().slice(0,7)}ricEdit=null;save();fatto(r.off?'In pausa':'Riattivata ✓')};
+  f.nome.focus()}
+document.body.addEventListener('click',e=>{const r=e.target.closest('[data-ricrow]');if(r){ricEdit=r.dataset.ricrow;rRic();return}if(e.target.closest('[data-ricnew]')){ricEdit='new';rRic()}});
+function rSoldi(){if(!$('wHero'))return;rRic();const t=today(),m0=t.slice(0,8)+'01',sl=saldo();
   spT=spT||(S.soldiUlt||{}).tipo||'ballo';spP=spP||(S.soldiUlt||{}).pag||'carta';
   document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===spT));
   document.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===spP));rMode();
@@ -2356,8 +2401,8 @@ function rSoldi(){if(!$('wHero'))return;const t=today(),m0=t.slice(0,8)+'01',sl=
   let lm='',h='';const fd=d=>parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
   M.forEach(m=>{const mm=m.data.slice(0,7);if(mm!==lm){lm=mm;const net=M.filter(y=>y.data.slice(0,7)===mm).reduce((a,y)=>a+(y.k==='l'?y.x.val:y.k==='e'?y.x.imp:y.k==='p'?0:-y.x.imp),0);h+=`<div class="smon"><span>${esc(parse(mm+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</span><span class="${net>=0?'pl':''}">${net>=0?'+':'−'}${esc(eur(Math.abs(net)))}</span></div>`}
     if(m.k==='l')h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600">Lezioni · ${esc(m.x.luogo)}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:#0f8a5f"></i>${esc(fd(m.data))} · ${m.x.n} lezion${m.x.n===1?'e':'i'} · ${/^online$/i.test(m.x.luogo)?'💳':'💶'}</div></div><b class="num pl" style="white-space:nowrap">+${esc(eur(m.x.val))}</b><span style="width:28px"></span></div>`;
-    else if(m.k==='e'||m.k==='p'){const x=m.x,e=m.k==='e';h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(e?(x.note||'Entrata'):'Prelievo')}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:${e?'#0f8a5f':'#9aa3ad'}"></i>${e?'Entrata':'💳 → 💶'} · ${esc(fd(x.data))}${e?' · '+(x.pag==='contanti'?'💶':'💳'):''}</div></div><b class="num ${e?'pl':''}" style="white-space:nowrap;${e?'':'color:var(--mut)'}">${e?'+':''}${esc(eur(x.imp))}</b><button class="x" data-del="entrate:${x.id}" aria-label="Elimina">×</button></div>`}
-    else{const x=m.x,v=spTipo(x)==='vita';h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(x.note||x.cat)}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:${v?'#7a8aa0':'var(--ruby)'}"></i>${v?'Vita':'Ballo'} · ${esc(fd(x.data))} · ${spPag(x)==='contanti'?'💶':'💳'}</div></div><b class="num" style="white-space:nowrap">−${esc(eur(x.imp))}</b><button class="x" data-del="spese:${x.id}" aria-label="Elimina spesa">×</button></div>`}});
+    else if(m.k==='e'||m.k==='p'){const x=m.x,e=m.k==='e';h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(e?(x.note||'Entrata'):'Prelievo')}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:${e?'#0f8a5f':'#9aa3ad'}"></i>${e?(x.rid?'🔁 Fissa':'Entrata'):'💳 → 💶'} · ${esc(fd(x.data))}${e?' · '+(x.pag==='contanti'?'💶':'💳'):''}</div></div><b class="num ${e?'pl':''}" style="white-space:nowrap;${e?'':'color:var(--mut)'}">${e?'+':''}${esc(eur(x.imp))}</b><button class="x" data-del="entrate:${x.id}" aria-label="Elimina">×</button></div>`}
+    else{const x=m.x,v=spTipo(x)==='vita';h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(x.note||x.cat)}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:${v?'#7a8aa0':'var(--ruby)'}"></i>${x.rid?'🔁 ':''}${v?'Vita':'Ballo'} · ${esc(fd(x.data))} · ${spPag(x)==='contanti'?'💶':'💳'}</div></div><b class="num" style="white-space:nowrap">−${esc(eur(x.imp))}</b><button class="x" data-del="spese:${x.id}" aria-label="Elimina spesa">×</button></div>`}});
   $('sList').innerHTML=h||'<p class="meta" style="margin:6px 0 0">Ancora nessun movimento.</p>';
   $('speseTitle').textContent='Budget';$('riepB').dataset.riep=new Date().getFullYear();
 }
