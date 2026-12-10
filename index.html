@@ -79,8 +79,7 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
 .bkt button[aria-pressed=true]{border-color:var(--ruby);background:var(--ruby2);color:var(--ruby)}
 </style>
 <div id="alv" hidden><div class="bk">
-  <div class="logo" style="width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#0f8a7e,#5b8def);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px">✦</div>
-  <h1 id="alvTitle">La tua area</h1><p class="meta" id="alvSub" style="margin:0 0 16px"></p><div id="alvBody"></div>
+  <div class="ahero"><h1 id="alvTitle">La tua area</h1><p id="alvSub"></p><div class="astats" id="alvStats"></div></div><div id="alvBody"></div>
 </div></div>
 <div id="book" hidden><div class="bk">
   <div class="logo" style="width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#e0245e,#ff7a59);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px">B</div>
@@ -133,6 +132,7 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
 .menu .sheet{background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(23,19,28,.18);padding:8px;width:min(320px,100%)}
 .menu .sheet button{display:flex;justify-content:space-between;width:100%;border:0;background:none;text-align:left;padding:13px 14px;border-radius:12px;font-weight:600;cursor:pointer;min-height:48px}
 .menu .sheet button:hover{background:var(--bg)}
+.menu .sheet button[hidden]{display:none}
 .menu .sheet .meta{padding:6px 14px 2px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px max(6px,env(safe-area-inset-bottom))}
 .tabs button{flex:1 1 0;max-width:120px;border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:54px;font-size:12px;font-weight:700;color:#9a93a1;cursor:pointer;position:relative}
@@ -677,8 +677,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .mstrip span{font-size:12px;color:var(--mut)}
 .prog{background:#f1fbf6;border:2px solid #0f8a5f;border-radius:18px;padding:12px 14px;margin-bottom:12px}
 .prog pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.5;background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0 10px;user-select:text;-webkit-user-select:text}
-.sheet{position:fixed;inset:0;background:rgba(20,16,24,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
-.sheet[hidden]{display:none}
+.ovl{position:fixed;inset:0;background:rgba(20,16,24,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.ovl[hidden]{display:none}
 .sheetin{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 .prhead{display:flex;flex-direction:column;gap:8px;margin:2px 0 8px}
 .prhead select{font:inherit;font-size:24px;font-weight:800;letter-spacing:-.02em;border:0;background:transparent;padding:0;color:var(--ink);min-height:0;max-width:100%;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%);background-position:right 4px center,right -2px center;background-size:6px 6px;background-repeat:no-repeat;padding-right:20px}
@@ -690,7 +690,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .ricf{display:grid;gap:10px;margin-top:10px;background:#f7f6f9;border-radius:14px;padding:12px}
 #ricBox[open] summary .meta+.meta{}
 .alvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f1eef2;border-radius:14px;padding:4px}
-.alvtabs button{border:0;background:transparent;border-radius:11px;min-height:44px;font:inherit;font-weight:700;font-size:14px;color:var(--mut);cursor:pointer;position:relative}
+.alvtabs button{border:0;background:transparent;border-radius:11px;min-height:44px;font:inherit;font-weight:700;font-size:13px;white-space:nowrap;padding:0 2px;color:var(--mut);cursor:pointer;position:relative}
 .alvtabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .alvtabs i{font-style:normal;background:#e0245e;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;margin-left:4px}
 .ncard{border:1.5px solid var(--line);border-radius:16px;background:#fff;margin-top:10px}
@@ -702,6 +702,47 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .arisp button{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:46px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
 .arisp button[aria-pressed=true]{border-color:#0f8a7e;background:#e6f5f2;color:#0b6b62}
 .arisp button[disabled]{opacity:.5}
+.vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin-top:10px;-webkit-user-select:none;user-select:none}
+.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wmk{position:absolute;left:10%;top:10%;color:rgba(255,255,255,.55);font-weight:800;font-size:13px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6);transition:left 1.5s,top 1.5s;white-space:nowrap;z-index:2}
+.vcover{position:absolute;inset:0;background:#111;display:grid;place-items:center;z-index:3}.vcover[hidden]{display:none}
+.vrow{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.vrow b{flex:1;font-weight:600}.vrow span{color:var(--mut);font-size:20px}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:8px;font-size:14px}
+.crumbs button{background:none;border:0;padding:2px 4px;font:inherit;color:#0f8a7e;font-weight:700;cursor:pointer}
+.crumbs button[aria-current=true]{color:var(--ink)}.crumbs span{color:var(--mut)}
+.cadd{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cadd .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.tgl{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;cursor:pointer}
+.tgl input{width:44px!important;min-width:44px;height:26px;min-height:0!important;padding:0!important;border:0!important;flex:none;box-shadow:none;appearance:none;-webkit-appearance:none;background:#d9d6dc;border-radius:99px;position:relative;cursor:pointer;margin:0}
+.tgl input::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.tgl input:checked{background:#0f8a5f}.tgl input:checked::after{left:21px}
+.prevbar{background:#fff6e0;border:1.5px solid #f3d27a;border-radius:12px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.ahero{background:linear-gradient(135deg,#e0245e 0%,#ff7a59 100%);color:#fff;border-radius:22px;padding:20px 18px 16px;margin:-6px -4px 14px;box-shadow:0 12px 30px rgba(224,36,94,.25)}
+.ahero h1{color:#fff;margin:0 0 2px;font-size:28px}.ahero p{margin:0;color:rgba(255,255,255,.9);font-size:14px}
+.astats{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.astats:empty{display:none}
+.astats div{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 12px;min-width:0;flex:1}
+.astats b{display:block;font-size:20px;line-height:1.1}.astats span{font-size:11px;opacity:.9;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#alv .bk{background:#f7f6f9;box-shadow:none;padding:16px 14px}
+#alv .ncard{border:0;box-shadow:0 2px 10px rgba(23,19,28,.06)}
+#alv .alvtabs{background:#fff;box-shadow:0 2px 10px rgba(23,19,28,.06)}
+#alv .alvtabs button[aria-pressed=true]{background:#e0245e;color:#fff}
+#alv .arisp button[aria-pressed=true]{border-color:#e0245e;background:#fff0f4;color:#c01c50}
+.acard{padding:14px}.ahead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.ahead b{font-size:17px}
+.abig{font-size:24px;font-weight:800;color:#0f8a5f}.amsg{font-size:15px;line-height:1.5;margin-top:4px}
+.tchip{background:#f4f3f6;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.pos{font-size:17px;color:#e0245e}
+.qrun{padding:16px}.qbar{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;margin-bottom:8px}
+#qTimer{font-variant-numeric:tabular-nums}.qlow{color:#d93025;animation:qbl 1s infinite}@keyframes qbl{50%{opacity:.4}}
+.qprog{height:6px;border-radius:9px;background:#f1eff4;overflow:hidden;margin-bottom:14px}.qprog i{display:block;height:100%;background:linear-gradient(90deg,#e0245e,#ff7a59)}
+.qq{font-size:18px;font-weight:700;line-height:1.35;margin:0 0 14px}.qopts{display:grid;gap:8px}
+.qopts button{text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:15px;color:inherit;min-height:50px}
+.qopts button.sel{border-color:#e0245e;background:#fff0f4}.qopts button.ok{border-color:#0f8a5f;background:#e8f6ef;color:#0b6b49;font-weight:700}.qopts button.ko{border-color:#d93025;background:#fdecea;color:#b3261e}
+.qopts button:disabled{opacity:1}.qexam{border:2px solid #e0245e!important;background:linear-gradient(180deg,#fff,#fff6f8)}
+.alvtabs.t5 button{display:flex;flex-direction:column;align-items:center;font-size:11.5px;padding:6px 2px;gap:1px;position:relative}.alvtabs.t5 .tic{font-size:18px;line-height:1}.alvtabs.t5 i{position:absolute;top:2px;right:6px}
+.qtot{font-size:13px;background:#f7f6f9;border-radius:12px;padding:8px 10px}.qlv{display:grid!important;grid-template-columns:repeat(3,1fr)}
+.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:13px}.qchip[aria-pressed=true]{background:#17131c;color:#fff;border-color:#17131c}
+.qlist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:4px 8px}.qitem{display:flex!important;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:400!important}.qitem:last-child{border:0}.qitem input{width:22px!important;height:22px!important;min-height:0!important;flex:none;margin-top:2px}
 .prmon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .prmon span{font-weight:800;text-transform:capitalize}
 .prmon button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--mut)}
@@ -877,6 +918,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <h2 style="margin:0 0 12px">Bacheca allieve</h2>
   <div id="bachBody"></div>
 </section>
+<section id="cont" hidden>
+  <h2 style="margin:0 0 12px">Video e nozioni</h2>
+  <div id="contBody"></div>
+</section>
+<section id="quiz" hidden>
+  <h2 style="margin:0 0 12px">Quiz ed esami</h2>
+  <div id="quizBody"></div>
+</section>
 <section id="todo" hidden>
   <h2 id="tdTitle">Da fare</h2>
   <p class="sub" id="tdSub">Scrivi o detta tutto quello che ti viene in mente, anche più cose insieme. Le divido io.</p>
@@ -1037,7 +1086,7 @@ function render(){
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
   // le schermate pesanti si disegnano solo quando sono aperte (più veloce sul telefono)
-  rMente();rLezioni();rGoals();if(mode==='insegnante'||curSec==='ioggi')rTeach();rTodo();if(curSec==='pres')rPres();if(curSec==='bach')rBach();pubAllieve();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
+  rMente();rLezioni();rGoals();if(mode==='insegnante'||curSec==='ioggi')rTeach();rTodo();if(curSec==='pres')rPres();if(curSec==='bach')rBach();if(curSec==='cont')rCont();if(curSec==='quiz')rQuiz();pubAllieve();pubCont();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
   // money
   if(curSec==='spese')rSoldi();
 }
@@ -1197,7 +1246,7 @@ function vetrina(){
     fissi:S.fissi.filter(f=>f.coppia).map(f=>({titolo:f.titolo,gg:f.gg,ora:f.ora,fine:f.fine||'',tipo:f.tipo})),
     sos:S.sos&&Date.now()-S.sos<36*36e5?S.sos:0};
 }
-function pubVetrina(){if(!vref||S.demo)return;const v=vetrina(),j=JSON.stringify(v);if(j===lastV)return;lastV=j;put(vref,{...v,t:Date.now()},'vetrina')}
+function pubVetrina(){return;if(!vref||S.demo)return;const v=vetrina(),j=JSON.stringify(v);if(j===lastV)return;lastV=j;put(vref,{...v,t:Date.now()},'vetrina')}
 const DEMO_P={id:'demo',nome:'Irene (esempio)',sett:wkStart(today()),settimana:7*60+30,streak:6,wk:{cop:300,ind:90,atl:60},target:{cop:8,ind:4,atl:3},
   lezioni:[{id:'dl1',data:ago(5),maestro:'Rossi',balli:['Cha cha'],min:45,punti:['Chiudere il chassé sotto il corpo','Testa ferma nei giri','Contrasto tra velocità e pausa'],es:'Chassé allo specchio, 5 minuti',coppia:true}],
   gare:[{nome:'Regionale',data:ago(20),pos:3,tot:16,turno:'Finale'}],records:[{nome:'Plank',meglio:'piu',ms:152000,prima:95000,n:6},{nome:'Stacchi',meglio:'meno',ms:9050,prima:10400,n:5}],
@@ -1212,7 +1261,7 @@ function weekMins(){const t=today(),ws=wkStart(t),A=S.all.filter(a=>a.data>=ws&&
 function listenCouple(){if(!db||!S.coppia)return;if(cunsub)cunsub();cunsub=db.doc('coppie/'+S.coppia).onSnapshot(x=>{cdoc=x.exists?x.data():null;listenPartner();pubVetrina();render()},()=>{})}
 // la vetrina del partner: la legge solo chi è collegato in coppia (vedi regole)
 let pUns=null,pCur=null,pRetry=null;
-function listenPartner(){const pid=partnerId();if(pid===pCur)return;pCur=pid;if(pUns){pUns();pUns=null}clearTimeout(pRetry);others={};if(!pid||!db)return;
+function listenPartner(){return;const pid=partnerId();if(pid===pCur)return;pCur=pid;if(pUns){pUns();pUns=null}clearTimeout(pRetry);others={};if(!pid||!db)return;
   const go1=()=>{pUns=db.doc('vetrine/'+pid).onSnapshot(x=>{others=x.exists?{[pid]:x.data()}:{};render()},()=>{pUns=null;pRetry=setTimeout(()=>{if(pCur===pid)go1()},30000)})};go1()}
 const pname=p=>p?(p.nome||names[p.id]||'Partner'):'Partner';
 const myName=()=>S.nome||names[me]||'';
@@ -1841,7 +1890,7 @@ function icsZoom(r,link){const z=t=>t.replace(/[-:]/g,'');const a=`${r.data}T${r
   return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Il mio ballo//IT','BEGIN:VEVENT',`UID:${r.id}@ilmioballo`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART;TZID=Europe/Rome:${z(a)}`,`DTEND;TZID=Europe/Rome:${z(b)}`,
     `SUMMARY:Lezione online di ballo${myName()?' con '+myName():''}`,`DESCRIPTION:${(link?'Link Zoom: '+link+'\\n':'')+(r.codice?'Codice: '+r.codice:'')}`,link?`URL:${link}`:'','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Lezione tra 15 minuti','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n')}
 function inviaZoom(r){const pv=privOf(r),link0=(pv&&pv.zoom)||S.zoom||'',tel=waNum(r.contatto),when=parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
-  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='sheet';document.body.appendChild(ov)}
+  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='ovl';document.body.appendChild(ov)}
   ov.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true" aria-label="Link Zoom"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">💻 Lezione online confermata</h3><button class="x" type="button" data-rcvx aria-label="Chiudi">×</button></div>
     <p style="margin:6px 0 12px"><b>${esc(r.nome)} ${esc(r.cognome)}</b> · ${esc(when)} · ${esc(r.ora)}–${esc(toT(toM(r.ora)+DUR))}</p>
     <div style="background:#f4f7fb;border-radius:14px;padding:12px;margin-bottom:12px"><b style="font-size:14px">1. Crea la riunione su Zoom</b><div class="meta" style="font-size:13px;margin:2px 0 8px">Data e ora come sopra, durata 45 minuti. Poi copia il link d'invito.</div><a class="btn alt" href="https://zoom.us/meeting/schedule" target="_blank" rel="noopener" style="display:inline-flex;min-height:40px;padding:6px 14px;text-decoration:none">Apri Zoom ›</a></div>
@@ -2016,17 +2065,17 @@ function rAcc(){const set=(n,t)=>{const e=$('aSum'+n);if(e)e.textContent=t};cons
   const rn=(S.ricevute||[]).length;set(5,rn?`${rn} ricevut${rn===1?'a':'e'} · ultima n. ${S.ricevute[rn-1].num}/${S.ricevute[rn-1].anno}`:'Nessuna ancora')}
 // ===================== navigazione =====================
 const IC={pres:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',pset:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 10-4.5"/><circle cx="17" cy="16" r="4.5"/><path d="M17 14v2l1.5 1"/>'};
-const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','spese','coach']],['allena','Allenamento',['allena','fisico','lezioni']],['coppia','Coppia',['coppia']]],
-  insegnante:[['oggi','Oggi',['ioggi']],['agenda','Calendario',['lsett']],['pset','Private',['pset']],['pres','Allieve',['pres','bach']],['todo','Da fare',['todo']]]};
-const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni private',spese:'Budget',pres:'Presenze',bach:'Bacheca'};
-const ALLSEC=['pset','stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo','pres','bach'];
+const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','spese','coach']],['allena','Allenamento',['allena','fisico','lezioni']]],
+  insegnante:[['oggi','Oggi',['ioggi']],['agenda','Calendario',['lsett']],['pset','Private',['pset']],['pres','Allieve',['pres','bach','cont','quiz']],['todo','Da fare',['todo']]]};
+const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni private',spese:'Budget',pres:'Presenze',bach:'Bacheca',cont:'Video',quiz:'Quiz'};
+const ALLSEC=['pset','stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo','pres','bach','cont','quiz'];
 let mode='ballerino',curSec='oggi',urgCount=0,unlocked=false,lockT=null;
 try{mode=localStorage.getItem('ilmioballo.mode')||'ballerino'}catch(e){}
 function screenOf(sec,m){return SCR[m].find(s=>s[2].includes(sec))}
 function go(sec,keep){
   if(sec==='spese'&&!unlocked)sec='lock';
   if(!keep){const other=mode==='ballerino'?'insegnante':'ballerino';if(!screenOf(sec,mode)&&screenOf(sec,other)&&sec!=='oggi'){setMode(other,true)}}
-  curSec=sec;ALLSEC.forEach(id=>{$(id).hidden=id!==sec});if(sec==='spese')rSoldi();if(sec==='pres')rPres();if(sec==='bach')rBach();if(sec==='ioggi'||mode==='insegnante')rTeach();
+  curSec=sec;ALLSEC.forEach(id=>{$(id).hidden=id!==sec});if(sec==='spese')rSoldi();if(sec==='pres')rPres();if(sec==='bach')rBach();if(sec==='cont')rCont();if(sec==='quiz')rQuiz();if(sec==='ioggi'||mode==='insegnante')rTeach();
   if(sec==='coppia'&&spinte.some(s=>s.a===me&&s.t>(S.letto||0))){S.letto=Date.now();save()}
   rNav();window.scrollTo(0,0);
   if(sec==='gare')gChart();if(sec==='fisico')fChart();
@@ -2164,7 +2213,7 @@ function rPres(){if(!$('prBody'))return;if(!S.scuolePres)S.scuolePres=[];prMigra
     <button class="btn" type="button" data-prpdf="${prM}" style="width:100%">📄 PDF di ${esc(parse(prM+'-01').toLocaleDateString('it-IT',{month:'long'}))}</button>
     <p class="meta" style="font-size:12px;text-align:center;margin:6px 0 0">Gli appelli restano salvati: puoi scaricare il PDF di qualsiasi mese, anche dopo.</p>`:''}
 document.body.addEventListener('change',e=>{const s=e.target.closest('[data-prsel]');if(!s)return;if(s.value==='__new'){s.value=prSc;nuovaScuola();return}if(s.value==='__edit'){s.value=prSc;modScuola();return}prSc=s.value;S.presScuola=prSc;rPres()});
-function modScuola(){const sc=S.scuolePres.find(x=>x.id===prSc);if(!sc)return;let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='sheet';document.body.appendChild(ov)}
+function modScuola(){const sc=S.scuolePres.find(x=>x.id===prSc);if(!sc)return;let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='ovl';document.body.appendChild(ov)}
   const n=S.allievi.filter(a=>a.scuolaId===sc.id).length;
   ov.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true" aria-label="Scuola"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Scuola</h3><button class="x" type="button" data-rcvx aria-label="Chiudi">×</button></div>
     <form id="fSc" style="margin-top:12px;grid-template-columns:minmax(0,1fr)"><label>Nome<input name="n" required value="${esc(sc.nome)}"></label><button class="btn">Salva</button>
@@ -2194,11 +2243,12 @@ document.body.addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-prm]')){prM=addD(prM+'-15',+b.dataset.prm*30).slice(0,7);rPres();return}
   if(b=t.closest('[data-prpdf]')){const m=b.dataset.prpdf,sc=S.scuolePres.find(x=>x.id===prSc);if(sc){const k=m+'|'+sc.id;S.presScaricati=S.presScaricati||[];if(!S.presScaricati.includes(k)){off();S.presScaricati.push(k);save()}}condividiPdf(presPdf(sc,m),`Presenze ${parse(m+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'})} ${sc.nome}.pdf`.replace(/[^\w .-]/g,''));return}});
 function apriAllieva(id){const a=S.allievi.find(x=>x.id===id),sc=S.scuolePres.find(x=>x.id===(a&&a.scuolaId));if(!a||!sc)return;
-  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='sheet';document.body.appendChild(ov)}
+  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='ovl';document.body.appendChild(ov)}
   ov.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true" aria-label="Allieva"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Modifica</h3><button class="x" type="button" data-rcvx aria-label="Chiudi">×</button></div>
     <form id="fAl" style="margin-top:12px;grid-template-columns:minmax(0,1fr)"><label>Nome<input name="n" required value="${esc(a.nome)}"></label>
       <div><b style="font-size:14px">Classe</b><div class="seg2" style="margin-top:6px;flex-wrap:wrap">${sc.classi.map(c=>`<button type="button" data-alg="${c.id}" aria-pressed="${a.classeId===c.id}">${esc(c.nome)}</button>`).join('')}</div></div>
-      <button class="btn">Salva</button><button class="link" type="button" data-aldel style="color:#c0262d">Togli dall'elenco</button></form></div>`;
+      <button class="btn">Salva</button><button class="link" type="button" data-aldel style="color:#c0262d">Togli dall'elenco</button></form>
+    ${(()=>{const d=a.code&&alvDocs[a.code],G=d&&d.gare||[];return G.length?`<div style="margin-top:14px"><b>🏆 Gare inserite da ${esc(a.nome.split(' ')[0])}</b>${[...G].sort((x,y)=>x.data<y.data?1:-1).map(g=>`<div class="srow"><div style="min-width:0"><b style="font-weight:600">${esc(g.nome)}</b><div class="meta" style="font-size:12px">${esc(fdate(g.data))}${g.cat?' · '+esc(g.cat):''}</div></div><b>${g.pos}°${g.tot?` <span class="meta" style="font-weight:400">su ${g.tot}</span>`:''}</b><span></span></div>`).join('')}</div>`:''})()}</div>`;
   ov.hidden=false;let cl=a.classeId;const f=$('fAl');
   ov.querySelectorAll('[data-alg]').forEach(b=>b.onclick=()=>{cl=b.dataset.alg;ov.querySelectorAll('[data-alg]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   f.onsubmit=ev=>{ev.preventDefault();off();a.nome=f.n.value.trim().slice(0,60)||a.nome;a.classeId=cl;ov.hidden=true;save();fatto()};
@@ -2247,17 +2297,17 @@ const nuovoCodice=()=>{let s='';const r=crypto.getRandomValues(new Uint32Array(8
 const alvLink=()=>`${location.origin}${location.pathname}?a=${me}`;
 const scName=id=>((S.scuolePres||[]).find(x=>x.id===id)||{}).nome||'';
 const clName=(sid,cid)=>(((S.scuolePres||[]).find(x=>x.id===sid)||{}).classi||[]).find(c=>c.id===cid)?.nome||'';
-function alvPres(a){const out=[];const t=today();for(let k=0;k<4;k++){const m=addD(t.slice(0,8)+'15',-31*k).slice(0,7);let p=0,ab=0;const ass=[];
+function alvPres(a){const out=[];const t=today();for(let k=0;k<6;k++){const m=addD(t.slice(0,8)+'15',-31*k).slice(0,7);let p=0,ab=0;const ass=[];
     Object.keys(S.pres).forEach(key=>{if(!key.startsWith(m)||key.slice(11)!==a.scuolaId)return;const v=S.pres[key][a.id];if(v==='p')p++;else if(v==='a'){ab++;ass.push(key.slice(0,10))}});
     if(p||ab)out.push({m,p,a:ab,ass:ass.sort()})}return out}
 function alvPayload(a){return{coach:me,nome:a.nome,scuolaId:a.scuolaId||'',classeId:a.classeId||'',scuola:scName(a.scuolaId),classe:clName(a.scuolaId,a.classeId),sett:!!a.sett,
-  pres:alvPres(a),avvisi:(S.avvisi||[]).filter(v=>v.code===a.code).slice(-30).map(v=>({id:v.id,t:v.t,txt:v.txt})),u:myName()||''}}
+  pres:alvPres(a),avvisi:(S.avvisi||[]).filter(v=>v.code===a.code).slice(-30).map(v=>({id:v.id,t:v.t,txt:v.txt})),u:myName()||'',proOn:!!S.proOn,pro:S.proOn&&proAttivo(a)?((S.cont||{}).pro||[]):[],proFino:a.pro?(a.proFino||''):'',quizOn:!!(S.quizOn&&proAttivo(a)),esame:esameFor(a)}}
 function pubAllieve(){if(!db||!me||S.demo||alvTimer)return;alvTimer=setTimeout(async()=>{alvTimer=null;const live=new Set();
   for(const a of S.allievi){if(!a.code)continue;live.add(a.code);const P=alvPayload(a),j=JSON.stringify(P);if(alvLast[a.code]===j)continue;
     try{await db.doc('allieve/'+a.code).set(P,{merge:true});alvLast[a.code]=j}catch(e){}}
   // codici tolti o allieve eliminate: chiudo la loro pagina
   for(const c of Object.keys(alvDocs)){if(!live.has(c)){try{await db.doc('allieve/'+c).delete()}catch(e){}delete alvDocs[c]}}},1200)}
-function startAlvAdmin(){unsubs.push(db.collection('allieve').where('coach','==',me).onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data();if(!(x.id in alvLast)){const d=x.data();alvLast[x.id]=JSON.stringify({coach:d.coach,nome:d.nome,scuolaId:d.scuolaId,classeId:d.classeId,scuola:d.scuola,classe:d.classe,sett:d.sett,pres:d.pres,avvisi:d.avvisi,u:d.u})}});alvDocs=o;if(curSec==='bach')rBach();pubAllieve()},()=>{}));
+function startAlvAdmin(){unsubs.push(db.collection('allieve').where('coach','==',me).onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data();if(!(x.id in alvLast)){const d=x.data();alvLast[x.id]=JSON.stringify({coach:d.coach,nome:d.nome,scuolaId:d.scuolaId,classeId:d.classeId,scuola:d.scuola,classe:d.classe,sett:d.sett,pres:d.pres,avvisi:d.avvisi,u:d.u,proOn:d.proOn,pro:d.pro,proFino:d.proFino,quizOn:d.quizOn,esame:d.esame})}});alvDocs=o;if(curSec==='bach')rBach();if(curSec==='quiz'&&!qSel)rQuiz();pubAllieve()},()=>{}));
   unsubs.push(db.collection('notizie').where('coach','==',me).onSnapshot(s=>{news=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.t-a.t);if(curSec==='bach')rBach()},()=>{}))}
 const destOk=(n,a)=>!n.dest||n.dest.k==='tutte'||(n.dest.k==='scuola'&&n.dest.id===a.scuolaId)||(n.dest.k==='classe'&&n.dest.id===a.classeId);
 const destTxt=n=>!n.dest||n.dest.k==='tutte'?'tutte':n.dest.k==='scuola'?scName(n.dest.id):(()=>{for(const sc of S.scuolePres||[]){const c=sc.classi.find(c=>c.id===n.dest.id);if(c)return sc.nome+' · '+c.nome}return'una classe'})();
@@ -2276,7 +2326,7 @@ function rBach(){const b=$('bachBody');if(!b)return;const A=S.allievi.filter(a=>
   const AV=[...(S.avvisi||[])].reverse().slice(0,12);
   b.innerHTML=`<div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 6px">📲 Pagina delle allieve</h3><p class="meta" style="margin:0 0 10px;font-size:14px">Un solo link per tutte: ognuna entra con il suo codice personale e vede notizie, avvisi e le sue presenze.</p>
       <div style="display:flex;gap:8px"><button class="btn alt" type="button" data-alvcopy style="flex:1">Copia il link</button><a class="btn alt" href="${esc(alvLink())}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Apri ›</a></div>
-      <div class="meta" style="margin-top:10px;font-size:14px">${conC}/${A.length} allieve hanno il codice. ${A.length>conC?`<button class="link" type="button" data-alvgen style="min-height:0;padding:0;font-size:14px">Crea i codici mancanti</button>`:''}${!A.length?'Prima aggiungi le allieve in <b>Presenze</b>.':''}</div></div>
+      ${conC?`<select data-cprev aria-label="Anteprima" style="margin-top:10px"><option value="">👀 Anteprima: vedi la pagina come…</option>${A.filter(a=>a.code).sort((x,y)=>x.nome.localeCompare(y.nome)).map(a=>`<option value="${esc(a.code)}">${esc(a.nome)}</option>`).join('')}</select>`:''}<div class="meta" style="margin-top:10px;font-size:14px">${conC}/${A.length} allieve hanno il codice. ${A.length>conC?`<button class="link" type="button" data-alvgen style="min-height:0;padding:0;font-size:14px">Crea i codici mancanti</button>`:''}${!A.length?'Prima aggiungi le allieve in <b>Presenze</b>.':''}</div></div>
     <div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">📣 Notizie</h3>${newsEdit?'':`<button class="btn alt" type="button" data-nnew style="min-height:38px;padding:4px 14px">+ Nuova</button>`}</div>
       ${newsEdit?nForm:''}${news.map(nCard).join('')||(newsEdit?'':'<p class="meta" style="margin:8px 0 0">Nessuna notizia. Pubblica gare, stage, eventi: le allieve rispondono con un tocco.</p>')}</div>
     <div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 8px">✉️ Avviso personale</h3><form id="fAvv" style="display:grid;gap:8px;grid-template-columns:minmax(0,1fr)"><input name="a" list="alvList" required placeholder="Scrivi il nome dell'allieva"><datalist id="alvList">${A.filter(a=>a.code).map(a=>`<option value="${esc(a.nome)}">${esc(clName(a.scuolaId,a.classeId))}</option>`).join('')}</datalist><textarea name="t" required maxlength="600" rows="3" placeholder="Messaggio solo per lei"></textarea><button class="btn">Invia</button></form>
@@ -2300,34 +2350,419 @@ document.body.addEventListener('click',async e=>{const t=e.target;let b;
   if(b=t.closest('[data-nopen]')){newsOpen=newsOpen===b.dataset.nopen?null:b.dataset.nopen;rBach();return}
   if(b=t.closest('[data-ndel]')){const id=b.dataset.ndel;showConfirm('Eliminare questa notizia? Sparisce anche dalla pagina delle allieve.',async()=>{try{await db.doc('notizie/'+id).delete();fatto('Eliminata')}catch(err){}},'Elimina');return}});
 // ===================== pagina dell'allieva (link ?a=, entra con il codice) =====================
-async function startAllieva(fdb){document.body.classList.add('booking');$('alv').hidden=false;const K='ilmioballo.code.'+ALV;
-  const qc=(new URLSearchParams(location.search).get('c')||'').toUpperCase();let code=qc||(()=>{try{return localStorage.getItem(K)||''}catch(e){return''}})(),A=null,N=[],tab='news',unA=null,unN=null;
+async function startAllieva(fdb){document.body.classList.add('booking');$('alv').hidden=false;const K='ilmioballo.code.'+ALV,PREV=new URLSearchParams(location.search).get('anteprima')==='1';let CT=null,unC=null;const vst={path:{},open:null,code:''},Q={run:null,done:null};let qAuto=true;
+  const qc=(new URLSearchParams(location.search).get('c')||'').toUpperCase();let code=qc||(PREV?'':(()=>{try{return localStorage.getItem(K)||''}catch(e){return''}})()),A=null,N=[],tab='news',unA=null,unN=null;
   const body=$('alvBody');
   const login=(err)=>{$('alvTitle').textContent='La tua area';$('alvSub').textContent='Entra con il codice personale che ti ha dato il maestro.';
     body.innerHTML=`<form id="fAlvIn" style="display:grid;gap:10px;grid-template-columns:minmax(0,1fr)"><input id="alvCode" required placeholder="es. AB7K-2PQX" autocomplete="one-time-code" style="font-size:22px;text-align:center;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace"><button class="btn">Entra</button>${err?`<p style="color:#c0262d;margin:0;font-weight:600">${esc(err)}</p>`:''}</form>`;
     $('fAlvIn').onsubmit=e=>{e.preventDefault();const c=$('alvCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');code=c.length===8?c.slice(0,4)+'-'+c.slice(4):c;enter()}};
   const enter=()=>{if(!code){login();return}body.innerHTML='<p class="meta">Carico…</p>';if(unA)unA();
     unA=fdb.doc('allieve/'+code).onSnapshot(x=>{if(!x.exists||x.data().coach!==ALV){try{localStorage.removeItem(K)}catch(e){}if(unA)unA();login(A?'Il tuo codice non è più valido. Chiedi quello nuovo al maestro.':'Codice non trovato. Controlla di averlo scritto giusto.');A=null;return}
-      const first=!A;A=x.data();try{localStorage.setItem(K,code)}catch(e){}if(first){if(!A.visto)fdb.doc('allieve/'+code).update({visto:Date.now()}).catch(()=>{});if(!unN)unN=fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);draw()},()=>{})}draw()},()=>login('Connessione assente, riprova.'))};
+      const first=!A;A=x.data();vst.code=code;if(!PREV)try{localStorage.setItem(K,code)}catch(e){}if(first){if(!unC)unC=fdb.doc('contenuti/'+ALV).onSnapshot(c=>{CT=c.exists?c.data():null;draw()},()=>{});if(!A.visto&&!PREV)fdb.doc('allieve/'+code).update({visto:Date.now()}).catch(()=>{});if(!unN)unN=fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);draw()},()=>{})}draw()},()=>login('Connessione assente, riprova.'))};
   const draw=()=>{if(!A)return;const nm=A.nome.split(' ')[0],NN=N.filter(n=>destOk(n,A)),R=A.risp||{},let_=A.letti||[],AV=[...(A.avvisi||[])].reverse(),nNew=NN.filter(n=>n.chiedi!==false&&!R[n.id]&&(!n.data||n.data>=today())).length,nAv=AV.filter(v=>!let_.includes(v.id)).length;
     $('alvTitle').textContent='Ciao '+nm+'! 👋';$('alvSub').textContent=[A.scuola,A.classe].filter(Boolean).join(' · ')+(A.u?' · con '+A.u:'');
-    const tabs=`<div class="alvtabs">${[['news','📣 Notizie',nNew],['avv','✉️ Avvisi',nAv],['pres','✅ Presenze',0]].map(([k,l,c])=>`<button type="button" data-at="${k}" aria-pressed="${tab===k}">${l}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>`;
+    {const lp=(A.pres||[])[0],fq=lp&&lp.p+lp.a?Math.round(lp.p/(lp.p+lp.a)*100):null,nx=NN.filter(n=>n.data&&n.data>=today()).sort((a,b)=>a.data<b.data?-1:1)[0];
+     $('alvStats').innerHTML=`${fq!=null?`<div><b>${fq}%</b><span>presenze del mese</span></div>`:''}${(A.gare||[]).length?`<div><b>${A.gare.length}</b><span>gare</span></div>`:''}${nx?`<div><b>${esc(parse(nx.data).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</b><span>${esc(nx.titolo.slice(0,22))}</span></div>`:''}`}
+    const hasV=(CT&&(CT.freeOn&&(CT.free||[]).length||CT.proOn))||(A.pro||[]).length;if(tab==='vid'&&!hasV)tab='news';
+    const hasQ=!!(A.quizOn||A.esame),qPend=A.esame&&!(A.quiz||[]).some(r=>r.eid===A.esame.id&&r.esito!=='in corso')?1:0;if(tab==='quiz'&&!hasQ&&!Q.run)tab='news';if(qPend&&qAuto){tab='quiz';qAuto=false}
+    const TB=[['news','📣 Notizie',nNew],['avv','✉️ Avvisi',nAv],['pres','📈 Andamento',0],...(hasV?[['vid','🎬 Video',0]]:[]),...(hasQ||Q.run?[['quiz','🎓 Quiz',qPend]]:[])];
+    const tabs=`${PREV?'<div class="prevbar">👀 Anteprima: stai vedendo la pagina di '+esc(A.nome)+'. Le risposte non vengono salvate.</div>':''}<div class="alvtabs${TB.length>3?' t5':''}" style="grid-template-columns:repeat(${TB.length},1fr)">${TB.map(([k,l,c])=>{const[ic,...w]=l.split(' ');return`<button type="button" data-at="${k}" aria-pressed="${tab===k}">${TB.length>3?`<span class="tic">${ic}</span>${w.join(' ')}`:l}${c?`<i>${c}</i>`:''}</button>`}).join('')}</div>`;
     let h='';
     if(tab==='news')h=NN.map(n=>{const r=R[n.id],past=n.data&&n.data<today();return`<div class="ncard" style="padding:14px"><b style="font-size:17px">${esc(n.titolo)}</b>${n.data?`<div class="meta" style="font-size:14px;margin-top:2px">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</div>`:''}${n.testo?`<p style="white-space:pre-wrap;margin:8px 0 0">${esc(n.testo)}</p>`:''}
       ${n.chiedi!==false?`<div class="arisp">${[['si','✅ Ci sono'],['no','❌ Non ci sono'],['forse','🤔 Forse']].map(([k,l])=>`<button type="button" data-ar="${n.id}|${k}" aria-pressed="${!!(r&&r.r===k)}" ${past?'disabled':''}>${l}</button>`).join('')}</div>
         ${r?`<div style="display:flex;gap:6px;margin-top:8px"><input data-an="${n.id}" maxlength="200" value="${esc(r.nota||'')}" placeholder="Vuoi aggiungere qualcosa? (facoltativo)" style="flex:1;min-width:0;min-height:40px;font-size:15px" ${past?'disabled':''}><button class="btn alt" type="button" data-ans="${n.id}" style="min-height:40px;padding:4px 12px" ${past?'disabled':''}>Invia</button></div><div class="meta" style="font-size:12px;margin-top:4px">✓ Risposta inviata al maestro${past?' · evento passato':''}</div>`:''}`:''}</div>`}).join('')||'<p class="meta">Nessuna notizia per ora.</p>';
     if(tab==='avv')h=AV.map(v=>`<div class="ncard" style="padding:14px;${let_.includes(v.id)?'':'border-color:#e0245e'}"><div class="meta" style="font-size:12px">${esc(new Date(v.t).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}</div><p style="white-space:pre-wrap;margin:4px 0 0">${esc(v.txt)}</p></div>`).join('')||'<p class="meta">Nessun avviso personale.</p>';
-    if(tab==='pres'){const P=A.pres||[];h=P.length?P.map(x=>{const tot=x.p+x.a,pc=tot?Math.round(x.p/tot*100):0;return`<div class="ncard" style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="text-transform:capitalize;font-size:17px">${esc(parse(x.m+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</b><b>${pc}%</b></div>
-      <div class="bbar" style="margin:8px 0"><i style="width:${pc}%;background:${pc>=75?'#0f8a5f':pc>=50?'#f5b301':'#d93025'}"></i></div><div style="display:flex;gap:16px;font-weight:700"><span style="color:#0f8a5f">✓ ${x.p} present${x.p===1?'e':'i'}</span><span style="color:#d93025">✕ ${x.a} assenz${x.a===1?'a':'e'}</span></div>
-      ${x.ass.length?`<div class="meta" style="font-size:13px;margin-top:6px">Assente: ${x.ass.map(d=>esc(parse(d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}))).join(', ')}</div>`:''}</div>`}).join('')+(A.sett?'<p class="meta" style="font-size:13px">Sei segnata come allieva che viene 1 volta a settimana.</p>':''):'<p class="meta">Ancora nessun appello registrato.</p>'}
+    if(tab==='pres')h=alvAndamento(A);
+    if(tab==='vid')h=alvVideoTab(A,CT,vst,draw);
+    if(tab==='quiz')h=alvQuizTab(A,Q,PREV);
     body.innerHTML=tabs+`<div style="display:grid;gap:10px;margin-top:12px">${h}</div><p style="text-align:center;margin:18px 0 0"><button class="link" type="button" data-alvout style="font-size:13px">Esci</button></p>`;
-    if(tab==='avv'){const un=AV.filter(v=>!let_.includes(v.id)).map(v=>v.id);if(un.length)fdb.doc('allieve/'+code).update({letti:[...let_,...un].slice(-200)}).catch(()=>{})}};
+    if(tab==='avv'&&!PREV){const un=AV.filter(v=>!let_.includes(v.id)).map(v=>v.id);if(un.length)fdb.doc('allieve/'+code).update({letti:[...let_,...un].slice(-200)}).catch(()=>{})}};
   body.addEventListener('click',e=>{const t=e.target;let b;
     if(b=t.closest('[data-at]')){tab=b.dataset.at;draw();return}
+    if(b=t.closest('[data-vgo]')){const[k,p]=b.dataset.vgo.split('|');vst.path[k]=p?p.split(','):[];draw();return}
+    if(b=t.closest('[data-vin]')){const[k,id]=b.dataset.vin.split('|');vst.path[k]=[...(vst.path[k]||[]),id];draw();return}
+    if(b=t.closest('[data-vopen]')){const[k,id]=b.dataset.vopen.split('|'),tree=k==='pro'?(A.pro||[]):((CT&&CT.free)||[]);let cur={sub:tree};for(const pid of (vst.path[k]||[])){cur=(cur.sub||[]).find(x=>x.id===pid)||{}}const it=(cur.items||[]).find(x=>x.id===id);if(it){vst.open=it;draw();window.scrollTo(0,0)}return}
+    if(t.closest('[data-vback]')){vst.open=null;draw();return}
+    if(t.closest('[data-vresume]')){const w=$('vwrap');if(w){const f=w.querySelector('iframe');f.src=f.dataset.src||f.src;$('vcover').hidden=true}return}
+    if(b=t.closest('[data-qstart]')){const R=A.quiz||[];
+      if(b.dataset.qstart==='p'){const K2='ilmioballo.qseen.'+code;let seen=[];try{seen=JSON.parse(localStorage.getItem(K2)||'[]')}catch(e){}let pool=QB.filter(x=>!seen.includes(x.id));if(pool.length<30){seen=[];pool=QB}
+        const pick=shuf(pool).slice(0,30);try{localStorage.setItem(K2,JSON.stringify([...seen,...pick.map(x=>x.id)]))}catch(e){}
+        Q.run={tipo:'p',list:pick.map(x=>{const o=shuf(x.a);return{id:x.id,q:x.q,o,c:o.indexOf(x.a[0]),a:x.a[0]}}),i:0,err:0,ok:0,max:3,pick:null,wrong:[],end:null,rid:Math.random().toString(36).slice(2,10)}}
+      else{const E=A.esame;if(!E)return;const old=R.find(r=>r.eid===E.id);if(old&&old.esito!=='in corso')return;const start=old?old.start:Date.now(),rid=old?old.id:Math.random().toString(36).slice(2,10);
+        Q.run={tipo:'e',esame:true,eid:E.id,list:shuf(E.q).map(x=>{const o=shuf(x.a);return{id:x.id,q:x.q,o,c:o.indexOf(x.a[0]),a:x.a[0]}}),i:0,err:0,ok:0,max:E.err,pick:null,wrong:[],end:start+E.min*60000,rid,start};
+        if(Date.now()>=Q.run.end){qFinish('scaduto');return}
+        if(!old&&!PREV)fdb.doc('allieve/'+code).update({quiz:[...R,{id:rid,tipo:'e',eid:E.id,t:start,start,ok:0,err:0,tot:E.q.length,esito:'in corso'}].slice(-40)}).catch(()=>{})}
+      Q.done=null;tab='quiz';draw();window.scrollTo(0,0);return}
+    if(b=t.closest('[data-qa]')){const r=Q.run;if(!r||r.pick!=null)return;const i=+b.dataset.qa,x=r.list[r.i];r.pick=i;if(i===x.c)r.ok++;else{r.err++;r.wrong.push({q:x.q,a:x.a})}draw();return}
+    if(t.closest('[data-qnext]')){const r=Q.run;if(!r)return;if(r.err>=r.max||r.i+1>=r.list.length){qFinish();return}r.i++;r.pick=null;draw();window.scrollTo(0,0);return}
+    if(t.closest('[data-qok]')){Q.done=null;draw();return}
+    if(t.closest('[data-gadd]')){const g=$('gForm');g.innerHTML=g.innerHTML?'':`<form id="fGara" class="ricf" style="margin-bottom:10px"><label>Nome gara<input name="n" required maxlength="60" placeholder="es. Trofeo di Roma"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Data<input name="d" type="date" required value="${today()}"></label><label>Categoria <span class="meta">(facolt.)</span><input name="c" maxlength="30" placeholder="es. 12-13 C"></label></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Posizione<input name="p" type="number" min="1" max="999" required inputmode="numeric" placeholder="es. 3"></label><label>Su quante <span class="meta">(facolt.)</span><input name="t" type="number" min="1" max="999" inputmode="numeric" placeholder="es. 12"></label></div><button class="btn">Salva gara</button></form>`;
+      const f=$('fGara');if(f){f.n.focus();f.onsubmit=ev=>{ev.preventDefault();if(PREV){alert('Anteprima: non viene salvato.');return}const p=+f.p.value,tt=+f.t.value||0;if(tt&&p>tt){alert('La posizione non può essere più alta del numero di partecipanti.');return}
+        const G=[...(A.gare||[]),{id:Math.random().toString(36).slice(2,10),nome:f.n.value.trim().slice(0,60),data:f.d.value,pos:p,tot:tt,cat:f.c.value.trim().slice(0,30)}].slice(-100);fdb.doc('allieve/'+code).update({gare:G}).catch(()=>alert('Non riuscito, riprova.'))}}return}
+    if(b=t.closest('[data-gdel]')){if(PREV)return;if(!confirm('Togliere questa gara?'))return;fdb.doc('allieve/'+code).update({gare:(A.gare||[]).filter(g=>g.id!==b.dataset.gdel)}).catch(()=>{});return}
+    if(PREV&&(t.closest('[data-ar]')||t.closest('[data-ans]'))){alert('Anteprima: le risposte non vengono salvate.');return}
     if(b=t.closest('[data-ar]')){const[id,k]=b.dataset.ar.split('|'),old=(A.risp||{})[id]||{};fdb.doc('allieve/'+code).update({['risp.'+id]:{r:k,nota:old.nota||'',t:Date.now()}}).catch(()=>alert('Non riuscito, riprova.'));return}
     if(b=t.closest('[data-ans]')){const id=b.dataset.ans,inp=body.querySelector(`[data-an="${id}"]`),old=(A.risp||{})[id];if(!old)return;fdb.doc('allieve/'+code).update({['risp.'+id]:{...old,nota:inp.value.trim().slice(0,200),t:Date.now()}}).then(()=>{b.textContent='✓';setTimeout(()=>b.textContent='Invia',1500)}).catch(()=>{});return}
     if(t.closest('[data-alvout]')){try{localStorage.removeItem(K)}catch(e){}if(unA)unA();A=null;code='';login()}});
+  function qFinish(why){const r=Q.run;if(!r)return;const rec={id:r.rid,tipo:r.tipo,t:Date.now(),ok:r.ok,err:r.err,tot:r.list.length,esito:why||(r.err>=r.max?'bocciata':'promossa')};if(r.eid){rec.eid=r.eid;rec.start=r.start}
+    Q.run=null;Q.done={...rec,wrong:r.esame?[]:r.wrong};draw();window.scrollTo(0,0);
+    if(!PREV)fdb.doc('allieve/'+code).update({quiz:[...(A.quiz||[]).filter(x=>x.id!==rec.id),rec].slice(-40)}).catch(()=>alert('Risultato non salvato: controlla la connessione.'))}
+  setInterval(()=>{const r=Q.run;if(!r||!r.end)return;const left=(r.end-Date.now())/1000;if(left<=0){qFinish('scaduto');return}const el=$('qTimer');if(el){el.textContent='⏱ '+mmss(left);el.classList.toggle('qlow',left<60)}},1000);
+  // video: filigrana che si sposta e pausa quando l'allieva esce dall'app
+  setInterval(()=>{const w=$('wmk');if(w){w.style.left=(5+Math.random()*55)+'%';w.style.top=(8+Math.random()*70)+'%'}},3500);
+  document.addEventListener('visibilitychange',()=>{const w=$('vwrap');if(!w)return;const f=w.querySelector('iframe');if(document.hidden){f.dataset.src=f.src;f.src='about:blank';$('vcover').hidden=false}});
   enter()}
+// ===================== Video e nozioni (gratis e Video Pro) — lato admin =====================
+let cPath={free:[],pro:[]},cEdit=null,cLastPub='';
+const cTree=k=>{S.cont=S.cont||{free:[],pro:[]};S.cont[k]=S.cont[k]||[];return S.cont[k]};
+function cFind(list,path){let cur={sub:list,items:[]};for(const id of path){const f=(cur.sub||[]).find(x=>x.id===id);if(!f)return null;cur=f}return cur}
+function embedUrl(u){u=String(u||'').trim();let m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{10,})/);if(m)return`https://drive.google.com/file/d/${m[1]}/preview`;
+  m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);if(m)return`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1`;
+  m=u.match(/vimeo\.com\/(\d+)/);if(m)return`https://player.vimeo.com/video/${m[1]}`;return''}
+const proAttivo=a=>!!(a.pro&&(!a.proFino||a.proFino>=today()));
+function cCount(f){let v=0,t=0;(f.items||[]).forEach(i=>i.tipo==='video'?v++:t++);(f.sub||[]).forEach(s=>{const c=cCount(s);v+=c.v;t+=c.t});return{v,t}}
+function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,freeOn:!!S.freeOn,proOn:!!S.proOn,free:S.freeOn?(C.free||[]):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
+function rCont(){const b=$('contBody');if(!b)return;const A=S.allievi.filter(a=>a.code);
+  const area=(k,lab,desc)=>{const path=cPath[k],cur=cFind(cTree(k),path)||{sub:cTree(k),items:[]},crumbs=[];let c={sub:cTree(k)};for(const id of path){c=(c.sub||[]).find(x=>x.id===id);if(!c)break;crumbs.push(c)}
+    const ed=cEdit&&cEdit.k===k?cEdit:null;
+    const form=ed?(ed.t==='cartella'?`<form id="fCont" class="ricf"><label>Nome cartella<input name="n" required maxlength="60" value="${esc(ed.o?ed.o.nome:'')}" placeholder="es. Rumba, Tecnica base"></label><div style="display:flex;gap:8px"><button class="btn" style="flex:1">Salva</button><button class="btn alt" type="button" data-cx>Annulla</button></div></form>`
+      :ed.t==='video'?`<form id="fCont" class="ricf"><label>Titolo<input name="n" required maxlength="80" value="${esc(ed.o?ed.o.titolo:'')}" placeholder="es. Rumba – walk avanti"></label><label>Link del video (Google Drive o YouTube)<input name="l" required type="url" value="${esc(ed.o?ed.o.link:'')}" placeholder="https://drive.google.com/file/d/…"></label><label>Descrizione <span class="meta">(facolt.)</span><textarea name="d" maxlength="500" rows="2">${esc(ed.o?ed.o.testo||'':'')}</textarea></label><p class="meta" style="margin:0;font-size:12px">Su Drive: tasto destro sul video → Condividi → "Chiunque abbia il link" (o solo le email delle allieve) → copia link.</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1">Salva</button><button class="btn alt" type="button" data-cx>Annulla</button></div></form>`
+      :`<form id="fCont" class="ricf"><label>Titolo<input name="n" required maxlength="80" value="${esc(ed.o?ed.o.titolo:'')}" placeholder="es. Il ritmo della Rumba"></label><label>Testo<textarea name="d" required maxlength="6000" rows="8" placeholder="Scrivi la nozione…">${esc(ed.o?ed.o.testo||'':'')}</textarea></label><div style="display:flex;gap:8px"><button class="btn" style="flex:1">Salva</button><button class="btn alt" type="button" data-cx>Annulla</button></div></form>`):'';
+    return`<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">${lab}</h3><label class="tgl"><input type="checkbox" data-ctg="${k}" ${(k==='free'?S.freeOn:S.proOn)?'checked':''}><span>${(k==='free'?S.freeOn:S.proOn)?'Aperta':'Chiusa'}</span></label></div><p class="meta" style="font-size:13px;margin:4px 0 10px">${desc}</p>
+      <div class="crumbs"><button type="button" data-cgo="${k}|" ${path.length?'':'aria-current="true"'}>🏠 Inizio</button>${crumbs.map((f,i)=>`<span>›</span><button type="button" data-cgo="${k}|${path.slice(0,i+1).join(',')}" ${i===crumbs.length-1?'aria-current="true"':''}>${esc(f.nome)}</button>`).join('')}</div>
+      ${(cur.sub||[]).map(f=>{const n=cCount(f);return`<div class="srow"><button type="button" class="prn" data-cin="${k}|${f.id}" style="font-weight:700">📁 ${esc(f.nome)} <span class="meta" style="font-weight:400;font-size:13px">${n.v?n.v+' video':''}${n.v&&n.t?' · ':''}${n.t?n.t+' nozion'+(n.t===1?'e':'i'):''}</span></button><button class="link" type="button" data-cmod="${k}|cartella|${f.id}" style="font-size:13px;min-height:0">modifica</button><button class="x" type="button" data-cdel="${k}|cartella|${f.id}" aria-label="Elimina cartella">×</button></div>`}).join('')}
+      ${(cur.items||[]).map(i=>`<div class="srow"><div style="min-width:0"><b style="font-weight:600">${i.tipo==='video'?'▶️':'📖'} ${esc(i.titolo)}</b>${i.tipo==='video'&&!embedUrl(i.link)?'<div style="color:#c0262d;font-size:12px">Link non riconosciuto: usa il link di un singolo video Drive o YouTube</div>':''}</div><button class="link" type="button" data-cmod="${k}|${i.tipo}|${i.id}" style="font-size:13px;min-height:0">modifica</button><button class="x" type="button" data-cdel="${k}|item|${i.id}" aria-label="Elimina">×</button></div>`).join('')}
+      ${!(cur.sub||[]).length&&!(cur.items||[]).length&&!ed?`<p class="meta" style="margin:4px 0">${path.length?'Cartella vuota.':'Ancora niente. Crea una cartella (es. Rumba, Cha cha, Tecnica).'}</p>`:''}
+      ${form||`<div class="cadd"><button class="btn alt" type="button" data-cnew="${k}|cartella">+ ${path.length?'Sottocartella':'Cartella'}</button>${path.length?`<button class="btn alt" type="button" data-cnew="${k}|video">+ Video</button><button class="btn alt" type="button" data-cnew="${k}|testo">+ Nozione</button>`:''}</div>`}</div>`};
+  const PR=A.sort((x,y)=>x.nome.localeCompare(y.nome));
+  b.innerHTML=`<div class="panel" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>👀 Anteprima</b><div class="meta" style="font-size:13px">Vedi la pagina come la vede un'allieva</div></div>${PR.length?`<select data-cprev aria-label="Allieva per anteprima" style="max-width:48%"><option value="">Scegli…</option>${PR.map(a=>`<option value="${esc(a.code)}">${esc(a.nome)}${proAttivo(a)?' ⭐':''}</option>`).join('')}</select>`:'<span class="meta" style="font-size:13px">crea prima i codici</span>'}</div>
+    ${area('free','🎬 Video e nozioni gratis','Le vedono tutte le allieve con il codice, quando l\'area è aperta.')}
+    ${area('pro','⭐ Video Pro','Le vedono solo le allieve abilitate qui sotto, quando l\'area è aperta.')}
+    <details class="panel" style="margin-bottom:14px" ${PR.some(proAttivo)?'':'open'}><summary style="cursor:pointer;font-weight:800;font-size:17px">⭐ Chi ha Video Pro <span class="meta" style="font-weight:600;font-size:14px">${PR.filter(proAttivo).length}/${PR.length}</span></summary>
+      <p class="meta" style="font-size:13px;margin:6px 0">Accendi chi ha pagato. "Fino al" è facoltativo: dopo quella data l'accesso si chiude da solo.</p>
+      ${PR.map(a=>`<div class="srow"><label class="chk" style="min-width:0;flex:1"><input type="checkbox" data-cpro="${a.id}" ${a.pro?'checked':''}> <span style="font-weight:600">${esc(a.nome)}</span>${a.pro&&a.proFino&&a.proFino<today()?' <span style="color:#c0262d;font-size:12px">scaduto</span>':''}</label><input type="date" data-cfino="${a.id}" value="${esc(a.proFino||'')}" aria-label="Pro fino al" style="max-width:150px;min-height:38px;padding:4px 6px;font-size:14px" ${a.pro?'':'disabled'}><span></span></div>`).join('')||'<p class="meta">Prima crea i codici delle allieve in Bacheca.</p>'}</details>
+    <p class="meta" style="font-size:12px;margin:0 0 16px">Nella pagina dell'allieva il video si apre dentro l'app, con il suo nome sopra in filigrana, e si ferma se esce dall'app. Il link non viene mostrato.</p>`;
+  const f=$('fCont');if(f){f.n.focus();f.onsubmit=e=>{e.preventDefault();const ed=cEdit,list=cTree(ed.k),cur=cFind(list,cPath[ed.k])||{sub:list,items:[]};off();
+    if(ed.t==='cartella'){if(ed.o)ed.o.nome=f.n.value.trim().slice(0,60);else{cur.sub=cur.sub||[];cur.sub.push({id:uid(),nome:f.n.value.trim().slice(0,60),sub:[],items:[]})}}
+    else{const o={tipo:ed.t,titolo:f.n.value.trim().slice(0,80),link:ed.t==='video'?f.l.value.trim().slice(0,400):'',testo:(f.d?f.d.value:'').trim().slice(0,ed.t==='video'?500:6000)};
+      if(ed.t==='video'&&!embedUrl(o.link)){fatto('Link non riconosciuto');return}
+      if(ed.o)Object.assign(ed.o,o);else{cur.items=cur.items||[];cur.items.push({id:uid(),...o})}}
+    cEdit=null;save();fatto()}}}
+document.body.addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-cgo]')){const[k,p]=b.dataset.cgo.split('|');cPath[k]=p?p.split(','):[];cEdit=null;rCont();return}
+  if(b=t.closest('[data-cin]')){const[k,id]=b.dataset.cin.split('|');cPath[k]=[...cPath[k],id];cEdit=null;rCont();return}
+  if(b=t.closest('[data-cnew]')){const[k,tp]=b.dataset.cnew.split('|');cEdit={k,t:tp,o:null};rCont();return}
+  if(t.closest('[data-cx]')){cEdit=null;rCont();return}
+  if(b=t.closest('[data-cmod]')){const[k,tp,id]=b.dataset.cmod.split('|'),cur=cFind(cTree(k),cPath[k])||{sub:cTree(k),items:[]},o=tp==='cartella'?(cur.sub||[]).find(x=>x.id===id):(cur.items||[]).find(x=>x.id===id);if(o){cEdit={k,t:tp,o};rCont()}return}
+  if(b=t.closest('[data-cdel]')){const[k,tp,id]=b.dataset.cdel.split('|'),cur=cFind(cTree(k),cPath[k])||{sub:cTree(k),items:[]};const u=snap();off();if(tp==='cartella')cur.sub=(cur.sub||[]).filter(x=>x.id!==id);else cur.items=(cur.items||[]).filter(x=>x.id!==id);save();fatto('Eliminato',u);return}});
+document.body.addEventListener('change',e=>{const t=e.target;let a;
+  if(t.dataset.ctg){off();if(t.dataset.ctg==='free')S.freeOn=t.checked;else S.proOn=t.checked;save();fatto(t.checked?'Area aperta ✓':'Area chiusa');return}
+  if(t.dataset.cpro&&(a=S.allievi.find(x=>x.id===t.dataset.cpro))){off();a.pro=t.checked;save();return}
+  if(t.dataset.cfino&&(a=S.allievi.find(x=>x.id===t.dataset.cfino))){off();a.proFino=t.value||'';save();return}
+  if(t.dataset.cprev!==undefined&&t.value){window.open(`${alvLink()}&c=${encodeURIComponent(t.value)}&anteprima=1`,'_blank');t.value=''}});
+// ===================== andamento allieva: grafici presenze e gare =====================
+const garaScore=g=>{const p=+g.pos||0,t=+g.tot||0;if(!p)return null;if(t>1)return Math.round((1-(p-1)/(t-1))*100);return Math.max(10,Math.round(100/p))};
+function trendOf(v){v=v.filter(x=>x!=null);if(v.length<2)return 0;const h=Math.max(1,Math.floor(v.length/2)),a=v.slice(-h),b=v.slice(-2*h,-h);if(!b.length)return 0;const d=a.reduce((s,x)=>s+x,0)/a.length-b.reduce((s,x)=>s+x,0)/b.length;return d>5?1:d<-5?-1:0}
+function svgChart(pts,{col='#e0245e',h=150,lab=''}={}){if(!pts.length)return'';const W=320,H=h,L=40,R=22,T=14,B=26,n=pts.length,X=i=>n===1?(L+W-R)/2:L+i*(W-L-R)/(n-1),Y=v=>T+(1-v/100)*(H-T-B);
+  const grid=[0,50,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee" /><text x="${L-6}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#999">${v}%</text>`).join('');
+  const line=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' '),area=`${line} L${X(n-1).toFixed(1)},${Y(0)} L${X(0).toFixed(1)},${Y(0)} Z`;
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(lab)}" style="display:block">${grid}<path d="${area}" fill="${col}" opacity=".10"/><path d="${line}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4.5" fill="#fff" stroke="${col}" stroke-width="2.5"/><text x="${X(i)}" y="${H-8}" font-size="10" text-anchor="${n>1&&i===0?'start':n>1&&i===n-1?'end':'middle'}" fill="#888">${esc(p.l)}</text>`).join('')}</svg>`}
+const TRW=[['📉','in calo','#d93025'],['➡️','stabile','#8a8a95'],['📈','in crescita','#0f8a5f']];
+function alvAndamento(A){const P=[...(A.pres||[])].reverse(),G=[...(A.gare||[])].sort((a,b)=>a.data<b.data?-1:1);
+  const fp=P.map(x=>({l:parse(x.m+'-01').toLocaleDateString('it-IT',{month:'short'}).replace('.',''),v:x.p+x.a?Math.round(x.p/(x.p+x.a)*100):0}));
+  const gp=G.map(g=>({l:parse(g.data).toLocaleDateString('it-IT',{day:'numeric',month:'short'}).replace('.',''),v:garaScore(g)})).filter(x=>x.v!=null).slice(-8);
+  const tP=trendOf(fp.map(x=>x.v)),tG=trendOf(gp.map(x=>x.v)),last=fp[fp.length-1];
+  const msg=[];if(fp.length){if(last.v>=90)msg.push('Presenza quasi perfetta questo mese: ottimo lavoro! 💪');else if(last.v<60)msg.push('Questo mese hai saltato diverse lezioni: la costanza è il segreto per migliorare.');if(tP===1)msg.push('La tua frequenza sta salendo 📈');if(tP===-1)msg.push('La frequenza sta calando: cerca di non perdere lezioni.')}
+  if(gp.length>=2){if(tG===1)msg.push('I risultati in gara stanno migliorando 🏆');else if(tG===-1)msg.push('Ultime gare un po\' più difficili: si riparte con le lezioni!');else msg.push('Risultati in gara stabili.')}
+  if(fp.length&&gp.length>=2&&tP>=0&&tG===1)msg.unshift('Più vieni a lezione, più crescono i risultati: si vede! ✨');
+  if(!msg.length)msg.push(fp.length?'Continua così, ogni lezione conta!':'Appena il maestro segna le presenze vedrai qui il tuo andamento.');
+  const chip=(t,lab)=>{const [i,w,c]=TRW[t+1];return`<span class="tchip" style="color:${c}">${i} ${lab} ${w}</span>`};
+  msg.splice(3);return`<div class="ncard acard"><div class="ahead"><b>📈 Il tuo andamento</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px">${fp.length>1?chip(tP,'Presenze'):''}${gp.length>1?chip(tG,'Gare'):''}</div><div class="amsg">${msg.map(esc).join('<br>')}</div></div>
+    <div class="ncard acard"><div class="ahead"><b>✅ Presenze</b>${last?`<span class="abig">${last.v}%</span>`:''}</div>${fp.length?svgChart(fp,{col:'#0f8a5f',lab:'Frequenza per mese'}):'<p class="meta">Ancora nessun appello.</p>'}
+      ${P.length?[...P].reverse().map(x=>`<div class="arow"><span style="text-transform:capitalize;font-weight:600">${esc(parse(x.m+'-01').toLocaleDateString('it-IT',{month:'long'}))}</span><span><b style="color:#0f8a5f">✓ ${x.p}</b> &nbsp; <b style="color:#d93025">✕ ${x.a}</b></span></div>${x.ass.length?`<div class="meta" style="font-size:12px;margin:-4px 0 6px">Assente: ${x.ass.map(d=>esc(parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))).join(', ')}</div>`:''}`).join(''):''}
+      ${A.sett?'<p class="meta" style="font-size:12px;margin:6px 0 0">Sei segnata come allieva che viene 1 volta a settimana.</p>':''}</div>
+    <div class="ncard acard"><div class="ahead"><b>🏆 Le mie gare</b><button class="btn alt" type="button" data-gadd style="min-height:34px;padding:2px 12px;font-size:13px">+ Aggiungi</button></div>
+      <div id="gForm"></div>${gp.length?svgChart(gp,{col:'#e0245e',lab:'Risultati in gara'})+'<p class="meta" style="font-size:11px;margin:0 0 6px">100% = primo posto · più è alto, meglio è</p>':''}
+      ${[...G].reverse().map(g=>`<div class="arow"><div style="min-width:0"><b style="font-weight:600">${esc(g.nome)}</b><div class="meta" style="font-size:12px">${esc(parse(g.data).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}))}${g.cat?' · '+esc(g.cat):''}</div></div><span style="white-space:nowrap"><b class="pos">${g.pos}°</b>${g.tot?` <span class="meta">su ${g.tot}</span>`:''} <button class="x" type="button" data-gdel="${g.id}" aria-label="Togli gara">×</button></span></div>`).join('')||'<p class="meta" style="margin:4px 0">Aggiungi i tuoi risultati: l\'app ti mostra come stai andando.</p>'}</div>`}
+// Banca domande quiz (tecnica Laird). [livello f/m/d, ballo G/R/S/P/C/J, domanda, giusta, sbagliate...]
+const QB_RAW=[
+// ---------- GENERALE ----------
+["f","G","Quali sono i cinque balli latino-americani standardizzati?","Rumba, Samba, Paso Doble, Cha Cha Cha, Jive","Rumba, Samba, Salsa, Cha Cha Cha, Jive","Rumba, Mambo, Paso Doble, Cha Cha Cha, Jive","Bachata, Samba, Paso Doble, Cha Cha Cha, Jive"],
+["f","G","Da dove vengono la maggior parte dei ritmi latino-americani?","Dall'Africa","Dall'Asia","Dal Nord Europa","Dall'Australia"],
+["f","G","Chi è l'autore del libro \"Technique of Latin Dancing\"?","Walter Laird","Monsieur Pierre","Alex Moore","Victor Silvester"],
+["m","G","Chi ha introdotto per primo i balli latini in Gran Bretagna?","Monsieur Pierre","Walter Laird","Julie Gibson","Lorraine"],
+["m","G","In che anno uscì la prima edizione della tecnica di Laird?","1961","1948","1975","1988"],
+["d","G","Quale edizione del libro di Laird è quella del 1988?","La quarta","La seconda","La terza","La quinta"],
+["f","G","Quale di questi balli è progressivo (si sposta lungo la sala)?","Samba","Rumba","Cha Cha Cha","Jive"],
+["f","G","Quale di questi balli NON è progressivo?","Jive","Samba","Paso Doble","Nessuno, sono tutti progressivi"],
+["m","G","Quali sono i balli progressivi tra i latini?","Samba e Paso Doble","Rumba e Cha Cha Cha","Jive e Samba","Paso Doble e Rumba"],
+["m","G","Quando è importante soprattutto l'allineamento?","Nei balli progressivi","Solo nel Jive","Solo nelle figure in posizione aperta","Mai, non si considera nei latini"],
+["m","G","Cosa indica l'allineamento nelle tabelle?","La direzione verso cui il corpo è rivolto o dà le spalle rispetto alla sala","La direzione in cui punta il piede libero","La posizione delle braccia","Il numero di battute della figura"],
+["d","G","Un \"shoulder lead\" (spalla in avanti) cambia l'allineamento?","No, l'allineamento non si considera cambiato","Sì, di 1/8","Sì, di 1/4","Solo nel Paso Doble"],
+["m","G","Cosa significano le lettere (A), (M) e (F) accanto alle figure?","Livello Associate, Member, Fellow","Avanzato, Medio, Facile","Allievo, Maestro, Finale","Apertura, Movimento, Fine"],
+["f","G","Quanti tipi di guida usa l'uomo nei balli latini?","Due","Una","Tre","Quattro"],
+["m","G","Come si chiamano i due tipi di guida?","Guida fisica e guida di forma (shaping)","Guida avanti e guida indietro","Guida con la mano e guida con lo sguardo","Guida forte e guida morbida"],
+["m","G","Come si trasmette la guida fisica?","Con la tensione nel braccio di contatto, a cui la dama risponde con tensione","Solo con lo sguardo","Con il ritmo dei piedi","Spingendo con il petto"],
+["d","G","Come si crea la guida di forma (shaping lead)?","Con posizioni delle braccia, prese e posizioni del corpo che rendono ovvio il movimento","Con una forte tensione del braccio","Con un colpo di mano sulla schiena","Contando ad alta voce"],
+["m","G","Nei balli latini i piedi sono paralleli?","Solo quando sono chiusi","Sempre","Mai, nemmeno chiusi","Solo nel Paso Doble"],
+["d","G","La rotazione esterna del piede (foot-turn) nei latini è sempre…","Verso l'esterno","Verso l'interno","Alternata","Assente nei passi indietro"],
+["f","G","Cos'è una \"Basic Position\" secondo Laird?","La posizione da cui una figura inizia e in cui finisce","La posizione di partenza solo del Jive","La posizione dei piedi chiusi","Il saluto finale"],
+["d","G","Quante Basic Positions descrive Laird?","Ventitré","Dodici","Quindici","Trenta"],
+["m","G","Nella descrizione delle prese, \"L to R hand\" significa…","Mano sinistra dell'uomo che tiene la destra della dama","Mano sinistra della dama che tiene la destra dell'uomo","Mani incrociate","Due mani unite"],
+["f","G","Nelle prese la dama deve stringere le dita sulla mano dell'uomo?","No, mai","Sì, sempre","Solo nelle giravolte","Solo nel Jive"],
+["m","G","Nella Close Hold di Rumba, Samba e Cha Cha Cha, a che distanza circa sono i partner?","Circa 15 cm","Circa 50 cm","A contatto pieno","A distanza di braccio"],
+["m","G","Nella Close Hold la dama si trova…","Leggermente sul lato destro dell'uomo","Esattamente al centro","Sul lato sinistro dell'uomo","Dietro l'uomo"],
+["d","G","Nella Close Hold, a che altezza circa è la mano sinistra dell'uomo?","Circa all'altezza del naso","All'altezza della vita","Sopra la testa","All'altezza delle spalle della dama"],
+["m","G","In cosa la Close Hold del Paso Doble è diversa?","I corpi sono a contatto dalle cosce al petto e le mani sono più alte","I partner sono più lontani","Non c'è presa","Le braccia sono più basse"],
+["d","G","Nel Paso Doble, di quanto sono più alte le mani nella Close Hold rispetto alla Rumba?","Circa 15 cm","Circa 5 cm","Circa 30 cm","Sono alla stessa altezza"],
+["m","G","Come cambia la Close Hold nel Jive?","Le braccia sono tenute un po' più basse","Le braccia sono più alte","I corpi sono a contatto","La dama è a sinistra"],
+["d","G","La Close Hold nei latini è statica?","No, per esempio nella Rumba le braccia \"respirano\"","Sì, non si muove mai","Solo nel Jive si muove","Si muove solo il braccio sinistro della dama"],
+["f","G","In Open Position (posizione aperta) uomo e dama sono…","Uno di fronte all'altro a circa un braccio di distanza","Uno accanto all'altro","Uno dietro l'altro","A contatto"],
+["m","G","In Fan Position, dove si trova la dama?","Quasi a distanza di braccio sul lato sinistro dell'uomo, ad angolo retto rispetto a lui","Davanti all'uomo a contatto","Sul lato destro dell'uomo, nella stessa direzione","Dietro l'uomo"],
+["m","G","In quali balli si usa la Fan Position?","Rumba e Cha Cha Cha","Samba e Jive","Paso Doble e Samba","Solo Jive"],
+["d","G","In Fan Position, su quale piede ha il peso la dama?","Piede sinistro indietro, con tutto il peso","Piede destro avanti","Piedi uniti","Piede sinistro avanti"],
+["m","G","In quali balli si usa la Fallaway Position?","Jive e Paso Doble","Rumba e Cha Cha Cha","Solo Samba","Solo Rumba"],
+["d","G","Nella Fallaway Position la rotazione tra i due corpi normalmente…","Non supera 1/4","È sempre di 1/2","È di 3/4","È zero"],
+["m","G","In quali balli si usa la Promenade Position (PP)?","Samba, Jive e Paso Doble","Rumba e Cha Cha Cha","Solo Jive","Solo Rumba"],
+["d","G","Per arrivare in Promenade Position da Close Hold, di quanto ruotano normalmente uomo e dama verso l'esterno?","1/8 ciascuno (fino a 1/4)","1/2 ciascuno","3/8 ciascuno","Non ruotano"],
+["d","G","In Counter Promenade Position, a che distanza circa sono i corpi?","Circa 25 cm","A contatto","Circa 60 cm","A distanza di braccio"],
+["m","G","In quale ballo si usa la Spanish Line?","Solo nel Paso Doble","Nella Rumba","Nel Jive","In tutti i balli"],
+["m","G","In Shadow Position, dove si trova la dama?","Sul lato destro dell'uomo, un po' più avanti, rivolta nella stessa direzione","Di fronte all'uomo","Sul lato sinistro dell'uomo, rivolta verso di lui","Dietro l'uomo"],
+["d","G","In Contra Promenade Position (Samba), su quale piede hanno il peso uomo e dama?","Entrambi sul piede sinistro","Entrambi sul piede destro","Uomo sinistro, dama destro","Uomo destro, dama sinistro"],
+["d","G","La Contra Counter Promenade Position è usata in quale ballo?","Samba","Rumba","Jive","Cha Cha Cha"],
+["d","G","In Open Fallaway Position, uomo e dama da Open Position ruotano…","1/4 verso l'esterno e fanno un passo indietro","1/2 verso l'interno","1/8 e restano fermi","Non ruotano"],
+["f","G","Cos'è la Latin Cross?","La posizione con una gamba incrociata davanti o dietro l'altra","Una figura della Samba","Un tipo di presa delle mani","Un saluto"],
+["d","G","Nella Latin Cross con piede destro dietro al sinistro, a che distanza circa è la punta del destro dal tallone del sinistro?","Circa 15 cm","Circa 2 cm","Circa 40 cm","A contatto"],
+["d","G","Nella Latin Cross, come sono le ginocchia e i fianchi?","Entrambe le ginocchia compresse e fianchi allo stesso livello","Ginocchia tese e fianco sporgente","Un ginocchio teso e uno piegato","Ginocchia tese e fianchi ruotati"],
+["m","G","Quando si usa la guida fisica, il braccio di contatto della dama è di solito…","Leggermente ritratto con tensione","Totalmente rilassato","Teso dietro la schiena","Sopra la testa"],
+["d","G","Le braccia libere, quando la figura usa il ritmo del corpo, si muovono…","Come estensione del corpo, completando il movimento dopo l'azione del corpo","Prima del corpo","Rigide, senza movimento","Solo sul tempo 1"],
+["d","G","Nelle figure \"in linea\" come le Samba Locks o la Spanish Line, quando si stabilisce la posizione delle braccia?","Insieme alla posizione dei piedi","Dopo la figura","Prima di iniziare la figura","Non si usano le braccia"],
+// ---------- POSTURA / AZIONI ----------
+["m","G","Nella postura di Rumba e Cha Cha Cha, il ginocchio della gamba d'appoggio è…","Teso e bloccato indietro","Piegato","Molleggiato","Leggermente flesso in avanti"],
+["m","G","Nella postura di Samba e Jive, dove deve stare il peso?","Verso la pianta (avampiede), con il tallone che tocca ancora il pavimento","Sul tallone","Sulle punte con tallone alto","Sul bordo esterno del piede"],
+["d","G","Nella postura di Samba e Jive, il ginocchio della gamba d'appoggio…","Non deve essere bloccato indietro","Deve essere bloccato indietro","Deve essere molto piegato","Deve essere ruotato in dentro"],
+["m","G","Perché la postura del Paso Doble è diversa dagli altri latini?","Perché non usa azione di anche o bacino","Perché è un ballo lento","Perché si balla senza presa","Perché si balla sui talloni"],
+["d","G","Nel Paso Doble, come è il bacino?","Leggermente inclinato in avanti","Spinto indietro","Ruotato di lato","Molto inclinato indietro"],
+["d","G","Nel Paso Doble il peso è…","Ben raccolto sopra le piante dei piedi","Sui talloni","Sul bordo esterno","Sulle dita dei piedi con talloni alti sempre"],
+["m","G","Nella Rumba e nel Cha Cha Cha, nella postura base dove si sente il peso dopo il trasferimento laterale?","Vicino al tallone del piede d'appoggio","Sulla punta","Tra i due piedi","Sul piede libero"],
+["m","G","Cos'è il Checked Forward Walk?","Un passo avanti usato per fermare la progressione e cambiare direzione","Un passo indietro molto lungo","Una camminata del Paso Doble","Una giravolta della dama"],
+["d","G","Nel Checked Forward Walk, quanto peso va sul piede che avanza?","Solo una parte del peso","Tutto il peso","Nessun peso","Il peso va sul tallone"],
+["d","G","Nel Checked Forward Walk, di quanto è ruotata in fuori la punta del piede?","Circa 1/16","Circa 1/4","Circa 1/2","Non è ruotata"],
+["d","G","Cos'è il \"turn inherent\" (rotazione intrinseca) nei Backward Walks di Rumba e Cha Cha Cha?","Il piede d'appoggio ruota in fuori di circa 1/16","Una rotazione di 1/2 del corpo","Una giravolta della dama","Un incrocio dei piedi"],
+["d","G","Nel Forward Walk Turning, quando si passa dal camminare avanti a indietro, qual è la rotazione massima?","3/8","1/8","1/2","Un giro intero"],
+["m","G","Quanti tipi di Delayed Walk (camminata ritardata) ci sono?","Tre","Due","Uno","Cinque"],
+["d","G","Durante i Delayed Walks cosa succede al peso?","Il piede va in posizione e il peso arriva più tardi del normale","Il peso arriva prima del piede","Il peso resta sempre al centro","Si salta sul piede"],
+["d","G","Nei Delayed Backward Walks, il ginocchio della gamba che si muove senza tutto il peso è…","Sempre compresso","Sempre teso","A volte teso e a volte compresso","Bloccato indietro"],
+// ---------- STORIA ----------
+["m","G","In che anno circa arrivò in Europa il Cha Cha Cha?","1954","1913","1931","1970"],
+["m","G","Il Jive arrivò in Europa intorno al…","1943","1913","1960","1925"],
+["d","G","Con quale nome arrivò la Samba in Europa nel 1913?","Maxixe","Bossa","Batucada","Lambada"],
+["d","G","La Rumba arrivò nel 1931 come \"Square Rumba\". Come si chiamava la versione del 1948?","Cuban Rumba","Bolero","Son","Rumba Flamenca"],
+["d","G","In che anno circa arrivò in Europa il Paso Doble?","1916","1954","1943","1931"],
+// ---------- FACILI (riconoscere balli e figure) ----------
+["f","G","In quale ballo si usa il Samba Bounce Action?","Samba","Rumba","Paso Doble","Jive"],
+["f","G","A quale ballo appartengono i Whisks?","Samba","Jive","Paso Doble","Rumba"],
+["f","G","A quale ballo appartengono Link, Whip e American Spin?","Jive","Samba","Rumba","Paso Doble"],
+["f","G","In quali balli si trova l'Hockey Stick?","Rumba e Cha Cha Cha","Samba e Jive","Paso Doble e Samba","Solo Jive"],
+["f","G","A quale ballo appartengono Voltas e Botafogos?","Samba","Cha Cha Cha","Paso Doble","Jive"],
+["f","G","A quale ballo appartiene l'Appel?","Paso Doble","Rumba","Samba","Jive"],
+["f","G","A quale ballo appartengono le Chicken Walks?","Jive","Samba","Rumba","Cha Cha Cha"],
+["f","G","A quale ballo appartiene il Time Step?","Cha Cha Cha","Paso Doble","Samba","Jive"],
+["f","G","A quale ballo appartengono Huit, Sixteen e Banderillas?","Paso Doble","Samba","Jive","Rumba"],
+["f","G","In quali balli si trova il Natural Top?","Rumba e Cha Cha Cha","Jive e Samba","Paso Doble e Jive","Solo Samba"],
+["f","G","Quale ballo ha meno battute al minuto (il più lento)?","Rumba","Jive","Samba","Paso Doble"],
+["f","G","Quale ballo ha più battute al minuto secondo Laird?","Paso Doble","Rumba","Cha Cha Cha","Jive"],
+["f","G","Quanti tempi ha una battuta in 4/4?","Quattro","Due","Tre","Otto"],
+["f","G","Quanti tempi ha una battuta in 2/4?","Due","Quattro","Tre","Uno"],
+["f","G","Quali due balli latini sono in 2/4?","Samba e Paso Doble","Rumba e Jive","Cha Cha Cha e Rumba","Jive e Samba"],
+["f","G","Quali balli latini sono in 4/4?","Rumba, Cha Cha Cha e Jive","Samba e Paso Doble","Solo la Rumba","Tutti e cinque"],
+["f","G","In Shadow Position uomo e dama sono rivolti…","Nella stessa direzione","Uno di fronte all'altro","In direzioni opposte","Di schiena"],
+["f","R","Le Cucarachas si trovano soprattutto in quale ballo?","Rumba","Paso Doble","Jive","Samba"],
+["f","C","Come si chiama il gruppo di tre passi veloci tipico del Cha Cha Cha?","Chassé","Whisk","Appel","Volta"],
+["f","J","Il Jive si basa su chassé e su un passo iniziale chiamato…","Rock","Appel","Whisk","Cucaracha"],
+// ---------- RUMBA ----------
+["f","R","Qual è il tempo musicale della Rumba?","4/4","2/4","3/4","6/8"],
+["m","R","Secondo Laird, quante battute al minuto ha la Rumba?","27-29","50-52","60-62","42-44"],
+["m","R","Su quale tempo della battuta cade l'accento percussivo principale della Rumba?","Sul 4° tempo","Sul 1° tempo","Sul 2° tempo","Sul 3° tempo"],
+["m","R","Su quale tempo si fa il passo preparatorio per iniziare la Rumba?","Sul 4","Sull'1","Sul 2","Sul 3"],
+["f","R","Il conteggio base della Rumba è…","2, 3, 4-1","1, 2, 3a4","1a2","2, 3, 4&1"],
+["m","R","Quanti tempi musicali dura il passo che cade sul \"4-1\" in Rumba?","Due tempi","Mezzo tempo","Un tempo","Tre tempi"],
+["d","R","Nei passi su \"2\" e \"3\" della Rumba, quando avviene il trasferimento di peso o l'azione del corpo?","Nella seconda metà del tempo","All'inizio del tempo","Prima del tempo","Non c'è azione del corpo"],
+["d","R","Nei passi da due tempi della Rumba (4-1), quanto dura il trasferimento di peso?","Un tempo e mezzo","Mezzo tempo","Due tempi interi","Un quarto di tempo"],
+["f","R","La Rumba è considerata un ballo di…","Corpo, con azione delle anche dal trasferimento di peso","Salti","Velocità","Calci"],
+["m","R","Nei passi avanti di Rumba, come si appoggia il piede?","Prima la punta, poi la pianta con pressione, poi il tallone (\"Ball Flat\")","Prima il tallone","Solo sulla punta","A piatto direttamente"],
+["d","R","Nei passi indietro di Rumba, con quale parte si inizia?","Pianta del piede, poi punta, poi si abbassa il tallone","Tallone","Tutto il piede a piatto","Bordo esterno"],
+["f","R","Cosa sono le Cucarachas?","Passi a pressione, gruppi di tre passi","Giravolte della dama","Passi saltati","Camminate in promenade"],
+["m","R","Nelle Cucarachas, cosa succede al terzo passo?","Il piede che si muove si chiude al piede d'appoggio","Si fa un calcio","Si gira di 1/2","Si incrocia il piede"],
+["d","R","Nel primo passo della Cucaracha, cosa succede al peso?","Il piede va più in là del corpo con pressione, mantenendo un po' di peso sul piede d'appoggio","Tutto il peso va sul piede che si muove","Si salta","Il peso va sul tallone del piede libero"],
+["d","R","Nella Cucaracha \"vera\" (laterale) il tallone del piede d'appoggio…","Non si stacca dal pavimento","Si alza sempre","Si alza al terzo passo","Ruota in dentro"],
+["m","R","L'Alternative Basic Movement di Rumba è ballato da…","Solo l'uomo","Solo la dama","Entrambi","Nessuno, è una variante del Samba"],
+["m","R","Alla fine della Fan, l'ultimo passo della dama è…","Un passo indietro (Backward Walk)","Un passo avanti","Un piede chiuso","Un calcio"],
+["m","R","Quale di queste è una figura di livello Associate della Rumba?","Hockey Stick","Three Alemanas","Advanced Opening Out Movement","Syncopated Cuban Rocks"],
+["d","R","Quale figura della Rumba è di livello Fellow?","Three Alemanas","Fan","Basic Movement","Hockey Stick"],
+["d","R","Quali figure furono aggiunte alla Rumba nell'edizione del 1972?","Curl, Cuban Rocks, Three Alemanas","Fan, Hockey Stick, Alemana","Natural Top, Spot Turn, Hand to Hand","Basic, Fan, Opening Out"],
+["d","R","Nella Rumba, nelle figure che finiscono in Fan, l'ultimo passo dell'uomo è un esempio di…","Forward Walk Turning","Delayed Backward Walk","Cucaracha","Latin Cross"],
+["m","R","Quale di questi è un modo corretto di terminare in Fan Position?","Con la dama che fa un passo indietro sul piede sinistro","Con la dama a contatto con l'uomo","Con entrambi sul piede destro","Con la dama alle spalle dell'uomo"],
+// ---------- SAMBA ----------
+["f","S","Qual è il tempo musicale della Samba?","2/4","4/4","3/4","6/8"],
+["m","S","Secondo Laird, quante battute al minuto ha la Samba?","50-52","27-29","30-32","60-62"],
+["m","S","Su quale tempo cade l'accento percussivo principale della Samba?","Sul 2° tempo della battuta","Sul 1° tempo","Sul 4° tempo","Su ogni tempo uguale"],
+["f","S","Il conteggio più tipico della Samba è…","1 a 2","1, 2, 3a4","2, 3, 4-1","Slow, Quick, Quick"],
+["d","S","Qual è il valore dei tempi nel conteggio \"1 a 2\" della Samba?","3/4, 1/4, 1","1, 1, 1","1/2, 1/2, 1","1/4, 1/4, 1/2"],
+["d","S","In Samba, il conteggio \"S Q Q\" corrisponde ai valori…","1, 1/2, 1/2","1, 1, 1","1/2, 1/4, 1/4","2, 1, 1"],
+["f","S","Cos'è il Samba Bounce Action?","Il molleggio ottenuto piegando e distendendo ginocchio e caviglia","Un salto in alto","Un calcio della gamba","Una rotazione delle spalle"],
+["m","S","Nel Bounce Action, quanto dura ogni compressione delle ginocchia?","Mezzo tempo","Un tempo","Due tempi","Un quarto di tempo"],
+["d","S","Con le ginocchia compresse, come si conta il Bounce Action?","& 1 & 2 & 1 & 2","1 2 3 4","1 a 2 a","Slow Slow"],
+["d","S","Il Bounce Action si usa nelle figure con divisione a mezzo tempo?","No, tranne una notevole eccezione: i Cruzados","Sì, sempre","Solo nelle figure in promenade","Solo per la dama"],
+["m","S","Il Bounce Action ha sempre la stessa intensità in tutte le figure?","No, cambia da figura a figura","Sì, sempre uguale","È forte solo nelle Voltas","Si usa solo nel Basic"],
+["m","S","Quale di queste è una figura di livello Associate della Samba?","Whisks","Samba Locks","Contra Botafogos","Cruzados Walks"],
+["m","S","Quale di queste figure della Samba è di livello Member?","Travelling Voltas","Natural Basic Movement","Whisks","Reverse Basic Movement"],
+["d","S","Quale figura della Samba è di livello Fellow?","Samba Locks","Corta Jaca","Natural Roll","Side Samba Walk"],
+["f","S","Il Natural Basic Movement di Samba si conta…","1 a 2, 1 a 2","1, 2, 3a4","2, 3, 4-1","1, 2, 3, 4"],
+["m","S","Nel secondo passo dei Whisks di Samba, cosa capita tra piede e corpo?","La rotazione del piede e del corpo non è identica (il piede è ruotato in fuori)","Il piede è parallelo al corpo","Il corpo ruota di 1/2","Il piede si incrocia davanti"],
+["m","S","In quale figura della Samba si usa la posizione con i fianchi vicini in Promenade e la mano destra dell'uomo spostata sotto la scapola destra della dama?","Promenade Samba Walks","Natural Basic","Whisks","Corta Jaca"],
+["d","S","Quali figure della Samba sono un'eccezione alla postura normale?","Open Rocks, Backward Rocks e Plait","Whisks e Natural Basic","Voltas e Botafogos","Samba Walks e Corta Jaca"],
+["m","S","Le Voltas della Samba usano principalmente…","Incroci (Latin Cross) con piccoli passi laterali","Calci","Salti","Passi da Paso Doble"],
+["d","S","Nel 1988 cosa fu aggiunto alla tecnica della Samba?","Uno schema grafico del Bounce Action","Le Voltas","I Whisks","Il Natural Basic"],
+["d","S","Quali di queste figure della Samba furono aggiunte nel 1972?","Backward Rocks, Samba Locks, Cruzados Walks","Whisks, Natural Basic, Corta Jaca","Botafogos, Natural Roll, Reverse Turn","Side Samba Walk, Stationary Walks, Volta"],
+// ---------- PASO DOBLE ----------
+["f","P","Qual è il tempo musicale del Paso Doble?","2/4","4/4","3/4","6/8"],
+["m","P","Secondo Laird, quante battute al minuto ha il Paso Doble?","60-62","27-29","42-44","50-52"],
+["m","P","Su quale tempo cade l'accento musicale del Paso Doble?","Sul 1° tempo della battuta","Sul 2° tempo","Sul 4° tempo","Sul 3° tempo"],
+["m","P","Quando si inizia a ballare il Paso Doble?","Sul 1° tempo di una frase musicale","Sul 4° tempo","Sull'\"a\" prima dell'1","Quando si vuole"],
+["f","P","Il Paso Doble ha l'azione delle anche come la Rumba?","No, nel Paso Doble non si usa azione di anche o bacino","Sì, uguale","Sì, ma più forte","Solo la dama"],
+["m","P","Cos'è l'Appel?","Un passo di preparazione con un forte abbassamento sul piede","Un salto finale","Una giravolta della dama","Un passo incrociato"],
+["d","P","Qual è il footwork dell'Appel?","Piede piatto (flat)","Punta","Tallone","Pianta-tallone-punta"],
+["m","P","Cos'è il metodo \"4 o 8\" nel Paso Doble?","Contare ogni gruppo di 4 o 8 passi separatamente","Ballare 4 o 8 figure di fila","Fare 4 o 8 giri","Contare le battute al minuto"],
+["d","P","Perché nel Paso Doble ogni gruppo di passi deve usare un numero pari di battute?","Per restare in armonia con la frase musicale","Perché lo dice il giudice","Per stancarsi meno","Non serve, può essere dispari"],
+["m","P","Nel Paso Doble, quando si balla in Promenade Position il contatto del corpo…","Si perde, con i corpi a circa 25 cm","Resta pieno","Aumenta","Si usa solo la mano"],
+["m","P","Il Basic Movement del Paso Doble si balla con…","Passi molto corti sulle piante con forte pressione nel pavimento","Passi lunghi sui talloni","Saltelli","Incroci continui"],
+["f","P","Il Sur Place nel Paso Doble è…","Un passo sul posto","Un salto avanti","Una camminata indietro","Un calcio"],
+["m","P","Quale di queste è una figura di livello Associate del Paso Doble?","Sixteen","Flamenco Taps","Travelling Spins","Twists"],
+["d","P","Quale figura del Paso Doble è di livello Fellow?","Flamenco Taps","Huit","Sur Place","Appel"],
+["m","P","Quale di queste figure del Paso Doble è di livello Member?","Banderillas","Sur Place","Attack","Chasses to R"],
+["m","P","Quanti passi ha la figura \"Huit\"?","8","4","16","12"],
+["d","P","Durante i passi 7-16 della Sixteen, cosa fa l'uomo?","I suoi piedi sono fermi mentre la dama va da PP a CPP","Gira intorno alla dama","Fa una serie di chasse","Cammina indietro"],
+["d","P","Quale di queste figure fu aggiunta al Paso Doble nel 1977?","Promenade","Sur Place","Appel","Huit"],
+// ---------- CHA CHA CHA ----------
+["f","C","Qual è il tempo musicale del Cha Cha Cha?","4/4","2/4","3/4","6/8"],
+["m","C","Secondo Laird, quante battute al minuto ha il Cha Cha Cha?","30-32","50-52","42-44","60-62"],
+["f","C","Il conteggio base del Cha Cha Cha è…","2, 3, 4 & 1","1 a 2","2, 3, 4-1","1, 2, 3a4"],
+["m","C","Nella musica del Cha Cha Cha, quale tempo è diviso in due metà uguali?","Il 4° tempo","Il 1° tempo","Il 2° tempo","Nessuno"],
+["m","C","Quanti passi ha un Cha Cha Cha Chassé?","Tre","Due","Quattro","Cinque"],
+["m","C","Nel secondo passo del Cha Cha Cha Chassé, il piede che si muove…","Si chiude a metà (half closed) verso l'altro","Si chiude completamente","Incrocia dietro","Fa un calcio"],
+["d","C","Su quale tempo cade il terzo passo dello Chassé del Cha Cha Cha?","Sul 1° tempo della battuta successiva","Sul 4°","Sull'\"&\"","Sul 2°"],
+["d","C","Perché nello Chassé del Cha Cha Cha non c'è molleggio (bounce)?","Perché lo spostamento del bacino quando la gamba si tende compensa la perdita di altezza delle ginocchia piegate","Perché il ballo è troppo veloce","Perché si balla sulle punte","Perché le ginocchia restano sempre tese"],
+["m","C","Quando lo Chassé del Cha Cha Cha si fa avanti o indietro, che azione si usa?","Un'azione di lock (incrocio)","Un salto","Un calcio","Una giravolta"],
+["d","C","Nel Cha Cha Cha, nell'ultimo Backward Walk prima del Chassé, come diventa il conteggio?","\"2 &\" prima di tornare con il peso sul piede davanti al \"3\"","\"1 a 2\"","\"Slow\"","\"3 a 4\""],
+["d","C","Il conteggio \"2 and a\" del Cha Cha Cha fu introdotto in quale edizione?","Quella del 1988","Quella del 1961","Quella del 1972","Quella del 1977"],
+["m","C","Il New York nel Cha Cha Cha è il nome di…","Check from Open CPP / Open PP","Close Basic","Time Step","Hockey Stick"],
+["m","C","Quale di queste è una figura di livello Associate del Cha Cha Cha?","Time Step","Turkish Towel","Cuban Break","Guapacha Timing"],
+["d","C","La Guapacha Timing nel Cha Cha Cha è di livello…","Fellow","Associate","Member","Non è nel programma"],
+["d","C","Quale figura del Cha Cha Cha è di livello Member?","Ronde Chasse","Close Basic","Time Step","Spot Turn to L"],
+["m","C","Le Locks del Cha Cha Cha si chiamano per esempio \"Lock Fwd (LRL)\". Cosa indica LRL?","La sequenza dei piedi: sinistro, destro, sinistro","Livello, Ritmo, Linea","Lento, Rapido, Lento","Left, Right, Left della dama sola"],
+["d","C","Quali di questi modi di cambiare forma allo Chassé del Cha Cha Cha introdusse Laird nel 1972?","Ronde Chasse, Hip Twist Chasse e Open Hip Twist Chasse","Lock e Chassé","Time Step e New York","Fan e Hockey Stick"],
+["m","C","Nel Cha Cha Cha, i Forward Walks iniziano…","Prima sulla punta, poi sulla pianta con pressione, poi il tallone","Sul tallone","A piatto","Sul bordo esterno"],
+// ---------- JIVE ----------
+["f","J","Qual è il tempo musicale del Jive?","4/4","2/4","3/4","6/8"],
+["m","J","Secondo Laird, quante battute al minuto ha il Jive?","42-44","27-29","50-52","60-62"],
+["m","J","Su quali tempi cadono gli accenti percussivi del Jive?","Sul 2° e 4° tempo","Sul 1° e 3° tempo","Solo sull'1","Solo sul 3"],
+["f","J","Come si conta lo Chassé del Jive?","Q a Q (oppure 3 a 4)","2, 3, 4&1","1 a 2","Slow Slow"],
+["m","J","Un Jive costruito con gli chassé è chiamato…","Triple Jive","Single Jive","Double Jive","Rock Jive"],
+["m","J","La costruzione base del Jive da 1 battuta e mezza è…","Due passi QQ seguiti da due chassé QaQ QaQ","Un passo e uno chassé","Tre chassé","Quattro passi QQQQ"],
+["d","J","La costruzione del Jive da 1 battuta è…","Due passi QQ seguiti da un solo chassé QaQ","Due chassé","Un passo slow e uno chassé","Sei quick"],
+["d","J","Qual è il valore dei tempi nello chassé \"QaQ\" del Jive?","3/4, 1/4, 1","1, 1, 1","1/2, 1/2, 1","1, 1/2, 1/2"],
+["m","J","Nel Jive, dove deve sentirsi principalmente il peso?","Sopra le piante dei piedi","Sui talloni","Sul bordo esterno","Sulle punte con talloni alti"],
+["m","J","Nel Jive si usa un leggero molleggio…","Durante tutti gli chassé","Mai","Solo nei calci","Solo nel Rock"],
+["d","J","Nel \"Rock\" iniziale del Jive, la gamba che fa il passo indietro…","Si tende ma senza bloccarsi mentre il tallone si abbassa","Resta molto piegata","Si blocca indietro","Resta sulle punte"],
+["d","J","Quale variazione ritmica di Lindy o Rock & Roll è ammessa nel Jive?","Sostituire il QaQ dello chassé con un solo passo Slow","Ballare tutto in 3/4","Eliminare il Rock","Fare tutto sui talloni"],
+["m","J","Il Change of Place Right to Left è di livello…","Associate","Member","Fellow","Non è nel programma"],
+["m","J","Quale di queste è una figura di livello Fellow del Jive?","Chicken Walks","Link","Basic in Place","American Spin"],
+["d","J","Quale figura del Jive fu aggiunta nell'edizione del 1972?","Reverse Whip","American Spin","Whip","Link"],
+["m","J","Quale di queste figure del Jive è di livello Member?","Curly Whip","Basic in Place","Link","Change of Hands behind Back"],
+["d","J","Nel Jive, in quali figure non si usa la postura normale?","Chicken Walks","Basic in Place","Link","American Spin"],
+["d","J","Qual è il footwork del lock in avanti nel Jive?","Pianta-piatto, punta, pianta-piatto","Tallone, tallone, tallone","Punta, punta, punta","Piatto, tallone, piatto"],
+["m","J","Il Rock & Roll ammesso nel Jive usa un molleggio…","Per tutto il ballo","Mai","Solo all'inizio","Solo nelle giravolte"]
+];
+// ===================== QUIZ (allenamento Pro + esame a sorpresa) =====================
+const qHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
+const QB=QB_RAW.map(r=>({id:qHash(r[2]),l:r[0],b:r[1],q:r[2],a:r.slice(3)})),QBI=Object.fromEntries(QB.map(x=>[x.id,x]));
+const QLV={f:'Facili',m:'Medie',d:'Difficili'},QLC={f:'#0f8a5f',m:'#c77700',d:'#d93025'},QBL={G:'Generale',R:'Rumba',S:'Samba',P:'Paso Doble',C:'Cha Cha Cha',J:'Jive'};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const esameFor=a=>{const E=S.esame;if(!E||!E.on||!destOk(E,a))return null;return{id:E.id,titolo:E.titolo,min:E.min,err:E.err,q:E.qs.map(id=>QBI[id]).filter(Boolean).map(x=>({id:x.id,q:x.q,a:x.a}))}};
+// ---- lato admin ----
+let qSel=null,qFilt={l:'f',b:''};
+function rQuiz(){const b=$('quizBody');if(!b)return;const A=S.allievi.filter(a=>a.code),E=S.esame;
+  const res=(a,eid)=>((alvDocs[a.code]||{}).quiz||[]).filter(r=>eid?r.eid===eid:r.tipo==='p');
+  const badge=r=>r.esito==='promossa'?`<b style="color:#0f8a5f">✅ Promossa</b>`:r.esito==='in corso'?`<b style="color:#c77700">⏳ In corso</b>`:`<b style="color:#d93025">❌ Bocciata${r.esito==='scaduto'?' (tempo)':''}</b>`;
+  let h=`<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🎓 Quiz di allenamento</h3><label class="tgl"><input type="checkbox" data-qon ${S.quizOn?'checked':''}><span>${S.quizOn?'Aperto':'Chiuso'}</span></label></div>
+    <p class="meta" style="font-size:13px;margin:4px 0 0">Solo per le allieve con Video Pro attivo. Ogni volta 30 domande nuove dalla tecnica Laird (${QB.length} in tutto): alla 3ª sbagliata è bocciata.</p></div>`;
+  if(E&&E.on){const D=A.filter(a=>destOk(E,a));h+=`<div class="panel" style="margin-bottom:14px;border:2px solid #e0245e"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">⚡ Esame in corso</h3><button class="btn alt" type="button" data-qstop style="min-height:36px;padding:4px 12px;color:#c0262d">Chiudi esame</button></div>
+    <p style="margin:6px 0"><b>${esc(E.titolo)}</b> · ${E.qs.length} domande · ⏱ ${E.min} min · bocciata a ${E.err} errori · per ${esc(destTxt(E))}</p>
+    ${D.map(a=>{const r=res(a,E.id)[0];return`<div class="srow"><b style="font-weight:600;min-width:0">${esc(a.nome)}</b><span style="font-size:14px">${r?badge(r)+(r.esito!=='in corso'?` <span class="meta">${r.ok}/${r.tot}</span>`:''):'<span class="meta">non ancora fatto</span>'}</span><span></span></div>`}).join('')||'<p class="meta">Nessuna allieva con codice tra le destinatarie.</p>'}</div>`}
+  else if(!qSel)h+=`<div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 4px">⚡ Esame a sorpresa</h3><p class="meta" style="font-size:13px;margin:0 0 10px">Scegli tu le domande (facili, medie, difficili), metti un timer e avvialo quando vuoi. Le allieve lo trovano subito nella loro pagina e possono farlo una volta sola.</p><button class="btn" type="button" data-qnew>Prepara un esame</button></div>`;
+  if(qSel&&!(E&&E.on)){const L=QB.filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)),cnt=l=>qSel.qs.filter(id=>(QBI[id]||{}).l===l).length;
+    h+=`<div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 8px">⚡ Nuovo esame</h3><form id="fEsame" class="ricf" style="grid-template-columns:minmax(0,1fr)">
+      <label>Titolo<input name="ti" required maxlength="60" value="${esc(qSel.titolo)}"></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Timer (minuti)<input name="mi" type="number" min="1" max="120" required value="${qSel.min}" inputmode="numeric"></label><label>Bocciata a (errori)<input name="er" type="number" min="1" max="50" required value="${qSel.err}" inputmode="numeric"></label></div>
+      <label>Per chi<select name="de">${`<option value="tutte">Tutte le allieve</option>${(S.scuolePres||[]).map(sc=>`<option value="scuola:${sc.id}">${esc(sc.nome)} (tutta la scuola)</option>${sc.classi.map(c=>`<option value="classe:${c.id}">${esc(sc.nome)} · ${esc(c.nome)}</option>`).join('')}`).join('')}`}</select></label>
+      <div class="qtot">Scelte: <b>${qSel.qs.length}</b> &nbsp; ${['f','m','d'].map(l=>`<span style="color:${QLC[l]}">● ${cnt(l)} ${QLV[l].toLowerCase()}</span>`).join(' &nbsp; ')}</div>
+      <div class="seg2 qlv">${['f','m','d'].map(l=>`<button type="button" data-qlv="${l}" aria-pressed="${qFilt.l===l}">${QLV[l]}</button>`).join('')}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${['',...Object.keys(QBL)].map(k=>`<button type="button" class="qchip" data-qbl="${k}" aria-pressed="${qFilt.b===k}">${k?QBL[k]:'Tutti'}</button>`).join('')}</div>
+      <div style="display:flex;gap:6px"><button class="btn alt" type="button" data-qrnd="5" style="flex:1;min-height:38px">+5 a caso</button><button class="btn alt" type="button" data-qrnd="10" style="flex:1;min-height:38px">+10 a caso</button><button class="btn alt" type="button" data-qclr style="min-height:38px">Svuota</button></div>
+      <div class="qlist">${L.map(x=>`<label class="qitem"><input type="checkbox" data-qpick="${x.id}" ${qSel.qs.includes(x.id)?'checked':''}><span><span class="meta" style="font-size:11px">${QBL[x.b]}</span><br>${esc(x.q)}<br><span style="font-size:12px;color:#0f8a5f">✓ ${esc(x.a[0])}</span></span></label>`).join('')}</div>
+      <div style="display:flex;gap:8px"><button class="btn" style="flex:1">⚡ Avvia esame ora</button><button class="btn alt" type="button" data-qx>Annulla</button></div></form></div>`}
+  const past=(S.esamiOld||[]).slice(-5).reverse();
+  if(past.length)h+=`<details class="panel" style="margin-bottom:14px"><summary><b>Esami passati</b></summary>${past.map(e=>`<div style="margin-top:10px"><b>${esc(e.titolo)}</b> <span class="meta" style="font-size:12px">${esc(new Date(e.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span>${A.map(a=>{const r=res(a,e.id)[0];return r?`<div class="srow"><span style="min-width:0">${esc(a.nome)}</span><span style="font-size:14px">${badge(r)} <span class="meta">${r.ok}/${r.tot}</span></span><span></span></div>`:''}).join('')}</div>`).join('')}</details>`;
+  const PA=A.filter(a=>res(a).length);
+  h+=`<details class="panel"><summary><b>Allenamenti delle allieve</b> <span class="meta">(${PA.length})</span></summary>${PA.map(a=>{const R=res(a),pr=R.filter(r=>r.esito==='promossa').length,last=R[R.length-1];return`<div class="srow"><div style="min-width:0"><b style="font-weight:600">${esc(a.nome)}</b><div class="meta" style="font-size:12px">${R.length} prove · ${pr} promosse · ultima: ${last.ok}/${last.tot}</div></div><span>${last.esito==='promossa'?'✅':'❌'}</span><span></span></div>`}).join('')||'<p class="meta">Ancora nessuna prova.</p>'}</details>`;
+  b.innerHTML=h;
+  const f=$('fEsame');if(f){if(qSel.dest)f.de.value=qSel.dest;const keep=()=>{qSel.titolo=f.ti.value;qSel.min=+f.mi.value||10;qSel.err=+f.er.value||3;qSel.dest=f.de.value};f.oninput=keep;f.onchange=keep;
+    f.onsubmit=e=>{e.preventDefault();keep();if(qSel.qs.length<3){alert('Scegli almeno 3 domande.');return}const[k,id]=qSel.dest.split(':');off();S.esame={id:Math.random().toString(36).slice(2,10),titolo:qSel.titolo.trim().slice(0,60),qs:[...qSel.qs],min:Math.min(120,Math.max(1,qSel.min)),err:Math.max(1,qSel.err),dest:k==='tutte'?{k:'tutte'}:{k,id},on:true,t:Date.now()};qSel=null;save();fatto('Esame avviato ⚡ Le allieve lo vedono adesso')}}}
+document.body.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest('#quizBody'))return;
+  if(t.closest('[data-qnew]')){qSel={titolo:'Esame a sorpresa',min:10,err:3,qs:[],dest:'tutte'};qFilt={l:'f',b:''};rQuiz();return}
+  if(t.closest('[data-qx]')){qSel=null;rQuiz();return}
+  if(b=t.closest('[data-qlv]')){qFilt.l=b.dataset.qlv;rQuiz();return}
+  if(b=t.closest('[data-qbl]')){qFilt.b=b.dataset.qbl;rQuiz();return}
+  if(t.closest('[data-qclr]')){qSel.qs=[];rQuiz();return}
+  if(b=t.closest('[data-qrnd]')){const L=shuf(QB.filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)&&!qSel.qs.includes(x.id))).slice(0,+b.dataset.qrnd);qSel.qs.push(...L.map(x=>x.id));rQuiz();return}
+  if(t.closest('[data-qstop]')){showConfirm('Chiudere l\'esame? Le allieve che non l\'hanno fatto non lo vedranno più. I risultati restano.',()=>{off();S.esamiOld=[...(S.esamiOld||[]),{id:S.esame.id,titolo:S.esame.titolo,t:S.esame.t}].slice(-20);S.esame=null;save();fatto('Esame chiuso')},'Chiudi esame');return}});
+document.body.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.qpick&&qSel){const id=t.dataset.qpick;if(t.checked){if(!qSel.qs.includes(id))qSel.qs.push(id)}else qSel.qs=qSel.qs.filter(x=>x!==id);const box=document.querySelector('.qtot');if(box){const cnt=l=>qSel.qs.filter(i=>(QBI[i]||{}).l===l).length;box.innerHTML=`Scelte: <b>${qSel.qs.length}</b> &nbsp; ${['f','m','d'].map(l=>`<span style="color:${QLC[l]}">● ${cnt(l)} ${QLV[l].toLowerCase()}</span>`).join(' &nbsp; ')}`}return}
+  if(t.dataset.qon!==undefined){off();S.quizOn=t.checked;save();fatto(t.checked?'Quiz aperto ✓':'Quiz chiuso');return}});
+// ---- lato allieva ----
+function alvQuizTab(A,Q,PREV){const R=A.quiz||[],E=A.esame,er=E&&R.find(r=>r.eid===E.id);
+  if(Q.run){const r=Q.run,x=r.list[r.i],left=r.end?(r.end-Date.now())/1000:null;
+    return`<div class="ncard acard qrun"><div class="qbar"><span>Domanda <b>${r.i+1}</b>/${r.list.length}</span><span style="color:#d93025">❌ ${r.err}/${r.max}</span>${left!=null?`<span id="qTimer" class="${left<60?'qlow':''}">⏱ ${mmss(left)}</span>`:''}</div>
+      <div class="qprog"><i style="width:${r.i/r.list.length*100}%"></i></div><p class="qq">${esc(x.q)}</p>
+      <div class="qopts">${x.o.map((o,i)=>`<button type="button" data-qa="${i}" class="${r.pick!=null?(i===x.c&&!r.esame?'ok':i===r.pick&&i!==x.c?'ko':''):''}${r.pick===i?' sel':''}" ${r.pick!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+      ${r.pick!=null?`<button class="btn" type="button" data-qnext style="margin-top:10px">${r.err>=r.max||r.i+1>=r.list.length?'Vedi risultato':'Avanti →'}</button>`:''}</div>`}
+  if(Q.done){const d=Q.done;return`<div class="ncard acard" style="text-align:center"><div style="font-size:54px">${d.esito==='promossa'?'🏆':'💪'}</div><h2 style="margin:4px 0">${d.esito==='promossa'?'Promossa!':'Bocciata'}</h2><p style="margin:0 0 6px">${d.esito==='scaduto'?'Tempo scaduto. ':''}Risposte giuste: <b>${d.ok}</b> su ${d.tot}${d.err?` · errori: ${d.err}`:''}</p>
+    ${d.wrong&&d.wrong.length?`<div style="text-align:left;margin-top:10px">${d.wrong.map(w=>`<div class="arow" style="display:block"><div style="font-weight:600">${esc(w.q)}</div><div style="font-size:14px;color:#0f8a5f">✓ ${esc(w.a)}</div></div>`).join('')}</div>`:''}
+    <button class="btn" type="button" data-qok style="margin-top:12px">Ok</button></div>`}
+  let h='';
+  if(E){h+=`<div class="ncard acard qexam"><div class="ahead"><b>⚡ ${esc(E.titolo)}</b></div>`;
+    if(er&&er.esito!=='in corso')h+=`<p style="margin:4px 0">Hai già fatto questo esame: ${er.esito==='promossa'?'<b style="color:#0f8a5f">✅ Promossa</b>':'<b style="color:#d93025">❌ Bocciata</b>'} · ${er.ok}/${er.tot}</p>`;
+    else h+=`<p style="margin:4px 0 10px">${E.q.length} domande · ⏱ ${E.min} minuti · alla ${E.err}ª sbagliata è bocciata.<br><b>Si può fare una volta sola</b>: quando premi Inizia parte il tempo.</p><button class="btn" type="button" data-qstart="e">${er?'Riprendi l\'esame':'Inizia l\'esame'}</button>`;
+    h+='</div>'}
+  if(A.quizOn){const P=R.filter(r=>r.tipo==='p'),pr=P.filter(r=>r.esito==='promossa').length;
+    h+=`<div class="ncard acard"><div class="ahead"><b>🎓 Allenamento</b>${P.length?`<span class="tchip">${pr}/${P.length} promosse</span>`:''}</div><p style="margin:4px 0 10px">30 domande sulla tecnica (Laird), sempre diverse. Alla 3ª risposta sbagliata sei bocciata. Dopo ogni risposta vedi quella giusta.</p><button class="btn" type="button" data-qstart="p">Inizia il quiz</button>
+      ${P.length?`<div style="margin-top:10px">${P.slice(-5).reverse().map(r=>`<div class="arow"><span class="meta" style="font-size:13px">${esc(new Date(r.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span><span>${r.esito==='promossa'?'✅':'❌'} <b>${r.ok}</b>/${r.tot}</span></div>`).join('')}</div>`:''}</div>`}
+  return h||'<p class="meta">Nessun quiz disponibile.</p>'}
+// pagina allieva: scheda Video
+function alvVideoTab(A,CT,st,draw){const nm=A.nome,proOk=CT&&CT.proOn&&A.pro&&A.pro.length!==undefined;const free=CT&&CT.freeOn?(CT.free||[]):[],pro=A.proOn&&Array.isArray(A.pro)?A.pro:[];
+  const areas=[];if(free.length)areas.push(['free','🎬 Video e nozioni',free]);if(pro.length)areas.push(['pro','⭐ Video Pro',pro]);
+  if(st.open){const it=st.open;return`<div class="ncard" style="padding:12px"><button class="link" type="button" data-vback style="min-height:0;padding:0 0 8px">‹ Indietro</button><b style="font-size:17px;display:block">${esc(it.titolo)}</b>
+    ${it.tipo==='video'?`<div class="vwrap" id="vwrap"><iframe src="${esc(embedUrl(it.link))}" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation" title="${esc(it.titolo)}"></iframe><div class="wmk" id="wmk">${esc(nm)} · ${esc(st.code)}</div><div class="vcover" id="vcover" hidden><button type="button" class="btn" data-vresume>▶ Riprendi</button></div></div>${it.testo?`<p style="white-space:pre-wrap;margin:10px 0 0">${esc(it.testo)}</p>`:''}`
+      :`<div style="white-space:pre-wrap;margin-top:10px;line-height:1.6;-webkit-user-select:none;user-select:none">${esc(it.testo)}</div>`}</div>`}
+  if(!areas.length)return`<p class="meta">${CT&&CT.proOn&&!pro.length?'⭐ Video Pro: chiedi al maestro di abilitare il tuo codice.':'L\'area video al momento è chiusa.'}</p>`;
+  return areas.map(([k,lab,tree])=>{const path=st.path[k]||[];let cur={sub:tree,items:[]};const cr=[];for(const id of path){const f=(cur.sub||[]).find(x=>x.id===id);if(!f)break;cur=f;cr.push(f)}
+    return`<div class="ncard" style="padding:12px 14px"><b style="font-size:17px">${lab}</b><div class="crumbs" style="margin-top:6px"><button type="button" data-vgo="${k}|">Inizio</button>${cr.map((f,i)=>`<span>›</span><button type="button" data-vgo="${k}|${path.slice(0,i+1).join(',')}">${esc(f.nome)}</button>`).join('')}</div>
+      ${(cur.sub||[]).map(f=>`<button type="button" class="vrow" data-vin="${k}|${f.id}">📁 <b>${esc(f.nome)}</b><span>›</span></button>`).join('')}
+      ${(cur.items||[]).map(i=>`<button type="button" class="vrow" data-vopen="${k}|${i.id}">${i.tipo==='video'?'▶️':'📖'} <b>${esc(i.titolo)}</b><span>›</span></button>`).join('')}
+      ${!(cur.sub||[]).length&&!(cur.items||[]).length?'<p class="meta" style="margin:6px 0 0">Ancora niente qui.</p>':''}</div>`}).join('')+(CT&&CT.proOn&&!pro.length?'<p class="meta" style="font-size:13px">⭐ Video Pro: chiedi al maestro di abilitare il tuo codice.</p>':'')}
 // riepilogo dell'anno per il commercialista
 function riepilogoPdf(Y){const M=56,Wd=595-2*M,pages=[];let ops=[],y=0;const R=S.rcv||{};
   const np=()=>{ops=[];pages.push(ops);y=842-60;if(pages.length>1){ops.push({t:`Riepilogo ${Y} · pagina ${pages.length}`,x:M,y,s:9,c:'0.45 0.45 0.5'});y-=24}};
@@ -2378,7 +2813,7 @@ function ricevutaPdf(R){const M=56,Wd=595-2*M,ops=[];let y=842-64;const T=(t,o={
 const DIC_DEF=`Prestazione occasionale non soggetta a IVA ai sensi dell'art. 5, comma 2, DPR 633/1972.`;
 const DIC_INPS=`Il sottoscritto dichiara che nell'anno solare in corso non ha superato € 5.000 di compensi da prestazioni occasionali (art. 44 DL 269/2003).`;
 function apriRicevuta(pre){pre=pre||{};const R=S.rcv||{},anno=new Date().getFullYear(),num=((S.ricN||{})[anno]||0)+1;
-  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='sheet';document.body.appendChild(ov)}
+  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='ovl';document.body.appendChild(ov)}
   const io=!(R.nome&&R.cf&&R.ind&&R.citta);
   ov.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true" aria-label="Ricevuta"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🧾 Ricevuta n. ${num}/${anno}</h3><button class="x" type="button" data-rcvx aria-label="Chiudi">×</button></div>
   <form id="fRcv" style="margin-top:12px">
