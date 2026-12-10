@@ -120,7 +120,7 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
   <p class="meta" id="authMsg" style="margin:0"></p>
 </div></div>
 <style>
-.bar{position:sticky;top:0;z-index:20;background:rgba(247,246,248,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;gap:10px;padding:10px max(5vw,16px);padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,246,248,.985);display:flex;align-items:center;gap:10px;padding:10px max(5vw,16px);padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
 .brand{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
 .brand i{font-style:normal;color:var(--ruby)}
 .role{display:flex;background:#ece9ef;border-radius:99px;padding:3px}
@@ -134,7 +134,7 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
 .menu .sheet button:hover{background:var(--bg)}
 .menu .sheet button[hidden]{display:none}
 .menu .sheet .meta{padding:6px 14px 2px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px max(6px,env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px max(6px,env(safe-area-inset-bottom))}
 .tabs button{flex:1 1 0;max-width:120px;border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:54px;font-size:12px;font-weight:700;color:#9a93a1;cursor:pointer;position:relative}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=page]{color:var(--ruby)}
@@ -743,7 +743,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .qtot{font-size:13px;background:#f7f6f9;border-radius:12px;padding:8px 10px}.qlv{display:grid!important;grid-template-columns:repeat(3,1fr)}
 .qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:13px}.qchip[aria-pressed=true]{background:#17131c;color:#fff;border-color:#17131c}
 .qlist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:4px 8px}.qitem{display:flex!important;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:400!important}.qitem:last-child{border:0}.qitem input{width:22px!important;height:22px!important;min-height:0!important;flex:none;margin-top:2px}
-.anav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));display:grid;gap:2px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(23,19,28,.16);z-index:30}
+.anav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));display:grid;gap:2px;background:#fff;border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(23,19,28,.16);z-index:30}
 .anav[hidden]{display:none}.anav button{border:0;background:transparent;border-radius:16px;font:inherit;font-size:11px;font-weight:700;color:#8a8a95;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;position:relative;cursor:pointer}
 .anav .tic{font-size:21px;line-height:1;filter:grayscale(.6);transition:transform .15s}.anav button[aria-pressed=true]{color:#e0245e;background:#fff0f4}.anav button[aria-pressed=true] .tic{filter:none;transform:scale(1.12)}
 .anav i{position:absolute;top:2px;right:calc(50% - 22px);font-style:normal;background:#e0245e;color:#fff;border-radius:99px;font-size:10px;min-width:16px;padding:1px 4px;line-height:14px}
@@ -775,6 +775,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .armed{background:#d93025!important;color:#fff!important;border-radius:99px!important;width:auto!important;padding:0 10px!important;font-size:12px!important;font-weight:800!important;white-space:nowrap;animation:arm .25s}@keyframes arm{from{transform:scale(.85)}}
 .orcat{margin-top:12px;padding:12px;border-radius:14px;background:#f7f6f9}.orrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.orrow input{width:110px!important;flex:none}
 .orbox{margin-top:10px;padding:12px;border-radius:14px;background:#fff0f4}.orred{color:#d93025;font-size:12.5px;font-weight:700;margin-top:4px}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}button,a,label,input,select,summary,textarea{touch-action:manipulation}
+button,.btn,.tiles button,.hcta,.vrow{transition:transform .12s ease,background-color .15s ease}button:active:not(:disabled),.hcta:active{transform:scale(.97)}
+html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .prmon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .prmon span{font-weight:800;text-transform:capitalize}
 .prmon button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--mut)}
@@ -1022,7 +1025,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 <script src="firebase-config.js"></script>
 <script>
 // ===================== conferma con secondo tocco su ogni tasto che cancella =====================
-const DELSEL='[data-aldel],[data-cdel],[data-del],[data-fdel],[data-pdel],[data-prcldel],[data-prdel],[data-ricdel],[data-scdel],[data-wdel],[data-gdel]';
+// ridisegna una sezione senza perdere quello che si sta scrivendo
+const SUBT={};document.addEventListener('submit',e=>{if(e.target.id)SUBT[e.target.id]=Date.now()},true);const keepPend={},isTyping=box=>{const ae=document.activeElement;return box&&ae&&box.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='checkbox'&&ae.type!=='radio'};
+function keepR(sec,fn){const box=document.getElementById(sec);if(isTyping(box)||ptrDown){keepPend[sec]=fn;return}
+  const V={};if(box)box.querySelectorAll('form[id]').forEach(f=>{if(Date.now()-(SUBT[f.id]||0)<4000)return;const o={};[...f.elements].forEach(e=>{if(!e.name)return;if(e.type==='checkbox'||e.type==='radio'){if(e.checked)o[e.name+'|'+e.value]=1}else o[e.name]=e.value});V[f.id]=o});
+  fn();
+  for(const id in V){const f=document.getElementById(id);if(!f)continue;const o=V[id];[...f.elements].forEach(e=>{if(!e.name)return;if(e.type==='checkbox'||e.type==='radio')e.checked=!!o[e.name+'|'+e.value];else if(e.name in o)e.value=o[e.name]})}}
+let ptrDown=false;const keepFlush=()=>{if(ptrDown)return;for(const k in keepPend){if(isTyping(document.getElementById(k)))continue;const f=keepPend[k];delete keepPend[k];keepR(k,f)}};
+document.addEventListener('pointerdown',()=>{ptrDown=true},true);['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{ptrDown=false;setTimeout(keepFlush,400)},true));
+document.addEventListener('focusout',()=>setTimeout(keepFlush,400));
+const DELSEL='[data-qxdel],[data-aldel],[data-cdel],[data-del],[data-fdel],[data-pdel],[data-prcldel],[data-prdel],[data-ricdel],[data-scdel],[data-wdel],[data-gdel]';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest(DELSEL);if(!b)return;if(b.classList.contains('armed')){clearTimeout(b._dt);b.classList.remove('armed');return}
   e.stopPropagation();e.preventDefault();document.querySelectorAll('.armed').forEach(x=>{clearTimeout(x._dt);x.classList.remove('armed');if(x._o!=null)x.innerHTML=x._o});
   b._o=b.innerHTML;b.classList.add('armed');b.textContent=b.classList.contains('x')||b.classList.contains('pdel')?'Elimina?':'Sicuro? Tocca di nuovo';b._dt=setTimeout(()=>{b.classList.remove('armed');b.innerHTML=b._o},3000)},true);
@@ -1152,9 +1164,9 @@ function render(){
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
   // le schermate pesanti si disegnano solo quando sono aperte (più veloce sul telefono)
-  rMente();rLezioni();rGoals();if(mode==='insegnante'||curSec==='ioggi')rTeach();rTodo();if(curSec==='pres')rPres();if(curSec==='bach')rBach();if(curSec==='cont')rCont();if(curSec==='quiz')rQuiz();pubAllieve();pubCont();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
+  rMente();rLezioni();rGoals();if(mode==='insegnante'||curSec==='ioggi')rTeach();rTodo();if(curSec==='pres')keepR('pres',rPres);if(curSec==='bach')keepR('bach',rBach);if(curSec==='cont')keepR('cont',rCont);if(curSec==='quiz')keepR('quiz',rQuiz);pubAllieve();pubCont();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
   // money
-  if(curSec==='spese')rSoldi();
+  if(curSec==='spese')keepR('spese',rSoldi);
 }
 function bar(l,f,v,hi){return `<div style="display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px"><span>${esc(l)}</span><div style="height:18px;background:var(--ruby2);border-radius:6px;overflow:hidden"><div style="height:100%;width:${Math.max(f*100,f?2:0)}%;background:${hi?'var(--gold)':'var(--ruby)'}"></div></div><b style="text-align:right;white-space:nowrap">${esc(v)}</b></div>`}
 
@@ -2376,8 +2388,8 @@ function pubAllieve(){if(!db||!me||S.demo||alvTimer)return;alvTimer=setTimeout(a
     try{await db.doc('allieve/'+a.code).set(P,{merge:true});alvLast[a.code]=j}catch(e){}}
   // codici tolti o allieve eliminate: chiudo la loro pagina
   for(const c of Object.keys(alvDocs)){if(!live.has(c)){try{await db.doc('allieve/'+c).delete()}catch(e){}delete alvDocs[c]}}},1200)}
-function startAlvAdmin(){unsubs.push(db.collection('allieve').where('coach','==',me).onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data();if(!(x.id in alvLast)){const d=x.data();alvLast[x.id]=JSON.stringify({coach:d.coach,nome:d.nome,scuolaId:d.scuolaId,classeId:d.classeId,scuola:d.scuola,classe:d.classe,sett:d.sett,pres:d.pres,avvisi:d.avvisi,u:d.u,proOn:d.proOn,pro:d.pro,proFino:d.proFino,quizOn:d.quizOn,esame:d.esame})}});alvDocs=o;if(curSec==='bach')rBach();if(curSec==='quiz'&&!qSel)rQuiz();pubAllieve()},()=>{}));
-  unsubs.push(db.collection('notizie').where('coach','==',me).onSnapshot(s=>{news=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.t-a.t);if(curSec==='bach')rBach()},()=>{}))}
+function startAlvAdmin(){unsubs.push(db.collection('allieve').where('coach','==',me).onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data();if(!(x.id in alvLast)){const d=x.data();alvLast[x.id]=JSON.stringify({coach:d.coach,nome:d.nome,scuolaId:d.scuolaId,classeId:d.classeId,scuola:d.scuola,classe:d.classe,sett:d.sett,pres:d.pres,avvisi:d.avvisi,u:d.u,proOn:d.proOn,pro:d.pro,proFino:d.proFino,quizOn:d.quizOn,esame:d.esame})}});alvDocs=o;if(curSec==='bach')keepR('bach',rBach);if(curSec==='quiz'&&!qSel)keepR('quiz',rQuiz);pubAllieve()},()=>{}));
+  unsubs.push(db.collection('notizie').where('coach','==',me).onSnapshot(s=>{news=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.t-a.t);if(curSec==='bach')keepR('bach',rBach)},()=>{}))}
 const datiTxt=(a,d)=>[`${a.nome}`,d.nasc?`Nata il ${parse(d.nasc).toLocaleDateString('it-IT')}${d.luogo?' a '+d.luogo:''}`:'',d.cf?`CF: ${d.cf}`:'',d.ind?`Indirizzo: ${d.ind}${d.cap||d.citta?', '+[d.cap,d.citta].filter(Boolean).join(' '):''}`:'',d.tel?`Tel: ${d.tel}`:'',d.gen?`Tel. genitore: ${d.gen}`:'',d.mail?`Email: ${d.mail}`:'',catLab(d)?`Categoria: ${catLab(d)}`:'',d.tess?`Tessera: ${d.tess}`:''].filter(Boolean).join('\n');
 const NTIPI={norm:['📣','Notizia','#17131c'],urg:['🚨','Urgente','#d93025'],gara:['🏆','Gara','#e0245e'],stage:['🎓','Stage','#7b3fe4']};
 const RISP={pres:[['si','✅ Ci sono'],['no','❌ Non ci sono'],['forse','🤔 Forse']],sn:[['si','👍 Sì'],['no','👎 No']],snf:[['si','👍 Sì'],['no','👎 No'],['forse','🤷 Non so']]};
@@ -2434,7 +2446,7 @@ document.body.addEventListener('click',async e=>{const t=e.target;let b;
   if(b=t.closest('[data-nopen]')){newsOpen=newsOpen===b.dataset.nopen?null:b.dataset.nopen;rBach();return}
   if(b=t.closest('[data-ndel]')){const id=b.dataset.ndel;showConfirm('Eliminare questa notizia? Sparisce anche dalla pagina delle allieve.',async()=>{try{await db.doc('notizie/'+id).delete();fatto('Eliminata')}catch(err){}},'Elimina');return}});
 // ===================== pagina dell'allieva (link ?a=, entra con il codice) =====================
-async function startAllieva(fdb){document.body.classList.add('booking');$('alv').hidden=false;const K='ilmioballo.code.'+ALV,PREV=new URLSearchParams(location.search).get('anteprima')==='1';let CT=null,unC=null;const vst={path:{},open:null,code:''},Q={run:null,done:null},DEMO=new URLSearchParams(location.search).get('demo')==='1';let qAuto=true;
+async function startAllieva(fdb){document.body.classList.add('booking');$('alv').hidden=false;const K='ilmioballo.code.'+ALV,PREV=new URLSearchParams(location.search).get('anteprima')==='1';let CT=null,unC=null;const SIG={},drawIf=(k,v)=>{const j=JSON.stringify(v);if(SIG[k]===j)return;SIG[k]=j;draw()},vst={path:{},open:null,code:''},Q={run:null,done:null},DEMO=new URLSearchParams(location.search).get('demo')==='1';let qAuto=true;
   const qc=(new URLSearchParams(location.search).get('c')||'').toUpperCase();let code=qc||(PREV?'':(()=>{try{return localStorage.getItem(K)||''}catch(e){return''}})()),A=null,N=[],tab='home',unA=null,unN=null;
   const body=$('alvBody');
   const login=(err)=>{$('alvNav').hidden=true;$('alvStats').innerHTML='';$('alvTitle').textContent='La tua area';$('alvSub').textContent='Entra con il codice personale che ti ha dato il maestro.';
@@ -2446,7 +2458,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       fdb.doc('contenuti/'+ALV).onSnapshot(c=>{CT=c.exists?c.data():null;draw()},()=>{});fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);draw()},()=>{});draw();return}
     if(!code){login();return}body.innerHTML='<p class="meta">Carico…</p>';if(unA)unA();
     unA=fdb.doc('allieve/'+code).onSnapshot(x=>{if(!x.exists||x.data().coach!==ALV){try{localStorage.removeItem(K)}catch(e){}if(unA)unA();login(A?'Il tuo codice non è più valido. Chiedi quello nuovo al maestro.':'Codice non trovato. Controlla di averlo scritto giusto.');A=null;return}
-      const first=!A;A={...x.data(),code};vst.code=code;if(!PREV)try{localStorage.setItem(K,code)}catch(e){}if(first){if(!unC)unC=fdb.doc('contenuti/'+ALV).onSnapshot(c=>{CT=c.exists?c.data():null;draw()},()=>{});if(!A.visto&&!PREV)fdb.doc('allieve/'+code).update({visto:Date.now()}).catch(()=>{});if(!unN)unN=fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);draw()},()=>{})}draw()},()=>login('Connessione assente, riprova.'))};
+      const first=!A;A={...x.data(),code};vst.code=code;if(!PREV)try{localStorage.setItem(K,code)}catch(e){}if(first){if(!unC)unC=fdb.doc('contenuti/'+ALV).onSnapshot(c=>{CT=c.exists?c.data():null;drawIf('c',CT)},()=>{});if(!A.visto&&!PREV)fdb.doc('allieve/'+code).update({visto:Date.now()}).catch(()=>{});if(!unN)unN=fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);drawIf('n',N)},()=>{})}drawIf('a',A)},()=>login('Connessione assente, riprova.'))};
   const CONS=['Il ritmo si sente prima con il corpo, poi con i piedi.','Ogni giorno 5 minuti di camminate davanti allo specchio fanno la differenza.','In Rumba il peso arriva dopo il piede: non avere fretta.','Respira: un ballo bello è un ballo rilassato.','Le braccia sono il prolungamento del corpo, non un accessorio.','Allena le punte dei piedi: la pianta lavora sempre nel pavimento.','Guarda i video delle tue lezioni: vedersi è il modo più veloce per migliorare.','In Samba il molleggio viene dalle ginocchia, non dalle spalle.','Ascolta la musica anche fuori dalla sala: impari i tempi senza accorgertene.','La postura si costruisce anche quando non balli: schiena dritta!','In Cha Cha Cha lo chassé è piccolo e preciso.','Il Jive è energia, ma con le ginocchia morbide.','Nel Paso Doble pensa alla forza del busto, non dei piedi.','La costanza batte il talento quando il talento non è costante.','Sorridi in pista: anche i giudici sono persone.','Dormi bene prima della gara: il corpo impara mentre riposa.','Bevi acqua durante l\'allenamento, non solo alla fine.','Ripassa i passi a mente: anche così il cervello si allena.','Ogni errore è un passo verso il passo giusto.','Prima della gara: riscaldamento, respiro, e via!'];
   const cdTxt=d=>{const n=Math.round((parse(d)-parse(today()))/864e5);return n===0?'Oggi!':n===1?'Domani':`tra ${n} giorni`};
   const cdNum=d=>Math.round((parse(d)-parse(today()))/864e5);
@@ -2519,7 +2531,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     if(t.closest('[data-vback]')){vst.open=null;draw();return}
     if(t.closest('[data-vresume]')){const w=$('vwrap');if(w){const f=w.querySelector('iframe');f.src=f.dataset.src||f.src;$('vcover').hidden=true}return}
     if(b=t.closest('[data-qstart]')){const R=A.quiz||[];
-      if(b.dataset.qstart==='p'){const K2='ilmioballo.qseen.'+code;let seen=[];try{seen=JSON.parse(localStorage.getItem(K2)||'[]')}catch(e){}let pool=QB.filter(x=>!seen.includes(x.id));if(pool.length<30){seen=[];pool=QB}
+      if(b.dataset.qstart==='p'){const K2='ilmioballo.qseen.'+code;let seen=[];try{seen=JSON.parse(localStorage.getItem(K2)||'[]')}catch(e){}const QA=[...QB,...((CT&&CT.quizX)||[])];let pool=QA.filter(x=>!seen.includes(x.id));if(pool.length<30){seen=[];pool=QA}
         const pick=shuf(pool).slice(0,30);try{localStorage.setItem(K2,JSON.stringify([...seen,...pick.map(x=>x.id)]))}catch(e){}
         Q.run={tipo:'p',list:pick.map(x=>{const o=shuf(x.a);return{id:x.id,q:x.q,o,c:o.indexOf(x.a[0]),a:x.a[0]}}),i:0,err:0,ok:0,max:3,pick:null,wrong:[],end:null,rid:Math.random().toString(36).slice(2,10)}}
       else{const E=A.esame;if(!E)return;const old=R.find(r=>r.eid===E.id);if(old&&old.esito!=='in corso')return;const start=old?old.start:Date.now(),rid=old?old.id:Math.random().toString(36).slice(2,10);
@@ -2556,7 +2568,7 @@ function embedUrl(u){u=String(u||'').trim();let m=u.match(/drive\.google\.com\/(
   m=u.match(/vimeo\.com\/(\d+)/);if(m)return`https://player.vimeo.com/video/${m[1]}`;return''}
 const proAttivo=a=>!!(a.pro&&(!a.proFino||a.proFino>=today()));
 function cCount(f){let v=0,t=0;(f.items||[]).forEach(i=>i.tipo==='video'?v++:t++);(f.sub||[]).forEach(s=>{const c=cCount(s);v+=c.v;t+=c.t});return{v,t}}
-function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,freeOn:!!S.freeOn,proOn:!!S.proOn,free:S.freeOn?(C.free||[]):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
+function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,freeOn:!!S.freeOn,proOn:!!S.proOn,free:S.freeOn?(C.free||[]):[],quizX:S.quizOn?(S.quizX||[]).map(x=>({id:x.id,l:x.l,b:x.b,q:x.q,a:x.a})):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
 function rCont(){const b=$('contBody');if(!b)return;const A=S.allievi.filter(a=>a.code);
   const area=(k,lab,desc)=>{const path=cPath[k],cur=cFind(cTree(k),path)||{sub:cTree(k),items:[]},crumbs=[];let c={sub:cTree(k)};for(const id of path){c=(c.sub||[]).find(x=>x.id===id);if(!c)break;crumbs.push(c)}
     const ed=cEdit&&cEdit.k===k?cEdit:null;
@@ -2617,12 +2629,18 @@ function alvAndamento(A){const P=[...(A.pres||[])].reverse(),G=[...(A.gare||[])]
   const msg=[];if(fp.length){if(last.v>=90)msg.push('Presenza quasi perfetta questo mese: ottimo lavoro! 💪');else if(last.v<60)msg.push('Questo mese hai saltato diverse lezioni: la costanza è il segreto per migliorare.');if(tP===1)msg.push('La tua frequenza sta salendo 📈');if(tP===-1)msg.push('La frequenza sta calando: cerca di non perdere lezioni.')}
   if(gp.length>=2){if(tG===1)msg.push('I risultati in gara stanno migliorando 🏆');else if(tG===-1)msg.push('Ultime gare un po\' più difficili: si riparte con le lezioni!');else msg.push('Risultati in gara stabili.')}
   if(fp.length&&gp.length>=2&&tP>=0&&tG===1)msg.unshift('Più vieni a lezione, più crescono i risultati: si vede! ✨');
+  const QR=(A.quiz||[]).filter(r=>r.esito!=='in corso'&&r.tot),qp=QR.slice(-8).map(r=>({l:new Date(r.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}).replace('.',''),v:Math.round(r.ok/r.tot*100),e:r.tipo==='e'})),tQ=trendOf(qp.map(x=>x.v));
+  if(qp.length>=2){if(tQ===1)msg.push('Nello studio stai migliorando 📖');else if(tQ===-1)msg.push('Nei quiz qualche errore in più: ripassa la tecnica!')}
   if(!msg.length)msg.push(fp.length?'Continua così, ogni lezione conta!':'Appena il maestro segna le presenze vedrai qui il tuo andamento.');
   const chip=(t,lab)=>{const [i,w,c]=TRW[t+1];return`<span class="tchip" style="color:${c}">${i} ${lab} ${w}</span>`};
-  msg.splice(3);return`<div class="ncard acard"><div class="ahead"><b>📈 Il tuo andamento</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px">${fp.length>1?chip(tP,'Presenze'):''}${gp.length>1?chip(tG,'Gare'):''}</div><div class="amsg">${msg.map(esc).join('<br>')}</div></div>
+  msg.splice(4);return`<div class="ncard acard"><div class="ahead"><b>📈 Il tuo andamento</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px">${fp.length>1?chip(tP,'Presenze'):''}${gp.length>1?chip(tG,'Gare'):''}${qp.length>1?chip(tQ,'Studio'):''}</div><div class="amsg">${msg.map(esc).join('<br>')}</div></div>
     <div class="ncard acard"><div class="ahead"><b>✅ Presenze</b>${last?`<span class="abig">${last.v}%</span>`:''}</div>${fp.length?svgChart(fp,{col:'#0f8a5f',lab:'Frequenza per mese'}):'<p class="meta">Ancora nessun appello.</p>'}
       ${P.length?[...P].reverse().map(x=>`<div class="arow"><span style="text-transform:capitalize;font-weight:600">${esc(parse(x.m+'-01').toLocaleDateString('it-IT',{month:'long'}))}</span><span><b style="color:#0f8a5f">✓ ${x.p}</b> &nbsp; <b style="color:#d93025">✕ ${x.a}</b></span></div>${x.ass.length?`<div class="meta" style="font-size:12px;margin:-4px 0 6px">Assente: ${x.ass.map(d=>esc(parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))).join(', ')}</div>`:''}`).join(''):''}
       ${A.sett?'<p class="meta" style="font-size:12px;margin:6px 0 0">Sei segnata come allieva che viene 1 volta a settimana.</p>':''}</div>
+    ${A.quizOn||QR.length?`<div class="ncard acard"><div class="ahead"><b>📖 Studio</b>${QR.length?`<span class="abig" style="color:#7b3fe4">${qp[qp.length-1].v}%</span>`:''}</div>
+      ${qp.length?svgChart(qp,{col:'#7b3fe4',lab:'Risultati dei quiz'})+`<p class="meta" style="font-size:11px;margin:0 0 6px">Percentuale di risposte giuste negli ultimi quiz</p>`:''}
+      ${QR.length?`<div class="arow"><span>Quiz fatti</span><b>${QR.filter(r=>r.tipo==='p').length}</b></div><div class="arow"><span>Quiz superati</span><b style="color:#0f8a5f">${QR.filter(r=>r.esito==='promossa').length}</b></div>${QR.some(r=>r.tipo==='e')?`<div class="arow"><span>Esami</span><b>${QR.filter(r=>r.tipo==='e'&&r.esito==='promossa').length}/${QR.filter(r=>r.tipo==='e').length} superati</b></div>`:''}`:`<p class="meta" style="margin:4px 0">Fai il primo quiz: qui vedrai come va il tuo studio.</p>`}
+      ${A.quizOn?'<button class="btn alt" type="button" data-at="quiz" style="margin-top:8px;min-height:40px">Vai ai quiz</button>':''}</div>`:''}
     <div class="ncard acard"><div class="ahead"><b>🏆 Le mie gare</b><button class="btn alt" type="button" data-gadd style="min-height:34px;padding:2px 12px;font-size:13px">+ Aggiungi</button></div>
       <div id="gForm"></div>${gp.length?svgChart(gp,{col:'#e0245e',lab:'Risultati in gara'})+'<p class="meta" style="font-size:11px;margin:0 0 6px">100% = primo posto · più è alto, meglio è</p>':''}
       ${[...G].reverse().map(g=>`<div class="arow"><div style="min-width:0"><b style="font-weight:600">${esc(g.nome)}</b><div class="meta" style="font-size:12px">${esc(parse(g.data).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}))}${g.cat?' · '+esc(g.cat):''}</div></div><span style="white-space:nowrap">${g.pos?`<b class="pos">${g.pos}°</b>${g.tot?` <span class="meta">su ${g.tot}</span>`:''}`:g.data>today()?`<span class="cdp">in programma</span>`:`<button class="btn alt" type="button" data-gres="${g.id}" style="min-height:32px;padding:2px 10px;font-size:12px">Risultato?</button>`} <button class="x" type="button" data-gdel="${g.id}" aria-label="Togli gara">×</button></span></div>`).join('')||'<p class="meta" style="margin:4px 0">Aggiungi i tuoi risultati: l\'app ti mostra come stai andando.</p>'}</div>`}
@@ -2832,19 +2850,20 @@ const QB=QB_RAW.map(r=>({id:qHash(r[2]),l:r[0],b:r[1],q:r[2],a:r.slice(3)})),QBI
 const QLV={f:'Facili',m:'Medie',d:'Difficili'},QLC={f:'#0f8a5f',m:'#c77700',d:'#d93025'},QBL={G:'Generale',R:'Rumba',S:'Samba',P:'Paso Doble',C:'Cha Cha Cha',J:'Jive'};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const esameFor=a=>{const E=S.esame;if(!E||!E.on||!destOk(E,a))return null;return{id:E.id,titolo:E.titolo,min:E.min,err:E.err,q:E.qs.map(id=>QBI[id]).filter(Boolean).map(x=>({id:x.id,q:x.q,a:x.a}))}};
+const qX=()=>(S.quizX||[]).map(x=>({...x,mia:1})),QBA=()=>[...QB,...qX()],qGet=id=>QBI[id]||qX().find(x=>x.id===id);
+const esameFor=a=>{const E=S.esame;if(!E||!E.on||!destOk(E,a))return null;return{id:E.id,titolo:E.titolo,min:E.min,err:E.err,q:E.qs.map(id=>qGet(id)).filter(Boolean).map(x=>({id:x.id,q:x.q,a:x.a}))}};
 // ---- lato admin ----
-let qSel=null,qFilt={l:'f',b:''};
+let qSel=null,qFilt={l:'f',b:''},qxEdit=null,qxOpen=false;
 function rQuiz(){const b=$('quizBody');if(!b)return;const A=S.allievi.filter(a=>a.code),E=S.esame;
   const res=(a,eid)=>((alvDocs[a.code]||{}).quiz||[]).filter(r=>eid?r.eid===eid:r.tipo==='p');
   const badge=r=>r.esito==='promossa'?`<b style="color:#0f8a5f">✅ Promossa</b>`:r.esito==='in corso'?`<b style="color:#c77700">⏳ In corso</b>`:`<b style="color:#d93025">❌ Bocciata${r.esito==='scaduto'?' (tempo)':''}</b>`;
   let h=`<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🎓 Quiz di allenamento</h3><label class="tgl"><input type="checkbox" data-qon ${S.quizOn?'checked':''}><span>${S.quizOn?'Aperto':'Chiuso'}</span></label></div>
-    <p class="meta" style="font-size:13px;margin:4px 0 0">Solo per le allieve con Video Pro attivo. Ogni volta 30 domande nuove dalla tecnica Laird (${QB.length} in tutto): alla 3ª sbagliata è bocciata.</p></div>`;
+    <p class="meta" style="font-size:13px;margin:4px 0 0">Solo per le allieve con Video Pro attivo. Ogni volta 30 domande nuove dalla tecnica Laird (${QBA().length} in tutto${(S.quizX||[]).length?`, di cui ${S.quizX.length} tue`:''}): alla 3ª sbagliata è bocciata.</p></div>`;
   if(E&&E.on){const D=A.filter(a=>destOk(E,a));h+=`<div class="panel" style="margin-bottom:14px;border:2px solid #e0245e"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">⚡ Esame in corso</h3><button class="btn alt" type="button" data-qstop style="min-height:36px;padding:4px 12px;color:#c0262d">Chiudi esame</button></div>
     <p style="margin:6px 0"><b>${esc(E.titolo)}</b> · ${E.qs.length} domande · ⏱ ${E.min} min · bocciata a ${E.err} errori · per ${esc(destTxt(E))}</p>
     ${D.map(a=>{const r=res(a,E.id)[0];return`<div class="srow"><b style="font-weight:600;min-width:0">${esc(a.nome)}</b><span style="font-size:14px">${r?badge(r)+(r.esito!=='in corso'?` <span class="meta">${r.ok}/${r.tot}</span>`:''):'<span class="meta">non ancora fatto</span>'}</span><span></span></div>`}).join('')||'<p class="meta">Nessuna allieva con codice tra le destinatarie.</p>'}</div>`}
   else if(!qSel)h+=`<div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 4px">⚡ Esame a sorpresa</h3><p class="meta" style="font-size:13px;margin:0 0 10px">Scegli tu le domande (facili, medie, difficili), metti un timer e avvialo quando vuoi. Le allieve lo trovano subito nella loro pagina e possono farlo una volta sola.</p><button class="btn" type="button" data-qnew>Prepara un esame</button></div>`;
-  if(qSel&&!(E&&E.on)){const L=QB.filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)),cnt=l=>qSel.qs.filter(id=>(QBI[id]||{}).l===l).length;
+  if(qSel&&!(E&&E.on)){const L=QBA().filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)),cnt=l=>qSel.qs.filter(id=>(qGet(id)||{}).l===l).length;
     h+=`<div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 8px">⚡ Nuovo esame</h3><form id="fEsame" class="ricf" style="grid-template-columns:minmax(0,1fr)">
       <label>Titolo<input name="ti" required maxlength="60" value="${esc(qSel.titolo)}"></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Timer (minuti)<input name="mi" type="number" min="1" max="120" required value="${qSel.min}" inputmode="numeric"></label><label>Bocciata a (errori)<input name="er" type="number" min="1" max="50" required value="${qSel.err}" inputmode="numeric"></label></div>
@@ -2853,25 +2872,40 @@ function rQuiz(){const b=$('quizBody');if(!b)return;const A=S.allievi.filter(a=>
       <div class="seg2 qlv">${['f','m','d'].map(l=>`<button type="button" data-qlv="${l}" aria-pressed="${qFilt.l===l}">${QLV[l]}</button>`).join('')}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">${['',...Object.keys(QBL)].map(k=>`<button type="button" class="qchip" data-qbl="${k}" aria-pressed="${qFilt.b===k}">${k?QBL[k]:'Tutti'}</button>`).join('')}</div>
       <div style="display:flex;gap:6px"><button class="btn alt" type="button" data-qrnd="5" style="flex:1;min-height:38px">+5 a caso</button><button class="btn alt" type="button" data-qrnd="10" style="flex:1;min-height:38px">+10 a caso</button><button class="btn alt" type="button" data-qclr style="min-height:38px">Svuota</button></div>
-      <div class="qlist">${L.map(x=>`<label class="qitem"><input type="checkbox" data-qpick="${x.id}" ${qSel.qs.includes(x.id)?'checked':''}><span><span class="meta" style="font-size:11px">${QBL[x.b]}</span><br>${esc(x.q)}<br><span style="font-size:12px;color:#0f8a5f">✓ ${esc(x.a[0])}</span></span></label>`).join('')}</div>
+      <div class="qlist">${L.map(x=>`<label class="qitem"><input type="checkbox" data-qpick="${x.id}" ${qSel.qs.includes(x.id)?'checked':''}><span><span class="meta" style="font-size:11px">${QBL[x.b]}${x.mia?' · <b style="color:#0f8a7e">tua</b>':''}</span><br>${esc(x.q)}<br><span style="font-size:12px;color:#0f8a5f">✓ ${esc(x.a[0])}</span></span></label>`).join('')}</div>
       <div style="display:flex;gap:8px"><button class="btn" style="flex:1">⚡ Avvia esame ora</button><button class="btn alt" type="button" data-qx>Annulla</button></div></form></div>`}
   const past=(S.esamiOld||[]).slice(-5).reverse();
   if(past.length)h+=`<details class="panel" style="margin-bottom:14px"><summary><b>Esami passati</b></summary>${past.map(e=>`<div style="margin-top:10px"><b>${esc(e.titolo)}</b> <span class="meta" style="font-size:12px">${esc(new Date(e.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span>${A.map(a=>{const r=res(a,e.id)[0];return r?`<div class="srow"><span style="min-width:0">${esc(a.nome)}</span><span style="font-size:14px">${badge(r)} <span class="meta">${r.ok}/${r.tot}</span></span><span></span></div>`:''}).join('')}</div>`).join('')}</details>`;
   const PA=A.filter(a=>res(a).length);
   h+=`<details class="panel"><summary><b>Allenamenti delle allieve</b> <span class="meta">(${PA.length})</span></summary>${PA.map(a=>{const R=res(a),pr=R.filter(r=>r.esito==='promossa').length,last=R[R.length-1];return`<div class="srow"><div style="min-width:0"><b style="font-weight:600">${esc(a.nome)}</b><div class="meta" style="font-size:12px">${R.length} prove · ${pr} promosse · ultima: ${last.ok}/${last.tot}</div></div><span>${last.esito==='promossa'?'✅':'❌'}</span><span></span></div>`}).join('')||'<p class="meta">Ancora nessuna prova.</p>'}</details>`;
+  const X=S.quizX||[],xe=qxEdit&&X.find(x=>x.id===qxEdit);
+  h+=`<details class="panel" style="margin-top:14px" ${qxOpen?'open':''} data-qxd><summary><b>✏️ Le mie domande</b> <span class="meta">(${X.length})</span></summary>
+    <form id="fQx" class="ricf" style="grid-template-columns:minmax(0,1fr);margin-top:10px">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><label>Livello<select name="l">${['f','m','d'].map(l=>`<option value="${l}" ${(xe?xe.l:'f')===l?'selected':''}>${{f:'Facile',m:'Media',d:'Difficile'}[l]}</option>`).join('')}</select></label><label>Ballo<select name="bb">${Object.entries(QBL).map(([k,v])=>`<option value="${k}" ${(xe?xe.b:'G')===k?'selected':''}>${v}</option>`).join('')}</select></label></div>
+      <label>Domanda<textarea name="q" rows="2" maxlength="300" required>${esc(xe?xe.q:'')}</textarea></label>
+      <label>Risposta giusta<input name="a0" maxlength="150" required value="${esc(xe?xe.a[0]:'')}" style="border-color:#0f8a5f"></label>
+      ${[1,2,3].map(i=>`<label>Risposta sbagliata ${i}${i>1?' <span class="meta">(facolt.)</span>':''}<input name="a${i}" maxlength="150" ${i===1?'required':''} value="${esc(xe&&xe.a[i]||'')}"></label>`).join('')}
+      <div style="display:flex;gap:8px"><button class="btn" style="flex:1">${xe?'Salva modifiche':'Aggiungi domanda'}</button>${xe?'<button class="btn alt" type="button" data-qxx>Annulla</button>':''}</div></form>
+    ${[...X].reverse().map(x=>`<div class="srow"><div style="min-width:0"><span class="meta" style="font-size:11px;color:${QLC[x.l]}">● ${QLV[x.l]} · ${QBL[x.b]}</span><div style="font-size:14px;font-weight:600">${esc(x.q)}</div><div style="font-size:12px;color:#0f8a5f">✓ ${esc(x.a[0])}</div></div><button class="link" type="button" data-qxmod="${x.id}" style="font-size:13px;min-height:0">modifica</button><button class="x" type="button" data-qxdel="${x.id}" aria-label="Elimina domanda">×</button></div>`).join('')}</details>`;
   b.innerHTML=h;
+  const fx=$('fQx');if(fx)fx.onsubmit=e=>{e.preventDefault();const a=[0,1,2,3].map(i=>fx['a'+i].value.trim()).filter(Boolean);if(a.length<2){alert('Servono la risposta giusta e almeno una sbagliata.');return}
+    off();S.quizX=S.quizX||[];const o={id:xe?xe.id:'x'+Math.random().toString(36).slice(2,9),l:fx.l.value,b:fx.bb.value,q:fx.q.value.trim().slice(0,300),a};if(xe)S.quizX=S.quizX.map(x=>x.id===xe.id?o:x);else S.quizX.push(o);qxEdit=null;qxOpen=true;save();fatto(xe?'Domanda salvata ✓':'Domanda aggiunta ✓')};
   const f=$('fEsame');if(f){if(qSel.dest)f.de.value=qSel.dest;const keep=()=>{qSel.titolo=f.ti.value;qSel.min=+f.mi.value||10;qSel.err=+f.er.value||3;qSel.dest=f.de.value};f.oninput=keep;f.onchange=keep;
     f.onsubmit=e=>{e.preventDefault();keep();if(qSel.qs.length<3){alert('Scegli almeno 3 domande.');return}const[k,id]=qSel.dest.split(':');off();S.esame={id:Math.random().toString(36).slice(2,10),titolo:qSel.titolo.trim().slice(0,60),qs:[...qSel.qs],min:Math.min(120,Math.max(1,qSel.min)),err:Math.max(1,qSel.err),dest:k==='tutte'?{k:'tutte'}:{k,id},on:true,t:Date.now()};qSel=null;save();fatto('Esame avviato ⚡ Le allieve lo vedono adesso')}}}
 document.body.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest('#quizBody'))return;
   if(t.closest('[data-qnew]')){qSel={titolo:'Esame a sorpresa',min:10,err:3,qs:[],dest:'tutte'};qFilt={l:'f',b:''};rQuiz();return}
   if(t.closest('[data-qx]')){qSel=null;rQuiz();return}
+  if(b=t.closest('[data-qxmod]')){qxEdit=b.dataset.qxmod;qxOpen=true;rQuiz();const f=$('fQx');if(f)f.scrollIntoView({block:'center'});return}
+  if(t.closest('[data-qxx]')){qxEdit=null;rQuiz();return}
+  if(b=t.closest('[data-qxdel]')){const u=snap();off();S.quizX=(S.quizX||[]).filter(x=>x.id!==b.dataset.qxdel);if(qSel)qSel.qs=qSel.qs.filter(x=>x!==b.dataset.qxdel);qxOpen=true;save();fatto('Domanda eliminata',u);return}
+  if(t.closest('[data-qxd] summary')){qxOpen=!t.closest('details').open;return}
   if(b=t.closest('[data-qlv]')){qFilt.l=b.dataset.qlv;rQuiz();return}
   if(b=t.closest('[data-qbl]')){qFilt.b=b.dataset.qbl;rQuiz();return}
   if(t.closest('[data-qclr]')){qSel.qs=[];rQuiz();return}
-  if(b=t.closest('[data-qrnd]')){const L=shuf(QB.filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)&&!qSel.qs.includes(x.id))).slice(0,+b.dataset.qrnd);qSel.qs.push(...L.map(x=>x.id));rQuiz();return}
+  if(b=t.closest('[data-qrnd]')){const L=shuf(QBA().filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)&&!qSel.qs.includes(x.id))).slice(0,+b.dataset.qrnd);qSel.qs.push(...L.map(x=>x.id));rQuiz();return}
   if(t.closest('[data-qstop]')){showConfirm('Chiudere l\'esame? Le allieve che non l\'hanno fatto non lo vedranno più. I risultati restano.',()=>{off();S.esamiOld=[...(S.esamiOld||[]),{id:S.esame.id,titolo:S.esame.titolo,t:S.esame.t}].slice(-20);S.esame=null;save();fatto('Esame chiuso')},'Chiudi esame');return}});
 document.body.addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.qpick&&qSel){const id=t.dataset.qpick;if(t.checked){if(!qSel.qs.includes(id))qSel.qs.push(id)}else qSel.qs=qSel.qs.filter(x=>x!==id);const box=document.querySelector('.qtot');if(box){const cnt=l=>qSel.qs.filter(i=>(QBI[i]||{}).l===l).length;box.innerHTML=`Scelte: <b>${qSel.qs.length}</b> &nbsp; ${['f','m','d'].map(l=>`<span style="color:${QLC[l]}">● ${cnt(l)} ${QLV[l].toLowerCase()}</span>`).join(' &nbsp; ')}`}return}
+  if(t.dataset.qpick&&qSel){const id=t.dataset.qpick;if(t.checked){if(!qSel.qs.includes(id))qSel.qs.push(id)}else qSel.qs=qSel.qs.filter(x=>x!==id);const box=document.querySelector('.qtot');if(box){const cnt=l=>qSel.qs.filter(i=>(qGet(i)||{}).l===l).length;box.innerHTML=`Scelte: <b>${qSel.qs.length}</b> &nbsp; ${['f','m','d'].map(l=>`<span style="color:${QLC[l]}">● ${cnt(l)} ${QLV[l].toLowerCase()}</span>`).join(' &nbsp; ')}`}return}
   if(t.dataset.qon!==undefined){off();S.quizOn=t.checked;save();fatto(t.checked?'Quiz aperto ✓':'Quiz chiuso');return}});
 // ---- lato allieva ----
 function alvQuizTab(A,Q,PREV){const R=A.quiz||[],E=A.esame,er=E&&R.find(r=>r.eid===E.id);
