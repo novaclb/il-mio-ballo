@@ -482,6 +482,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .rings .meta{font-size:13px}
 @media(max-width:520px){#goForm{grid-template-columns:minmax(0,1fr)!important}}
 </style>
+<section id="studio" hidden>
+  <h2 style="margin:0 0 12px">Quiz di tecnica</h2>
+  <div id="studioBody"></div>
+</section>
 <section id="lezioni" hidden>
   <h2 id="lTitle">Lezioni private</h2>
   <p class="sub">Trenta secondi appena finita la lezione: detta quello che ricordi e l'app lo divide in tre punti chiave. Correggili se serve, poi salva.</p>
@@ -812,6 +816,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .medg.sm .med{padding:6px 2px}.medg.sm .mi{width:30px;height:30px;font-size:15px}.medg.sm b{font-size:9.5px}
 .medn{display:flex!important;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;border:0;cursor:pointer;padding:12px 14px!important;background:linear-gradient(135deg,#fff3c4,#ffe08a)!important;color:#5a3d00}.medn .mi{font-size:20px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffcf4d,#f29b0c);color:#fff;flex:none;margin-right:-14px}.medn .mi:last-of-type{margin-right:0}.medn .go{margin-left:auto;font-size:24px}
 .chkc{border:2px solid #e0245e!important}
+.why{margin-top:10px;padding:14px}.whyno{color:#d93025;font-size:14px;margin-top:6px}.whyok{color:#0f8a5f;font-size:14px;font-weight:700}.whyp{margin:8px 0 0;font-size:14px;line-height:1.45;background:#fff8e6;border-radius:12px;padding:8px 10px}
 .prmon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .prmon span{font-weight:800;text-transform:capitalize}
 .prmon button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--mut)}
@@ -1202,7 +1207,7 @@ function render(){setTimeout(memAvviso,0);
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
   // le schermate pesanti si disegnano solo quando sono aperte (più veloce sul telefono)
-  rMente();rLezioni();rGoals();if(mode==='insegnante'||curSec==='ioggi')rTeach();rTodo();if(curSec==='pres')keepR('pres',rPres);if(curSec==='bach')keepR('bach',rBach);if(curSec==='cont')keepR('cont',rCont);if(curSec==='quiz')keepR('quiz',rQuiz);pubAllieve();pubCont();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
+  rMente();rLezioni();rGoals();if(mode==='insegnante'||curSec==='ioggi')rTeach();rTodo();if(curSec==='pres')keepR('pres',rPres);if(curSec==='bach')keepR('bach',rBach);if(curSec==='cont')keepR('cont',rCont);if(curSec==='quiz')keepR('quiz',rQuiz);if(curSec==='studio'&&!SQ.run)rStudio();pubAllieve();pubCont();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
   // money
   if(curSec==='spese')keepR('spese',rSoldi);
 }
@@ -2197,17 +2202,17 @@ function rAcc(){const set=(n,t)=>{const e=$('aSum'+n);if(e)e.textContent=t};cons
   const rn=(S.ricevute||[]).length;set(5,rn?`${rn} ricevut${rn===1?'a':'e'} · ultima n. ${S.ricevute[rn-1].num}/${S.ricevute[rn-1].anno}`:'Nessuna ancora')}
 // ===================== navigazione =====================
 const IC={pres:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',pset:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 10-4.5"/><circle cx="17" cy="16" r="4.5"/><path d="M17 14v2l1.5 1"/>'};
-const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','spese','coach']],['allena','Allenamento',['allena','fisico','lezioni']]],
+const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','spese','coach']],['allena','Allenamento',['allena','fisico','lezioni','studio']]],
   insegnante:[['oggi','Oggi',['ioggi']],['agenda','Calendario',['lsett']],['pset','Private',['pset']],['pres','Allieve',['pres','bach','cont','quiz']],['todo','Da fare',['todo']]]};
-const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni private',spese:'Budget',pres:'Presenze',bach:'Bacheca',cont:'Video',quiz:'Quiz'};
-const ALLSEC=['pset','stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo','pres','bach','cont','quiz'];
+const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni',spese:'Budget',pres:'Presenze',bach:'Bacheca',cont:'Video',quiz:'Quiz',studio:'Quiz'};
+const ALLSEC=['pset','stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo','pres','bach','cont','quiz','studio'];
 let mode='ballerino',curSec='oggi',urgCount=0,unlocked=false,lockT=null;
 try{mode=localStorage.getItem('ilmioballo.mode')||'ballerino'}catch(e){}
 function screenOf(sec,m){return SCR[m].find(s=>s[2].includes(sec))}
 function go(sec,keep){
   if(sec==='spese'&&!unlocked)sec='lock';
   if(!keep){const other=mode==='ballerino'?'insegnante':'ballerino';if(!screenOf(sec,mode)&&screenOf(sec,other)&&sec!=='oggi'){setMode(other,true)}}
-  curSec=sec;ALLSEC.forEach(id=>{$(id).hidden=id!==sec});if(sec==='spese')rSoldi();if(sec==='pres')rPres();if(sec==='bach')rBach();if(sec==='cont')rCont();if(sec==='quiz')rQuiz();if(sec==='ioggi'||mode==='insegnante')rTeach();
+  curSec=sec;ALLSEC.forEach(id=>{$(id).hidden=id!==sec});if(sec==='spese')rSoldi();if(sec==='pres')rPres();if(sec==='bach')rBach();if(sec==='cont')rCont();if(sec==='quiz')rQuiz();if(sec==='studio')rStudio();if(sec==='ioggi'||mode==='insegnante')rTeach();
   if(sec==='coppia'&&spinte.some(s=>s.a===me&&s.t>(S.letto||0))){S.letto=Date.now();save()}
   rNav();window.scrollTo(0,0);
   if(sec==='gare')gChart();if(sec==='fisico')fChart();
@@ -3063,6 +3068,227 @@ function chkCard(g,days){const C=chkGet(g.id),n=CHK.filter(([k])=>C[k]).length;
   return`<div class="ncard acard chkc"><div class="ahead"><b>🧳 Checklist · ${esc(g.t)}</b><span class="cdp">${days===0?'oggi!':days===1?'domani':'tra '+days+' giorni'}</span></div><div class="obprog"><i style="width:${n/CHK.length*100}%"></i></div>
     ${CHK.map(([k,l])=>`<div class="obrow${C[k]?' done':''}"><button type="button" class="obck" data-chk="${esc(g.id)}|${k}" aria-pressed="${!!C[k]}" aria-label="Preso">${C[k]?'✓':''}</button><span>${esc(l)}</span></div>`).join('')}
     ${n===CHK.length?'<p style="margin:8px 0 0;font-weight:700;color:#0f8a5f">Tutto pronto! In bocca al lupo 🍀</p>':''}</div>`}
+const QB_WHY=[
+"Sono i cinque balli del programma latino-americano internazionale: Rumba, Samba, Paso Doble, Cha Cha Cha e Jive. Salsa, Mambo e Bachata non fanno parte della tecnica standardizzata.",
+"Laird spiega che quasi tutti i ritmi latini hanno radici africane, arrivate in America Latina e poi mescolate con la musica europea.",
+"\"Technique of Latin Dancing\" è il testo di Walter Laird, il riferimento della tecnica latina internazionale.",
+"Monsieur Pierre è stato il pioniere che ha portato e insegnato i balli latini in Gran Bretagna; Laird ne parla nell'introduzione.",
+"La prima edizione della tecnica di Laird è del 1961; poi è stata aggiornata più volte.",
+"L'edizione del 1988 è la quarta: le precedenti sono 1961, 1972 e 1977.",
+"La Samba si sposta lungo la linea di danza (come il Paso Doble). Rumba, Cha Cha Cha e Jive restano più o meno sul posto.",
+"Il Jive è un ballo \"sul posto\", come Rumba e Cha Cha Cha: non avanza lungo la sala.",
+"Solo Samba e Paso Doble viaggiano lungo la linea di danza; gli altri tre sono balli stazionari.",
+"L'allineamento conta soprattutto nei balli che si spostano (Samba e Paso Doble), dove serve sapere dove si va nella sala.",
+"L'allineamento descrive verso dove è rivolto il corpo (o a cosa dà le spalle) rispetto alla sala: muro, centro, linea di danza, diagonali.",
+"Laird precisa che uno shoulder lead (spalla leggermente avanti) non cambia l'allineamento: la direzione del corpo resta quella.",
+"(A), (M) e (F) indicano il livello d'esame: Associate, Member e Fellow, dal più semplice al più avanzato.",
+"Laird distingue due guide: quella fisica (tensione nel contatto) e quella di forma (shaping).",
+"Le due guide sono la guida fisica e la guida di forma, chiamata in inglese \"shaping lead\".",
+"Nella guida fisica l'uomo crea tensione nel braccio di contatto e la dama risponde con una tensione uguale: così sente la direzione.",
+"La guida di forma non spinge: l'uomo usa braccia, prese e posizione del corpo in modo che il movimento successivo diventi ovvio per la dama.",
+"Nei latini i piedi sono paralleli solo quando sono chiusi; quando si muovono la punta ruota leggermente in fuori.",
+"Nei balli latini la rotazione del piede (foot-turn) è sempre verso l'esterno, mai verso l'interno.",
+"Per Laird una Basic Position è la posizione da cui una figura parte e in cui arriva: è il punto di collegamento tra le figure.",
+"Laird descrive 23 Basic Positions, cioè le posizioni di base tra uomo e dama.",
+"\"L to R hand\" vuol dire mano sinistra dell'uomo che tiene la mano destra della dama: si nomina sempre prima la mano dell'uomo.",
+"La dama non deve mai stringere le dita: appoggia la mano, così la guida passa pulita e il cambio di presa è facile.",
+"Nella Close Hold di Rumba, Samba e Cha Cha Cha i partner sono vicini ma non attaccati: circa 15 cm.",
+"Nella Close Hold la dama è leggermente spostata sul lato destro dell'uomo, non perfettamente al centro.",
+"La mano sinistra dell'uomo nella Close Hold sta più o meno all'altezza del naso.",
+"Nel Paso Doble la presa è più \"standard\": corpi a contatto dalle cosce al petto e mani più alte rispetto agli altri latini.",
+"Nel Paso Doble le mani sono circa 15 cm più alte che nella Close Hold di Rumba e Cha Cha Cha.",
+"Nel Jive la Close Hold è uguale alle altre ma con le braccia tenute un po' più basse.",
+"La presa non è rigida: in Rumba, per esempio, le braccia si muovono leggermente con il corpo, come se \"respirassero\".",
+"In Open Position uomo e dama sono uno di fronte all'altro, a circa un braccio di distanza, con o senza presa.",
+"In Fan Position la dama è sul lato sinistro dell'uomo, quasi a distanza di braccio, con il corpo ad angolo retto rispetto a lui.",
+"La Fan Position appartiene a Rumba e Cha Cha Cha (Fan, Hockey Stick, Alemana partono da lì).",
+"In Fan la dama arriva con il piede sinistro indietro e tutto il peso sopra.",
+"La Fallaway Position si usa nel Jive e nel Paso Doble: entrambi fanno un passo indietro aprendosi a V.",
+"Nella Fallaway Position la rotazione tra i corpi normalmente non supera 1/4.",
+"La Promenade Position si usa in Samba, Jive e Paso Doble, non in Rumba e Cha Cha Cha.",
+"Da Close Hold uomo e dama ruotano in fuori circa 1/8 ciascuno (fino a 1/4 in tutto) e si forma la V della promenade.",
+"In Counter Promenade Position i corpi restano a circa 25 cm di distanza.",
+"La Spanish Line è tipica solo del Paso Doble: richiama le linee della corrida.",
+"In Shadow Position la dama è sul lato destro dell'uomo, un po' davanti, e guardano tutti e due nella stessa direzione.",
+"In Contra Promenade Position, tipica della Samba, uomo e dama hanno entrambi il peso sul piede sinistro.",
+"La Contra Counter Promenade Position si usa nella Samba (per esempio nei Contra Botafogos).",
+"In Open Fallaway uomo e dama, partendo dalla posizione aperta, ruotano 1/4 verso l'esterno e fanno un passo indietro.",
+"La Latin Cross è la posizione in cui una gamba è incrociata davanti o dietro all'altra, molto usata in Cha Cha Cha e Samba.",
+"Nella Latin Cross la punta del piede dietro arriva a circa 15 cm dal tallone del piede davanti.",
+"Nella Latin Cross entrambe le ginocchia sono compresse e i fianchi stanno allo stesso livello, senza sporgere.",
+"Con la guida fisica il braccio di contatto della dama è leggermente ritratto e in tensione, pronto a sentire la direzione.",
+"Le braccia libere completano il movimento: partono dopo l'azione del corpo e ne sono il prolungamento.",
+"Nelle figure \"in linea\" (Samba Locks, Spanish Line) braccia e piedi trovano la posizione insieme, nello stesso momento.",
+"Nella postura di Rumba e Cha Cha Cha la gamba d'appoggio è tesa con il ginocchio bloccato indietro: da lì nasce l'azione dell'anca.",
+"In Samba e Jive il peso va verso l'avampiede, ma il tallone tocca ancora il pavimento: serve per il molleggio.",
+"In Samba e Jive il ginocchio d'appoggio non va bloccato indietro, altrimenti si perde il molleggio.",
+"La postura del Paso Doble è diversa perché non usa l'azione di anche e bacino tipica degli altri latini.",
+"Nel Paso Doble il bacino è leggermente inclinato in avanti, con il busto alto e fiero.",
+"Nel Paso Doble il peso è raccolto sopra le piante dei piedi, pronto a scattare.",
+"In Rumba e Cha Cha Cha, dopo il trasferimento laterale, il peso si sente vicino al tallone del piede d'appoggio.",
+"Il Checked Forward Walk è un passo avanti che ferma la progressione e prepara il cambio di direzione (es. New York).",
+"Nel Checked Forward Walk solo una parte del peso va sul piede avanti, perché subito dopo si torna indietro.",
+"Nel Checked Forward Walk la punta del piede è ruotata in fuori di circa 1/16.",
+"Nei Backward Walks di Rumba e Cha Cha Cha il piede d'appoggio ruota naturalmente in fuori di circa 1/16: è la rotazione intrinseca.",
+"Nel Forward Walk Turning, passando da avanti a indietro, si ruota al massimo di 3/8.",
+"Laird descrive tre tipi di Delayed Walk, cioè camminate con il peso \"ritardato\".",
+"Nelle Delayed Walks il piede arriva in posizione prima e il peso lo segue più tardi del normale.",
+"Nei Delayed Backward Walks il ginocchio della gamba che si muove senza tutto il peso resta sempre compresso.",
+"Il Cha Cha Cha arriva in Europa intorno al 1954, il più giovane dei cinque balli.",
+"Il Jive arriva in Europa intorno al 1943, portato dai soldati americani durante la guerra.",
+"Nel 1913 la Samba arrivò in Europa con il nome di Maxixe.",
+"La Rumba arrivò come Square Rumba nel 1931; la versione del 1948, quella da cui deriva la tecnica di oggi, è la Cuban Rumba.",
+"Il Paso Doble arriva in Europa intorno al 1916.",
+"Il Bounce Action (molleggio di ginocchia e caviglie) è la caratteristica della Samba.",
+"I Whisks sono una figura base della Samba.",
+"Link, Whip e American Spin sono figure del Jive.",
+"L'Hockey Stick si balla in Rumba e Cha Cha Cha: parte dalla Fan Position.",
+"Voltas e Botafogos sono figure tipiche della Samba.",
+"L'Appel è il passo di preparazione tipico del Paso Doble, con un forte abbassamento.",
+"Le Chicken Walks sono una figura del Jive (livello Fellow).",
+"Il Time Step è una figura del Cha Cha Cha.",
+"Huit (8 passi), Sixteen (16 passi) e Banderillas sono figure del Paso Doble.",
+"Il Natural Top si balla in Rumba e Cha Cha Cha.",
+"La Rumba è la più lenta: 27-29 battute al minuto.",
+"Il Paso Doble ha il numero più alto: 60-62 battute al minuto (ma sono battute da 2 tempi).",
+"Una battuta in 4/4 ha quattro tempi (Rumba, Cha Cha Cha, Jive).",
+"Una battuta in 2/4 ha due tempi (Samba e Paso Doble).",
+"Samba e Paso Doble sono in 2/4.",
+"Rumba, Cha Cha Cha e Jive sono in 4/4.",
+"In Shadow Position uomo e dama guardano nella stessa direzione, la dama davanti e a destra.",
+"Le Cucarachas sono tipiche della Rumba (passi a pressione di lato, avanti o indietro).",
+"Il gruppo di tre passi veloci \"cha-cha-cha\" si chiama Chassé.",
+"Il Jive parte dal Rock (passo indietro e ritorno) seguito dagli chassé.",
+"La Rumba è in 4/4: ogni battuta ha quattro tempi.",
+"Laird indica per la Rumba 27-29 battute al minuto.",
+"In Rumba l'accento percussivo più forte cade sul 4° tempo.",
+"La Rumba si inizia con un passo preparatorio sul 4, per partire poi a ballare sul 2.",
+"Il conteggio base della Rumba è 2, 3, 4-1: il passo sul 4 dura anche l'1.",
+"Il passo che cade sul \"4-1\" dura due tempi: è il passo lungo della Rumba.",
+"Sui passi da un tempo (2 e 3) il trasferimento di peso e l'azione del corpo avvengono nella seconda metà del tempo.",
+"Nel passo da due tempi (4-1) il trasferimento di peso dura un tempo e mezzo: c'è tempo per l'azione dell'anca.",
+"La Rumba è un ballo di corpo: l'azione delle anche nasce dal trasferimento del peso, non è un movimento aggiunto.",
+"Nei passi avanti di Rumba si appoggia prima la punta, poi la pianta con pressione, poi il tallone (Ball Flat).",
+"Nei passi indietro si parte dalla pianta del piede, poi la punta, poi il tallone si abbassa.",
+"Le Cucarachas sono passi a pressione, in gruppi di tre.",
+"Nel terzo passo della Cucaracha il piede che si muove si chiude al piede d'appoggio.",
+"Nel primo passo della Cucaracha il piede va più in là del corpo con pressione, ma una parte del peso resta sul piede d'appoggio.",
+"Nella Cucaracha laterale il tallone del piede d'appoggio resta sempre a terra.",
+"L'Alternative Basic Movement di Rumba lo balla solo l'uomo, mentre la dama fa il suo Basic.",
+"La Fan termina con la dama che fa un passo indietro (Backward Walk) e arriva in Fan Position.",
+"L'Hockey Stick è una figura Associate della Rumba; le altre opzioni sono figure avanzate.",
+"Le Three Alemanas sono una figura di livello Fellow della Rumba.",
+"Nell'edizione del 1972 furono aggiunte alla Rumba Curl, Cuban Rocks e Three Alemanas.",
+"Nelle figure che finiscono in Fan, l'ultimo passo dell'uomo è un Forward Walk Turning.",
+"Si arriva in Fan con la dama che fa un passo indietro sul piede sinistro, mettendoci tutto il peso.",
+"La Samba è in 2/4: due tempi per battuta.",
+"Laird indica per la Samba 50-52 battute al minuto.",
+"In Samba l'accento percussivo principale cade sul 2° tempo della battuta.",
+"Il conteggio tipico della Samba è \"1 a 2\".",
+"Nel \"1 a 2\" il primo passo vale 3/4, la \"a\" 1/4 e il 2 un tempo intero.",
+"In Samba \"S Q Q\" vale 1, 1/2, 1/2: lo slow dura un tempo, i quick mezzo tempo ciascuno.",
+"Il Bounce Action è il molleggio dato dalla flessione e distensione di ginocchio e caviglia.",
+"Ogni compressione delle ginocchia nel Bounce Action dura mezzo tempo.",
+"Partendo con le ginocchia compresse il Bounce si conta \"& 1 & 2 & 1 & 2\".",
+"Nelle figure divise a mezzo tempo il Bounce normalmente non si usa; l'eccezione importante sono i Cruzados.",
+"Il Bounce Action cambia di intensità da figura a figura: non è sempre uguale.",
+"I Whisks sono una figura Associate della Samba.",
+"Le Travelling Voltas sono una figura Member della Samba.",
+"Le Samba Locks sono una figura Fellow della Samba.",
+"Il Natural Basic Movement di Samba si conta \"1 a 2, 1 a 2\".",
+"Nel secondo passo dei Whisks il piede è ruotato in fuori più del corpo: la rotazione di piede e corpo non è identica.",
+"Nelle Promenade Samba Walks i fianchi sono vicini e la mano destra dell'uomo scende sotto la scapola destra della dama.",
+"Open Rocks, Backward Rocks e Plait sono le eccezioni alla postura normale della Samba.",
+"Le Voltas usano incroci (Latin Cross) con piccoli passi laterali.",
+"Nell'edizione del 1988 fu aggiunto uno schema grafico del Bounce Action della Samba.",
+"Nel 1972 furono aggiunte alla Samba Backward Rocks, Samba Locks e Cruzados Walks.",
+"Il Paso Doble è in 2/4, con un ritmo di marcia.",
+"Laird indica per il Paso Doble 60-62 battute al minuto.",
+"Nel Paso Doble l'accento musicale cade sul 1° tempo della battuta.",
+"Il Paso Doble si inizia sul 1° tempo di una frase musicale, per restare in fase con la musica.",
+"Nel Paso Doble non si usa l'azione di anche o bacino della Rumba.",
+"L'Appel è un passo di preparazione con un forte abbassamento sul piede, che segna l'inizio dell'azione.",
+"Nell'Appel il footwork è piede piatto (flat), con un appoggio deciso.",
+"Il metodo \"4 o 8\" consiste nel contare separatamente ogni gruppo di 4 o 8 passi.",
+"Ogni gruppo deve usare un numero pari di battute per restare in armonia con la frase musicale.",
+"In Promenade Position nel Paso Doble il contatto si perde: i corpi sono a circa 25 cm.",
+"Il Basic Movement del Paso Doble si fa con passi molto corti sulle piante, con forte pressione nel pavimento.",
+"Il Sur Place è un passo sul posto: si segna il tempo senza spostarsi.",
+"La Sixteen è una figura Associate del Paso Doble.",
+"I Flamenco Taps sono una figura Fellow del Paso Doble.",
+"Le Banderillas sono una figura Member del Paso Doble.",
+"Huit in francese vuol dire otto: la figura ha 8 passi.",
+"Nei passi 7-16 della Sixteen l'uomo tiene i piedi fermi e guida la dama da PP a CPP.",
+"Nell'edizione del 1977 fu aggiunta al Paso Doble la Promenade.",
+"Il Cha Cha Cha è in 4/4.",
+"Laird indica per il Cha Cha Cha 30-32 battute al minuto.",
+"Il conteggio base è \"2, 3, 4 & 1\": il cha-cha-cha cade su 4 & 1.",
+"Nel Cha Cha Cha il 4° tempo è diviso in due metà uguali (4 &).",
+"Lo Chassé del Cha Cha Cha ha tre passi.",
+"Nel secondo passo dello Chassé il piede che si muove si chiude a metà (half closed), non del tutto.",
+"Il terzo passo dello Chassé cade sul 1° tempo della battuta successiva.",
+"Non c'è molleggio perché lo spostamento del bacino quando la gamba si tende compensa la perdita di altezza delle ginocchia piegate.",
+"Quando lo Chassé va avanti o indietro diventa un lock: il piede si incrocia dietro o davanti.",
+"Prima dello Chassé l'ultimo Backward Walk diventa \"2 &\" e si torna con il peso sul piede davanti al \"3\".",
+"Il conteggio \"2 and a\" fu introdotto nell'edizione del 1988.",
+"Il New York è il nome comune del Check from Open CPP / Open PP.",
+"Il Time Step è una figura Associate del Cha Cha Cha.",
+"La Guapacha Timing è di livello Fellow.",
+"Il Ronde Chasse è una figura Member del Cha Cha Cha.",
+"LRL indica la sequenza dei piedi: sinistro, destro, sinistro (Left, Right, Left).",
+"Nel 1972 Laird introdusse Ronde Chasse, Hip Twist Chasse e Open Hip Twist Chasse.",
+"I Forward Walks del Cha Cha Cha partono dalla punta, poi la pianta con pressione, poi il tallone, come in Rumba.",
+"Il Jive è in 4/4.",
+"Laird indica per il Jive 42-44 battute al minuto.",
+"Nel Jive gli accenti percussivi cadono sul 2° e sul 4° tempo, come nello swing.",
+"Lo Chassé del Jive si conta \"Q a Q\" oppure \"3 a 4\".",
+"Il Jive costruito con gli chassé si chiama Triple Jive.",
+"La costruzione da 1 battuta e mezza è: due passi QQ (il Rock) e poi due chassé QaQ QaQ.",
+"La costruzione da 1 battuta è: due passi QQ e un solo chassé QaQ.",
+"Nello chassé \"QaQ\" del Jive i valori sono 3/4, 1/4 e 1.",
+"Nel Jive il peso si sente sopra le piante dei piedi.",
+"Nel Jive si usa un leggero molleggio durante tutti gli chassé.",
+"Nel Rock la gamba che va indietro si tende ma senza bloccarsi, mentre il tallone si abbassa.",
+"Da Lindy e Rock & Roll è ammesso sostituire il QaQ dello chassé con un solo passo Slow.",
+"Il Change of Place Right to Left è una figura Associate del Jive.",
+"Le Chicken Walks sono una figura Fellow del Jive.",
+"Nell'edizione del 1972 fu aggiunto al Jive il Reverse Whip.",
+"Il Curly Whip è una figura Member del Jive.",
+"Nelle Chicken Walks la postura cambia rispetto a quella normale del Jive.",
+"Nel lock in avanti del Jive il footwork è pianta-piatto, punta, pianta-piatto.",
+"Nella versione Rock & Roll del Jive il molleggio si usa per tutto il ballo."
+];
+// ===================== Quiz di tecnica per il maestro (area Ballerino) =====================
+const QWHY=Object.fromEntries(QB_RAW.map((r,i)=>[qHash(r[2]),QB_WHY[i]||'']));
+let SQ={run:null,done:null,l:'',b:''};
+function rStudio(){const el=$('studioBody');if(!el)return;const H=S.studio||[],ERR=(S.studioErr||[]).filter(id=>qGet(id)),r=SQ.run;
+  if(r){const x=r.list[r.i];el.innerHTML=`<div class="panel qrun"><div class="qbar"><span>Domanda <b>${r.i+1}</b>/${r.list.length}</span>${r.max?`<span style="color:#d93025">❌ ${r.err}/${r.max}</span>`:`<span>✓ ${r.ok}</span>`}<button class="link" type="button" data-sqstop style="min-height:0;padding:0;font-size:13px">Termina</button></div>
+      <div class="qprog"><i style="width:${r.i/r.list.length*100}%"></i></div><div class="meta" style="font-size:12px;margin-bottom:4px">${QBL[x.b]||''} · ${QLV[x.l]||''}</div><p class="qq">${esc(x.q)}</p>
+      <div class="qopts">${x.o.map((o,i)=>`<button type="button" data-sqa="${i}" class="${r.pick!=null?(i===x.c?'ok':i===r.pick?'ko':''):''}" ${r.pick!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+      ${r.pick!=null?`<button class="btn" type="button" data-sqnext style="margin-top:10px">${(r.max&&r.err>=r.max)||r.i+1>=r.list.length?'Vedi risultato':'Avanti →'}</button>`:''}</div>`;return}
+  if(SQ.done){const d=SQ.done,pass=!d.max||d.err<d.max;el.innerHTML=`<div class="panel" style="text-align:center"><div style="font-size:46px">${pass?'🏆':'💪'}</div><h2 style="margin:4px 0">${d.max?(pass?'Promosso!':'Bocciato'):'Fatto!'}</h2><p style="margin:0">Giuste <b>${d.ok}</b> su ${d.done}${d.err?` · sbagliate ${d.err}`:''}</p></div>
+    ${d.wrong.length?`<h3 style="margin:16px 2px 8px">Le risposte sbagliate e il perché</h3>${d.wrong.map(w=>`<div class="panel why"><div class="meta" style="font-size:12px">${esc(QBL[w.b]||'')}</div><b>${esc(w.q)}</b><div class="whyno">✕ Hai risposto: ${esc(w.mia)}</div><div class="whyok">✓ Giusta: ${esc(w.a)}</div>${w.why?`<p class="whyp">💡 ${esc(w.why)}</p>`:'<p class="whyp meta">Domanda tua: nessuna spiegazione.</p>'}</div>`).join('')}`:'<p class="meta" style="text-align:center">Nessun errore: perfetto! ✨</p>'}
+    <button class="btn" type="button" data-sqok style="margin-top:10px">Ok</button>`;return}
+  const pool=QBA().filter(x=>(!SQ.l||x.l===SQ.l)&&(!SQ.b||x.b===SQ.b)),last=H.slice(-6).reverse();
+  el.innerHTML=`<div class="panel"><b>Scegli</b><div class="seg2 qlv" style="margin:8px 0">${[['','Tutte'],['f','Facili'],['m','Medie'],['d','Difficili']].map(([k,l])=>`<button type="button" data-sql="${k}" aria-pressed="${SQ.l===k}">${l}</button>`).join('')}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${['',...Object.keys(QBL)].map(k=>`<button type="button" class="qchip" data-sqb="${k}" aria-pressed="${SQ.b===k}">${k?QBL[k]:'Tutti i balli'}</button>`).join('')}</div>
+      <p class="meta" style="font-size:12px;margin:8px 0">${pool.length} domande disponibili</p>
+      <div style="display:grid;gap:8px"><button class="btn" type="button" data-sqgo="esame">🎓 Esame: 30 domande, bocciato a 3 errori</button><button class="btn alt" type="button" data-sqgo="libero">📖 Allenamento libero: 20 domande fino in fondo</button>${ERR.length?`<button class="btn alt" type="button" data-sqgo="errori">🔁 Ripassa i miei errori (${ERR.length})</button>`:''}</div></div>
+    ${last.length?`<div class="panel" style="margin-top:12px"><b>Ultime prove</b>${last.map(h=>`<div class="srow"><span class="meta" style="font-size:13px">${esc(new Date(h.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))} · ${h.max?'esame':'allenamento'}</span><b>${h.ok}/${h.done}</b><span>${!h.max||h.err<h.max?'✅':'❌'}</span></div>`).join('')}</div>`:''}
+    <p class="meta" style="font-size:12px;margin:10px 2px">Alla fine vedi ogni risposta sbagliata con la spiegazione. Le domande sbagliate finiscono in "Ripassa i miei errori" finché non le indovini.</p>`}
+function sqStart(mode){let L;const ERR=(S.studioErr||[]).map(qGet).filter(Boolean);
+  if(mode==='errori')L=shuf(ERR);else{const pool=QBA().filter(x=>(!SQ.l||x.l===SQ.l)&&(!SQ.b||x.b===SQ.b));if(pool.length<3){fatto('Troppe poche domande con questi filtri');return}L=shuf(pool).slice(0,mode==='esame'?30:20)}
+  SQ.done=null;SQ.run={list:L.map(x=>{const o=shuf(x.a);return{id:x.id,q:x.q,b:x.b,l:x.l,o,c:o.indexOf(x.a[0]),a:x.a[0]}}),i:0,ok:0,err:0,max:mode==='esame'?3:0,pick:null,wrong:[],right:[]};rStudio();window.scrollTo(0,0)}
+function sqFinish(){const r=SQ.run;if(!r)return;const done=r.i+(r.pick!=null?1:0);SQ.done={ok:r.ok,err:r.err,max:r.max,done,wrong:r.wrong};SQ.run=null;
+  off();S.studio=[...(S.studio||[]),{t:Date.now(),ok:r.ok,err:r.err,max:r.max,done}].slice(-30);const E=new Set(S.studioErr||[]);r.wrong.forEach(w=>E.add(w.id));r.right.forEach(id=>E.delete(id));S.studioErr=[...E].slice(-200);save();rStudio();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest||!t.closest('#studioBody'))return;
+  if(b=t.closest('[data-sql]')){SQ.l=b.dataset.sql;rStudio();return}
+  if(b=t.closest('[data-sqb]')){SQ.b=b.dataset.sqb;rStudio();return}
+  if(b=t.closest('[data-sqgo]')){sqStart(b.dataset.sqgo);return}
+  if(b=t.closest('[data-sqa]')){const r=SQ.run;if(!r||r.pick!=null)return;const i=+b.dataset.sqa,x=r.list[r.i];r.pick=i;if(i===x.c){r.ok++;r.right.push(x.id)}else{r.err++;r.wrong.push({id:x.id,q:x.q,b:x.b,a:x.a,mia:x.o[i],why:QWHY[x.id]||''})}rStudio();return}
+  if(t.closest('[data-sqnext]')){const r=SQ.run;if(!r)return;if((r.max&&r.err>=r.max)||r.i+1>=r.list.length){sqFinish();return}r.i++;r.pick=null;rStudio();return}
+  if(t.closest('[data-sqstop]')){sqFinish();return}
+  if(t.closest('[data-sqok]')){SQ.done=null;rStudio();return}});
 // pagina allieva: scheda Video
 function alvVideoTab(A,CT,st,draw){const nm=A.nome,proOk=CT&&CT.proOn&&A.pro&&A.pro.length!==undefined;const free=CT&&CT.freeOn?(CT.free||[]):[],pro=A.proOn&&Array.isArray(A.pro)?A.pro:[];
   const areas=[];if(free.length)areas.push(['free','🎬 Video e nozioni',free]);if(pro.length)areas.push(['pro','⭐ Video Pro',pro]);
