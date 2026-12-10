@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Il Mio Ballo">
 <link rel="manifest" href="manifest.webmanifest">
 <script>/* pagine delle allieve: l'icona sulla Home deve aprire questa pagina, non l'accesso del maestro */
-(function(){try{var q=new URLSearchParams(location.search),isP=q.get('p'),isA=q.get('a');if(!isP&&!isA)return;
+(function(){try{var q=new URLSearchParams(location.search),isP=q.get('p'),isA=q.get('a');if(!isP&&!isA){if(!q.has('m')&&localStorage.getItem('ilmioballo.admin')!=='1')document.documentElement.classList.add('pubgo');return}
   var m=document.querySelector('link[rel=manifest]');if(m)m.parentNode.removeChild(m);
   var t=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(t)t.content=isP?'Prenota lezioni':'La mia area';document.title=isP?'Prenota lezioni':'La mia area';
   if(q.get('anteprima')!=='1'){var u=new URL(location.href);['da','anteprima','demo'].forEach(function(k){u.searchParams.delete(k)});localStorage.setItem('ilmioballo.pub',u.toString())}}catch(e){}})();</script>
@@ -108,8 +108,8 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
   <p class="meta" id="bkMsg"></p>
   <div id="bkMine"></div>
 </div></div>
-<div class="auth" id="auth"><div class="card">
-  <div id="pubEntry" hidden></div>
+<div class="pubwait" id="pubWait"><div class="logo">B</div><p id="pubWaitMsg">Caricamento…</p></div>
+<div class="auth" id="auth" hidden><div class="card">
   <div class="logo">B</div>
   <h1 style="margin:4px 0 0;font-size:30px">Il mio ballo</h1>
   <p class="meta" style="margin:0" id="authSub">Gare, allenamenti e lavoro. Tutto in un posto.</p>
@@ -793,7 +793,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .scbar{display:block;height:7px;border-radius:9px;background:#f1eff4;overflow:hidden;min-width:50px}.scbar i{display:block;height:100%}
 .memw{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#fff4e0;color:#7a4a00;border:1px solid #f3d29a}.memw.crit{background:#fdecea;color:#a3221a;border-color:#f3b4ae}.memw[hidden]{display:none}
 .nb2{font-size:12px;font-weight:800;background:#d93025;color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px}.inatt summary{cursor:pointer}
-.pubbox{display:grid;gap:8px;padding:14px;border-radius:18px;background:#fff0f4;margin:6px 0 4px;text-align:center}.pubbox .btn{text-decoration:none;display:flex;align-items:center;justify-content:center}
+.pubwait{display:none;position:fixed;inset:0;z-index:200;background:#f7f6f8;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center;color:#6b6672}html.pubgo .pubwait{display:flex}html.pubgo body{overflow:hidden}
 .prmon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .prmon span{font-weight:800;text-transform:capitalize}
 .prmon button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--mut)}
@@ -2212,11 +2212,12 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['menu','rcvO
 $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());const st=j.stato||j;if(!st||!Array.isArray(st.gare))throw 0;
   showConfirm(`Ripristinare il backup del ${j.data?new Date(j.data).toLocaleDateString('it-IT'):'file'}? I dati attuali verranno sostituiti.`,()=>{S=st;S.demo=false;norm();save()})}catch(err){showConfirm('Questo file non è un backup di Il Mio Ballo.',null)}};
 // chi apre l'indirizzo base senza essere il maestro (es. icona salvata prima della correzione): porto le allieve alla loro pagina
-async function pubEntry(){const box=$('pubEntry');if(!box)return;const st=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-  let pub='';try{pub=localStorage.getItem('ilmioballo.pub')||''}catch(e){}
-  if(st&&pub){location.replace(pub);return}
-  try{const q=await firebase.firestore().collection('disponibilita').limit(2).get();if(q.docs.length!==1)return;const uid=q.docs[0].id;if(!$('auth')||$('auth').hidden)return;
-    box.hidden=false;box.innerHTML=`<div class="pubbox"><b style="font-size:17px">Sei un'allieva?</b><a class="btn" href="?p=${encodeURIComponent(uid)}">Prenota una lezione</a><a class="btn alt" href="?a=${encodeURIComponent(uid)}">Entra nella mia area (con il codice)</a></div><div class="or" style="margin:14px 0 4px">area riservata al maestro</div>`}catch(e){}}
+async function pubEntry(){const H=document.documentElement;let adm=false,pub='';try{adm=localStorage.getItem('ilmioballo.admin')==='1';pub=localStorage.getItem('ilmioballo.pub')||''}catch(e){}
+  if(adm||new URLSearchParams(location.search).has('m')){H.classList.remove('pubgo');$('auth').hidden=false;return}
+  // telefono di un'allieva: mai la schermata di accesso, solo la sua pagina con il codice
+  H.classList.add('pubgo');if(pub){location.replace(pub);return}
+  try{const q=await firebase.firestore().collection('disponibilita').limit(2).get();if(q.docs.length===1){location.replace(location.pathname+'?a='+encodeURIComponent(q.docs[0].id));return}}catch(e){}
+  $('pubWaitMsg').textContent='Per entrare apri il link che ti ha mandato il maestro.'}
 function showConfirm(txt,ok,lbl){let d=$('cfm');if(!d){d=document.createElement('div');d.id='cfm';d.className='menu';d.style.alignItems='center';d.style.justifyContent='center';document.body.appendChild(d)}
   d.hidden=false;d.innerHTML=`<div style="background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(23,19,28,.18);padding:18px;width:min(340px,100%)"><p style="margin:0 0 14px;font-weight:600;white-space:pre-line">${esc(txt)}</p><div style="display:flex;gap:8px;justify-content:flex-end">${ok?`<button class="btn alt" id="cfmNo" style="width:auto">Indietro</button><button class="btn" id="cfmOk" style="width:auto">${esc(lbl||'Ripristina')}</button>`:'<button class="btn" id="cfmNo" style="width:auto">Ok</button>'}</div></div>`;
   $('cfmNo').onclick=()=>{d.hidden=true};if(ok)$('cfmOk').onclick=()=>{d.hidden=true;ok()}}
@@ -3358,7 +3359,7 @@ const AERR={'auth/invalid-credential':'Email o password non corrette.','auth/wro
 const aerr=e=>AERR[e?.code]||('Errore: '+(e?.message||e));
 (function boot(){
   const FB=window.FIREBASE_CONFIG;
-  if(!window.firebase||!FB||!FB.apiKey||/INCOLLA/.test(FB.apiKey)){$('authForms').hidden=true;$('authSub').textContent='Manca la configurazione di Firebase. Apri il file firebase-config.js e incolla i dati del tuo progetto (trovi i passaggi nel file LEGGIMI).';return}
+  if(!window.firebase||!FB||!FB.apiKey||/INCOLLA/.test(FB.apiKey)){document.documentElement.classList.remove('pubgo');$('auth').hidden=false;$('authForms').hidden=true;$('authSub').textContent='Manca la configurazione di Firebase. Apri il file firebase-config.js e incolla i dati del tuo progetto (trovi i passaggi nel file LEGGIMI).';return}
   firebase.initializeApp(FB);const fdb=firebase.firestore();
   if(BOOK){startBook(fdb);return}
   if(ALV){startAllieva(fdb);return}
@@ -3373,8 +3374,8 @@ const aerr=e=>AERR[e?.code]||('Errore: '+(e?.message||e));
   $('aReset').onclick=async()=>{const m=$('aMail').value.trim();if(!m){authMsg('Scrivi prima la tua email qui sopra.');return}try{await auth.sendPasswordResetEmail(m);authMsg('Ti ho mandato una email per reimpostare la password.')}catch(err){authMsg(aerr(err))}};
   auth.onAuthStateChanged(async u=>{
     unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];if(cunsub){cunsub();cunsub=null}
-    if(!u){if(pUns)pUns();pUns=null;pCur=null;db=null;me=null;store=null;vref=null;cdoc=null;others={};spinte=[];lastV='';for(const k in W)delete W[k];lsKey='ilmioballo.anon';S=demo();$('auth').hidden=false;render();pubEntry();return}
-    $('auth').hidden=true;db=fdb;me=u.uid;names[me]=(u.displayName||'').split(' ')[0];$('menuMail').textContent=u.email||'';
+    if(!u){if(pUns)pUns();pUns=null;pCur=null;db=null;me=null;store=null;vref=null;cdoc=null;others={};spinte=[];lastV='';for(const k in W)delete W[k];lsKey='ilmioballo.anon';S=demo();render();pubEntry();return}
+    $('auth').hidden=true;document.documentElement.classList.remove('pubgo');try{localStorage.setItem('ilmioballo.admin','1')}catch(e){}db=fdb;me=u.uid;names[me]=(u.displayName||'').split(' ')[0];$('menuMail').textContent=u.email||'';
     lsKey='ilmioballo.v1.'+me;
     const fresh=()=>{S={demo:true,nome:''};off();if(u.displayName)S.nome=u.displayName.split(' ')[0]};
     try{const l=localStorage.getItem(lsKey);if(l)S=JSON.parse(l);else fresh()}catch(e){fresh()}
