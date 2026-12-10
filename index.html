@@ -8,6 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Il Mio Ballo">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* pagine delle allieve: l'icona sulla Home deve aprire questa pagina, non l'accesso del maestro */
+(function(){try{var q=new URLSearchParams(location.search),isP=q.get('p'),isA=q.get('a');if(!isP&&!isA)return;
+  var m=document.querySelector('link[rel=manifest]');if(m)m.parentNode.removeChild(m);
+  var t=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(t)t.content=isP?'Prenota lezioni':'La mia area';document.title=isP?'Prenota lezioni':'La mia area';
+  if(q.get('anteprima')!=='1'){var u=new URL(location.href);['da','anteprima','demo'].forEach(function(k){u.searchParams.delete(k)});localStorage.setItem('ilmioballo.pub',u.toString())}}catch(e){}})();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,9 +109,10 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
   <div id="bkMine"></div>
 </div></div>
 <div class="auth" id="auth"><div class="card">
+  <div id="pubEntry" hidden></div>
   <div class="logo">B</div>
   <h1 style="margin:4px 0 0;font-size:30px">Il mio ballo</h1>
-  <p class="meta" style="margin:0" id="authSub">Gare, allenamenti, coppia e lavoro. Tutto in un posto.</p>
+  <p class="meta" style="margin:0" id="authSub">Gare, allenamenti e lavoro. Tutto in un posto.</p>
   <div id="authForms">
     <button class="gbtn" id="gIn" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entra con Google</button>
     <div class="or" style="margin:12px 0">oppure con email</div>
@@ -787,6 +793,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .scbar{display:block;height:7px;border-radius:9px;background:#f1eff4;overflow:hidden;min-width:50px}.scbar i{display:block;height:100%}
 .memw{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#fff4e0;color:#7a4a00;border:1px solid #f3d29a}.memw.crit{background:#fdecea;color:#a3221a;border-color:#f3b4ae}.memw[hidden]{display:none}
 .nb2{font-size:12px;font-weight:800;background:#d93025;color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px}.inatt summary{cursor:pointer}
+.pubbox{display:grid;gap:8px;padding:14px;border-radius:18px;background:#fff0f4;margin:6px 0 4px;text-align:center}.pubbox .btn{text-decoration:none;display:flex;align-items:center;justify-content:center}
 .prmon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .prmon span{font-weight:800;text-transform:capitalize}
 .prmon button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--mut)}
@@ -2204,6 +2211,12 @@ $('meBtn').onclick=()=>{$('menu').hidden=false;
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['menu','rcvOv'].forEach(id=>{const el=$(id);if(el&&!el.hidden)el.hidden=true});const c=$('cfm');if(c&&!c.hidden)c.hidden=true});
 $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());const st=j.stato||j;if(!st||!Array.isArray(st.gare))throw 0;
   showConfirm(`Ripristinare il backup del ${j.data?new Date(j.data).toLocaleDateString('it-IT'):'file'}? I dati attuali verranno sostituiti.`,()=>{S=st;S.demo=false;norm();save()})}catch(err){showConfirm('Questo file non è un backup di Il Mio Ballo.',null)}};
+// chi apre l'indirizzo base senza essere il maestro (es. icona salvata prima della correzione): porto le allieve alla loro pagina
+async function pubEntry(){const box=$('pubEntry');if(!box)return;const st=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  let pub='';try{pub=localStorage.getItem('ilmioballo.pub')||''}catch(e){}
+  if(st&&pub){location.replace(pub);return}
+  try{const q=await firebase.firestore().collection('disponibilita').limit(2).get();if(q.docs.length!==1)return;const uid=q.docs[0].id;if(!$('auth')||$('auth').hidden)return;
+    box.hidden=false;box.innerHTML=`<div class="pubbox"><b style="font-size:17px">Sei un'allieva?</b><a class="btn" href="?p=${encodeURIComponent(uid)}">Prenota una lezione</a><a class="btn alt" href="?a=${encodeURIComponent(uid)}">Entra nella mia area (con il codice)</a></div><div class="or" style="margin:14px 0 4px">area riservata al maestro</div>`}catch(e){}}
 function showConfirm(txt,ok,lbl){let d=$('cfm');if(!d){d=document.createElement('div');d.id='cfm';d.className='menu';d.style.alignItems='center';d.style.justifyContent='center';document.body.appendChild(d)}
   d.hidden=false;d.innerHTML=`<div style="background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(23,19,28,.18);padding:18px;width:min(340px,100%)"><p style="margin:0 0 14px;font-weight:600;white-space:pre-line">${esc(txt)}</p><div style="display:flex;gap:8px;justify-content:flex-end">${ok?`<button class="btn alt" id="cfmNo" style="width:auto">Indietro</button><button class="btn" id="cfmOk" style="width:auto">${esc(lbl||'Ripristina')}</button>`:'<button class="btn" id="cfmNo" style="width:auto">Ok</button>'}</div></div>`;
   $('cfmNo').onclick=()=>{d.hidden=true};if(ok)$('cfmOk').onclick=()=>{d.hidden=true;ok()}}
@@ -2470,7 +2483,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       fdb.doc('contenuti/'+ALV).onSnapshot(c=>{CT=c.exists?c.data():null;draw()},()=>{});fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);draw()},()=>{});draw();return}
     if(!code){login();return}body.innerHTML='<p class="meta">Carico…</p>';if(unA)unA();
     unA=fdb.doc('allieve/'+code).onSnapshot(x=>{if(!x.exists||x.data().coach!==ALV){try{localStorage.removeItem(K)}catch(e){}if(unA)unA();login(A?'Il tuo codice non è più valido. Chiedi quello nuovo al maestro.':'Codice non trovato. Controlla di averlo scritto giusto.');A=null;return}
-      const first=!A;A={...x.data(),code};vst.code=code;if(!PREV)try{localStorage.setItem(K,code)}catch(e){}if(first){if(!unC)unC=fdb.doc('contenuti/'+ALV).onSnapshot(c=>{CT=c.exists?c.data():null;drawIf('c',CT)},()=>{});if(!A.visto&&!PREV)fdb.doc('allieve/'+code).update({visto:Date.now()}).catch(()=>{});if(!unN)unN=fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);drawIf('n',N)},()=>{})}drawIf('a',A)},()=>login('Connessione assente, riprova.'))};
+      const first=!A;A={...x.data(),code};vst.code=code;if(!PREV)try{localStorage.setItem(K,code);const u=new URL(location.href);if(u.searchParams.get('c')!==code){u.searchParams.set('c',code);history.replaceState(null,'',u.toString())}u.searchParams.delete('da');localStorage.setItem('ilmioballo.pub',u.toString())}catch(e){}if(first){if(!unC)unC=fdb.doc('contenuti/'+ALV).onSnapshot(c=>{CT=c.exists?c.data():null;drawIf('c',CT)},()=>{});if(!A.visto&&!PREV)fdb.doc('allieve/'+code).update({visto:Date.now()}).catch(()=>{});if(!unN)unN=fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);drawIf('n',N)},()=>{})}drawIf('a',A)},()=>login('Connessione assente, riprova.'))};
   const CONS=['Il ritmo si sente prima con il corpo, poi con i piedi.','Ogni giorno 5 minuti di camminate davanti allo specchio fanno la differenza.','In Rumba il peso arriva dopo il piede: non avere fretta.','Respira: un ballo bello è un ballo rilassato.','Le braccia sono il prolungamento del corpo, non un accessorio.','Allena le punte dei piedi: la pianta lavora sempre nel pavimento.','Guarda i video delle tue lezioni: vedersi è il modo più veloce per migliorare.','In Samba il molleggio viene dalle ginocchia, non dalle spalle.','Ascolta la musica anche fuori dalla sala: impari i tempi senza accorgertene.','La postura si costruisce anche quando non balli: schiena dritta!','In Cha Cha Cha lo chassé è piccolo e preciso.','Il Jive è energia, ma con le ginocchia morbide.','Nel Paso Doble pensa alla forza del busto, non dei piedi.','La costanza batte il talento quando il talento non è costante.','Sorridi in pista: anche i giudici sono persone.','Dormi bene prima della gara: il corpo impara mentre riposa.','Bevi acqua durante l\'allenamento, non solo alla fine.','Ripassa i passi a mente: anche così il cervello si allena.','Ogni errore è un passo verso il passo giusto.','Prima della gara: riscaldamento, respiro, e via!'];
   const cdTxt=d=>{const n=Math.round((parse(d)-parse(today()))/864e5);return n===0?'Oggi!':n===1?'Domani':`tra ${n} giorni`};
   const cdNum=d=>Math.round((parse(d)-parse(today()))/864e5);
@@ -2564,7 +2577,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     if(PREV&&(t.closest('[data-ar]')||t.closest('[data-ans]'))){alert('Anteprima: le risposte non vengono salvate.');return}
     if(b=t.closest('[data-ar]')){const[id,k]=b.dataset.ar.split('|'),old=(A.risp||{})[id]||{};fdb.doc('allieve/'+code).update({['risp.'+id]:{r:k,nota:old.nota||'',t:Date.now()}}).catch(()=>alert('Non riuscito, riprova.'));return}
     if(b=t.closest('[data-ans]')){const id=b.dataset.ans,inp=body.querySelector(`[data-an="${id}"]`),old=(A.risp||{})[id];if(!old)return;fdb.doc('allieve/'+code).update({['risp.'+id]:{...old,nota:inp.value.trim().slice(0,200),t:Date.now()}}).then(()=>{b.textContent='✓';setTimeout(()=>b.textContent='Invia',1500)}).catch(()=>{});return}
-    if(t.closest('[data-alvout]')){try{localStorage.removeItem(K)}catch(e){}if(unA)unA();A=null;code='';login()}});
+    if(t.closest('[data-alvout]')){try{localStorage.removeItem(K);const u=new URL(location.href);u.searchParams.delete('c');history.replaceState(null,'',u.toString());localStorage.setItem('ilmioballo.pub',u.toString())}catch(e){}if(unA)unA();A=null;code='';login()}});
   function obiSet(fn){if(PREV){alert('Anteprima: non viene salvato.');return}const wk=weekKey(today()),L=(A.obi||[]).filter(w=>w.w!==wk),cur=((A.obi||[]).find(w=>w.w===wk)||{it:[]}).it,nw=fn(cur).slice(0,6);
     const O=[...L,...(nw.length?[{w:wk,it:nw}]:[])].sort((a,b)=>a.w<b.w?-1:1).slice(-10);A={...A,obi:O};draw();fdb.doc('allieve/'+code).update({obi:O}).catch(()=>alert('Non salvato, controlla la connessione.'))}
   function obiAdd(txt){txt=(txt||'').trim().slice(0,60);if(!txt)return;obiSet(it=>[...it,{id:Math.random().toString(36).slice(2,8),t:txt,ok:false}])}
@@ -3360,7 +3373,7 @@ const aerr=e=>AERR[e?.code]||('Errore: '+(e?.message||e));
   $('aReset').onclick=async()=>{const m=$('aMail').value.trim();if(!m){authMsg('Scrivi prima la tua email qui sopra.');return}try{await auth.sendPasswordResetEmail(m);authMsg('Ti ho mandato una email per reimpostare la password.')}catch(err){authMsg(aerr(err))}};
   auth.onAuthStateChanged(async u=>{
     unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];if(cunsub){cunsub();cunsub=null}
-    if(!u){if(pUns)pUns();pUns=null;pCur=null;db=null;me=null;store=null;vref=null;cdoc=null;others={};spinte=[];lastV='';for(const k in W)delete W[k];lsKey='ilmioballo.anon';S=demo();$('auth').hidden=false;render();return}
+    if(!u){if(pUns)pUns();pUns=null;pCur=null;db=null;me=null;store=null;vref=null;cdoc=null;others={};spinte=[];lastV='';for(const k in W)delete W[k];lsKey='ilmioballo.anon';S=demo();$('auth').hidden=false;render();pubEntry();return}
     $('auth').hidden=true;db=fdb;me=u.uid;names[me]=(u.displayName||'').split(' ')[0];$('menuMail').textContent=u.email||'';
     lsKey='ilmioballo.v1.'+me;
     const fresh=()=>{S={demo:true,nome:''};off();if(u.displayName)S.nome=u.displayName.split(' ')[0]};
