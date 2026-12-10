@@ -483,7 +483,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 @media(max-width:520px){#goForm{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 <section id="studio" hidden>
-  <h2 style="margin:0 0 12px">Quiz di tecnica</h2>
+  <h2 style="margin:0 0 12px">Studio</h2>
   <div id="studioBody"></div>
 </section>
 <section id="lezioni" hidden>
@@ -817,6 +817,16 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .medn{display:flex!important;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;border:0;cursor:pointer;padding:12px 14px!important;background:linear-gradient(135deg,#fff3c4,#ffe08a)!important;color:#5a3d00}.medn .mi{font-size:20px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffcf4d,#f29b0c);color:#fff;flex:none;margin-right:-14px}.medn .mi:last-of-type{margin-right:0}.medn .go{margin-left:auto;font-size:24px}
 .chkc{border:2px solid #e0245e!important}
 .why{margin-top:10px;padding:14px}.whyno{color:#d93025;font-size:14px;margin-top:6px}.whyok{color:#0f8a5f;font-size:14px;font-weight:700}.whyp{margin:8px 0 0;font-size:14px;line-height:1.45;background:#fff8e6;border-radius:12px;padding:8px 10px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mcard{border:0;border-radius:20px;padding:16px 14px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;font:inherit;cursor:pointer;min-height:120px;box-shadow:0 8px 20px rgba(23,19,28,.15)}
+.mcard .mic{font-size:26px;margin-bottom:auto}.mcard b{font-size:17px}.mcard span:last-child{font-size:12px;opacity:.88}.mgrid .mcard:first-child{grid-column:1/-1;min-height:96px}
+.mhero{border-radius:22px;padding:18px;color:#fff;margin-bottom:12px}.mhero .mic{font-size:28px}.mhero h2{margin:4px 0 0;color:#fff;font-size:26px}.mhero p{margin:0;opacity:.9}
+.mkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.mkeys div{background:rgba(255,255,255,.18);border-radius:14px;padding:8px}.mkeys b{display:block;font-size:17px}.mkeys span{font-size:11px;opacity:.9}
+.msec{background:#fff;border-radius:16px;margin-bottom:8px;box-shadow:0 2px 10px rgba(23,19,28,.06);border:1px solid var(--line)}.msec>summary{padding:14px;font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.msec>summary::after{content:'+';color:#b3aeb9;font-size:20px}.msec[open]>summary::after{content:'–'}.msec>summary::-webkit-details-marker{display:none}
+.mbody{padding:0 14px 14px;font-size:15px;line-height:1.55}.mbody ul{padding-left:18px;margin:6px 0}.mbody li{margin:4px 0}.mbody p{margin:6px 0}.mbody .tip{background:#fff8e6;border-radius:12px;padding:10px 12px}
+.mt{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}.mt th{text-align:left;font-size:11px;color:#8a8a95;padding:4px}.mt td{padding:7px 4px;border-top:1px solid var(--line)}
+.lv{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.lv b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#17131c;color:#fff;font-size:12px;margin-right:6px}
+.manbtn{display:flex!important;align-items:center;gap:12px;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:0;background:linear-gradient(135deg,#17131c,#5b4b6b)!important;color:#fff!important}.manbtn .meta{color:rgba(255,255,255,.75)!important}.manbtn .go{margin-left:auto;font-size:24px;color:#fff}.mic2{font-size:26px}
+.anav.n6 button{font-size:9.5px;letter-spacing:-.02em}.anav.n6 .tic{font-size:19px}
 .prmon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .prmon span{font-weight:800;text-transform:capitalize}
 .prmon button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--mut)}
@@ -1097,9 +1107,9 @@ const EIP={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',ok:'<circle cx="12" cy="12
  book:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',flame:'<path d="M12 21a6.5 6.5 0 0 0 6.5-6.5c0-4-3-6-4-9.5-2 2-2.5 4-2.5 4S10 7 9 6c-1 3-3.5 5-3.5 8.5A6.5 6.5 0 0 0 12 21z"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
- target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>'};
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>'};
 const EMAP={'✓':'check','✔':'check','✅':'ok','❌':'ko','✕':'x','✖':'x','💳':'card','💶':'cash','💰':'cash','💻':'laptop','📅':'cal','🗓':'cal','📆':'cal','🏆':'trophy','⚡':'bolt','👥':'users','📝':'edit','✏':'edit','📋':'clip','🎓':'cap','⭐':'star','⏳':'hour','⌛':'hour','👤':'user','🏠':'home','🏫':'school','👍':'up','👎':'down','👀':'eye','📈':'trend','📉':'tdown','➡':'right',
-  '🎬':'video','📹':'video','▶':'video','⏱':'timer','🔁':'repeat','🧾':'receipt','💃':'music','📄':'file','📣':'mega','🚨':'alert','⚠':'alert','💬':'chat','🤔':'help','🤷':'help','✉':'mail','📁':'folder','📂':'folder','📖':'book','💪':'flame','🔒':'lock','🕐':'clock','📱':'phone','📲':'phone','📍':'pin','🔑':'key','💡':'bulb','✨':'spark','🎉':'spark','👋':'','🎯':'target','🔥':'flame','🧳':'clip','🍀':'spark','🥈':'trophy','🥉':'trophy','⏰':'clock','⏸':'pause','🙌':'spark','👏':'spark','🗓':'cal','📊':'trend','🏅':'trophy','🥇':'trophy','😊':'','🙂':''};
+  '🎬':'video','📹':'video','▶':'video','⏱':'timer','🔁':'repeat','🧾':'receipt','💃':'music','📄':'file','📣':'mega','🚨':'alert','⚠':'alert','💬':'chat','🤔':'help','🤷':'help','✉':'mail','📁':'folder','📂':'folder','📖':'book','💪':'flame','🔒':'lock','🕐':'clock','📱':'phone','📲':'phone','📍':'pin','🔑':'key','💡':'bulb','✨':'spark','🎉':'spark','👋':'','🎯':'target','🔥':'flame','❤':'heart','☀':'sun','🎵':'music','🎶':'music','🧳':'clip','🍀':'spark','🥈':'trophy','🥉':'trophy','⏰':'clock','⏸':'pause','🙌':'spark','👏':'spark','🗓':'cal','📊':'trend','🏅':'trophy','🥇':'trophy','😊':'','🙂':''};
 const EMRE=/(?:[\u{1F300}-\u{1FAFF}]|[☀-➿⭐⏰-⏺⌛▶])️?/gu,EITPL={};
 const eiNode=n=>{let t=EITPL[n];if(!t){t=document.createElementNS('http://www.w3.org/2000/svg','svg');t.setAttribute('viewBox','0 0 24 24');t.setAttribute('class','ei ei-'+n);t.setAttribute('aria-hidden','true');t.innerHTML=EIP[n];EITPL[n]=t}return t.cloneNode(true)};
 function deEmojiText(tn){const v=tn.nodeValue;if(!v||!EMRE.test(v)){EMRE.lastIndex=0;return}EMRE.lastIndex=0;const p=tn.parentNode;if(!p)return;const tag=p.nodeName;
@@ -1207,7 +1217,7 @@ function render(){setTimeout(memAvviso,0);
   $('oList').innerHTML=S.obi.map(o=>`<li><input type="checkbox" data-ok="${o.id}" ${o.ok?'checked':''} style="width:24px;min-height:24px" aria-label="Fatto"><div><b>${esc(o.ballo)}</b><div style="${o.ok?'text-decoration:line-through;opacity:.6':''}">${esc(o.txt)}</div></div><button class="x" data-del="obi:${o.id}" aria-label="Elimina">×</button></li>`).join('')||'<li class="meta">Nessun obiettivo.</li>';
   // mind
   // le schermate pesanti si disegnano solo quando sono aperte (più veloce sul telefono)
-  rMente();rLezioni();rGoals();if(mode==='insegnante'||curSec==='ioggi')rTeach();rTodo();if(curSec==='pres')keepR('pres',rPres);if(curSec==='bach')keepR('bach',rBach);if(curSec==='cont')keepR('cont',rCont);if(curSec==='quiz')keepR('quiz',rQuiz);if(curSec==='studio'&&!SQ.run)rStudio();pubAllieve();pubCont();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
+  rMente();rLezioni();rGoals();if(mode==='insegnante'||curSec==='ioggi')rTeach();rTodo();if(curSec==='pres')keepR('pres',rPres);if(curSec==='bach')keepR('bach',rBach);if(curSec==='cont')keepR('cont',rCont);if(curSec==='quiz')keepR('quiz',rQuiz);if(curSec==='studio'&&!SQ.run&&MV.ch==null)rStudio();pubAllieve();pubCont();rStage();rCal();rReq();rDomani();rFasce();rNo();rPset();rNav();
   // money
   if(curSec==='spese')keepR('spese',rSoldi);
 }
@@ -2204,7 +2214,7 @@ function rAcc(){const set=(n,t)=>{const e=$('aSum'+n);if(e)e.textContent=t};cons
 const IC={pres:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',oggi:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',gare:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',allena:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',coppia:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>',testa:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',registro:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/>',allievi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',pset:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 10-4.5"/><circle cx="17" cy="16" r="4.5"/><path d="M17 14v2l1.5 1"/>'};
 const SCR={ballerino:[['oggi','Oggi',['oggi']],['gare','Gare',['prossime','stage','gare','spese','coach']],['allena','Allenamento',['allena','fisico','lezioni','studio']]],
   insegnante:[['oggi','Oggi',['ioggi']],['agenda','Calendario',['lsett']],['pset','Private',['pset']],['pres','Allieve',['pres','bach','cont','quiz']],['todo','Da fare',['todo']]]};
-const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni',spese:'Budget',pres:'Presenze',bach:'Bacheca',cont:'Video',quiz:'Quiz',studio:'Quiz'};
+const SEGL={stage:'Stage',prossime:'In arrivo',gare:'Risultati',coach:'Analisi',allena:'Sessioni',fisico:'Cronometro',lezioni:'Lezioni',spese:'Budget',pres:'Presenze',bach:'Bacheca',cont:'Video',quiz:'Quiz',studio:'Studio'};
 const ALLSEC=['pset','stage','oggi','agenda','coppia','prossime','gare','lezioni','allena','fisico','mente','spese','coach','lock','ioggi','lsett','todo','pres','bach','cont','quiz','studio'];
 let mode='ballerino',curSec='oggi',urgCount=0,unlocked=false,lockT=null;
 try{mode=localStorage.getItem('ilmioballo.mode')||'ballerino'}catch(e){}
@@ -2452,7 +2462,7 @@ function alvPres(a){const out=[];const t=today();for(let k=0;k<6;k++){const m=ad
     Object.keys(S.pres).forEach(key=>{if(!key.startsWith(m)||key.slice(11)!==a.scuolaId)return;const v=S.pres[key][a.id];if(v==='p')p++;else if(v==='a'){ab++;ass.push(key.slice(0,10))}});
     if(p||ab)out.push({m,p,a:ab,ass:ass.sort()})}return out}
 function alvPayload(a){return{coach:me,nome:a.nome,scuolaId:a.scuolaId||'',classeId:a.classeId||'',scuola:scName(a.scuolaId),classe:clName(a.scuolaId,a.classeId),sett:!!a.sett,
-  pres:alvPres(a),avvisi:(S.avvisi||[]).filter(v=>v.code===a.code).slice(-30).map(v=>({id:v.id,t:v.t,txt:v.txt})),u:myName()||'',proOn:!!S.proOn,pro:S.proOn&&proAttivo(a)?((S.cont||{}).pro||[]):[],proFino:a.pro?(a.proFino||''):'',quizOn:!!(S.quizOn&&proAttivo(a)),esame:esameFor(a),priv:privCount(a),tot:totOf(a)}}
+  pres:alvPres(a),avvisi:(S.avvisi||[]).filter(v=>v.code===a.code).slice(-30).map(v=>({id:v.id,t:v.t,txt:v.txt})),u:myName()||'',proOn:!!S.proOn,pro:S.proOn&&proAttivo(a)?((S.cont||{}).pro||[]):[],proFino:a.pro?(a.proFino||''):'',quizOn:!!(S.quizOn&&proAttivo(a)),quizRip:!!(S.quizRip&&proAttivo(a)),man:!!(S.manOn&&proAttivo(a)),esame:esameFor(a),priv:privCount(a),tot:totOf(a)}}
 function pubAllieve(){if(!db||!me||S.demo||alvTimer)return;alvTimer=setTimeout(async()=>{alvTimer=null;privCache=null;totCache=null;const live=new Set();
   for(const a of S.allievi){if(!a.code)continue;live.add(a.code);const P=alvPayload(a),j=JSON.stringify(P);if(alvLast[a.code]===j)continue;
     try{await db.doc('allieve/'+a.code).set(P,{merge:true});alvLast[a.code]=j}catch(e){}}
@@ -2521,7 +2531,7 @@ document.body.addEventListener('click',async e=>{const t=e.target;let b;
   if(b=t.closest('[data-nopen]')){newsOpen=newsOpen===b.dataset.nopen?null:b.dataset.nopen;rBach();return}
   if(b=t.closest('[data-ndel]')){const id=b.dataset.ndel;showConfirm('Eliminare questa notizia? Sparisce anche dalla pagina delle allieve.',async()=>{try{await db.doc('notizie/'+id).delete();if(newsOpen===id)newsOpen=null;fatto('Notizia eliminata')}catch(err){fatto('Non riuscito: controlla la connessione')}},'Elimina');return}});
 // ===================== pagina dell'allieva (link ?a=, entra con il codice) =====================
-async function startAllieva(fdb){document.body.classList.add('booking');$('alv').hidden=false;const K='ilmioballo.code.'+ALV,PREV=new URLSearchParams(location.search).get('anteprima')==='1';let CT=null,unC=null;let DSP=null,unD=null;const SIG={},drawIf=(k,v)=>{const j=JSON.stringify(v);if(SIG[k]===j)return;SIG[k]=j;draw()},vst={path:{},open:null,code:''},Q={run:null,done:null},DEMO=new URLSearchParams(location.search).get('demo')==='1';let qAuto=true;
+async function startAllieva(fdb){document.body.classList.add('booking');$('alv').hidden=false;const K='ilmioballo.code.'+ALV,PREV=new URLSearchParams(location.search).get('anteprima')==='1';let CT=null,unC=null;let DSP=null,unD=null;const SIG={},drawIf=(k,v)=>{const j=JSON.stringify(v);if(SIG[k]===j)return;SIG[k]=j;draw()},vst={path:{},open:null,code:'',man:null},Q={run:null,done:null},DEMO=new URLSearchParams(location.search).get('demo')==='1';let qAuto=true;
   const qc=(new URLSearchParams(location.search).get('c')||'').toUpperCase();let code=qc||(PREV?'':(()=>{try{return localStorage.getItem(K)||''}catch(e){return''}})()),A=null,N=[],tab='home',unA=null,unN=null;
   const body=$('alvBody');
   const login=(err)=>{$('alvNav').hidden=true;$('alvStats').innerHTML='';$('alvTitle').textContent='La tua area';$('alvSub').textContent='Entra con il codice personale che ti ha dato il maestro.';
@@ -2529,7 +2539,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     $('fAlvIn').onsubmit=e=>{e.preventDefault();const c=$('alvCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');code=c.length===8?c.slice(0,4)+'-'+c.slice(4):c;enter()}};
   const enter=()=>{if(DEMO&&PREV){const t=today(),mk=k=>addD(t,-30*k).slice(0,7);code='DEMO';vst.code=code;
       A={coach:ALV,nome:'Giulia Esempio',scuola:'Dimensione Musica',classe:'Medie',u:'il maestro',pres:[0,1,2,3,4,5].map(k=>({m:mk(k),p:[7,6,6,5,4,4][k],a:[0,1,1,2,2,3][k],ass:[]})),avvisi:[{id:'d1',t:Date.now(),txt:'Brava oggi in Rumba! Lavora sulle braccia nel Basic.'}],gare:[{id:'g1',nome:'Trofeo di Primavera',data:addD(t,-150),pos:6,tot:10},{id:'g2',nome:'Coppa d\'Estate',data:addD(t,-60),pos:3,tot:9},{id:'g3',nome:'Campionato Regionale',data:addD(t,24),pos:0,tot:0}],
-        code:'DEMO',quizOn:true,esame:{id:'demo',titolo:'Esame a sorpresa (esempio)',min:5,err:3,q:QB.slice(0,5).map(x=>({id:x.id,q:x.q,a:x.a}))},quiz:[],dati:{},proOn:false,pro:[]};
+        code:'DEMO',quizOn:true,quizRip:true,man:true,esame:{id:'demo',titolo:'Esame a sorpresa (esempio)',min:5,err:3,q:QB.slice(0,5).map(x=>({id:x.id,q:x.q,a:x.a}))},quiz:[],dati:{},proOn:false,pro:[]};
       fdb.doc('contenuti/'+ALV).onSnapshot(c=>{CT=c.exists?c.data():null;draw()},()=>{});fdb.doc('disponibilita/'+ALV).onSnapshot(x=>{DSP=x.exists?x.data():null;draw()},()=>{});fdb.collection('notizie').where('coach','==',ALV).onSnapshot(s=>{N=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);draw()},()=>{});draw();return}
     if(!code){login();return}body.innerHTML='<p class="meta">Carico…</p>';if(unA)unA();
     unA=fdb.doc('allieve/'+code).onSnapshot(x=>{if(!x.exists||x.data().coach!==ALV){try{localStorage.removeItem(K)}catch(e){}if(unA)unA();login(A?'Il tuo codice non è più valido. Chiedi quello nuovo al maestro.':'Codice non trovato. Controlla di averlo scritto giusto.');A=null;return}
@@ -2548,10 +2558,10 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     $('alvFrase').textContent='“'+fraseOggi(CT)+'”';
     {const lp=(A.pres||[])[0],fq=lp&&lp.p+lp.a?Math.round(lp.p/(lp.p+lp.a)*100):null;
      $('alvStats').innerHTML=`${nx?`<div class="big"><b>${cdNum(nx.d)===0?'Oggi!':cdNum(nx.d)}</b><span>${cdNum(nx.d)===0?esc(nx.t.slice(0,24)):(cdNum(nx.d)===1?'giorno a ':'giorni a ')+esc(nx.t.slice(0,22))}</span></div>`:''}${fq!=null?`<div><b>${fq}%</b><span>presenze del mese</span></div>`:''}${(A.gare||[]).filter(g=>g.pos).length?`<div><b>${A.gare.filter(g=>g.pos).length}</b><span>${A.gare.filter(g=>g.pos).length===1?'gara fatta':'gare fatte'}</span></div>`:''}`}
-    const hasV=(CT&&(CT.freeOn&&(CT.free||[]).length||CT.proOn))||(A.pro||[]).length;if(tab==='vid'&&!hasV)tab='home';
-    const hasQ=!!(A.quizOn||A.esame),qPend=A.esame&&!(A.quiz||[]).some(r=>r.eid===A.esame.id&&r.esito!=='in corso')?1:0;if(tab==='quiz'&&!hasQ&&!Q.run)tab='home';if(qPend&&qAuto){tab='quiz';qAuto=false}
+    const hasV=(CT&&(CT.freeOn&&(CT.free||[]).length||CT.proOn))||(A.pro||[]).length||A.man;if(tab==='vid'&&!hasV)tab='home';
+    const hasQ=!!(A.quizOn||A.quizRip||A.esame),qPend=A.esame&&!(A.quiz||[]).some(r=>r.eid===A.esame.id&&r.esito!=='in corso')?1:0;if(tab==='quiz'&&!hasQ&&!Q.run)tab='home';if(qPend&&qAuto){tab='quiz';qAuto=false}
     const TB=[['home','🏠','Home',nNew+nAv],['cal','🗓️','Calendario',0],['pres','📈','Andamento',0],...(hasV?[['vid','🎬','Video',0]]:[]),...(hasQ||Q.run?[['quiz','🎓','Quiz',qPend]]:[]),['me','👤','Profilo',datiOk?0:'!']];
-    const nav=$('alvNav');nav.hidden=false;nav.style.gridTemplateColumns=`repeat(${TB.length},1fr)`;nav.innerHTML=TB.map(([k,ic,l,c])=>`<button type="button" data-at="${k}" aria-pressed="${tab===k}"><span class="tic">${ic}</span>${l}${c?`<i>${c}</i>`:''}</button>`).join('');
+    const nav=$('alvNav');nav.hidden=false;nav.classList.toggle('n6',TB.length>=6);nav.style.gridTemplateColumns=`repeat(${TB.length},1fr)`;nav.innerHTML=TB.map(([k,ic,l,c])=>`<button type="button" data-at="${k}" aria-pressed="${tab===k}"><span class="tic">${ic}</span>${l}${c?`<i>${c}</i>`:''}</button>`).join('');
     let h=PREV?`<div class="prevbar"><a href="${location.pathname}" class="backa" style="margin:0 0 4px;display:block">‹ Torna alla tua area</a>👀 Anteprima: stai vedendo la pagina ${DEMO?'di esempio':'di '+esc(A.nome)}. Niente viene salvato.</div>`:'';
     const MK=catKey(D_),orBox=n=>{if(n.tipo!=='gara'||(n.data&&n.data<today()))return'';const t=MK&&(n.orari||{})[MK];
       if(t)return`<div class="orbox"><div class="meta" style="font-size:12px">La tua categoria · ${esc(catLab(D_))}</div><b style="font-size:20px">Inizio ore ${esc(t)}</b><div class="orred">Stai al palazzetto almeno 2 ore prima dell'orario indicato: entro le ${hMinus(t,2)}</div></div>`;
@@ -2614,17 +2624,21 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     if(t.closest('[data-vback]')){vst.open=null;draw();return}
     if(t.closest('[data-vresume]')){const w=$('vwrap');if(w){const f=w.querySelector('iframe');f.src=f.dataset.src||f.src;$('vcover').hidden=true}return}
     if(b=t.closest('[data-qstart]')){const R=A.quiz||[];
-      if(b.dataset.qstart==='p'){const K2='ilmioballo.qseen.'+code;let seen=[];try{seen=JSON.parse(localStorage.getItem(K2)||'[]')}catch(e){}const QA=[...QB,...((CT&&CT.quizX)||[])];let pool=QA.filter(x=>!seen.includes(x.id));if(pool.length<30){seen=[];pool=QA}
-        const pick=shuf(pool).slice(0,30);try{localStorage.setItem(K2,JSON.stringify([...seen,...pick.map(x=>x.id)]))}catch(e){}
-        Q.run={tipo:'p',list:pick.map(x=>{const o=shuf(x.a);return{id:x.id,q:x.q,o,c:o.indexOf(x.a[0]),a:x.a[0]}}),i:0,err:0,ok:0,max:3,pick:null,wrong:[],end:null,rid:Math.random().toString(36).slice(2,10)}}
+      if(b.dataset.qstart==='x'){const QA=[...QB,...((CT&&CT.quizX)||[])],L=(A.qerr||[]).map(id=>QA.find(x=>x.id===id)).filter(Boolean);if(!L.length)return;
+        Q.run={tipo:'r',rip:true,list:shuf(L).map(x=>{const o=shuf(x.a);return{id:x.id,q:x.q,o,c:o.indexOf(x.a[0]),a:x.a[0]}}),i:0,err:0,ok:0,max:0,pick:null,wrong:[],right:[],end:null,rid:Math.random().toString(36).slice(2,10)}}
+      else if(b.dataset.qstart==='p'||b.dataset.qstart==='r'){const isR=b.dataset.qstart==='r',N=isR?20:30,K2='ilmioballo.qseen.'+code;let seen=[];try{seen=JSON.parse(localStorage.getItem(K2)||'[]')}catch(e){}const QA=[...QB,...((CT&&CT.quizX)||[])];let pool=QA.filter(x=>!seen.includes(x.id));if(pool.length<N){seen=[];pool=QA}
+        const pick=shuf(pool).slice(0,N);try{localStorage.setItem(K2,JSON.stringify([...seen,...pick.map(x=>x.id)]))}catch(e){}
+        Q.run={tipo:isR?'r':'p',rip:isR,nofb:!isR,list:pick.map(x=>{const o=shuf(x.a);return{id:x.id,q:x.q,o,c:o.indexOf(x.a[0]),a:x.a[0]}}),i:0,err:0,ok:0,max:isR?0:3,pick:null,wrong:[],right:[],end:null,rid:Math.random().toString(36).slice(2,10)}}
       else{const E=A.esame;if(!E)return;const old=R.find(r=>r.eid===E.id);if(old&&old.esito!=='in corso')return;const start=old?old.start:Date.now(),rid=old?old.id:Math.random().toString(36).slice(2,10);
         Q.run={tipo:'e',esame:true,eid:E.id,list:shuf(E.q).map(x=>{const o=shuf(x.a);return{id:x.id,q:x.q,o,c:o.indexOf(x.a[0]),a:x.a[0]}}),i:0,err:0,ok:0,max:E.err,pick:null,wrong:[],end:start+E.min*60000,rid,start};
         if(Date.now()>=Q.run.end){qFinish('scaduto');return}
         if(!old&&!PREV)fdb.doc('allieve/'+code).update({quiz:[...R,{id:rid,tipo:'e',eid:E.id,t:start,start,ok:0,err:0,tot:E.q.length,esito:'in corso'}].slice(-40)}).catch(()=>{})}
       Q.done=null;tab='quiz';draw();window.scrollTo(0,0);return}
-    if(b=t.closest('[data-qa]')){const r=Q.run;if(!r||r.pick!=null)return;const i=+b.dataset.qa,x=r.list[r.i];r.pick=i;if(i===x.c)r.ok++;else{r.err++;r.wrong.push({q:x.q,a:x.a})}draw();return}
-    if(t.closest('[data-qnext]')){const r=Q.run;if(!r)return;if(r.err>=r.max||r.i+1>=r.list.length){qFinish();return}r.i++;r.pick=null;draw();window.scrollTo(0,0);return}
+    if(b=t.closest('[data-qa]')){const r=Q.run;if(!r||r.pick!=null)return;const i=+b.dataset.qa,x=r.list[r.i];r.pick=i;if(i===x.c){r.ok++;(r.right=r.right||[]).push(x.id)}else{r.err++;r.wrong.push({id:x.id,q:x.q,a:x.a,mia:x.o[i],why:QWHY[x.id]||''})}draw();return}
+    if(t.closest('[data-qnext]')){const r=Q.run;if(!r)return;if((r.max&&r.err>=r.max)||r.i+1>=r.list.length){qFinish();return}r.i++;r.pick=null;draw();window.scrollTo(0,0);return}
     if(t.closest('[data-qok]')){Q.done=null;draw();return}
+    if(b=t.closest('#alvBody [data-man]')){vst.man=b.dataset.man;draw();window.scrollTo(0,0);return}
+    if(t.closest('[data-manx]')){vst.man=null;draw();return}
     if(b=t.closest('[data-chk]')){const[id,k]=b.dataset.chk.split('|'),C=chkGet(id);C[k]=!C[k];try{localStorage.setItem('ilmioballo.chk.'+id,JSON.stringify(C))}catch(e){}draw();return}
     if(b=t.closest('[data-obt]')){obiSet(it=>it.map(i=>i.id===b.dataset.obt?{...i,ok:!i.ok}:i));return}
     if(b=t.closest('[data-obdel]')){obiSet(it=>it.filter(i=>i.id!==b.dataset.obdel));return}
@@ -2641,9 +2655,10 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     const O=[...L,...(nw.length?[{w:wk,it:nw}]:[])].sort((a,b)=>a.w<b.w?-1:1).slice(-10);A={...A,obi:O};draw();fdb.doc('allieve/'+code).update({obi:O}).catch(()=>alert('Non salvato, controlla la connessione.'))}
   function obiAdd(txt){txt=(txt||'').trim().slice(0,60);if(!txt)return;obiSet(it=>[...it,{id:Math.random().toString(36).slice(2,8),t:txt,ok:false}])}
   body.addEventListener('submit',e=>{if(e.target.id==='fObi'){e.preventDefault();obiAdd(e.target.t.value)}});
-  function qFinish(why){const r=Q.run;if(!r)return;const rec={id:r.rid,tipo:r.tipo,t:Date.now(),ok:r.ok,err:r.err,tot:r.list.length,esito:why||(r.err>=r.max?'bocciata':'promossa')};if(r.eid){rec.eid=r.eid;rec.start=r.start}
-    Q.run=null;Q.done={...rec,wrong:r.esame?[]:r.wrong};draw();window.scrollTo(0,0);
-    if(!PREV)fdb.doc('allieve/'+code).update({quiz:[...(A.quiz||[]).filter(x=>x.id!==rec.id),rec].slice(-40)}).catch(()=>alert('Risultato non salvato: controlla la connessione.'))}
+  function qFinish(why){const r=Q.run;if(!r)return;const rec={id:r.rid,tipo:r.tipo,t:Date.now(),ok:r.ok,err:r.err,tot:r.rip?r.i+1:r.list.length,esito:why||(r.rip?'fatto':r.err>=r.max?'bocciata':'promossa')};if(r.eid){rec.eid=r.eid;rec.start=r.start}
+    Q.run=null;Q.done={...rec,rip:!!r.rip,wrong:r.esame?[]:r.wrong};draw();window.scrollTo(0,0);
+    const QE=new Set(A.qerr||[]);if(!r.esame){r.wrong.forEach(w=>QE.add(w.id));(r.right||[]).forEach(id=>QE.delete(id))}
+    if(!PREV)fdb.doc('allieve/'+code).update({quiz:[...(A.quiz||[]).filter(x=>x.id!==rec.id),rec].slice(-40),qerr:[...QE].slice(-150)}).catch(()=>alert('Risultato non salvato: controlla la connessione.'))}
   setInterval(()=>{const r=Q.run;if(!r||!r.end)return;const left=(r.end-Date.now())/1000;if(left<=0){qFinish('scaduto');return}const el=$('qTimer');if(el){el.textContent='⏱ '+mmss(left);el.classList.toggle('qlow',left<60)}},1000);
   $('alvNav').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(b){tab=b.dataset.at;vst.open=null;draw();window.scrollTo(0,0)}});
   // video: filigrana che si sposta e pausa quando l'allieva esce dall'app
@@ -2659,7 +2674,7 @@ function embedUrl(u){u=String(u||'').trim();let m=u.match(/drive\.google\.com\/(
   m=u.match(/vimeo\.com\/(\d+)/);if(m)return`https://player.vimeo.com/video/${m[1]}`;return''}
 const proAttivo=a=>!!(a.pro&&(!a.proFino||a.proFino>=today()));
 function cCount(f){let v=0,t=0;(f.items||[]).forEach(i=>i.tipo==='video'?v++:t++);(f.sub||[]).forEach(s=>{const c=cCount(s);v+=c.v;t+=c.t});return{v,t}}
-function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,frase:S.frase&&S.frase.d===today()?S.frase:null,freeOn:!!S.freeOn,proOn:!!S.proOn,free:S.freeOn?(C.free||[]):[],quizX:S.quizOn?(S.quizX||[]).map(x=>({id:x.id,l:x.l,b:x.b,q:x.q,a:x.a})):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
+function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,frase:S.frase&&S.frase.d===today()?S.frase:null,freeOn:!!S.freeOn,proOn:!!S.proOn,free:S.freeOn?(C.free||[]):[],quizX:S.quizOn||S.quizRip?(S.quizX||[]).map(x=>({id:x.id,l:x.l,b:x.b,q:x.q,a:x.a})):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
 function rCont(){const b=$('contBody');if(!b)return;const A=S.allievi.filter(a=>a.code);
   const area=(k,lab,desc)=>{const path=cPath[k],cur=cFind(cTree(k),path)||{sub:cTree(k),items:[]},crumbs=[];let c={sub:cTree(k)};for(const id of path){c=(c.sub||[]).find(x=>x.id===id);if(!c)break;crumbs.push(c)}
     const ed=cEdit&&cEdit.k===k?cEdit:null;
@@ -2675,8 +2690,9 @@ function rCont(){const b=$('contBody');if(!b)return;const A=S.allievi.filter(a=>
   const PR=A.sort((x,y)=>x.nome.localeCompare(y.nome));
   b.innerHTML=`<div class="panel" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>👀 Anteprima</b><div class="meta" style="font-size:13px">Vedi la pagina come la vede un'allieva</div></div>${PR.length?`<select data-cprev aria-label="Allieva per anteprima" style="max-width:48%"><option value="">Scegli…</option>${PR.map(a=>`<option value="${esc(a.code)}">${esc(a.nome)}${proAttivo(a)?' ⭐':''}</option>`).join('')}</select>`:'<span class="meta" style="font-size:13px">crea prima i codici</span>'}</div>
     ${area('free','🎬 Video e nozioni','Le vedono tutte le allieve con il codice, quando l\'area è aperta.')}
-    ${area('pro','⭐ Video Pro','Le vedono solo le allieve abilitate qui sotto, quando l\'area è aperta.')}
-    <details class="panel" style="margin-bottom:14px" ${PR.some(proAttivo)?'':'open'}><summary style="cursor:pointer;font-weight:800;font-size:17px">⭐ Chi ha Video Pro <span class="meta" style="font-weight:600;font-size:14px">${PR.filter(proAttivo).length}/${PR.length}</span></summary>
+    ${area('pro','⭐ Video e contenuti Pro','Le vedono solo le allieve abilitate qui sotto, quando l\'area è aperta.')}
+    <div class="panel" style="margin-bottom:14px"><div class="srow" style="border:0;padding:0"><div style="min-width:0"><b>📖 Manuale di tecnica</b><div class="meta" style="font-size:12px">Guida in italiano di tutti e 5 i balli, dentro "Video e contenuti Pro" delle allieve abilitate</div></div><label class="tgl"><input type="checkbox" data-manon ${S.manOn?'checked':''}><span>${S.manOn?'Visibile':'Nascosto'}</span></label><span></span></div></div>
+    <details class="panel" style="margin-bottom:14px" ${PR.some(proAttivo)?'':'open'}><summary style="cursor:pointer;font-weight:800;font-size:17px">⭐ Chi ha i contenuti Pro <span class="meta" style="font-weight:600;font-size:14px">${PR.filter(proAttivo).length}/${PR.length}</span></summary>
       <p class="meta" style="font-size:13px;margin:6px 0">Accendi chi ha pagato. "Fino al" è facoltativo: dopo quella data l'accesso si chiude da solo.</p>
       ${PR.map(a=>`<div class="srow"><label class="chk" style="min-width:0;flex:1"><input type="checkbox" data-cpro="${a.id}" ${a.pro?'checked':''}> <span style="font-weight:600">${esc(a.nome)}</span>${a.pro&&a.proFino&&a.proFino<today()?' <span style="color:#c0262d;font-size:12px">scaduto</span>':''}</label><input type="date" data-cfino="${a.id}" value="${esc(a.proFino||'')}" aria-label="Pro fino al" style="max-width:150px;min-height:38px;padding:4px 6px;font-size:14px" ${a.pro?'':'disabled'}><span></span></div>`).join('')||'<p class="meta">Prima crea i codici delle allieve in Bacheca.</p>'}</details>
     <p class="meta" style="font-size:12px;margin:0 0 16px">Nella pagina dell'allieva il video si apre dentro l'app, con il suo nome sopra in filigrana, e si ferma se esce dall'app. Il link non viene mostrato.</p>`;
@@ -2732,7 +2748,7 @@ function alvAndamento(A){const P=[...(A.pres||[])].reverse(),G=[...(A.gare||[])]
       ${A.sett?'<p class="meta" style="font-size:12px;margin:6px 0 0">Sei segnata come allieva che viene 1 volta a settimana.</p>':''}</div>
     ${A.quizOn||QR.length?`<div class="ncard acard"><div class="ahead"><b>📖 Studio</b>${QR.length?`<span class="abig" style="color:#7b3fe4">${qp[qp.length-1].v}%</span>`:''}</div>
       ${qp.length?svgChart(qp,{col:'#7b3fe4',lab:'Risultati dei quiz'})+`<p class="meta" style="font-size:11px;margin:0 0 6px">Percentuale di risposte giuste negli ultimi quiz</p>`:''}
-      ${QR.length?`<div class="arow"><span>Quiz fatti</span><b>${QR.filter(r=>r.tipo==='p').length}</b></div><div class="arow"><span>Quiz superati</span><b style="color:#0f8a5f">${QR.filter(r=>r.esito==='promossa').length}</b></div>${QR.some(r=>r.tipo==='e')?`<div class="arow"><span>Esami</span><b>${QR.filter(r=>r.tipo==='e'&&r.esito==='promossa').length}/${QR.filter(r=>r.tipo==='e').length} superati</b></div>`:''}`:`<p class="meta" style="margin:4px 0">Fai il primo quiz: qui vedrai come va il tuo studio.</p>`}
+      ${QR.length?`<div class="arow"><span>Quiz fatti</span><b>${QR.filter(r=>r.tipo!=='e').length}</b></div><div class="arow"><span>Quiz superati</span><b style="color:#0f8a5f">${QR.filter(r=>r.esito==='promossa').length}</b></div>${QR.some(r=>r.tipo==='e')?`<div class="arow"><span>Esami</span><b>${QR.filter(r=>r.tipo==='e'&&r.esito==='promossa').length}/${QR.filter(r=>r.tipo==='e').length} superati</b></div>`:''}`:`<p class="meta" style="margin:4px 0">Fai il primo quiz: qui vedrai come va il tuo studio.</p>`}
       ${A.quizOn?'<button class="btn alt" type="button" data-at="quiz" style="margin-top:8px;min-height:40px">Vai ai quiz</button>':''}</div>`:''}
     <div class="ncard acard"><div class="ahead"><b>🏆 Le mie gare</b><button class="btn alt" type="button" data-gadd style="min-height:34px;padding:2px 12px;font-size:13px">+ Aggiungi</button></div>
       <div id="gForm"></div>${gp.length?svgChart(gp,{col:'#e0245e',lab:'Risultati in gara'})+'<p class="meta" style="font-size:11px;margin:0 0 6px">100% = primo posto · più è alto, meglio è</p>':''}
@@ -2948,10 +2964,12 @@ const esameFor=a=>{const E=S.esame;if(!E||!E.on||!destOk(E,a))return null;return
 // ---- lato admin ----
 let qSel=null,qFilt={l:'f',b:''},qxEdit=null,qxOpen=false;
 function rQuiz(){const b=$('quizBody');if(!b)return;const A=S.allievi.filter(a=>a.code),E=S.esame;
-  const res=(a,eid)=>((alvDocs[a.code]||{}).quiz||[]).filter(r=>eid?r.eid===eid:r.tipo==='p');
-  const badge=r=>r.esito==='promossa'?`<b style="color:#0f8a5f">✅ Promossa</b>`:r.esito==='in corso'?`<b style="color:#c77700">⏳ In corso</b>`:`<b style="color:#d93025">❌ Bocciata${r.esito==='scaduto'?' (tempo)':''}</b>`;
-  let h=`<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🎓 Quiz di allenamento</h3><label class="tgl"><input type="checkbox" data-qon ${S.quizOn?'checked':''}><span>${S.quizOn?'Aperto':'Chiuso'}</span></label></div>
-    <p class="meta" style="font-size:13px;margin:4px 0 0">Solo per le allieve con Video Pro attivo. Ogni volta 30 domande nuove dalla tecnica Laird (${QBA().length} in tutto${(S.quizX||[]).length?`, di cui ${S.quizX.length} tue`:''}): alla 3ª sbagliata è bocciata.</p></div>`;
+  const res=(a,eid)=>((alvDocs[a.code]||{}).quiz||[]).filter(r=>eid?r.eid===eid:r.tipo==='p'||r.tipo==='r');
+  const badge=r=>r.esito==='fatto'?`<b style="color:#7b3fe4">📖 Ripetizione</b>`:r.esito==='promossa'?`<b style="color:#0f8a5f">✅ Promossa</b>`:r.esito==='in corso'?`<b style="color:#c77700">⏳ In corso</b>`:`<b style="color:#d93025">❌ Bocciata${r.esito==='scaduto'?' (tempo)':''}</b>`;
+  let h=`<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🎓 Quiz per le allieve</h3></div>
+    <p class="meta" style="font-size:13px;margin:4px 0 8px">Solo per le allieve che hai abilitato a "Video e contenuti Pro". ${QBA().length} domande${(S.quizX||[]).length?`, di cui ${S.quizX.length} tue`:''}. Tutti i risultati vanno nella loro area Andamento → Studio.</p>
+    <div class="srow"><div style="min-width:0"><b style="font-weight:600">📖 Ripetizione</b><div class="meta" style="font-size:12px">20 domande fino in fondo, risposta giusta subito e il perché alla fine, ripasso degli errori</div></div><label class="tgl"><input type="checkbox" data-qrip ${S.quizRip?'checked':''}><span>${S.quizRip?'Attivo':'Spento'}</span></label><span></span></div>
+    <div class="srow"><div style="min-width:0"><b style="font-weight:600">🎓 Test</b><div class="meta" style="font-size:12px">30 domande, bocciata alla 3ª sbagliata, risultato solo alla fine</div></div><label class="tgl"><input type="checkbox" data-qon ${S.quizOn?'checked':''}><span>${S.quizOn?'Attivo':'Spento'}</span></label><span></span></div></div>`;
   if(E&&E.on){const D=A.filter(a=>destOk(E,a));h+=`<div class="panel" style="margin-bottom:14px;border:2px solid #e0245e"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">⚡ Esame in corso</h3><button class="btn alt" type="button" data-qstop style="min-height:36px;padding:4px 12px;color:#c0262d">Chiudi esame</button></div>
     <p style="margin:6px 0"><b>${esc(E.titolo)}</b> · ${E.qs.length} domande · ⏱ ${E.min} min · bocciata a ${E.err} errori · per ${esc(destTxt(E))}</p>
     ${D.map(a=>{const r=res(a,E.id)[0];return`<div class="srow"><b style="font-weight:600;min-width:0">${esc(a.nome)}</b><span style="font-size:14px">${r?badge(r)+(r.esito!=='in corso'?` <span class="meta">${r.ok}/${r.tot}</span>`:''):'<span class="meta">non ancora fatto</span>'}</span><span></span></div>`}).join('')||'<p class="meta">Nessuna allieva con codice tra le destinatarie.</p>'}</div>`}
@@ -2999,24 +3017,28 @@ document.body.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest(
   if(t.closest('[data-qstop]')){showConfirm('Chiudere l\'esame? Le allieve che non l\'hanno fatto non lo vedranno più. I risultati restano.',()=>{off();S.esamiOld=[...(S.esamiOld||[]),{id:S.esame.id,titolo:S.esame.titolo,t:S.esame.t}].slice(-20);S.esame=null;save();fatto('Esame chiuso')},'Chiudi esame');return}});
 document.body.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.qpick&&qSel){const id=t.dataset.qpick;if(t.checked){if(!qSel.qs.includes(id))qSel.qs.push(id)}else qSel.qs=qSel.qs.filter(x=>x!==id);const box=document.querySelector('.qtot');if(box){const cnt=l=>qSel.qs.filter(i=>(qGet(i)||{}).l===l).length;box.innerHTML=`Scelte: <b>${qSel.qs.length}</b> &nbsp; ${['f','m','d'].map(l=>`<span style="color:${QLC[l]}">● ${cnt(l)} ${QLV[l].toLowerCase()}</span>`).join(' &nbsp; ')}`}return}
-  if(t.dataset.qon!==undefined){off();S.quizOn=t.checked;save();fatto(t.checked?'Quiz aperto ✓':'Quiz chiuso');return}});
+  if(t.dataset.qon!==undefined){off();S.quizOn=t.checked;save();fatto(t.checked?'Test attivo ✓':'Test spento');return}
+  if(t.dataset.manon!==undefined){off();S.manOn=t.checked;save();fatto(t.checked?'Manuale visibile alle allieve Pro ✓':'Manuale nascosto');return}
+  if(t.dataset.qrip!==undefined){off();S.quizRip=t.checked;save();fatto(t.checked?'Ripetizione attiva ✓':'Ripetizione spenta');return}});
 // ---- lato allieva ----
 function alvQuizTab(A,Q,PREV){const R=A.quiz||[],E=A.esame,er=E&&R.find(r=>r.eid===E.id);
   if(Q.run){const r=Q.run,x=r.list[r.i],left=r.end?(r.end-Date.now())/1000:null;
-    return`<div class="ncard acard qrun"><div class="qbar"><span>Domanda <b>${r.i+1}</b>/${r.list.length}</span><span style="color:#d93025">❌ ${r.err}/${r.max}</span>${left!=null?`<span id="qTimer" class="${left<60?'qlow':''}">⏱ ${mmss(left)}</span>`:''}</div>
+    return`<div class="ncard acard qrun"><div class="qbar"><span>Domanda <b>${r.i+1}</b>/${r.list.length}</span>${r.max?`<span style="color:#d93025">❌ ${r.err}/${r.max}</span>`:`<span style="color:#0f8a5f">✓ ${r.ok}</span>`}${left!=null?`<span id="qTimer" class="${left<60?'qlow':''}">⏱ ${mmss(left)}</span>`:''}</div>
       <div class="qprog"><i style="width:${r.i/r.list.length*100}%"></i></div><p class="qq">${esc(x.q)}</p>
-      <div class="qopts">${x.o.map((o,i)=>`<button type="button" data-qa="${i}" class="${r.pick!=null?(i===x.c&&!r.esame?'ok':i===r.pick&&i!==x.c?'ko':''):''}${r.pick===i?' sel':''}" ${r.pick!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
-      ${r.pick!=null?`<button class="btn" type="button" data-qnext style="margin-top:10px">${r.err>=r.max||r.i+1>=r.list.length?'Vedi risultato':'Avanti →'}</button>`:''}</div>`}
+      <div class="qopts">${x.o.map((o,i)=>`<button type="button" data-qa="${i}" class="${r.pick!=null&&!r.esame&&!r.nofb?(i===x.c?'ok':i===r.pick?'ko':''):''}${r.pick===i?' sel':''}" ${r.pick!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+      ${r.pick!=null?`<button class="btn" type="button" data-qnext style="margin-top:10px">${(r.max&&r.err>=r.max)||r.i+1>=r.list.length?'Vedi risultato':'Avanti →'}</button>`:''}</div>`}
   if(Q.done){const d=Q.done;return`<div class="ncard acard" style="text-align:center"><div style="font-size:54px">${d.esito==='promossa'?'🏆':'💪'}</div><h2 style="margin:4px 0">${d.esito==='promossa'?'Promossa!':'Bocciata'}</h2><p style="margin:0 0 6px">${d.esito==='scaduto'?'Tempo scaduto. ':''}Risposte giuste: <b>${d.ok}</b> su ${d.tot}${d.err?` · errori: ${d.err}`:''}</p>
-    ${d.wrong&&d.wrong.length?`<div style="text-align:left;margin-top:10px">${d.wrong.map(w=>`<div class="arow" style="display:block"><div style="font-weight:600">${esc(w.q)}</div><div style="font-size:14px;color:#0f8a5f">✓ ${esc(w.a)}</div></div>`).join('')}</div>`:''}
+    ${d.wrong&&d.wrong.length?`<h3 style="text-align:left;margin:14px 0 4px;font-size:16px">${d.rip?'Le risposte sbagliate e il perché':'Le risposte giuste'}</h3><div style="text-align:left">${d.wrong.map(w=>`<div class="why" style="border-top:1px solid var(--line);padding:10px 0"><b>${esc(w.q)}</b>${d.rip&&w.mia?`<div class="whyno">✕ Hai risposto: ${esc(w.mia)}</div>`:''}<div class="whyok">✓ ${esc(w.a)}</div>${d.rip&&w.why?`<p class="whyp">💡 ${esc(w.why)}</p>`:''}</div>`).join('')}</div>`:''}
     <button class="btn" type="button" data-qok style="margin-top:12px">Ok</button></div>`}
   let h='';
   if(E){h+=`<div class="ncard acard qexam"><div class="ahead"><b>⚡ ${esc(E.titolo)}</b></div>`;
     if(er&&er.esito!=='in corso')h+=`<p style="margin:4px 0">Hai già fatto questo esame: ${er.esito==='promossa'?'<b style="color:#0f8a5f">✅ Promossa</b>':'<b style="color:#d93025">❌ Bocciata</b>'} · ${er.ok}/${er.tot}</p>`;
     else h+=`<p style="margin:4px 0 10px">${E.q.length} domande · ⏱ ${E.min} minuti · alla ${E.err}ª sbagliata è bocciata.<br><b>Si può fare una volta sola</b>: quando premi Inizia parte il tempo.</p><button class="btn" type="button" data-qstart="e">${er?'Riprendi l\'esame':'Inizia l\'esame'}</button>`;
     h+='</div>'}
+  if(A.quizRip){const RR=R.filter(r=>r.tipo==='r'),ne=(A.qerr||[]).length;
+    h+=`<div class="ncard acard"><div class="ahead"><b>📖 Ripetizione</b>${RR.length?`<span class="tchip">${RR.length} fatte</span>`:''}</div><p style="margin:4px 0 10px">20 domande fino in fondo: dopo ogni risposta vedi quella giusta e alla fine il <b>perché</b> di ogni errore.</p><div style="display:grid;gap:8px"><button class="btn" type="button" data-qstart="r">Inizia la ripetizione</button>${ne?`<button class="btn alt" type="button" data-qstart="x">🔁 Ripassa i miei errori (${ne})</button>`:''}</div></div>`}
   if(A.quizOn){const P=R.filter(r=>r.tipo==='p'),pr=P.filter(r=>r.esito==='promossa').length;
-    h+=`<div class="ncard acard"><div class="ahead"><b>🎓 Allenamento</b>${P.length?`<span class="tchip">${pr}/${P.length} promosse</span>`:''}</div><p style="margin:4px 0 10px">30 domande sulla tecnica (Laird), sempre diverse. Alla 3ª risposta sbagliata sei bocciata. Dopo ogni risposta vedi quella giusta.</p><button class="btn" type="button" data-qstart="p">Inizia il quiz</button>
+    h+=`<div class="ncard acard"><div class="ahead"><b>🎓 Test</b>${P.length?`<span class="tchip">${pr}/${P.length} superati</span>`:''}</div><p style="margin:4px 0 10px">30 domande come un esame vero: alla 3ª risposta sbagliata sei bocciata. Il risultato lo vedi alla fine.</p><button class="btn" type="button" data-qstart="p">Inizia il test</button>
       ${P.length?`<div style="margin-top:10px">${P.slice(-5).reverse().map(r=>`<div class="arow"><span class="meta" style="font-size:13px">${esc(new Date(r.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span><span>${r.esito==='promossa'?'✅':'❌'} <b>${r.ok}</b>/${r.tot}</span></div>`).join('')}</div>`:''}</div>`}
   return h||'<p class="meta">Nessun quiz disponibile.</p>'}
 // ===================== obiettivi settimanali e punteggio =====================
@@ -3269,8 +3291,9 @@ function rStudio(){const el=$('studioBody');if(!el)return;const H=S.studio||[],E
   if(SQ.done){const d=SQ.done,pass=!d.max||d.err<d.max;el.innerHTML=`<div class="panel" style="text-align:center"><div style="font-size:46px">${pass?'🏆':'💪'}</div><h2 style="margin:4px 0">${d.max?(pass?'Promosso!':'Bocciato'):'Fatto!'}</h2><p style="margin:0">Giuste <b>${d.ok}</b> su ${d.done}${d.err?` · sbagliate ${d.err}`:''}</p></div>
     ${d.wrong.length?`<h3 style="margin:16px 2px 8px">Le risposte sbagliate e il perché</h3>${d.wrong.map(w=>`<div class="panel why"><div class="meta" style="font-size:12px">${esc(QBL[w.b]||'')}</div><b>${esc(w.q)}</b><div class="whyno">✕ Hai risposto: ${esc(w.mia)}</div><div class="whyok">✓ Giusta: ${esc(w.a)}</div>${w.why?`<p class="whyp">💡 ${esc(w.why)}</p>`:'<p class="whyp meta">Domanda tua: nessuna spiegazione.</p>'}</div>`).join('')}`:'<p class="meta" style="text-align:center">Nessun errore: perfetto! ✨</p>'}
     <button class="btn" type="button" data-sqok style="margin-top:10px">Ok</button>`;return}
+  if(MV.ch!=null){el.innerHTML=`<div class="panel" style="padding:12px">${manView(MV)}</div><button class="link" type="button" data-mvx style="min-height:0;padding:10px 2px">‹ Torna al quiz</button>`;return}
   const pool=QBA().filter(x=>(!SQ.l||x.l===SQ.l)&&(!SQ.b||x.b===SQ.b)),last=H.slice(-6).reverse();
-  el.innerHTML=`<div class="panel"><b>Scegli</b><div class="seg2 qlv" style="margin:8px 0">${[['','Tutte'],['f','Facili'],['m','Medie'],['d','Difficili']].map(([k,l])=>`<button type="button" data-sql="${k}" aria-pressed="${SQ.l===k}">${l}</button>`).join('')}</div>
+  el.innerHTML=`<button type="button" class="panel hcta manbtn" data-man="" style="margin-bottom:12px"><span class="mic2">📖</span><span><b>Manuale di tecnica</b><br><span class="meta">Le basi e i 5 balli, in italiano</span></span><span class="go">›</span></button><div class="panel"><b>Quiz · scegli</b><div class="seg2 qlv" style="margin:8px 0">${[['','Tutte'],['f','Facili'],['m','Medie'],['d','Difficili']].map(([k,l])=>`<button type="button" data-sql="${k}" aria-pressed="${SQ.l===k}">${l}</button>`).join('')}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">${['',...Object.keys(QBL)].map(k=>`<button type="button" class="qchip" data-sqb="${k}" aria-pressed="${SQ.b===k}">${k?QBL[k]:'Tutti i balli'}</button>`).join('')}</div>
       <p class="meta" style="font-size:12px;margin:8px 0">${pool.length} domande disponibili</p>
       <div style="display:grid;gap:8px"><button class="btn" type="button" data-sqgo="esame">🎓 Esame: 30 domande, bocciato a 3 errori</button><button class="btn alt" type="button" data-sqgo="libero">📖 Allenamento libero: 20 domande fino in fondo</button>${ERR.length?`<button class="btn alt" type="button" data-sqgo="errori">🔁 Ripassa i miei errori (${ERR.length})</button>`:''}</div></div>
@@ -3282,6 +3305,8 @@ function sqStart(mode){let L;const ERR=(S.studioErr||[]).map(qGet).filter(Boolea
 function sqFinish(){const r=SQ.run;if(!r)return;const done=r.i+(r.pick!=null?1:0);SQ.done={ok:r.ok,err:r.err,max:r.max,done,wrong:r.wrong};SQ.run=null;
   off();S.studio=[...(S.studio||[]),{t:Date.now(),ok:r.ok,err:r.err,max:r.max,done}].slice(-30);const E=new Set(S.studioErr||[]);r.wrong.forEach(w=>E.add(w.id));r.right.forEach(id=>E.delete(id));S.studioErr=[...E].slice(-200);save();rStudio();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest||!t.closest('#studioBody'))return;
+  if(b=t.closest('[data-man]')){MV.ch=b.dataset.man;rStudio();window.scrollTo(0,0);return}
+  if(t.closest('[data-mvx]')){MV.ch=null;rStudio();return}
   if(b=t.closest('[data-sql]')){SQ.l=b.dataset.sql;rStudio();return}
   if(b=t.closest('[data-sqb]')){SQ.b=b.dataset.sqb;rStudio();return}
   if(b=t.closest('[data-sqgo]')){sqStart(b.dataset.sqgo);return}
@@ -3289,14 +3314,114 @@ document.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest||!t.c
   if(t.closest('[data-sqnext]')){const r=SQ.run;if(!r)return;if((r.max&&r.err>=r.max)||r.i+1>=r.list.length){sqFinish();return}r.i++;r.pick=null;rStudio();return}
   if(t.closest('[data-sqstop]')){sqFinish();return}
   if(t.closest('[data-sqok]')){SQ.done=null;rStudio();return}});
+// ===================== Manuale di tecnica (testo originale, basato sui dati tecnici di riferimento) =====================
+const MAN=[
+{id:'basi',t:'Le basi',sub:'Postura, piedi, posizioni e guida',c1:'#17131c',c2:'#5b4b6b',ic:'📖',
+ key:[['5','balli'],['2','tipi di guida'],['23','posizioni base']],
+ sez:[
+ ['I cinque balli',`<p>Il programma latino internazionale comprende <b>Rumba, Samba, Paso Doble, Cha Cha Cha e Jive</b>. Hanno radici diverse (africane, cubane, brasiliane, spagnole, americane) ma una tecnica comune che li rende riconoscibili in pista.</p>
+  <table class="mt"><tr><th>Ballo</th><th>Tempo</th><th>Battute/min</th><th>Si sposta?</th></tr>
+  <tr><td>Rumba</td><td>4/4</td><td>27–29</td><td>No</td></tr><tr><td>Cha Cha Cha</td><td>4/4</td><td>30–32</td><td>No</td></tr><tr><td>Jive</td><td>4/4</td><td>42–44</td><td>No</td></tr><tr><td>Samba</td><td>2/4</td><td>50–52</td><td>Sì</td></tr><tr><td>Paso Doble</td><td>2/4</td><td>60–62</td><td>Sì</td></tr></table>
+  <p class="tip">Nei balli che si spostano (Samba e Paso) conta molto l'<b>allineamento</b>: sapere sempre verso dove è rivolto il corpo rispetto alla sala.</p>`],
+ ['Postura',`<p>La postura cambia da ballo a ballo, ed è la prima cosa che un giudice nota.</p>
+  <ul><li><b>Rumba e Cha Cha Cha</b>: gamba d'appoggio tesa con il ginocchio bloccato indietro; dopo il trasferimento il peso si sente verso il tallone. Da qui nasce l'azione dell'anca.</li>
+  <li><b>Samba e Jive</b>: peso verso l'avampiede, tallone che sfiora ancora il pavimento, ginocchio mai bloccato. Serve elasticità per il molleggio.</li>
+  <li><b>Paso Doble</b>: busto alto e fiero, bacino leggermente in avanti, peso raccolto sulle piante. Niente azione di anche.</li></ul>`],
+ ['Piedi e camminate',`<ul><li>I piedi sono paralleli <b>solo quando sono chiusi</b>; quando si muovono la punta ruota leggermente in fuori, mai in dentro.</li>
+  <li><b>Passo avanti</b> (Rumba e Cha Cha Cha): si appoggia prima la punta, poi la pianta con pressione, poi il tallone.</li>
+  <li><b>Passo indietro</b>: pianta, punta, e il tallone si abbassa mentre il peso arriva.</li>
+  <li><b>Checked Forward Walk</b>: passo avanti con solo parte del peso, per fermare la progressione e tornare indietro (es. New York).</li>
+  <li><b>Latin Cross</b>: una gamba incrociata davanti o dietro all'altra, ginocchia compresse e fianchi allo stesso livello.</li></ul>`],
+ ['Posizioni di coppia',`<ul><li><b>Close Hold</b>: uno di fronte all'altra a circa 15 cm, dama leggermente a destra dell'uomo, mano sinistra dell'uomo circa all'altezza del naso. Nel Paso i corpi si toccano e le mani salgono; nel Jive le braccia scendono un po'.</li>
+  <li><b>Open Position</b>: uno di fronte all'altra a circa un braccio di distanza.</li>
+  <li><b>Fan Position</b> (Rumba, Cha Cha Cha): dama sul lato sinistro dell'uomo, quasi a distanza di braccio, ad angolo retto, peso sul piede sinistro indietro.</li>
+  <li><b>Promenade Position</b> (Samba, Jive, Paso): i due corpi formano una V aprendosi verso l'esterno.</li>
+  <li><b>Fallaway</b> (Jive, Paso): come la promenade, ma entrambi vanno indietro.</li>
+  <li><b>Shadow Position</b>: dama davanti e a destra dell'uomo, stessa direzione.</li>
+  <li><b>Spanish Line</b>: posizione tipica solo del Paso Doble.</li></ul>`],
+ ['Guida e prese',`<p>La guida è di due tipi:</p><ul><li><b>Guida fisica</b>: tensione nel braccio di contatto, a cui la dama risponde con una tensione uguale.</li><li><b>Guida di forma</b>: braccia, prese e posizione del corpo rendono ovvio il passo successivo, senza spingere.</li></ul>
+  <p>Nelle prese si nomina prima la mano dell'uomo: "L to R" = sinistra dell'uomo con destra della dama. La dama <b>non stringe mai</b> le dita: appoggia.</p>
+  <p class="tip">Le braccia libere completano il movimento del corpo: partono dopo, non prima.</p>`],
+ ['Livelli delle figure',`<p>Le figure del programma sono divise in tre livelli d'esame:</p><ul><li><b>A · Associate</b>: le figure base, da conoscere perfettamente.</li><li><b>M · Member</b>: figure intermedie, variazioni e rotazioni più ricche.</li><li><b>F · Fellow</b>: figure avanzate, sincopi e combinazioni complesse.</li></ul>`]
+ ]},
+{id:'rumba',t:'Rumba',sub:'Il ballo dell\'espressione',c1:'#b3124e',c2:'#e0245e',ic:'❤',
+ key:[['4/4','tempo'],['27–29','battute/min'],['2 3 4-1','conteggio']],
+ sez:[
+ ['Carattere',`<p>La Rumba è il ballo più lento e più espressivo. È un ballo di <b>corpo</b>: l'azione delle anche non si aggiunge, nasce dal modo in cui si trasferisce il peso da un piede all'altro.</p>`],
+ ['Musica e conteggio',`<ul><li>Tempo 4/4, 27–29 battute al minuto. L'accento percussivo più forte è sul <b>4</b>.</li><li>Si parte con un passo preparatorio sul 4 e si inizia a ballare sul <b>2</b>.</li><li>Conteggio base: <b>2, 3, 4-1</b>. I passi su 2 e 3 durano un tempo; quello su 4-1 ne dura due.</li><li>Sui passi da un tempo l'azione arriva nella seconda metà del tempo; sul 4-1 il trasferimento dura circa un tempo e mezzo.</li></ul>`],
+ ['Punti chiave',`<ul><li>Gamba d'appoggio tesa, ginocchio bloccato: è da lì che parte l'anca.</li><li>Passi avanti: punta, pianta con pressione, tallone. Passi indietro: pianta, punta, tallone.</li><li><b>Cucarachas</b>: passi a pressione in gruppi di tre; il primo spinge oltre il corpo lasciando un po' di peso dietro, il terzo chiude.</li><li>Le braccia "respirano" con il corpo, anche nella presa chiusa.</li></ul>`],
+ ['Figure del programma',`<div class="lv"><b>A</b> Basic Movement · Cucarachas · Camminate avanti e indietro · New York · Fan · Hockey Stick · Natural Top · Reverse Top · Close Hip Twist · Open Hip Twist · Alemana · Hand to Hand · Spot Turns · Underarm Turns</div>
+  <div class="lv"><b>M</b> Alternative Basic (solo uomo) · Opening Out a destra e sinistra · Curl · Spiral · Hockey Stick e Hip Twist girati in Open CPP · Alemana checked · Camminate in Shadow</div>
+  <div class="lv"><b>F</b> Advanced Opening Out · Cuban Rocks · Syncopated Cuban Rocks · Fallaway · Rope Spinning · Sliding Doors · Continuous Hip Twist · Continuous Circular Hip Twist · Three Alemanas</div>`],
+ ['Errori da evitare',`<ul><li>Muovere l'anca "da sola" senza trasferire il peso: sembra finto.</li><li>Arrivare in anticipo sul 4-1: il passo lungo va goduto fino in fondo.</li><li>Ginocchia piegate sul piede d'appoggio: si perde la linea e l'azione.</li><li>Braccia rigide o che partono prima del corpo.</li></ul>`],
+ ['Esercizio',`<p class="tip">Basic Movement da sola davanti allo specchio contando ad alta voce "2, 3, 4-1": concentrati solo sul momento in cui il peso arriva sul piede. 3 minuti al giorno cambiano la Rumba.</p>`]
+ ]},
+{id:'samba',t:'Samba',sub:'Il ballo del molleggio',c1:'#c45c00',c2:'#f29b0c',ic:'☀',
+ key:[['2/4','tempo'],['50–52','battute/min'],['1 a 2','conteggio']],
+ sez:[
+ ['Carattere',`<p>La Samba è allegra e viaggia lungo la sala. Il suo segno distintivo è il <b>Bounce Action</b>, il molleggio di ginocchia e caviglie.</p>`],
+ ['Musica e conteggio',`<ul><li>Tempo 2/4, 50–52 battute al minuto, accento sul <b>2</b> della battuta.</li><li>Conteggio tipico <b>"1 a 2"</b>: valori 3/4, 1/4, 1.</li><li>"S Q Q" vale 1, 1/2, 1/2.</li></ul>`],
+ ['Bounce Action',`<ul><li>Il molleggio nasce dalla flessione e distensione di ginocchio e caviglia; ogni compressione dura mezzo tempo.</li><li>Partendo con le ginocchia compresse si conta "& 1 & 2".</li><li>Non ha sempre la stessa intensità: cambia da figura a figura.</li><li>Nelle figure divise a mezzo tempo di solito non si usa, con l'eccezione importante dei <b>Cruzados</b>.</li></ul><p class="tip">Il molleggio è nelle gambe, non nelle spalle: il busto resta stabile.</p>`],
+ ['Figure del programma',`<div class="lv"><b>A</b> Natural, Reverse e Progressive Basic · Whisks · Promenade Samba Walks · Side Samba Walk · Stationary Samba Walks · Close Rocks · Corta Jaca · Travelling Botafogos · Reverse Turn · Natural Roll · Volta Spot Turns (dama)</div>
+  <div class="lv"><b>M</b> Travelling Voltas · Continuous Volta Spot Turn · Shadow e Promenade Botafogos · Open Rocks · Backward Rocks · Plait</div>
+  <div class="lv"><b>F</b> Contra Botafogos · Samba Locks · Cruzados Walks e Locks · Circular Voltas · Promenade to Counter Promenade Runs</div>`],
+ ['Errori da evitare',`<ul><li>Molleggio uguale in tutte le figure.</li><li>Rimbalzare con le spalle invece che con le ginocchia.</li><li>Ginocchio bloccato: blocca il bounce.</li><li>Perdere l'allineamento nelle figure che viaggiano.</li></ul>`],
+ ['Esercizio',`<p class="tip">Natural Basic sul posto con la musica: prima solo il molleggio senza passi, poi aggiungi i piedi. Il ritmo deve venire dalle ginocchia.</p>`]
+ ]},
+{id:'paso',t:'Paso Doble',sub:'Il ballo della fierezza',c1:'#7a0f1c',c2:'#c0262d',ic:'🔥',
+ key:[['2/4','tempo'],['60–62','battute/min'],['1° tempo','accento']],
+ sez:[
+ ['Carattere',`<p>Il Paso Doble richiama la corrida: l'uomo è il torero, la dama spesso la cappa. È un ballo di <b>forma e carattere</b>: busto alto, linee nette, niente azione di anche.</p>`],
+ ['Musica e conteggio',`<ul><li>Tempo 2/4, 60–62 battute al minuto, accento sul <b>1</b>.</li><li>Si parte sul primo tempo di una frase musicale.</li><li><b>Metodo "4 o 8"</b>: si conta ogni gruppo di 4 o 8 passi a sé. Ogni gruppo deve usare un numero pari di battute per restare in fase con la frase.</li></ul>`],
+ ['Punti chiave',`<ul><li>Peso raccolto sulle piante, bacino leggermente in avanti.</li><li><b>Appel</b>: passo di preparazione con un forte abbassamento a piede piatto.</li><li><b>Sur Place</b>: si segna il tempo sul posto.</li><li>Basic con passi molto corti sulle piante e forte pressione nel pavimento.</li><li>In promenade il contatto si perde: corpi a circa 25 cm.</li></ul>`],
+ ['Figure del programma',`<div class="lv"><b>A</b> Sur Place · Basic Movement · Appel · Chassés · Elevations · Attack · Huit (8 passi) · Sixteen (16 passi) · Separation · Promenade · Promenade Close · Twist Turn · Promenade to Counter Promenade</div>
+  <div class="lv"><b>M</b> Grand Circle · La Passe · Banderillas · Fallaway Reverse · Fallaway Whisk · Spanish Line · Syncopated Separation</div>
+  <div class="lv"><b>F</b> Twists · Travelling Spins · Flamenco Taps · Chassé Cape · Entrate alternative in PP</div>`],
+ ['Errori da evitare',`<ul><li>Usare le anche come in Rumba.</li><li>Spalle alzate invece di busto alto.</li><li>Passi lunghi nel Basic: devono essere corti e "piantati".</li><li>Uscire dalla frase musicale con gruppi dispari.</li></ul>`],
+ ['Esercizio',`<p class="tip">Sur Place e Appel sulla musica contando le frasi da 8: impara a sentire dove inizia ogni frase. È la base per tutto il Paso.</p>`]
+ ]},
+{id:'chacha',t:'Cha Cha Cha',sub:'Il ballo della precisione',c1:'#0b6b49',c2:'#0f8a5f',ic:'⚡',
+ key:[['4/4','tempo'],['30–32','battute/min'],['2 3 4&1','conteggio']],
+ sez:[
+ ['Carattere',`<p>Il Cha Cha Cha è vivace e preciso, con lo stesso lavoro di gambe della Rumba ma più veloce e con il famoso "cha-cha-cha".</p>`],
+ ['Musica e conteggio',`<ul><li>Tempo 4/4, 30–32 battute al minuto.</li><li>Conteggio base <b>2, 3, 4 & 1</b>: il 4° tempo è diviso in due metà uguali.</li><li>Prima di uno chassé, l'ultimo passo indietro può diventare "2 &" per tornare sul piede davanti al 3.</li></ul>`],
+ ['Lo Chassé',`<ul><li>Tre passi: il secondo chiude il piede <b>solo a metà</b>, il terzo cade sull'1 della battuta dopo.</li><li>Nessun molleggio: lo spostamento del bacino quando la gamba si tende compensa il ginocchio piegato.</li><li>Avanti e indietro lo chassé diventa un <b>lock</b> (es. Lock Fwd LRL = sinistro, destro, sinistro).</li><li>Varianti: Ronde Chassé, Hip Twist Chassé.</li></ul>`],
+ ['Figure del programma',`<div class="lv"><b>A</b> Close Basic · Open Basic · Time Step · New York · Spot Turns · Underarm Turns · Shoulder to Shoulder · Hand to Hand · Fan · Hockey Stick · Alemana · Natural Top · Locks avanti e indietro</div>
+  <div class="lv"><b>M</b> Close e Open Hip Twist · Cross Basic · Ronde Chassé · Hip Twist Chassé · Hockey Stick e Alemana in Open CPP</div>
+  <div class="lv"><b>F</b> Guapacha Timing · Turkish Towel · Cuban Breaks · Split Cuban Breaks · Hip Twist Spirals</div>`],
+ ['Errori da evitare',`<ul><li>Chassé troppo grandi: deve essere piccolo e pulito.</li><li>Rimbalzare sullo chassé.</li><li>Chiudere del tutto il piede sul secondo passo.</li><li>Perdere il "&": i tre passi devono essere ben distinti.</li></ul>`],
+ ['Esercizio',`<p class="tip">Time Step da sola contando "2, 3, 4 & 1": registra un video e controlla che il secondo passo dello chassé sia mezzo chiuso.</p>`]
+ ]},
+{id:'jive',t:'Jive',sub:'Il ballo dell\'energia',c1:'#3a2c8f',c2:'#5b8def',ic:'🎵',
+ key:[['4/4','tempo'],['42–44','battute/min'],['2 e 4','accenti']],
+ sez:[
+ ['Carattere',`<p>Il Jive è il ballo più veloce ed energico, nato dallo swing americano. Richiede ritmo, gambe veloci e ginocchia morbide.</p>`],
+ ['Musica e conteggio',`<ul><li>Tempo 4/4, 42–44 battute al minuto, accenti sul <b>2 e 4</b>.</li><li>Chassé "Q a Q" (oppure "3 a 4"), valori 3/4, 1/4, 1.</li><li>Costruzione da 1 battuta e mezza: <b>QQ</b> (il Rock) + <b>QaQ QaQ</b> (due chassé). Quella da 1 battuta ha un solo chassé.</li><li>Il Jive con gli chassé si chiama Triple Jive.</li></ul>`],
+ ['Punti chiave',`<ul><li>Peso sopra le piante dei piedi.</li><li>Leggero molleggio durante gli chassé.</li><li>Nel Rock la gamba che va indietro si tende senza bloccarsi mentre il tallone scende.</li><li>Lock in avanti: pianta-piatto, punta, pianta-piatto.</li></ul>`],
+ ['Figure del programma',`<div class="lv"><b>A</b> Basic in Place · Basic in Fallaway · Change of Place da destra a sinistra e da sinistra a destra · Link · Change of Hands behind Back · American Spin · Whip · Promenade Walks lente e veloci</div>
+  <div class="lv"><b>M</b> Ball Change · Curly Whip · Double Cross Whip · Throwaway Whip · Reverse Whip · Overturned Change of Place · Fallaway Throwaway · Change of Place con doppio giro</div>
+  <div class="lv"><b>F</b> Chicken Walks · Windmill · Spanish Arms · Rolling off the Arm · Stop and Go</div>`],
+ ['Errori da evitare',`<ul><li>Saltellare invece di molleggiare.</li><li>Calci "lanciati" senza controllo del ginocchio.</li><li>Peso sui talloni: il Jive diventa pesante.</li><li>Perdere energia nella seconda metà del ballo.</li></ul>`],
+ ['Esercizio',`<p class="tip">Chassé sul posto per 1 minuto a tempo di gara, poi 30 secondi di pausa. Ripeti 5 volte: allena il fiato e la leggerezza.</p>`]
+ ]}
+];
+let MV={ch:null};
+function manView(st){const C=st.ch&&MAN.find(x=>x.id===st.ch);
+  if(!C)return`<div class="mgrid">${MAN.map(c=>`<button type="button" class="mcard" data-man="${c.id}" style="background:linear-gradient(140deg,${c.c1},${c.c2})"><span class="mic">${c.ic}</span><b>${esc(c.t)}</b><span>${esc(c.sub)}</span></button>`).join('')}</div>
+    <p class="meta" style="font-size:11.5px;margin:8px 2px 0">Guida di studio scritta per l'app, basata sulla tecnica latina internazionale. Il riferimento completo resta il testo ufficiale di Walter Laird.</p>`;
+  return`<button class="link" type="button" data-man="" style="min-height:0;padding:0 0 8px;font-weight:700">‹ Tutti i capitoli</button>
+    <div class="mhero" style="background:linear-gradient(140deg,${C.c1},${C.c2})"><span class="mic">${C.ic}</span><h2>${esc(C.t)}</h2><p>${esc(C.sub)}</p><div class="mkeys">${C.key.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>
+    ${C.sez.map(([t,h],i)=>`<details class="msec" ${i<2?'open':''}><summary>${esc(t)}</summary><div class="mbody">${h}</div></details>`).join('')}`}
 // pagina allieva: scheda Video
 function alvVideoTab(A,CT,st,draw){const nm=A.nome,proOk=CT&&CT.proOn&&A.pro&&A.pro.length!==undefined;const free=CT&&CT.freeOn?(CT.free||[]):[],pro=A.proOn&&Array.isArray(A.pro)?A.pro:[];
-  const areas=[];if(free.length)areas.push(['free','🎬 Video e nozioni',free]);if(pro.length)areas.push(['pro','⭐ Video Pro',pro]);
+  const areas=[];if(free.length)areas.push(['free','🎬 Video e nozioni',free]);if(pro.length)areas.push(['pro','⭐ Video e contenuti Pro',pro]);
   if(st.open){const it=st.open;return`<div class="ncard" style="padding:12px"><button class="link" type="button" data-vback style="min-height:0;padding:0 0 8px">‹ Indietro</button><b style="font-size:17px;display:block">${esc(it.titolo)}</b>
     ${it.tipo==='video'?`<div class="vwrap" id="vwrap"><iframe src="${esc(embedUrl(it.link))}" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation" title="${esc(it.titolo)}"></iframe><div class="wmk" id="wmk">${esc(nm)} · ${esc(st.code)}</div><div class="vcover" id="vcover" hidden><button type="button" class="btn" data-vresume>▶ Riprendi</button></div></div>${it.testo?`<p style="white-space:pre-wrap;margin:10px 0 0">${esc(it.testo)}</p>`:''}`
       :`<div style="white-space:pre-wrap;margin-top:10px;line-height:1.6;-webkit-user-select:none;user-select:none">${esc(it.testo)}</div>`}</div>`}
-  if(!areas.length)return`<p class="meta">${CT&&CT.proOn&&!pro.length?'⭐ Video Pro: chiedi al maestro di abilitare il tuo codice.':'L\'area video al momento è chiusa.'}</p>`;
-  return areas.map(([k,lab,tree])=>{const path=st.path[k]||[];let cur={sub:tree,items:[]};const cr=[];for(const id of path){const f=(cur.sub||[]).find(x=>x.id===id);if(!f)break;cur=f;cr.push(f)}
+  const manB=A.man?(st.man!=null?`<div class="ncard" style="padding:12px">${manView({ch:st.man||null})}<button class="link" type="button" data-manx style="min-height:0;padding:10px 0 0">‹ Torna ai video</button></div>`:`<button type="button" class="ncard acard hcta manbtn" data-man=""><span class="mic2">📖</span><span><b>Manuale di tecnica</b><br><span class="meta">Rumba, Samba, Paso, Cha Cha Cha, Jive</span></span><span class="go">›</span></button>`):'';
+  if(A.man&&st.man!=null)return manB;
+  if(!areas.length)return manB+`<p class="meta">${CT&&CT.proOn&&!pro.length?'⭐ Video e contenuti Pro: chiedi al maestro di abilitare il tuo codice.':'L\'area video al momento è chiusa.'}</p>`;
+  return manB+areas.map(([k,lab,tree])=>{const path=st.path[k]||[];let cur={sub:tree,items:[]};const cr=[];for(const id of path){const f=(cur.sub||[]).find(x=>x.id===id);if(!f)break;cur=f;cr.push(f)}
     return`<div class="ncard" style="padding:12px 14px"><b style="font-size:17px">${lab}</b><div class="crumbs" style="margin-top:6px"><button type="button" data-vgo="${k}|">Inizio</button>${cr.map((f,i)=>`<span>›</span><button type="button" data-vgo="${k}|${path.slice(0,i+1).join(',')}">${esc(f.nome)}</button>`).join('')}</div>
       ${(cur.sub||[]).map(f=>`<button type="button" class="vrow" data-vin="${k}|${f.id}">📁 <b>${esc(f.nome)}</b><span>›</span></button>`).join('')}
       ${(cur.items||[]).map(i=>`<button type="button" class="vrow" data-vopen="${k}|${i.id}">${i.tipo==='video'?'▶️':'📖'} <b>${esc(i.titolo)}</b><span>›</span></button>`).join('')}
