@@ -2139,7 +2139,7 @@ function rPset(){const link=me?location.origin+location.pathname+'?p='+me:'Acced
 }
 document.body.addEventListener('click',async e=>{const a=e.target.closest('[data-racc]'),f=e.target.closest('[data-rrif]');if(!a&&!f)return;const id=(a||f).dataset[a?'racc':'rrif'],r=reqs.find(x=>x.id===id);if(!r||!db)return;
   if(a){off();const luogo=r.tipo==='Online'?'Online':(r.scuola||'Lezione');const fx=S.lavoroFissi.find(x=>x.gg===dow(r.data)&&x.luogo.toLowerCase()===luogo.toLowerCase());
-    const l=ensureDay(r.data,luogo,fx?fx.dalle:'',fx?fx.alle:'');const nm=`${r.nome} ${r.cognome}`.trim()+(r.tipo==='Online'?` (online${r.codice?' '+r.codice:''})`:'');if(!l.private.some(p=>p.nome===nm&&p.ora===r.ora))l.private.push(Object.assign({nome:nm,ora:r.ora,req:r.id},/^👥/.test(r.note||'')?{due:true}:{},r.alv?{alv:r.alv}:{}));save()}
+    const l=ensureDay(r.data,luogo,fx?fx.dalle:'',fx?fx.alle:'');const nm=`${r.nome} ${r.cognome}`.trim()+(r.tipo==='Online'?` (online${r.codice?' '+r.codice:''})`:'');if(!l.private.some(p=>p.nome===nm&&p.ora===r.ora))l.private.push(Object.assign({nome:nm,ora:r.ora,req:r.id},/^👥/.test(r.note||'')?{due:true}:{},r.alv?{alv:r.alv}:{},conOf(r.note)?{con:conOf(r.note)}:{}));save()}
   try{await db.doc('prenotazioni/'+id).update({stato:a?'confermata':'rifiutata'})}catch(err){}
   if(a&&r.tipo==='Online'){inviaZoom(r);return}
   {const when=parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
@@ -2507,8 +2507,8 @@ function alvPres(a){const out=[];const t=today();for(let k=0;k<6;k++){const m=ad
 function alvPayload(a){return{coach:me,nome:a.nome,scuolaId:a.scuolaId||'',classeId:a.classeId||'',scuola:scName(a.scuolaId),classe:clName(a.scuolaId,a.classeId),sett:!!a.sett,
   pres:alvPres(a),avvisi:(S.avvisi||[]).filter(v=>v.code===a.code).slice(-30).map(v=>({id:v.id,t:v.t,txt:v.txt})),u:myName()||'',proOn:!!S.proOn,pro:S.proOn&&proAttivo(a)?((S.cont||{}).pro||[]):[],proFino:a.pro?(a.proFino||''):'',quizOn:!!S.quizOn,quizRip:!!S.quizRip,qlv:S.quizLv||'',app:(S.applausi||[]).filter(x=>x.code===a.code).slice(-20).map(({id,t,txt})=>({id,t,txt})),man:!!(S.manOn&&(S.manAll||proAttivo(a))),prin:!!S.prinOn,qlib:!!S.quizLibro,esame:esameFor(a),priv:privCount(a),tot:totOf(a),lez:lezOf(a)}}
 function lezOf(a){const t=today(),fin=addD(t,60),M=new Map();
-  lezioni(t,fin).forEach(x=>{if(!alvHas(a,x.p&&x.p.alv,x.nome))return;const on=/\(online/i.test(x.nome||'');M.set(x.data+'|'+(x.ora||''),{d:x.data,o:x.ora||'',on:on?1:0,s:'ok'})});
-  (reqs||[]).forEach(r=>{if(r.stato!=='attesa'||!r.data||r.data<t||!alvHas(a,r.alv,`${r.nome||''} ${r.cognome||''}`))return;const k=r.data+'|'+(r.ora||'');if(!M.has(k))M.set(k,{d:r.data,o:r.ora||'',on:r.tipo==='Online'?1:0,s:'att'})});
+  lezioni(t,fin).forEach(x=>{if(!lzHas(a,x.p,x.nome))return;const on=/\(online/i.test(x.nome||'');M.set(x.data+'|'+(x.ora||''),{d:x.data,o:x.ora||'',on:on?1:0,s:'ok'})});
+  (reqs||[]).forEach(r=>{if(r.stato!=='attesa'||!r.data||r.data<t||!(alvHas(a,r.alv,`${r.nome||''} ${r.cognome||''}`)||(conOf(r.note)&&alvHas(a,'',conOf(r.note)))))return;const k=r.data+'|'+(r.ora||'');if(!M.has(k))M.set(k,{d:r.data,o:r.ora||'',on:r.tipo==='Online'?1:0,s:'att'})});
   return[...M.values()].sort((x,y)=>(x.d+x.o)<(y.d+y.o)?-1:1).slice(0,8)}
 function pubAllieve(){if(!db||!me||S.demo||alvTimer)return;alvTimer=setTimeout(async()=>{alvTimer=null;privCache=null;totCache=null;const live=new Set();
   for(const a of S.allievi){if(!a.code)continue;live.add(a.code);const P=alvPayload(a),j=JSON.stringify(P);if(alvLast[a.code]===j)continue;
@@ -3259,12 +3259,14 @@ const nTok=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').spli
 const nmOk=(A,T)=>{T=T instanceof Set?T:new Set(T);return!!A.length&&(A.every(w=>T.has(w))||(T.size>=2&&[...T].every(w=>A.includes(w))))};
 const nmKey=n=>nTok(String(n||'').replace(/\(online[^)]*\)/i,'')).sort().join(' ');
 const aliasOf=k=>(S.alias||{})[k];
+const conOf=n=>{const m=String(n||'').match(/in due con ([^·\n]+)/i);return m?m[1].trim().slice(0,60):''};
+const lzHas=(a,p,nome)=>{p=p||{};return alvHas(a,p.alv,nome)||(p.alv2?p.alv2!=='-'&&p.alv2===a.code:!!p.con&&alvHas(a,'',p.con))};
 const alvHas=(a,alv,nome)=>{if(alv)return alv===a.code;const al=aliasOf(nmKey(nome));return al?al===a.code:nmOk(nTok(a.nome),nTok(nome))};
 let privCache=null;
 let totCache=null;
-function totOf(a){let p=0;for(const k in S.pres){if(k.slice(11)===a.scuolaId&&S.pres[k][a.id]==='p')p++}const t=today();if(!totCache||totCache.t!==t||totCache.n!==S.lavoro.length)totCache={t,n:S.lavoro.length,L:lezioni('0000-01-01',t).map(x=>({alv:x.p&&x.p.alv||'',k:nmKey(x.nome),T:new Set(nTok(x.nome))}))};
-  const A=nTok(a.nome);return{p,v:totCache.L.filter(x=>x.alv?x.alv===a.code:aliasOf(x.k)?aliasOf(x.k)===a.code:nmOk(A,x.T)).length}}
-function privCount(a){const t=today();if(!privCache||privCache.t!==t)privCache={t,L:lezioni(addD(t,-90),t).map(x=>({alv:x.p&&x.p.alv||'',k:nmKey(x.nome),T:new Set(nTok(x.nome))}))};const A=nTok(a.nome);return privCache.L.filter(x=>x.alv?x.alv===a.code:aliasOf(x.k)?aliasOf(x.k)===a.code:nmOk(A,x.T)).length}
+function totOf(a){let p=0;for(const k in S.pres){if(k.slice(11)===a.scuolaId&&S.pres[k][a.id]==='p')p++}const t=today();if(!totCache||totCache.t!==t||totCache.n!==S.lavoro.length)totCache={t,n:S.lavoro.length,L:lezioni('0000-01-01',t).map(x=>({p:x.p,nome:x.nome}))};
+  const A=nTok(a.nome);return{p,v:totCache.L.filter(x=>lzHas(a,x.p,x.nome)).length}}
+function privCount(a){const t=today();if(!privCache||privCache.t!==t)privCache={t,L:lezioni(addD(t,-90),t).map(x=>({p:x.p,nome:x.nome}))};const A=nTok(a.nome);return privCache.L.filter(x=>lzHas(a,x.p,x.nome)).length}
 function weekKey(d){const x=parse(d);x.setDate(x.getDate()+3-(x.getDay()+6)%7);const w1=new Date(x.getFullYear(),0,4);return x.getFullYear()+'-W'+String(1+Math.round(((x-w1)/864e5-3+(w1.getDay()+6)%7)/7)).padStart(2,'0')}
 const weekMon=d=>{const x=parse(d);return addD(d,-((x.getDay()+6)%7))};
 function scoreOf(A){const t=today(),m3=addD(t,-90),P=(A.pres||[]).slice(0,3),pp=P.reduce((s,x)=>s+x.p,0),pa=P.reduce((s,x)=>s+x.a,0);
@@ -4203,7 +4205,7 @@ let rankP=30,rankSc='';
 const RKW={p:['Presenze',10],v:['Private',15],g:['Gare',20],q:['Quiz',5],e:['Esami',10],o:['Obiettivi',3],s:['Pillola',2]};
 function rankOf(a,days){const t=today(),from=addD(t,-days),fromT=parse(from).getTime(),d=a.code&&alvDocs[a.code]||{},n={p:0,v:0,g:0,q:0,e:0,o:0,s:0};
   for(const k in S.pres){const dd=k.slice(0,10);if(dd>=from&&dd<=t&&k.slice(11)===a.scuolaId&&S.pres[k][a.id]==='p')n.p++}
-  const A=nTok(a.nome);lezioni(from,t).forEach(x=>{const al=x.p&&x.p.alv;if(alvHas(a,al,x.nome))n.v++});
+  const A=nTok(a.nome);lezioni(from,t).forEach(x=>{const al=x.p&&x.p.alv;if(lzHas(a,x.p,x.nome))n.v++});
   n.g=(d.gare||[]).filter(g=>g.pos&&g.data>=from&&g.data<=t).length;
   (d.quiz||[]).forEach(r=>{if(r.t>=fromT&&r.esito!=='in corso'){if(r.tipo==='e')n.e++;else n.q++}});n.q=Math.min(n.q,10);
   const W=new Set();for(let i=0;i<=days;i+=7)W.add(weekKey(addD(t,-i)));(d.obi||[]).forEach(w=>{if(W.has(w.w))n.o+=w.it.filter(i=>i.ok).length});
@@ -4213,16 +4215,27 @@ function rankOf(a,days){const t=today(),from=addD(t,-days),fromT=parse(from).get
 function linkList(){const t=today(),G=new Map(),no=new Set(S.aliasNo||[]),AL=S.allievi.filter(a=>a.code);if(!AL.length)return{L:[],done:[]};
   const add=(nome,d,alv)=>{if(alv)return;const k=nmKey(nome);if(!k||no.has(k)||aliasOf(k))return;if(AL.some(a=>nmOk(nTok(a.nome),nTok(nome))))return;
     const g=G.get(k)||{k,n:String(nome).replace(/\s*\(online[^)]*\)/i,'').trim(),c:0,d:''};g.c++;if(d>=t&&(!g.d||d<g.d))g.d=d;G.set(k,g)};
-  lezioni(addD(t,-120),addD(t,90)).forEach(x=>add(x.nome,x.data,x.p&&x.p.alv));
+  lezioni('0000-01-01',addD(t,90)).forEach(x=>add(x.nome,x.data,x.p&&x.p.alv));
   (reqs||[]).forEach(q=>{if(q.stato==='attesa'&&q.data>=t)add(`${q.nome||''} ${q.cognome||''}`,q.data,q.alv)});
   const done=Object.entries(S.alias||{}).map(([k,c])=>({k,c,a:AL.find(a=>a.code===c)})).filter(x=>x.a);
-  return{L:[...G.values()].sort((a,b)=>(b.d||'')<(a.d||'')?1:-1),done}}
-function rLink(){const el=$("prLnk");if(!el)return;const{L,done}=linkList();if(!L.length&&!done.length){el.innerHTML='';return}
+  // lezioni in due o con un'altra iscritta nelle note
+  const D=[];lezioni('0000-01-01',addD(t,90)).forEach(x=>{const p=x.p;if(!p||p.alv2)return;const txt=[...new Set([p.con,p.note].filter(Boolean))].join(' · ');if(!p.due&&!txt)return;
+    if(p.con&&AL.some(a=>alvHas(a,'',p.con)))return;const NT=nTok(txt),main=AL.filter(a=>alvHas(a,p.alv,x.nome)).map(a=>a.code);
+    const sug=AL.filter(a=>!main.includes(a.code)&&NT.length&&(nmOk(nTok(a.nome),NT)||NT.includes(nTok(a.nome)[0]))).map(a=>a.code);
+    if(!p.due&&!sug.length)return;D.push({x,txt,sug:sug[0]||'',main})});
+  D.sort((a,b)=>a.x.data<b.x.data?1:-1);
+  return{L:[...G.values()].sort((a,b)=>(b.d||'')<(a.d||'')?1:-1),done,D}}
+let lkAll=false;
+function rLink(){const el=$("prLnk");if(!el)return;const{L,done,D=[]}=linkList();if(!L.length&&!done.length&&!D.length){el.innerHTML='';return}
   const AL=S.allievi.filter(a=>a.code).sort((a,b)=>a.nome.localeCompare(b.nome)),opt=AL.map(a=>`<option value="${a.code}">${esc(a.nome)}</option>`).join('');
-  el.innerHTML=`<details class="panel" data-k="link" ${openK.has('link')||L.length?'open':''} style="margin-bottom:14px;${L.length?'border:2px solid #e08a1e':''}"><summary style="cursor:pointer"><b>🔗 Lezioni da collegare</b> ${L.length?`<span class="lkbad">${L.length}</span>`:''}<div class="meta" style="font-size:12px">Prenotazioni con un nome che non corrisponde a nessuna allieva. Collegale e le vedranno nella loro area.</div></summary>
+  el.innerHTML=`<details class="panel" data-k="link" ${openK.has('link')||L.length?'open':''} style="margin-bottom:14px;${L.length+D.length?'border:2px solid #e08a1e':''}"><summary style="cursor:pointer"><b>🔗 Lezioni da collegare</b> ${L.length+D.length?`<span class="lkbad">${L.length+D.length}</span>`:''}<div class="meta" style="font-size:12px">Prenotazioni con un nome che non corrisponde a nessuna allieva. Collegale e le vedranno nella loro area.</div></summary>
     ${L.map(g=>`<div class="lkrow" data-lk="${esc(g.k)}"><div style="min-width:0"><b style="font-weight:600">${esc(g.n)}</b><div class="meta" style="font-size:12px">${g.c} lezion${g.c===1?'e':'i'}${g.d?' · prossima '+esc(parse(g.d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})):''}</div></div>
       <select aria-label="Allieva per ${esc(g.n)}"><option value="">Scegli l'allieva…</option>${opt}</select><button class="btn" type="button" data-lkok style="min-height:36px;padding:4px 12px">Collega</button><button class="link" type="button" data-lkno style="min-height:0;padding:2px 0;font-size:12px">Non è un'allieva</button></div>`).join('')}
-    ${!L.length?'<p class="meta" style="margin:8px 0 0">Tutto collegato ✓</p>':''}
+    ${D.length?`<div class="sect2" style="margin:14px 0 2px">👥 Lezioni con una seconda allieva</div><p class="meta" style="font-size:12px;margin:0 0 4px">Lezioni in due o con un'altra iscritta scritta nelle note: scegli chi era e la conterà anche per lei.</p>
+      ${(lkAll?D:D.slice(0,15)).map(o=>`<div class="lkrow" data-lk2="${o.x.l.id}|${o.x.l.private.indexOf(o.x.p)}"><div style="min-width:0"><b style="font-weight:600">${esc(parse(o.x.data).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'2-digit'}))}${o.x.ora?' · '+esc(o.x.ora):''} · ${esc(o.x.nome)}</b><div class="meta" style="font-size:12px">${o.x.p.due?'👥 In due':''}${o.txt?(o.x.p.due?' · ':'')+'“'+esc(o.txt.slice(0,80))+'”':''}</div></div>
+        <select aria-label="Seconda allieva"><option value="">Scegli l'allieva…</option>${AL.filter(a=>!o.main.includes(a.code)).map(a=>`<option value="${a.code}" ${a.code===o.sug?'selected':''}>${esc(a.nome)}</option>`).join('')}</select><button class="btn" type="button" data-lk2ok style="min-height:36px;padding:4px 12px">Collega</button><button class="link" type="button" data-lk2no style="min-height:0;padding:2px 0;font-size:12px">Nessuna allieva</button></div>`).join('')}
+      ${D.length>15&&!lkAll?`<button class="link" type="button" data-lkall style="min-height:0;padding:8px 0 0">Mostra tutte (${D.length})</button>`:''}`:''}
+    ${!L.length&&!D.length?'<p class="meta" style="margin:8px 0 0">Tutto collegato ✓</p>':''}
     ${done.length?`<details style="margin-top:10px"><summary class="meta" style="cursor:pointer;font-size:12.5px">Già collegati (${done.length})</summary>${done.map(x=>`<div class="lkdone"><span>“${esc(x.k)}” → <b>${esc(x.a.nome)}</b></span><button class="link" type="button" data-lkdel="${esc(x.k)}" style="min-height:0;padding:0;font-size:12px">Scollega</button></div>`).join('')}</details>`:''}
     ${(S.aliasNo||[]).length?`<button class="link" type="button" data-lkreset style="min-height:0;padding:8px 0 0;font-size:12px">Mostra di nuovo i nomi nascosti (${S.aliasNo.length})</button>`:''}</details>`}
 const lkAfter=msg=>{privCache=null;totCache=null;save();pubAllieve();rPres();fatto(msg)};
@@ -4230,6 +4243,10 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
   if(b=t.closest('[data-lkok]')){const row=b.closest('[data-lk]'),c=row.querySelector('select').value;if(!c){row.querySelector('select').focus();return}const k=row.dataset.lk,a=S.allievi.find(x=>x.code===c);off();S.alias={...(S.alias||{}),[k]:c};openK.add('link');lkAfter(`Collegata a ${a?a.nome:'allieva'} ✓`);return}
   if(b=t.closest('[data-lkno]')){const k=b.closest('[data-lk]').dataset.lk;off();S.aliasNo=[...new Set([...(S.aliasNo||[]),k])];openK.add('link');lkAfter('Nascosto: non è un\'allieva');return}
   if(b=t.closest('[data-lkdel]')){const k=b.dataset.lkdel;off();const o={...(S.alias||{})};delete o[k];S.alias=o;openK.add('link');lkAfter('Scollegato');return}
+  if(t.closest('[data-lkall]')){lkAll=true;rLink();return}
+  if(b=t.closest('[data-lk2ok],[data-lk2no]')){const row=b.closest('[data-lk2]'),[lid,i]=row.dataset.lk2.split('|'),l=S.lavoro.find(x=>x.id===lid),p=l&&l.private[+i];if(!p)return;
+    const c=b.dataset.lk2ok!==undefined?row.querySelector('select').value:'-';if(!c){row.querySelector('select').focus();return}const a=S.allievi.find(x=>x.code===c);
+    off();p.alv2=c;if(a)p.con=a.nome;openK.add('link');lkAfter(c==='-'?'Segnata senza seconda allieva':`Contata anche per ${a?a.nome:'l\'allieva'} ✓`);return}
   if(t.closest('[data-lkreset]')){off();S.aliasNo=[];openK.add('link');lkAfter('Nomi di nuovo visibili');return}});
 function rRank(){const el=$('prRank');if(!el)return;if(!S.allievi.length){el.innerHTML='';return}
   el.innerHTML=`<details class="panel" data-k="rank" ${openK.has('rank')?'open':''} style="margin-bottom:14px"><summary style="cursor:pointer"><b>🏆 Classifica</b> <span class="meta" style="font-size:12px">solo tua · le allieve non la vedono</span></summary><div id="rankBody"></div></details>`;
