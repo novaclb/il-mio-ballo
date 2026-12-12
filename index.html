@@ -860,6 +860,8 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .welc{position:fixed;inset:0;z-index:300;background:rgba(23,19,28,.55);display:grid;place-items:center;padding:24px;animation:wf .25s}@keyframes wf{from{opacity:0}}
 .welcin{background:#fff;border-radius:26px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}.welcin h2{margin:8px 0 6px}.welcin p{color:#57525e;line-height:1.5;margin:0 0 14px}
 .welic{font-size:34px;width:72px;height:72px;margin:0 auto;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#e0245e,#ff7a59);color:#fff}.weldots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}.weldots i{width:7px;height:7px;border-radius:9px;background:#e3dfe8}.weldots i.on{width:20px;background:#e0245e}
+.lkrow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.lkrow select{grid-column:1;min-height:36px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff;width:100%}.lkrow [data-lkno]{grid-column:1/-1;justify-self:start}
+.lkbad{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#e08a1e;color:#fff;font-size:12px;font-weight:800;margin-left:4px}.lkdone{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13px;border-top:1px solid var(--line)}
 .rkrow{border-top:1px solid var(--line)}.rkrow>summary{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer;list-style:none}.rkrow>summary::-webkit-details-marker{display:none}
 .rkn{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#8a8a95;font-size:14px}.rkn.m0{background:#f5c542;color:#6b4e00}.rkn.m1{background:#d6d9df;color:#4a4f57}.rkn.m2{background:#e3a374;color:#5c3010}.rkbar{display:block;height:5px;border-radius:9px;background:#f1eff4;margin-top:4px;overflow:hidden}.rkbar i{display:block;height:100%;background:linear-gradient(90deg,#0f8a7e,#5b8def)}.rkpt{font-size:16px}
 .rkdet{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:0 0 10px 38px;font-size:13px}
@@ -1033,6 +1035,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 
 <section id="pres" hidden>
   <div id="prTop"></div>
+  <div id="prLnk"></div>
   <div id="prBody"></div>
   <div class="sect2">Analisi</div>
   <div id="prCons"></div>
@@ -2387,7 +2390,7 @@ function prMigra(){if(S.scuolePres&&S.scuolePres.length||!S.allievi.length)retur
   S.allievi.forEach(a=>{if(a.scuolaId)return;const k=lk(a.scuola||'Scuola');if(!m[k]){m[k]={id:uid(),nome:a.scuola||'Scuola',classi:[]};S.scuolePres.push(m[k])}const sc=m[k],gn=(a.gruppo||'medie');let c=sc.classi.find(c=>lk(c.nome)===gn);if(!c){c={id:uid(),nome:gn[0].toUpperCase()+gn.slice(1)};sc.classi.push(c)}
     const ok=Object.keys(S.pres).filter(x=>x.endsWith('|'+lk(a.scuola)));ok.forEach(x=>{const nk=x.slice(0,10)+'|'+sc.id;S.pres[nk]=S.pres[nk]||{};if(S.pres[x][a.id])S.pres[nk][a.id]=S.pres[x][a.id]});
     a.scuolaId=sc.id;a.classeId=c.id;a.sett=!!(a.giorni&&a.giorni.length)});Object.keys(S.pres).forEach(x=>{if(!/\|[a-z0-9]{6,}$/.test(x)||x.includes(' '))delete S.pres[x]})}
-function rPres(){if(!$('prBody'))return;rCons();rInatt();rAndamShell();rRank();if(!S.scuolePres)S.scuolePres=[];prMigra();const SC=S.scuolePres,t=today();if(!prD)prD=t;
+function rPres(){if(!$('prBody'))return;rLink();rCons();rInatt();rAndamShell();rRank();if(!S.scuolePres)S.scuolePres=[];prMigra();const SC=S.scuolePres,t=today();if(!prD)prD=t;
   if(!SC.find(x=>x.id===prSc))prSc=(SC.find(x=>x.id===S.presScuola)||SC[0]||{}).id||null;const sc=SC.find(x=>x.id===prSc);
   if(!sc){$('prTop').innerHTML='';$('prBody').innerHTML=`<div class="panel" style="text-align:center;padding:28px 20px"><div style="font-size:40px">🏫</div><h3 style="margin:8px 0 4px">Crea la tua prima scuola</h3><p class="meta" style="margin:0 0 14px">Poi crei le classi e scrivi i nomi delle allieve.</p><form data-prnewsc style="display:flex;gap:8px;grid-template-columns:none"><input name="n" required placeholder="Nome della scuola" style="flex:1;min-width:0"><button class="btn">Crea</button></form></div>`;$('prPdf').innerHTML='';return}
   const R=S.pres[prKey(prD,sc.id)]||{},A=S.allievi.filter(a=>a.scuolaId===sc.id);
@@ -3254,12 +3257,14 @@ function alvQuizTab(A,Q,PREV){const R=A.quiz||[],E=A.esame,er=E&&R.find(r=>r.eid
 const SC_W={p:50,v:15,g:20,o:15},SC_T={v:6,g:2};
 const nTok=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z]+/).filter(x=>x.length>1);
 const nmOk=(A,T)=>{T=T instanceof Set?T:new Set(T);return!!A.length&&(A.every(w=>T.has(w))||(T.size>=2&&[...T].every(w=>A.includes(w))))};
-const alvHas=(a,alv,nome)=>alv?alv===a.code:nmOk(nTok(a.nome),nTok(nome));
+const nmKey=n=>nTok(String(n||'').replace(/\(online[^)]*\)/i,'')).sort().join(' ');
+const aliasOf=k=>(S.alias||{})[k];
+const alvHas=(a,alv,nome)=>{if(alv)return alv===a.code;const al=aliasOf(nmKey(nome));return al?al===a.code:nmOk(nTok(a.nome),nTok(nome))};
 let privCache=null;
 let totCache=null;
-function totOf(a){let p=0;for(const k in S.pres){if(k.slice(11)===a.scuolaId&&S.pres[k][a.id]==='p')p++}const t=today();if(!totCache||totCache.t!==t||totCache.n!==S.lavoro.length)totCache={t,n:S.lavoro.length,L:lezioni('0000-01-01',t).map(x=>({alv:x.p&&x.p.alv||'',T:new Set(nTok(x.nome))}))};
-  const A=nTok(a.nome);return{p,v:totCache.L.filter(x=>x.alv?x.alv===a.code:nmOk(A,x.T)).length}}
-function privCount(a){const t=today();if(!privCache||privCache.t!==t)privCache={t,L:lezioni(addD(t,-90),t).map(x=>({alv:x.p&&x.p.alv||'',T:new Set(nTok(x.nome))}))};const A=nTok(a.nome);return privCache.L.filter(x=>x.alv?x.alv===a.code:nmOk(A,x.T)).length}
+function totOf(a){let p=0;for(const k in S.pres){if(k.slice(11)===a.scuolaId&&S.pres[k][a.id]==='p')p++}const t=today();if(!totCache||totCache.t!==t||totCache.n!==S.lavoro.length)totCache={t,n:S.lavoro.length,L:lezioni('0000-01-01',t).map(x=>({alv:x.p&&x.p.alv||'',k:nmKey(x.nome),T:new Set(nTok(x.nome))}))};
+  const A=nTok(a.nome);return{p,v:totCache.L.filter(x=>x.alv?x.alv===a.code:aliasOf(x.k)?aliasOf(x.k)===a.code:nmOk(A,x.T)).length}}
+function privCount(a){const t=today();if(!privCache||privCache.t!==t)privCache={t,L:lezioni(addD(t,-90),t).map(x=>({alv:x.p&&x.p.alv||'',k:nmKey(x.nome),T:new Set(nTok(x.nome))}))};const A=nTok(a.nome);return privCache.L.filter(x=>x.alv?x.alv===a.code:aliasOf(x.k)?aliasOf(x.k)===a.code:nmOk(A,x.T)).length}
 function weekKey(d){const x=parse(d);x.setDate(x.getDate()+3-(x.getDay()+6)%7);const w1=new Date(x.getFullYear(),0,4);return x.getFullYear()+'-W'+String(1+Math.round(((x-w1)/864e5-3+(w1.getDay()+6)%7)/7)).padStart(2,'0')}
 const weekMon=d=>{const x=parse(d);return addD(d,-((x.getDay()+6)%7))};
 function scoreOf(A){const t=today(),m3=addD(t,-90),P=(A.pres||[]).slice(0,3),pp=P.reduce((s,x)=>s+x.p,0),pa=P.reduce((s,x)=>s+x.a,0);
@@ -4198,12 +4203,34 @@ let rankP=30,rankSc='';
 const RKW={p:['Presenze',10],v:['Private',15],g:['Gare',20],q:['Quiz',5],e:['Esami',10],o:['Obiettivi',3],s:['Pillola',2]};
 function rankOf(a,days){const t=today(),from=addD(t,-days),fromT=parse(from).getTime(),d=a.code&&alvDocs[a.code]||{},n={p:0,v:0,g:0,q:0,e:0,o:0,s:0};
   for(const k in S.pres){const dd=k.slice(0,10);if(dd>=from&&dd<=t&&k.slice(11)===a.scuolaId&&S.pres[k][a.id]==='p')n.p++}
-  const A=nTok(a.nome);lezioni(from,t).forEach(x=>{const al=x.p&&x.p.alv;if(al?al===a.code:nmOk(A,nTok(x.nome)))n.v++});
+  const A=nTok(a.nome);lezioni(from,t).forEach(x=>{const al=x.p&&x.p.alv;if(alvHas(a,al,x.nome))n.v++});
   n.g=(d.gare||[]).filter(g=>g.pos&&g.data>=from&&g.data<=t).length;
   (d.quiz||[]).forEach(r=>{if(r.t>=fromT&&r.esito!=='in corso'){if(r.tipo==='e')n.e++;else n.q++}});n.q=Math.min(n.q,10);
   const W=new Set();for(let i=0;i<=days;i+=7)W.add(weekKey(addD(t,-i)));(d.obi||[]).forEach(w=>{if(W.has(w.w))n.o+=w.it.filter(i=>i.ok).length});
   n.s=Math.min(serieVal(d.serie),15);
   const pt=Object.keys(n).reduce((s,k)=>s+n[k]*RKW[k][1],0);return{a,n,pt}}
+// ---- collegare a mano le lezioni prenotate con un nome diverso
+function linkList(){const t=today(),G=new Map(),no=new Set(S.aliasNo||[]),AL=S.allievi.filter(a=>a.code);if(!AL.length)return{L:[],done:[]};
+  const add=(nome,d,alv)=>{if(alv)return;const k=nmKey(nome);if(!k||no.has(k)||aliasOf(k))return;if(AL.some(a=>nmOk(nTok(a.nome),nTok(nome))))return;
+    const g=G.get(k)||{k,n:String(nome).replace(/\s*\(online[^)]*\)/i,'').trim(),c:0,d:''};g.c++;if(d>=t&&(!g.d||d<g.d))g.d=d;G.set(k,g)};
+  lezioni(addD(t,-120),addD(t,90)).forEach(x=>add(x.nome,x.data,x.p&&x.p.alv));
+  (reqs||[]).forEach(q=>{if(q.stato==='attesa'&&q.data>=t)add(`${q.nome||''} ${q.cognome||''}`,q.data,q.alv)});
+  const done=Object.entries(S.alias||{}).map(([k,c])=>({k,c,a:AL.find(a=>a.code===c)})).filter(x=>x.a);
+  return{L:[...G.values()].sort((a,b)=>(b.d||'')<(a.d||'')?1:-1),done}}
+function rLink(){const el=$("prLnk");if(!el)return;const{L,done}=linkList();if(!L.length&&!done.length){el.innerHTML='';return}
+  const AL=S.allievi.filter(a=>a.code).sort((a,b)=>a.nome.localeCompare(b.nome)),opt=AL.map(a=>`<option value="${a.code}">${esc(a.nome)}</option>`).join('');
+  el.innerHTML=`<details class="panel" data-k="link" ${openK.has('link')||L.length?'open':''} style="margin-bottom:14px;${L.length?'border:2px solid #e08a1e':''}"><summary style="cursor:pointer"><b>🔗 Lezioni da collegare</b> ${L.length?`<span class="lkbad">${L.length}</span>`:''}<div class="meta" style="font-size:12px">Prenotazioni con un nome che non corrisponde a nessuna allieva. Collegale e le vedranno nella loro area.</div></summary>
+    ${L.map(g=>`<div class="lkrow" data-lk="${esc(g.k)}"><div style="min-width:0"><b style="font-weight:600">${esc(g.n)}</b><div class="meta" style="font-size:12px">${g.c} lezion${g.c===1?'e':'i'}${g.d?' · prossima '+esc(parse(g.d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})):''}</div></div>
+      <select aria-label="Allieva per ${esc(g.n)}"><option value="">Scegli l'allieva…</option>${opt}</select><button class="btn" type="button" data-lkok style="min-height:36px;padding:4px 12px">Collega</button><button class="link" type="button" data-lkno style="min-height:0;padding:2px 0;font-size:12px">Non è un'allieva</button></div>`).join('')}
+    ${!L.length?'<p class="meta" style="margin:8px 0 0">Tutto collegato ✓</p>':''}
+    ${done.length?`<details style="margin-top:10px"><summary class="meta" style="cursor:pointer;font-size:12.5px">Già collegati (${done.length})</summary>${done.map(x=>`<div class="lkdone"><span>“${esc(x.k)}” → <b>${esc(x.a.nome)}</b></span><button class="link" type="button" data-lkdel="${esc(x.k)}" style="min-height:0;padding:0;font-size:12px">Scollega</button></div>`).join('')}</details>`:''}
+    ${(S.aliasNo||[]).length?`<button class="link" type="button" data-lkreset style="min-height:0;padding:8px 0 0;font-size:12px">Mostra di nuovo i nomi nascosti (${S.aliasNo.length})</button>`:''}</details>`}
+const lkAfter=msg=>{privCache=null;totCache=null;save();pubAllieve();rPres();fatto(msg)};
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let b;
+  if(b=t.closest('[data-lkok]')){const row=b.closest('[data-lk]'),c=row.querySelector('select').value;if(!c){row.querySelector('select').focus();return}const k=row.dataset.lk,a=S.allievi.find(x=>x.code===c);off();S.alias={...(S.alias||{}),[k]:c};openK.add('link');lkAfter(`Collegata a ${a?a.nome:'allieva'} ✓`);return}
+  if(b=t.closest('[data-lkno]')){const k=b.closest('[data-lk]').dataset.lk;off();S.aliasNo=[...new Set([...(S.aliasNo||[]),k])];openK.add('link');lkAfter('Nascosto: non è un\'allieva');return}
+  if(b=t.closest('[data-lkdel]')){const k=b.dataset.lkdel;off();const o={...(S.alias||{})};delete o[k];S.alias=o;openK.add('link');lkAfter('Scollegato');return}
+  if(t.closest('[data-lkreset]')){off();S.aliasNo=[];openK.add('link');lkAfter('Nomi di nuovo visibili');return}});
 function rRank(){const el=$('prRank');if(!el)return;if(!S.allievi.length){el.innerHTML='';return}
   el.innerHTML=`<details class="panel" data-k="rank" ${openK.has('rank')?'open':''} style="margin-bottom:14px"><summary style="cursor:pointer"><b>🏆 Classifica</b> <span class="meta" style="font-size:12px">solo tua · le allieve non la vedono</span></summary><div id="rankBody"></div></details>`;
   if(openK.has('rank'))rRankBody()}
