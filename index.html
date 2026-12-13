@@ -84,10 +84,10 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
 .bkt button[aria-pressed=true]{border-color:var(--ruby);background:var(--ruby2);color:var(--ruby)}
 </style>
 <div id="alv" hidden><div class="bk">
-  <div class="ahero"><h1 id="alvTitle">La tua area</h1><p id="alvSub"></p><p id="alvFrase" class="afrase"></p><div class="astats" id="alvStats"></div></div><div id="alvBody"></div>
+  <div class="ahero"><div id="alvBrand"></div><h1 id="alvTitle">La tua area</h1><p id="alvSub"></p><p id="alvFrase" class="afrase"></p><div class="astats" id="alvStats"></div></div><div id="alvBody"></div>
 </div><nav id="alvNav" class="anav" hidden></nav></div>
 <div id="book" hidden><div class="bk">
-  <div class="logo" style="width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#e0245e,#ff7a59);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px">B</div>
+  <div id="bkBrand" style="margin-bottom:6px"></div>
   <h1 id="bkTitle">Prenota una lezione</h1>
   <p class="meta" id="bkSub" style="margin:0 0 16px">Scegli giorno e orario. La lezione è prenotata quando arriva la conferma.</p>
   <form id="fBk">
@@ -857,6 +857,20 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .pillin{margin:6px 0 4px;padding:12px;border-radius:14px;background:#fffaf3;border:1px solid #f6e2c4}.pillin .pq{margin:6px 0 8px}
 .hlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.hlinks .smallcta{margin:0}
 .medmore{margin-top:8px}.medmore>summary{cursor:pointer;font-size:13px;color:#57525e;padding:6px 0}.datibox>summary{list-style:none}.datibox>summary::-webkit-details-marker{display:none}
+.snb{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.14em;color:#5a1430}.snb b{font-weight:900;letter-spacing:.16em}.snb.lt{color:rgba(255,255,255,.92)}.snm{flex:none;display:block}
+#alvBrand{margin-bottom:6px}.ahero.mini #alvBrand{display:none}
+.andt.a4{grid-template-columns:repeat(4,1fr)!important;display:grid}.andt.a4 button{font-size:12px;padding-left:2px;padding-right:2px}
+.rcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:#fff;background:linear-gradient(120deg,#2a0a1f,#b3164e 60%,#ff7a59);padding:14px}.rcard b{font-size:15.5px}.rcard span span{font-size:13px;opacity:.85}.rcic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.rcp{position:fixed;inset:0;z-index:400;background:linear-gradient(160deg,#2a0a1f,#8e1240 55%,#ff7a59);color:#fff;display:flex;flex-direction:column;animation:wf .25s}
+.rcbar{display:flex;gap:4px;padding:max(14px,env(safe-area-inset-top)) 14px 0}.rcbar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}.rcbar i.d{background:#fff}.rcbar i.a::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:rcb 4.2s linear forwards}@keyframes rcb{from{transform:scaleX(0)}}
+.rcclose{position:absolute;top:max(22px,calc(env(safe-area-inset-top) + 10px));right:12px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:24px;cursor:pointer}
+.rcslide{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 28px;animation:rcin .45s ease-out}@keyframes rcin{from{opacity:0;transform:scale(.96)}}
+.rcl{font-size:18px;opacity:.85}.rct{font-size:46px;font-weight:900;text-transform:capitalize;line-height:1.05;margin:4px 0}.rct.sm{font-size:32px;text-transform:none}.rcn{font-size:96px;font-weight:900;line-height:1;margin:6px 0}.rcn.sm{font-size:64px}.rcs{font-size:15.5px;opacity:.9;margin-top:12px;max-width:320px;line-height:1.45}.rcbig{margin-bottom:14px;animation:rcspin 6s linear infinite}@keyframes rcspin{to{transform:rotate(360deg)}}
+.rccard{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:22px 20px;width:100%;max-width:340px}.rcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rcgrid div{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 6px}.rcgrid b{display:block;font-size:34px;font-weight:900}.rcgrid span{font-size:12.5px;opacity:.85}
+.rcact{display:grid;gap:8px;width:100%;max-width:340px;margin-top:16px}.rcact .btn.alt{background:rgba(255,255,255,.16);color:#fff}
+.rcnav{position:absolute;inset:60px 0 0 0;display:grid;grid-template-columns:30% 70%;z-index:2}
+.ptl{position:relative;margin-top:6px}.ptl::before{content:"";position:absolute;left:17px;top:6px;bottom:6px;width:2px;background:#f1d6df}.pev{position:relative;display:flex;gap:12px;padding:8px 0}.pev b{display:block;font-size:14.5px}.pdot{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #f1d6df;font-size:16px;z-index:1}
+.pgoals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pgoals span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#e6f6ef;color:#0f7a52}
 .mission{padding:14px}.mshead{display:flex;gap:12px;align-items:center;margin-bottom:6px}.msring{width:54px;height:54px;flex:none;transform:rotate(-90deg)}.msring circle{fill:none;stroke-width:6}.msring .bg{stroke:#f1eff4}.msring .fg{stroke:#e0245e;stroke-linecap:round;transition:stroke-dasharray .6s}.msring text{transform:rotate(90deg);transform-origin:25px 25px;font-size:12px;font-weight:800;fill:#17131c}
 .msrow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.msrow b{display:block;font-size:14.5px}.msrow span span{display:block}.msrow>span:nth-child(2)>span{font-size:12.5px;color:#8a8a95}
 .msck{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fdeef3;color:#e0245e;font-size:15px}.msrow.ok .msck{background:#0f8a5f;color:#fff}.msrow.ok b{text-decoration:line-through;color:#8a8a95}
@@ -869,8 +883,8 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .lkm{padding:9px 0;border-top:1px solid var(--line)}.lked{display:grid;gap:8px;margin:8px 0 2px 0;padding:10px;background:#fbfafc;border-radius:12px}.lked label{display:grid;gap:3px;font-size:12.5px;color:#57525e;font-weight:600}.lked select{min-height:36px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff}
 .epos{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f1eff4;color:#57525e;font-size:11.5px;font-weight:800;margin-right:8px;vertical-align:1px}.epos.p1{background:#f5c542;color:#6b4e00}.epos.p2{background:#d6d9df;color:#4a4f57}.epos.p3{background:#e3a374;color:#5c3010}
 .schrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;cursor:pointer}
-.schval{display:grid;grid-template-columns:1fr 1fr;gap:8px}.schval label{display:grid;gap:3px;font-size:12.5px;font-weight:600;color:#57525e}.schval select{min-height:38px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff}
-#fSch label{display:grid;gap:4px;font-size:13px;font-weight:600}#fSch textarea{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;resize:vertical}
+.schrow2{padding:10px 2px;border-top:1px solid var(--line)}.schtop{display:flex;align-items:center;gap:8px}.schv{margin-top:8px;padding:10px;background:#fbfafc;border-radius:12px}
+.schvr{display:grid;gap:4px;padding:5px 0}.schvr>span{font-size:13px;font-weight:600}.schvr>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.schvr button{min-height:34px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:12.5px;cursor:pointer}.schvr button[aria-pressed=true]{background:#17131c;color:#fff;border-color:#17131c}
 .lkbad{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#e08a1e;color:#fff;font-size:12px;font-weight:800;margin-left:4px}.lkdone{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13px;border-top:1px solid var(--line)}
 .rkrow{border-top:1px solid var(--line)}.rkrow>summary{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer;list-style:none}.rkrow>summary::-webkit-details-marker{display:none}
 .rkn{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#8a8a95;font-size:14px}.rkn.m0{background:#f5c542;color:#6b4e00}.rkn.m1{background:#d6d9df;color:#4a4f57}.rkn.m2{background:#e3a374;color:#5c3010}.rkbar{display:block;height:5px;border-radius:9px;background:#f1eff4;margin-top:4px;overflow:hidden}.rkbar i{display:block;height:100%;background:linear-gradient(90deg,#0f8a7e,#5b8def)}.rkpt{font-size:16px}
@@ -1052,7 +1066,6 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
   <div id="prInatt"></div>
   <div id="prAnd"></div>
   <div id="prRank"></div>
-  <div id="prSch"></div>
   <div id="prPdf" style="margin:4px 0 20px"></div>
 </section>
 <section id="bach" hidden>
@@ -2401,7 +2414,7 @@ function prMigra(){if(S.scuolePres&&S.scuolePres.length||!S.allievi.length)retur
   S.allievi.forEach(a=>{if(a.scuolaId)return;const k=lk(a.scuola||'Scuola');if(!m[k]){m[k]={id:uid(),nome:a.scuola||'Scuola',classi:[]};S.scuolePres.push(m[k])}const sc=m[k],gn=(a.gruppo||'medie');let c=sc.classi.find(c=>lk(c.nome)===gn);if(!c){c={id:uid(),nome:gn[0].toUpperCase()+gn.slice(1)};sc.classi.push(c)}
     const ok=Object.keys(S.pres).filter(x=>x.endsWith('|'+lk(a.scuola)));ok.forEach(x=>{const nk=x.slice(0,10)+'|'+sc.id;S.pres[nk]=S.pres[nk]||{};if(S.pres[x][a.id])S.pres[nk][a.id]=S.pres[x][a.id]});
     a.scuolaId=sc.id;a.classeId=c.id;a.sett=!!(a.giorni&&a.giorni.length)});Object.keys(S.pres).forEach(x=>{if(!/\|[a-z0-9]{6,}$/.test(x)||x.includes(' '))delete S.pres[x]})}
-function rPres(){if(!$('prBody'))return;rLink();rCons();rInatt();rAndamShell();rRank();rScheda();if(!S.scuolePres)S.scuolePres=[];prMigra();const SC=S.scuolePres,t=today();if(!prD)prD=t;
+function rPres(){if(!$('prBody'))return;rLink();rCons();rInatt();rAndamShell();rRank();if(!S.scuolePres)S.scuolePres=[];prMigra();const SC=S.scuolePres,t=today();if(!prD)prD=t;
   if(!SC.find(x=>x.id===prSc))prSc=(SC.find(x=>x.id===S.presScuola)||SC[0]||{}).id||null;const sc=SC.find(x=>x.id===prSc);
   if(!sc){$('prTop').innerHTML='';$('prBody').innerHTML=`<div class="panel" style="text-align:center;padding:28px 20px"><div style="font-size:40px">🏫</div><h3 style="margin:8px 0 4px">Crea la tua prima scuola</h3><p class="meta" style="margin:0 0 14px">Poi crei le classi e scrivi i nomi delle allieve.</p><form data-prnewsc style="display:flex;gap:8px;grid-template-columns:none"><input name="n" required placeholder="Nome della scuola" style="flex:1;min-width:0"><button class="btn">Crea</button></form></div>`;$('prPdf').innerHTML='';return}
   const R=S.pres[prKey(prD,sc.id)]||{},A=S.allievi.filter(a=>a.scuolaId===sc.id);
@@ -2628,12 +2641,13 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     fdb.doc('allieve/'+code).update({serie:S1}).catch(()=>alert('Non salvato, controlla la connessione.'))}
   body.addEventListener('submit',e=>{if(e.target.id==='fPlV'){e.preventDefault();const d=e.target.d.value;if(d)planSet(P=>({...P,v:[...new Set([...(P.v||[]),d])]}))}});
   const welcome=()=>{if(PREV||!A)return;const K='ilmioballo.welc.'+code;try{if(localStorage.getItem(K))return;localStorage.setItem(K,'1')}catch(e){return}
-    const nm=A.nome.split(' ')[0],SL=[['💃',`Benvenuta, ${esc(nm)}!`,'Questa è la tua area: notizie del maestro, la pillola del giorno, le tue gare e i tuoi progressi.'],['🏠','Tutto è nella barra in basso','<b>Home</b> per le novità · <b>Calendario</b> per gare e la tua settimana · <b>Andamento</b> per obiettivi e numeri · <b>Profilo</b> per medaglie e dati.'],['📝','Ultimo passo','Completa il <b>Profilo</b> con i dati per le gare e aggiungi questa pagina alla <b>schermata Home</b> del telefono: la apri con un tocco.']];
+    const nm=A.nome.split(' ')[0],SL=[[snMark(44,'#fff'),`Benvenuta, ${esc(nm)}!`,'Questa è la tua area: notizie del maestro, la pillola del giorno, le tue gare e i tuoi progressi.'],['🏠','Tutto è nella barra in basso','<b>Home</b> per le novità · <b>Calendario</b> per gare e la tua settimana · <b>Andamento</b> per obiettivi e numeri · <b>Profilo</b> per medaglie e dati.'],['📝','Ultimo passo','Completa il <b>Profilo</b> con i dati per le gare e aggiungi questa pagina alla <b>schermata Home</b> del telefono: la apri con un tocco.']];
     let i=0;const ov=document.createElement('div');ov.className='welc';document.body.appendChild(ov);
     const show=()=>{const[ic,ti,tx]=SL[i];ov.innerHTML=`<div class="welcin"><div class="welic">${ic}</div><h2>${ti}</h2><p>${tx}</p><div class="weldots">${SL.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn" type="button">${i<SL.length-1?'Avanti':'Inizia'}</button></div>`;
       ov.querySelector('.btn').onclick=()=>{if(++i<SL.length)show();else ov.remove()}};show()};
   const draw=()=>{if(!A)return;const nm=A.nome.split(' ')[0],NN=N.filter(n=>destOk(n,A)),R=A.risp||{},let_=A.letti||[],AV=[...(A.avvisi||[])].reverse(),nNew=NN.filter(n=>n.chiedi!==false&&!R[n.id]&&(!n.data||n.data>=today())).length,nAv=AV.filter(v=>!let_.includes(v.id)).length;
     const E=evts(NN),EF=E.filter(e=>e.d>=today()),nx=EF[0],D_=A.dati||{},datiOk=!!(D_.cf&&D_.tel&&D_.ind);
+    {const ab=$('alvBrand');if(ab&&!ab.innerHTML)ab.innerHTML=snBrand(true)}
     {const hh=document.querySelector('#alv .ahero');if(hh)hh.classList.toggle('mini',tab!=='home')}
     $('alvTitle').textContent=tab==='home'?'Ciao '+nm+'! 👋':nm+' · '+({cal:'Calendario',pres:'Andamento',vid:'Studio',quiz:'Studio',stu:'Studio',me:'Profilo'}[tab]||'');$('alvSub').textContent=[A.scuola,A.classe].filter(Boolean).join(' · ')+(A.u?' · con '+A.u:'');
     $('alvFrase').textContent='“'+fraseOggi(CT)+'”';
@@ -2657,6 +2671,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       // 1) in evidenza: massimo 3 riquadri, in ordine di importanza
       UR.forEach(n=>EV.push(`<div class="ncard urgbox"><div style="font-size:12px;font-weight:800;letter-spacing:.08em">🚨 URGENTE</div><b style="font-size:18px;display:block;margin-top:2px">${esc(n.titolo)}</b>${n.data?`<div style="font-size:13px;opacity:.9">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</div>`:''}${n.testo?`<p style="white-space:pre-wrap;margin:6px 0 0">${esc(n.testo)}</p>`:''}${nRisp(n)?`<div class="arisp urga" style="grid-template-columns:repeat(${nRisp(n).length},1fr)">${nRisp(n).map(([k,l])=>`<button type="button" data-ar="${n.id}|${k}" aria-pressed="${!!(R[n.id]&&R[n.id].r===k)}">${l}</button>`).join('')}</div>${R[n.id]?'<div style="font-size:12px;margin-top:6px;opacity:.9">✓ Risposta inviata al maestro</div>':''}`:''}</div>`));
       {const L=(A.lez||[]).filter(l=>l.s==='ok'&&cdNum(l.d)>=0&&cdNum(l.d)<=1)[0];if(L)EV.push(`<button type="button" class="ncard acard hcta" data-at="cal"><span style="font-size:28px">📅</span><span><b>${cdNum(L.d)===0?'Oggi':'Domani'} hai lezione privata${L.o?' alle '+esc(L.o):''}</b><br><span class="meta">${L.on?'Online':'In sala'} · tocca per vedere tutte</span></span><span class="go">›</span></button>`)}
+      {const rm=mPrevK(today().slice(0,7));if(+today().slice(8)<=10){let sn=null;try{sn=localStorage.getItem('ilmioballo.rcp.'+code+rm)}catch(e){}const R=recapData(A,rm);if(!sn&&recapHas(R))EV.unshift(`<button type="button" class="ncard rcard" data-recap="${rm}"><span class="rcic">${snMark(30,'#fff')}</span><span><b>Il tuo mese di ${esc(mLabel(rm))} è pronto ✨</b><br><span>Guardalo in 20 secondi ▶</span></span></button>`)}}
       if(qPend)EV.push(`<button type="button" class="ncard acard hcta qexam" data-at="quiz"><span style="font-size:30px">⚡</span><span><b>Esame a sorpresa!</b><br><span class="meta">${esc(A.esame.titolo)} · ${A.esame.min} minuti</span></span><span class="go">›</span></button>`);
       {const AP=[...(A.app||[])].reverse(),K='ilmioballo.ap.'+code;let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}const nw=AP.find(x=>!seen.includes(x.id));
         if(nw){EV.push(`<div class="ncard apcard"><div class="confetti">${'<i></i>'.repeat(14)}</div><div class="apic">👏</div><div><div class="lbl">Il maestro ti applaude</div><b style="font-size:18px">${esc(nw.txt)}</b></div></div>`);if(!PREV)setTimeout(()=>{try{localStorage.setItem(K,JSON.stringify(AP.map(x=>x.id)))}catch(e){}},5000)}}
@@ -2685,7 +2700,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       h+=EV.slice(3).join('');
       h+=`<div class="hlinks"><button type="button" class="ncard hcta smallcta" data-book><span>📅</span><span><b>Prenota una lezione</b></span><span class="go">›</span></button>${!datiOk?`<button type="button" class="ncard hcta smallcta" data-at="me"><span>📝</span><span><b>Completa i dati gare</b></span><span class="go">›</span></button>`:''}</div>`;
       // 4) notizie e messaggi già letti
-      h+=`<div class="sect">📣 Notizie${nNew?` <i class="nb">${nNew} da rispondere</i>`:''}</div>`+(NN.filter(n=>!UR.includes(n)).map(newsCard).join('')||'<p class="meta">Nessuna notizia per ora.</p>');
+      {const NL=NN.filter(n=>!UR.includes(n));if(NL.length)h+=`<div class="sect">📣 Notizie${nNew?` <i class="nb">${nNew} da rispondere</i>`:''}</div>`+NL.map(newsCard).join('')}
       const AVR=AV.filter(v=>let_.includes(v.id));if(AVR.length)h+=`<details class="ncard oldmsg"><summary>✉️ Messaggi del maestro <span class="meta">(${AVR.length})</span></summary>${AVR.slice(0,10).map(msgC).join('')}</details>`}
     const LZ=(A.lez||[]).filter(l=>l.d>=today()&&l.s!=='fatta'),LF=(A.lez||[]).filter(l=>l.s==='fatta'),lzCard=L=>L.length||LF.length?`<div class="ncard acard"><div class="ahead"><b>📅 Le tue lezioni private</b><button class="link" type="button" data-book style="min-height:0;padding:0">Prenota ›</button></div>${L.map(l=>{const n=cdNum(l.d);return`<div class="lzrow"><span class="lzd"><b>${parse(l.d).getDate()}</b>${esc(parse(l.d).toLocaleDateString('it-IT',{month:'short'}).replace('.',''))}</span><span style="min-width:0;flex:1"><b style="font-weight:600">${n===0?'Oggi':n===1?'Domani':esc(parse(l.d).toLocaleDateString('it-IT',{weekday:'long'}))}${l.o?' · ore '+esc(l.o):''}</b><span class="meta" style="display:block;font-size:12.5px">${l.on?'Online':'In sala'}</span></span>${l.s==='att'?'<span class="lzst att">In attesa</span>':'<span class="lzst">Confermata</span>'}</div>`}).join('')}${!L.length?'<p class="meta" style="margin:6px 0 0;font-size:13px">Nessuna lezione in programma.</p>':''}
       ${LF.length?`<details class="oldmsg" style="margin-top:8px"><summary class="meta" style="cursor:pointer;font-size:13px">✓ Lezioni già fatte (${LF.length})</summary>${LF.map(l=>`<div class="lzrow"><span class="lzd"><b>${parse(l.d).getDate()}</b>${esc(parse(l.d).toLocaleDateString('it-IT',{month:'short'}).replace('.',''))}</span><span style="min-width:0;flex:1;font-size:14px">${esc(parse(l.d).toLocaleDateString('it-IT',{weekday:'long'}))}${l.o?' · ore '+esc(l.o):''}<span class="meta" style="display:block;font-size:12px">${l.on?'Online':'In sala'}</span></span><span class="lzst done">Fatta</span></div>`).join('')}</details>`:''}</div>`:'';
@@ -2722,6 +2737,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       location.href=`${location.pathname}?p=${encodeURIComponent(ALV)}&da=1&c=${encodeURIComponent(code)}${PREV?'&anteprima=1':''}${DEMO?'&demo=1':''}&d=${d}&o=${encodeURIComponent(o)}&t=${tp}`;return}
     if(t.closest('[data-book]')){try{sessionStorage.setItem('ilmioballo.pref',JSON.stringify({nome:A.nome,tel:(A.dati||{}).tel||'',scuola:A.scuola||''}))}catch(e){}location.href=`${location.pathname}?p=${encodeURIComponent(ALV)}&da=1&c=${encodeURIComponent(code)}${PREV?'&anteprima=1':''}${DEMO?'&demo=1':''}`;return}
     if(b=t.closest('[data-calm]')){const[y,m]=calM.split('-').map(Number),d=new Date(y,m-1+(+b.dataset.calm),1);calM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;draw();return}
+    if(b=t.closest('[data-recap]')){const m=b.dataset.recap;if(!PREV)try{localStorage.setItem('ilmioballo.rcp.'+code+m,'1')}catch(e){}openRecap(A,recapData(A,m),A.nome.split(' ')[0]);setTimeout(draw,400);return}
     if(t.closest('[data-mstrn]')){if(!PREV)try{localStorage.setItem('ilmioballo.trn.'+code,today())}catch(e){}draw();return}
     if(b=t.closest('[data-msgo]')){const g=b.dataset.msgo;if(g==='pill'){const c=body.querySelector('.pillc');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1200)}return}
       if(g==='pres'){ANDT='obi';if(!PREV)try{localStorage.setItem('ilmioballo.stud.'+code,today())}catch(e){}}tab=g;draw();window.scrollTo(0,0);return}
@@ -2855,6 +2871,67 @@ function svgChart(pts,{col='#e0245e',h=150,lab=''}={}){if(!pts.length)return'';c
     ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4.5" fill="#fff" stroke="${col}" stroke-width="2.5"/><text x="${X(i)}" y="${H-8}" font-size="10" text-anchor="${n>1&&i===0?'start':n>1&&i===n-1?'end':'middle'}" fill="#888">${esc(p.l)}</text>`).join('')}</svg>`}
 const TRW=[['📉','in calo','#d93025'],['➡️','stabile','#8a8a95'],['📈','in crescita','#0f8a5f']];
 let stuLast='',lastTab='';let ANDT='obi';
+// ===================== identità Supernova =====================
+const BRAND='Supernova Dance Team',BRAND_IG='@supernovadanceteam1';
+const SNP='M50 4C53.5 34 66 46.5 96 50C66 53.5 53.5 66 50 96C46.5 66 34 53.5 4 50C34 46.5 46.5 34 50 4Z';
+const snMark=(sz,col)=>`<svg class="snm" width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sng${sz}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#e0245e"/></linearGradient></defs><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(-28 50 50)" fill="none" stroke="${col||`url(#sng${sz})`}" stroke-width="3" opacity=".55"/><path d="${SNP}" fill="${col||`url(#sng${sz})`}"/><circle cx="84" cy="22" r="5" fill="${col||'#ffb347'}"/></svg>`;
+const snBrand=(light)=>`<div class="snb${light?' lt':''}">${snMark(22,light?'#fff':'')}<span><b>SUPERNOVA</b> DANCE TEAM</span></div>`;
+function snDraw(ctx,cx,cy,r,fill){ctx.save();ctx.translate(cx-r,cy-r);ctx.scale(r/50,r/50);ctx.fillStyle=fill;ctx.fill(new Path2D(SNP));ctx.restore()}
+function snIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,'#ff7a59');g.addColorStop(1,'#e0245e');x.fillStyle=g;x.fillRect(0,0,180,180);
+  x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=5;x.beginPath();x.ellipse(90,92,74,26,-28*Math.PI/180,0,2*Math.PI);x.stroke();snDraw(x,90,92,62,'#fff');x.fillStyle='#ffd36b';x.beginPath();x.arc(146,40,9,0,2*Math.PI);x.fill();return c.toDataURL('image/png')}catch(e){return''}}
+function snApplyIcon(){const u=snIcon();if(!u)return;document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]').forEach(l=>l.remove());['apple-touch-icon','icon'].forEach(r=>{const l=document.createElement('link');l.rel=r;l.href=u;document.head.appendChild(l)})}
+// ===================== il tuo mese (riepilogo da condividere) =====================
+const mKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const mPrevK=m=>{const[y,mm]=m.split('-').map(Number),d=new Date(y,mm-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const mLabel=m=>parse(m+'-01').toLocaleDateString('it-IT',{month:'long'});
+function recapData(A,m){const P=(A.pres||[]).find(x=>x.m===m)||{p:0,a:0},PP=(A.pres||[]).find(x=>x.m===mPrevK(m))||null,Q=(A.quiz||[]).filter(r=>r.t&&mKey(r.t)===m&&r.tipo!=='e'&&r.tot&&r.esito!=='in corso');
+  const W=new Set();for(let d=m+'-01';d.startsWith(m);d=addD(d,1))W.add(weekKey(d));let od=0;(A.obi||[]).forEach(w=>{if(W.has(w.w))w.it.forEach(i=>{if(i.ok)od++})});
+  const qok=Q.reduce((s,r)=>s+r.ok,0),qt=Q.reduce((s,r)=>s+r.tot,0);
+  return{m,pres:P.p,prevPres:PP?PP.p:null,priv:(A.lez||[]).filter(l=>l.s==='fatta'&&l.d.startsWith(m)).length,qn:Q.length,qp:qt?Math.round(qok/qt*100):0,od,
+    gare:(A.gare||[]).filter(g=>g.data&&g.data.startsWith(m)),app:(A.app||[]).filter(x=>x.t&&mKey(x.t)===m).length,best:(A.serie||{}).best||0,med:medalsOf(A).filter(x=>x.on).length}}
+const recapHas=R=>R.pres+R.priv+R.qn+R.od+R.gare.length>0;
+function openRecap(A,R,nm){const mn=mLabel(R.m),best=R.gare.filter(g=>g.pos).sort((a,b)=>a.pos-b.pos)[0];
+  const SL=[`<div class="rcbig">${snMark(70,'#fff')}</div><div class="rcl">Il tuo mese di</div><div class="rct">${esc(mn)}</div><div class="rcs">${esc(nm)}, guarda quanta strada hai fatto ✨</div>`];
+  if(R.pres)SL.push(`<div class="rcl">Ti sei allenata</div><div class="rcn" data-cnt="${R.pres}">0</div><div class="rcl">volte in sala</div>${R.prevPres!=null&&R.pres>R.prevPres?`<div class="rcs">${R.pres-R.prevPres} in più del mese prima 🔥</div>`:'<div class="rcs">Ogni allenamento è un passo avanti</div>'}`);
+  if(R.priv||R.qn)SL.push(`${R.priv?`<div class="rcl">Lezioni private</div><div class="rcn" data-cnt="${R.priv}">0</div>`:''}${R.qn?`<div class="rcl" style="margin-top:${R.priv?18:0}px">Quiz completati</div><div class="rcn sm" data-cnt="${R.qn}">0</div><div class="rcs">con il ${R.qp}% di risposte giuste</div>`:''}`);
+  if(R.od||R.gare.length)SL.push(`${R.od?`<div class="rcl">Obiettivi raggiunti</div><div class="rcn" data-cnt="${R.od}">0</div>`:''}${R.gare.length?`<div class="rcl" style="margin-top:${R.od?18:0}px">${R.gare.length===1?'Una gara':R.gare.length+' gare'}</div><div class="rct sm">${best?best.pos+'° posto':'in pista!'}</div>${best?`<div class="rcs">${esc(best.nome||'')}</div>`:''}`:''}`);
+  SL.push(`<div class="rcl">La tua costanza</div><div class="rcn" data-cnt="${R.best}">0</div><div class="rcl">giorni di fila con la pillola</div><div class="rcs">🏅 ${R.med} medaglie conquistate${R.app?` · 👏 ${R.app} applaus${R.app===1?'o':'i'} del maestro`:''}</div>`);
+  SL.push(`<div class="rccard">${snBrand(true)}<div class="rct sm" style="margin:10px 0 2px">${esc(nm)}</div><div class="rcs" style="margin:0 0 14px;text-transform:capitalize">${esc(mn)}</div>
+    <div class="rcgrid">${[[R.pres,'allenamenti'],[R.priv,'private'],[R.qn,'quiz'],[R.od,'obiettivi']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><div class="rcs" style="margin:14px 0 0">Ogni giorno un passo: così si diventa campionesse.</div></div>
+    <div class="rcact"><button class="btn" type="button" data-rcshare>📲 Condividi nelle storie</button><button class="btn alt" type="button" data-rcx>Chiudi</button></div>`);
+  let i=0,tm=null;const ov=document.createElement('div');ov.className='rcp';document.body.appendChild(ov);
+  const show=()=>{clearTimeout(tm);ov.innerHTML=`<div class="rcbar">${SL.map((_,k)=>`<i class="${k<i?'d':k===i?'a':''}"></i>`).join('')}</div><button class="rcclose" type="button" data-rcx aria-label="Chiudi">×</button><div class="rcslide" style="--h:${(i*47)%360}">${SL[i]}</div>${i<SL.length-1?'<div class="rcnav"><span data-rcp></span><span data-rcn></span></div>':''}`;
+    ov.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+    if(i<SL.length-1)tm=setTimeout(()=>{i++;show()},4200)};
+  ov.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-rcx]')){clearTimeout(tm);ov.remove();return}if(t.closest('[data-rcshare]')){recapShare(R,nm);return}
+    if(t.closest('[data-rcn]')){if(i<SL.length-1){i++;show()}return}if(t.closest('[data-rcp]')){if(i>0){i--;show()}}});
+  show()}
+function recapShare(R,nm){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#2a0a1f');g.addColorStop(.55,'#b3164e');g.addColorStop(1,'#ff7a59');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  const F=(w,s)=>`${w} ${s}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;x.textAlign='center';x.fillStyle='#fff';
+  x.globalAlpha=.12;snDraw(x,880,300,300,'#fff');x.globalAlpha=1;snDraw(x,540,330,90,'#fff');
+  x.font=F(800,40);x.fillText('SUPERNOVA DANCE TEAM',540,500);x.font=F(500,46);x.fillText('Il mio mese di '+mLabel(R.m),540,640);x.font=F(800,92);x.fillText(nm,540,760);
+  [[R.pres,'allenamenti'],[R.priv,'lezioni private'],[R.qn,'quiz'],[R.od,'obiettivi']].forEach(([v,l],k)=>{const cx=k%2?780:300,cy=980+Math.floor(k/2)*330;x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.roundRect(cx-210,cy-150,420,280,40);x.fill();x.fillStyle='#fff';x.font=F(800,130);x.fillText(String(v),cx,cy+20);x.font=F(600,40);x.fillText(l,cx,cy+90)});
+  x.font=F(600,44);x.fillText(`🔥 ${R.best} giorni di fila  ·  🏅 ${R.med} medaglie`,540,1680);x.font=F(500,38);x.globalAlpha=.85;x.fillText(BRAND_IG,540,1800);x.globalAlpha=1;
+  c.toBlob(b=>{if(!b)return;const f=new File([b],`Il mio mese ${mLabel(R.m)}.png`,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Il mio mese'}).catch(()=>{});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}},'image/png')}
+// ===================== il mio percorso =====================
+function percorsoHtml(A){const E=[],T=A.tot||{},pres=Math.max(T.p||0,(A.pres||[]).reduce((s,x)=>s+x.p,0)),Q=(A.quiz||[]).filter(r=>r.t&&r.esito!=='in corso').sort((a,b)=>a.t-b.t),ds=t=>new Date(t).toISOString().slice(0,10);
+  const q1=Q.find(r=>r.tipo!=='e');if(q1)E.push([ds(q1.t),'🎓','Il tuo primo quiz','Hai iniziato a studiare la teoria']);
+  const qp=Q.find(r=>r.tipo==='p'&&r.esito==='promossa');if(qp)E.push([ds(qp.t),'✅','Primo test superato',`${qp.ok} risposte giuste su ${qp.tot}`]);
+  const q100=Q.find(r=>r.tipo!=='e'&&r.tot&&r.ok===r.tot);if(q100)E.push([ds(q100.t),'⭐','Quiz perfetto','Tutte le risposte giuste']);
+  const G=(A.gare||[]).filter(g=>g.data&&g.data<=today()).sort((a,b)=>a.data<b.data?-1:1);G.forEach((g,k)=>E.push([g.data,'🏆',k===0?'La tua prima gara':(g.nome||'Gara'),(k===0&&g.nome?g.nome+' · ':'')+(g.pos?g.pos+'° posto'+(g.tot?' su '+g.tot:''):'in pista')]));
+  (A.app||[]).forEach(x=>x.t&&E.push([ds(x.t),'👏','Applauso del maestro',x.txt]));
+  (A.obi||[]).filter(w=>w.it.length>=2&&w.it.every(i=>i.ok)).forEach(w=>{const y=+w.w.slice(0,4),n=+w.w.slice(6),d=new Date(y,0,4+(n-1)*7);E.push([d.toISOString().slice(0,10),'🎯','Settimana perfetta','Tutti gli obiettivi raggiunti'])});
+  const lz=(A.lez||[]).filter(l=>l.s==='fatta').sort((a,b)=>a.d<b.d?-1:1);if(lz.length)E.push([lz[0].d,'⭐','Lezione privata','Lavoro su misura con il maestro']);
+  E.sort((a,b)=>a[0]<b[0]?1:-1);
+  const TG=[10,25,50,100,200,300,500],nx=TG.find(t=>t>pres)||pres+100,pv=TG.filter(t=>t<=pres).pop()||0,pct=Math.round((pres-pv)/(nx-pv)*100);
+  const fatti=TG.filter(t=>t<=pres);
+  return`<div class="ncard acard"><div class="ahead"><b>⭐ Prossimo traguardo</b></div><p style="margin:4px 0 8px;font-size:15px"><b>${nx} allenamenti</b> <span class="meta">· te ne mancano ${nx-pres}</span></p><div class="obprog"><i style="width:${pct}%"></i></div>
+    ${fatti.length?`<div class="pgoals">${fatti.map(t=>`<span>✓ ${t} allenamenti</span>`).join('')}${((A.serie||{}).best||0)>=7?`<span>🔥 ${(A.serie||{}).best} giorni di fila</span>`:''}</div>`:''}</div>
+    <div class="ncard acard"><div class="ahead"><b>📈 Il mio percorso</b></div>${E.length?`<div class="ptl">${E.slice(0,30).map(([d,ic,t,s])=>`<div class="pev"><span class="pdot">${ic}</span><div style="min-width:0"><span class="meta" style="font-size:11.5px">${esc(parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}))}</span><b>${esc(t)}</b>${s?`<span class="meta" style="display:block;font-size:12.5px">${esc(s)}</span>`:''}</div></div>`).join('')}</div>`:'<p class="meta" style="margin:4px 0 0">Il tuo percorso inizia adesso: ogni allenamento, quiz e gara comparirà qui.</p>'}</div>`}
+
+addEventListener('load',()=>{const bb=document.getElementById('bkBrand');if(bb)bb.innerHTML=snBrand();if(/[?&](a|p)=/.test(location.search))snApplyIcon()});
 function alvAndamento(A){const P=[...(A.pres||[])].reverse(),G=[...(A.gare||[])].filter(g=>g.pos||g.data<=today()).sort((a,b)=>a.data<b.data?-1:1);
   const fp=P.map(x=>({l:parse(x.m+'-01').toLocaleDateString('it-IT',{month:'short'}).replace('.',''),v:x.p+x.a?Math.round(x.p/(x.p+x.a)*100):0}));
   const gp=G.map(g=>({l:parse(g.data).toLocaleDateString('it-IT',{day:'numeric',month:'short'}).replace('.',''),v:garaScore(g)})).filter(x=>x.v!=null).slice(-8);
@@ -2878,7 +2955,8 @@ function alvAndamento(A){const P=[...(A.pres||[])].reverse(),G=[...(A.gare||[])]
       <div id="gForm"></div>${gp.length?svgChart(gp,{col:'#e0245e',lab:'Risultati in gara'})+'<p class="meta" style="font-size:11px;margin:0 0 6px">100% = primo posto · più è alto, meglio è</p>':''}
       ${[...G].reverse().map(g=>`<div class="arow"><div style="min-width:0"><b style="font-weight:600">${esc(g.nome)}</b><div class="meta" style="font-size:12px">${esc(parse(g.data).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}))}${g.cat?' · '+esc(g.cat):''}</div></div><span style="white-space:nowrap">${g.pos?`<b class="pos">${g.pos}°</b>${g.tot?` <span class="meta">su ${g.tot}</span>`:''}`:g.data>today()?`<span class="cdp">in programma</span>`:`<button class="btn alt" type="button" data-gres="${g.id}" style="min-height:32px;padding:2px 10px;font-size:12px">Risultato?</button>`} <button class="x" type="button" data-gdel="${g.id}" aria-label="Togli gara">×</button></span></div>`).join('')||'<p class="meta" style="margin:4px 0">Aggiungi i tuoi risultati: l\'app ti mostra come stai andando.</p>'}</div>`;
   const[_num,_gare]=_body.split('<!--GARE-->');
-  return`<div class="seg2 andt">${[['obi','🎯 Obiettivi'],['num','📈 I miei numeri'],['gare','🏆 Gare']].map(([k,l])=>`<button type="button" data-andt="${k}" aria-pressed="${ANDT===k}">${l}</button>`).join('')}</div>`+(ANDT==='obi'?_sc.slice(0,_k):ANDT==='gare'?_gare:_sc.slice(_k)+_num)}
+  const _rm=mPrevK(today().slice(0,7)),_R=recapData(A,_rm),_rb=recapHas(_R)?`<button type="button" class="ncard rcard" data-recap="${_rm}"><span class="rcic">${snMark(30,'#fff')}</span><span><b>Il tuo mese di ${esc(mLabel(_rm))}</b><br><span>Rivedilo in 20 secondi ▶</span></span></button>`:'';
+  return`<div class="seg2 andt a4">${[['obi','🎯 Obiettivi'],['num','📈 Numeri'],['gare','🏆 Gare'],['per','⭐ Percorso']].map(([k,l])=>`<button type="button" data-andt="${k}" aria-pressed="${ANDT===k}">${l}</button>`).join('')}</div>`+(ANDT==='obi'?_sc.slice(0,_k):ANDT==='gare'?_gare:ANDT==='per'?_rb+percorsoHtml(A):_sc.slice(_k)+_num)}
 // Banca domande quiz (tecnica Laird). [livello f/m/d, ballo G/R/S/P/C/J, domanda, giusta, sbagliate...]
 const QB_RAW=[
 // ---------- GENERALE ----------
@@ -4278,145 +4356,6 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
     const c=b.dataset.lk2ok!==undefined?row.querySelector('select').value:'-';if(!c){row.querySelector('select').focus();return}const a=S.allievi.find(x=>x.code===c);
     off();p.alv2=c;if(a)p.con=a.nome;openK.add('link');lkAfter(c==='-'?'Segnata senza seconda allieva':`Contata anche per ${a?a.nome:'l\'allieva'} ✓`);return}
   if(t.closest('[data-lkreset]')){off();S.aliasNo=[];openK.add('link');lkAfter('Nomi di nuovo visibili');return}});
-// ===================== scheda mensile atleta (valutazione del maestro + PDF per allieva e genitori) =====================
-const VAREE=[['post','Postura'],['tempo','Tempo e musicalità'],['piedi','Lavoro dei piedi'],['linee','Linee e braccia'],['espr','Espressione']];
-const VTL={
- post:{f:['Postura corretta secondo la tecnica Laird: peso in avanti verso l\'avampiede e busto alto','Buon allineamento di testa, spalle e bacino sopra il piede d\'appoggio','Ottima tenuta del busto anche nelle figure veloci, senza irrigidire le spalle'],
-  m:['la postura: peso verso l\'avampiede, addome attivo e spalle basse, come insegna la tecnica Laird','l\'allineamento: testa, spalle e bacino sempre sopra il piede d\'appoggio','la tenuta del busto nelle figure veloci, senza alzare le spalle'],
-  o:['5 minuti al giorno di postura allo specchio: peso sull\'avampiede, busto alto, spalle basse','Prima di ogni allenamento, 3 camminate lente controllando l\'allineamento sopra il piede d\'appoggio','Ripassare il capitolo Postura del Manuale di tecnica nell\'app']},
- tempo:{f:['Rispetta bene i conteggi della tecnica Laird: Rumba 2,3,4-1 e Cha Cha 2,3,4&1','Buona musicalità: l\'azione delle anche arriva al momento giusto','Tempo preciso anche nei passi sincopati'],
-  m:['il tempo: in Rumba prima arriva il peso e poi l\'azione d\'anca (Cuban Motion), come descritto nella tecnica Laird','i conteggi dei passi sincopati (& e a), senza anticipare','l\'ascolto dell\'accento: sul 4 in Rumba, sull\'1 nel Cha Cha, sul 2 e 4 nel Jive'],
-  o:['Contare ad alta voce Rumba (2,3,4-1) e Cha Cha (2,3,4&1) su una musica, 3 volte a settimana','Ballare il Basic di Rumba su 3 canzoni diverse restando sempre sul tempo','Fare ogni settimana il quiz sui conteggi nell\'app']},
- piedi:{f:['Azioni dei piedi pulite: camminate avampiede-piatto (Ball Flat) come da tecnica Laird','Buona pressione sul pavimento e piede libero sempre teso','Latin Cross e chiusure precise'],
-  m:['le azioni dei piedi: nelle camminate avanti prima l\'avampiede e poi il piatto (Ball Flat), con pressione sul pavimento, come da tecnica Laird','il piede libero: sempre teso e con la punta leggermente aperta (turn out)','il Latin Cross e le chiusure: ginocchia vicine e piede dietro sull\'avampiede'],
-  o:['Ogni giorno le camminate avanti e indietro di Rumba curando Ball Flat e pressione sul pavimento','10 Latin Cross per lato allo specchio, ginocchia vicine','Ripassare le azioni dei piedi nel capitolo Le basi del Manuale di tecnica']},
- linee:{f:['Linee pulite e braccia che completano le figure, per esempio New York e Hand to Hand','Bella estensione nelle posizioni d\'arrivo','Braccia che seguono il corpo e la rotazione, come vuole la tecnica Laird'],
-  m:['le linee: allungare fino alla punta delle dita e tenere la posizione d\'arrivo (New York, Spot Turn)','le braccia: partono dal corpo e seguono la rotazione, non si muovono da sole','le estensioni di gamba e piede nelle posizioni finali delle figure'],
-  o:['Fissare allo specchio le linee d\'arrivo di New York e Hand to Hand per 2 secondi','A fine figura contare 2 tempi fermi sulla linea, prima di ripartire','Riprendersi in video una volta a settimana e controllare le linee']},
- espr:{f:['Interpreta bene il carattere di ogni ballo: sensuale in Rumba, allegro nel Cha Cha, fiero nel Paso','Bella presenza in pista e sguardo sicuro','Comunica con il pubblico e con il partner'],
-  m:['l\'espressione: dare a ogni ballo il suo carattere, Rumba lenta e sensuale, Jive energico','lo sguardo: sempre avanti, verso il partner o il pubblico, mai a terra','la presenza in pista anche quando la figura è difficile'],
-  o:['Una volta a settimana ballare una routine pensando solo al carattere del ballo','Provare la routine davanti a qualcuno di casa, come fosse una gara','Leggere il carattere di ogni ballo nel Manuale di tecnica dell\'app']}};
-const VNOMI={post:'la postura',tempo:'il tempo e la musicalità',piedi:'il lavoro dei piedi',linee:'le linee e le braccia',espr:'l\'espressione'};
-const vPick=(k,t,m)=>{const L=VTL[k][t];return L[((+m.slice(5,7))+k.length+(t==='m'?1:t==='o'?2:0))%L.length]};
-const VNEL={post:'nella postura',tempo:'nel tempo e nella musicalità',piedi:'nel lavoro dei piedi',linee:'nelle linee e nelle braccia',espr:'nell\'espressione',coppia:'nel lavoro di coppia'},VNOME=k=>VNOMI[k];
-const MESIS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-const mNome=m=>MESIS[+m.slice(5,7)-1]+' '+m.slice(0,4);
-const mPrev=m=>{const[y,mm]=m.split('-').map(Number),d=new Date(y,mm-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
-const mFine=m=>{const[y,mm]=m.split('-').map(Number);return m+'-'+String(new Date(y,mm,0).getDate()).padStart(2,'0')};
-const valOf=(a,m)=>((S.val||{})[a.id]||{})[m]||null;
-const vMedia=v=>{const L=VAREE.map(([k])=>v&&v[k]).filter(x=>x>0);return L.length?L.reduce((s,x)=>s+x,0)/L.length:0};
-const n1=x=>(Math.round(x*2)/2).toLocaleString('it-IT');
-function schedaDati(a,m){const da=m+'-01',fi=mFine(m),d=a.code&&alvDocs[a.code]||{};
-  let p=0,ab=0;for(const k in S.pres){const dd=k.slice(0,10);if(dd>=da&&dd<=fi&&k.slice(11)===a.scuolaId){const v=S.pres[k][a.id];if(v==='p')p++;else if(v==='a')ab++}}
-  const priv=lezioni(da,fi).filter(x=>lzHas(a,x.p,x.nome)).length;
-  const t0=parse(da).getTime(),t1=parse(fi).getTime()+864e5,Q=(d.quiz||[]).filter(r=>r.t>=t0&&r.t<t1&&r.tipo!=='e'&&r.esito!=='in corso'&&r.tot),qok=Q.reduce((s,r)=>s+r.ok,0),qtot=Q.reduce((s,r)=>s+r.tot,0);
-  const W=new Set();for(let x=da;x<=fi;x=addD(x,1))W.add(weekKey(x));let oi=0,od=0;(d.obi||[]).forEach(w=>{if(W.has(w.w))w.it.forEach(i=>{oi++;if(i.ok)od++})});
-  const gare=(d.gare||[]).filter(g=>g.data>=da&&g.data<=fi).sort((x,y)=>x.data<y.data?-1:1);
-  return{p,ab,pp:p+ab?Math.round(p/(p+ab)*100):null,priv,qn:Q.length,qp:qtot?Math.round(qok/qtot*100):null,oi,od,op:oi?Math.round(od/oi*100):null,gare,best:(d.serie&&d.serie.best)||0}}
-function schedaProposta(a,m,Vo){const D=schedaDati(a,m),P=schedaDati(a,mPrev(m)),V=Vo||(valOf(a,m)||{}).v||{},PV=(valOf(a,mPrev(m))||{}).v||{};
-  const vs=VAREE.filter(([k])=>V[k]>0).map(([k,l])=>({k,l,v:V[k],d:PV[k]>0?V[k]-PV[k]:0})),top=[...vs].sort((x,y)=>y.v-x.v||y.d-x.d),low=[...vs].sort((x,y)=>x.v-y.v);
-  const F=[],M=[],O=[];
-  top.filter(x=>x.v>=7).slice(0,2).forEach(x=>F.push(vPick(x.k,'f',m)));
-  vs.filter(x=>x.d>=1).sort((x,y)=>y.d-x.d).slice(0,1).forEach(x=>F.push(`Grande passo avanti ${VNEL[x.k]} rispetto al mese scorso`));
-  if(D.pp!=null&&D.pp>=85)F.push(`Costanza esemplare: ${D.pp}% di presenze agli allenamenti`);
-  if(D.gare.some(g=>g.pos&&g.pos<=3))F.push('Bellissimo risultato in gara: il lavoro si vede');
-  if(D.qn>=2&&D.qp>=80)F.push('Ottima preparazione sulla teoria del ballo');
-  if(D.op!=null&&D.op>=70)F.push('Porta a termine con impegno i suoi obiettivi settimanali');
-  if(D.priv>=2)F.push('Sfrutta bene le lezioni private per crescere più in fretta');
-  if(!F.length)F.push('Impegno e voglia di imparare');
-  low.filter(x=>x.v<8).slice(0,2).forEach(x=>M.push('Curare '+vPick(x.k,'m',m)));
-  if(D.pp!=null&&D.pp<75)M.push('Essere più costante agli allenamenti: ogni lezione conta');
-  if(!D.qn)M.push('Dedicare qualche minuto alla teoria con i quiz dell\'app');
-  if(!M.length&&low[0])M.push('Curare '+vPick(low[0].k,'m',m));
-  low.slice(0,2).forEach(x=>O.push(vPick(x.k,'o',m)));
-  if(D.pp==null||D.pp<90)O.push('Venire ad almeno 9 lezioni su 10');
-  O.push('Fare almeno 2 quiz a settimana nell\'app e la pillola ogni giorno');
-  const C=low[0]?`Per crescere più velocemente consiglio 2 lezioni private questo mese, per migliorare ${VNOME(low[0].k)} seguendo la tecnica Laird.`:'';
-  return{f:F.slice(0,3).join('\n'),mg:M.slice(0,2).join('\n'),o:O.slice(0,3).join('\n'),c:C}}
-// ---- PDF
-function schedaPdf(a,m){const sc=(S.scuolePres||[]).find(x=>x.id===a.scuolaId),cl=sc&&sc.classi.find(c=>c.id===a.classeId),R=valOf(a,m)||{},V=R.v||{},PV=(valOf(a,mPrev(m))||{}).v||{},D=schedaDati(a,m),P=schedaDati(a,mPrev(m));
-  const W=595,H=842,M=40,ops=[],PK='0.878 0.141 0.369',DK='0.09 0.075 0.11',GR='0.34 0.32 0.37',LG='0.96 0.95 0.97',GN='0.06 0.54 0.37',OR='0.78 0.47 0';
-  const T=(t,x,y,o={})=>ops.push({t,x,y,s:o.s||10,b:o.b,c:o.c||DK});
-  const TC=(t,cx,y,o={})=>T(t,cx-pdfW(t,o.s||10,o.b)/2,y,o);
-  const R_=(x,y,w,h,c)=>ops.push({r:[x,y,w,h],c});
-  // intestazione
-  R_(0,H-112,W,112,PK);R_(0,H-116,W,4,'1 0.48 0.35');
-  T('SCHEDA MENSILE',M,H-38,{s:9,b:1,c:'1 0.85 0.9'});T(a.nome,M,H-66,{s:24,b:1,c:'1 1 1'});
-  T(mNome(m).replace(/^./,c=>c.toUpperCase())+(sc?'  ·  '+sc.nome+(cl?' · '+cl.nome:''):''),M,H-88,{s:11,c:'1 0.9 0.93'});
-  // 4 numeri
-  const box=(i,big,lab,sub,col)=>{const bw=(W-2*M-3*10)/4,x=M+i*(bw+10),y=H-206;R_(x,y,bw,76,LG);TC(big,x+bw/2,y+40,{s:22,b:1,c:DK});TC(lab,x+bw/2,y+24,{s:8.5,b:1,c:GR});if(sub)TC(sub,x+bw/2,y+11,{s:7.5,c:col||GR})};
-  const dl=(a1,b1,u)=>a1==null||b1==null?'':a1>b1?`+${a1-b1}${u} rispetto al mese prima`:a1<b1?`${a1-b1}${u} rispetto al mese prima`:'come il mese prima';
-  const dc=(a1,b1)=>a1==null||b1==null||a1===b1?GR:a1>b1?GN:OR;
-  box(0,D.pp!=null?D.pp+'%':'—','PRESENZE',D.pp!=null?dl(D.pp,P.pp,'%'):'',dc(D.pp,P.pp));
-  box(1,String(D.priv),'LEZIONI PRIVATE',dl(D.priv,P.priv,''),dc(D.priv,P.priv));
-  box(2,D.qn?D.qp+'%':'—','QUIZ: RISPOSTE GIUSTE',D.qn?D.qn+(D.qn===1?' quiz fatto':' quiz fatti'):'nessun quiz',GR);
-  box(3,D.op!=null?D.op+'%':'—','OBIETTIVI RAGGIUNTI',D.oi?D.od+' su '+D.oi:'nessun obiettivo',GR);
-  // valutazione tecnica: radar + elenco
-  let y=H-238;T('VALUTAZIONE TECNICA DEL MAESTRO',M,y,{s:10,b:1,c:PK});ops.push({l:[M,y-6,W-M,y-6],c:'0.9 0.88 0.92',w:.8});
-  const has=VAREE.some(([k])=>V[k]>0);
-  if(has){const cx=M+104,cy=y-118,rr=76,A=VAREE.filter(([k])=>V[k]>0),n=A.length,pt=(i,v)=>{const g=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(g)*rr*v/10,cy-Math.sin(g)*rr*v/10]};
-    [2.5,5,7.5,10].forEach(s=>ops.push({p:A.map((_,i)=>pt(i,s)),s:'0.88 0.86 0.9',w:.6}));
-    A.forEach((_,i)=>{const[x2,y2]=pt(i,10);ops.push({l:[cx,cy,x2,y2],c:'0.88 0.86 0.9',w:.6})});
-    ops.push({p:A.map(([k],i)=>pt(i,V[k])),f:'0.99 0.86 0.9',s:PK,w:1.6});
-    if(A.every(([k])=>PV[k]>0))ops.push({p:A.map(([k],i)=>pt(i,PV[k])),s:'0.45 0.43 0.48',w:1,d:1});
-    A.forEach(([k,l],i)=>{const[x2,y2]=pt(i,11.6),tw=pdfW(l,7.5,1);T(l,Math.cos(-Math.PI/2+i*2*Math.PI/n)>.3?x2-4:Math.cos(-Math.PI/2+i*2*Math.PI/n)<-.3?x2-tw+4:x2-tw/2,y2-3,{s:7.5,b:1,c:GR})});
-    let yy=y-34;const lx=M+268;A.forEach(([k,l])=>{const dv=PV[k]>0?V[k]-PV[k]:0;T(l,lx,yy,{s:10.5});R_(lx+128,yy-2,110,8,'0.93 0.92 0.95');R_(lx+128,yy-2,110*V[k]/10,8,V[k]>=8?GN:V[k]>=6?'0.88 0.55 0.12':PK);
-      T(n1(V[k]),lx+246,yy-1,{s:10.5,b:1});if(dv)T((dv>0?'+':'')+n1(dv),lx+268,yy-1,{s:8.5,b:1,c:dv>0?GN:OR});yy-=24});
-    T('Media',lx,yy-6,{s:10.5,b:1});T(n1(vMedia(V)),lx+246,yy-6,{s:12,b:1,c:PK});
-    if(VAREE.some(([k])=>PV[k]>0))T('Tratteggio grigio: mese precedente',lx,yy-24,{s:7.5,c:GR});y-=230}
-  else{T('Valutazione non ancora inserita per questo mese.',M,y-24,{s:10,c:GR});y-=46}
-  // gare e costanza
-  T('GARE DEL MESE',M,y,{s:10,b:1,c:PK});T('COSTANZA',M+300,y,{s:10,b:1,c:PK});ops.push({l:[M,y-6,W-M,y-6],c:'0.9 0.88 0.92',w:.8});
-  let yg=y-22;if(D.gare.length)D.gare.slice(0,4).forEach(g=>{const nm=(g.nome||g.n||'Gara').slice(0,38);T(nm,M,yg,{s:10});T(new Date(g.data).toLocaleDateString('it-IT',{day:'numeric',month:'short'})+(g.pos?'  ·  '+g.pos+'° posto'+(g.tot?' su '+g.tot:''):''),M,yg-12,{s:8.5,c:GR});yg-=28});
-  else T('Nessuna gara in questo mese.',M,yg,{s:10,c:GR});
-  T(`Record di giorni di fila con la pillola: ${D.best}`,M+300,y-22,{s:10});T(`Lezioni in sala: ${D.p}`,M+300,y-38,{s:10});
-  y-=Math.max(64,22+Math.min(D.gare.length,4)*28+6);
-  // testi
-  const sez=(tit,txt,col,bul)=>{if(!txt||!txt.trim())return;T(tit,M,y,{s:10,b:1,c:col});y-=16;txt.split('\n').map(s=>s.trim()).filter(Boolean).forEach(r=>{pdfWrap(r,10.5,W-2*M-16).forEach((l,i)=>{if(i===0)T(bul,M+2,y,{s:10.5,b:1,c:col});T(l,M+16,y,{s:10.5});y-=14.5});y-=3});y-=8};
-  sez('PUNTI DI FORZA',R.f,GN,'+');sez('DA MIGLIORARE',R.mg,OR,'>');sez('OBIETTIVI PER IL MESE PROSSIMO',R.o,PK,'•');
-  if(R.c&&R.c.trim()){const L=pdfWrap(R.c.trim(),10.5,W-2*M-28);const bh=30+L.length*14.5;R_(M,y-bh+12,W-2*M,bh,'1 0.94 0.96');T('IL CONSIGLIO DEL MAESTRO',M+14,y-4,{s:9,b:1,c:PK});let y2=y-20;L.forEach(l=>{T(l,M+14,y2,{s:10.5});y2-=14.5});y-=bh+8}
-  // firma
-  const fy=Math.max(34,Math.min(y-18,92));ops.push({l:[W-M-180,fy,W-M,fy],c:'0.75 0.73 0.78',w:.8});T(S.firmaScheda||('Il tuo maestro'+(S.nome?', '+S.nome:'')),W-M-180,fy-14,{s:9.5,b:1});
-  T('Scheda creata il '+new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}),M,fy-14,{s:8,c:GR});
-  T('Questa scheda racconta il percorso del mese: ogni passo avanti conta.',M,fy-26,{s:8,c:GR});
-  return makePdf(ops)}
-// ---- pannello admin
-let schM='',schSc='';
-function schMese(){if(schM)return schM;const t=today();return+t.slice(8)<=10?mPrev(t.slice(0,7)):t.slice(0,7)}
-function rScheda(){const el=$('prSch');if(!el)return;const AL=S.allievi.filter(a=>!schSc||a.scuolaId===schSc).sort((x,y)=>x.nome.localeCompare(y.nome));if(!S.allievi.length){el.innerHTML='';return}
-  const m=schMese(),fatte=AL.filter(a=>valOf(a,m)).length;
-  el.innerHTML=`<details class="panel" data-k="sch" ${openK.has('sch')?'open':''} style="margin-bottom:14px"><summary style="cursor:pointer"><b>📄 Schede mensili</b> <span class="meta" style="font-size:12px">${fatte}/${AL.length} di ${esc(mNome(m))}</span><div class="meta" style="font-size:12px">Valutazione tecnica e scheda PDF da mandare all'allieva e ai genitori</div></summary>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px"><button class="btn alt" type="button" data-schm="-1" style="min-height:34px;padding:2px 12px">‹</button><b style="text-transform:capitalize">${esc(mNome(m))}</b><button class="btn alt" type="button" data-schm="1" style="min-height:34px;padding:2px 12px">›</button></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${[['','Tutte'],...(S.scuolePres||[]).map(s=>[s.id,s.nome])].map(([k,l])=>`<button type="button" class="qchip" data-schsc="${k}" aria-pressed="${schSc===k}">${esc(l)}</button>`).join('')}</div>
-    ${AL.map(a=>{const R=valOf(a,m);return`<button type="button" class="schrow" data-sch="${a.id}"><span style="min-width:0;flex:1;text-align:left"><b style="font-weight:600">${esc(a.nome)}</b>${R&&vMedia(R.v)?`<span class="meta" style="display:block;font-size:12px">Media ${n1(vMedia(R.v))}</span>`:''}</span><span class="lzst ${R?'':'att'}">${R?'Fatta ✓':'Da fare'}</span><span class="go">›</span></button>`}).join('')}
-    <label style="display:grid;gap:4px;margin-top:12px;font-size:12.5px;color:#57525e;font-weight:600">Firma sulla scheda<input id="schFirma" maxlength="60" value="${esc(S.firmaScheda||('Il tuo maestro'+(S.nome?', '+S.nome:'')))}" style="font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px"></label></details>`}
-function apriScheda(id){const a=S.allievi.find(x=>x.id===id);if(!a)return;const m=schMese(),R=valOf(a,m),PR=valOf(a,mPrev(m)),V=(R&&R.v)||(PR&&PR.v)||{},pr=R||schedaProposta(a,m,V);
-  let ov=$('rcvOv');if(!ov){ov=document.createElement('div');ov.id='rcvOv';ov.className='ovl';document.body.appendChild(ov)}
-  const opt=v=>`<option value="0" ${!v?'selected':''}>—</option>`+[...Array(19)].map((_,i)=>1+i*.5).map(x=>`<option value="${x}" ${+v===x?'selected':''}>${n1(x)}</option>`).join('');
-  const D=schedaDati(a,m);
-  ov.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true" aria-label="Scheda mensile"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${esc(a.nome)}</h3><button class="x" type="button" data-rcvx aria-label="Chiudi">×</button></div>
-    <p class="meta" style="margin:2px 0 10px;font-size:13px;text-transform:capitalize">${esc(mNome(m))} · presenze ${D.pp!=null?D.pp+'%':'—'} · private ${D.priv} · quiz ${D.qn}</p>
-    <form id="fSch" data-id="${a.id}" style="display:grid;gap:10px;grid-template-columns:minmax(0,1fr)">
-      <div class="schval">${VAREE.map(([k,l])=>`<label><span>${l}</span><select name="${k}">${opt(V[k])}</select></label>`).join('')}</div>
-      <p class="meta" style="font-size:11.5px;margin:-4px 0 0">Voti da 1 a 10. "—" se non vuoi valutare una voce.${!R&&PR?' Ho messo i voti del mese scorso: cambiali.':''}</p>
-      <label><span>💚 Punti di forza <span class="meta" style="font-weight:400">(uno per riga)</span></span><textarea name="f" rows="4">${esc(pr.f||'')}</textarea></label>
-      <label><span>🔶 Da migliorare</span><textarea name="mg" rows="3">${esc(pr.mg||'')}</textarea></label>
-      <label><span>🎯 Obiettivi per il mese prossimo</span><textarea name="o" rows="4">${esc(pr.o||'')}</textarea></label>
-      <label><span>💡 Il consiglio del maestro <span class="meta" style="font-weight:400">(facoltativo)</span></span><textarea name="c" rows="3">${esc(pr.c||'')}</textarea></label>
-      <button class="link" type="button" data-schprop style="min-height:0;padding:0;justify-self:start;font-size:13px">↻ Riscrivi i testi in automatico dai voti e dai dati</button>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn alt" type="submit">Salva</button><button class="btn" type="button" data-schpdf>📄 Salva e crea PDF</button></div>
-    </form></div>`;ov.hidden=false}
-function schLeggi(f){const v={};VAREE.forEach(([k])=>{const x=+f[k].value;if(x>0)v[k]=x});return{v,f:f.f.value.trim().slice(0,600),mg:f.mg.value.trim().slice(0,600),o:f.o.value.trim().slice(0,600),c:f.c.value.trim().slice(0,400)}}
-function schSalva(f){const id=f.dataset.id,m=schMese();off();S.val=S.val||{};S.val[id]={...(S.val[id]||{}),[m]:schLeggi(f)};
-  const keep=addD(today(),-730).slice(0,7);Object.keys(S.val[id]).forEach(k=>{if(k<keep)delete S.val[id][k]});save();rScheda();return S.allievi.find(x=>x.id===id)}
-document.addEventListener('submit',e=>{if(e.target.id!=='fSch')return;e.preventDefault();schSalva(e.target);$('rcvOv').hidden=true;fatto('Scheda salvata ✓')});
-document.addEventListener('change',e=>{if(e.target.id==='schFirma'){off();S.firmaScheda=e.target.value.trim().slice(0,60);save();fatto('Firma salvata ✓')}});
-document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let b;
-  if(b=t.closest('[data-schm]')){const d=new Date(+schMese().slice(0,4),+schMese().slice(5,7)-1+(+b.dataset.schm),1),nm=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(nm>today().slice(0,7))return;schM=nm;openK.add('sch');rScheda();return}
-  if(b=t.closest('[data-schsc]')){schSc=b.dataset.schsc;openK.add('sch');rScheda();return}
-  if(b=t.closest('[data-sch]')){apriScheda(b.dataset.sch);return}
-  if(t.closest('[data-schprop]')){const f=$('fSch'),a=S.allievi.find(x=>x.id===f.dataset.id),pr=schedaProposta(a,schMese(),schLeggi(f).v);f.f.value=pr.f;f.mg.value=pr.mg;f.o.value=pr.o;f.c.value=pr.c;fatto('Testi riscritti: controllali e cambia quello che vuoi');return}
-  if(t.closest('[data-schpdf]')){const f=$('fSch');const a=schSalva(f),m=schMese();$('rcvOv').hidden=true;condividiPdf(schedaPdf(a,m),`Scheda ${a.nome} ${mNome(m)}.pdf`.replace(/[^\w àèéìòù.-]/gi,''));return}});
 function rRank(){const el=$('prRank');if(!el)return;if(!S.allievi.length){el.innerHTML='';return}
   el.innerHTML=`<details class="panel" data-k="rank" ${openK.has('rank')?'open':''} style="margin-bottom:14px"><summary style="cursor:pointer"><b>🏆 Classifica</b> <span class="meta" style="font-size:12px">solo tua · le allieve non la vedono</span></summary><div id="rankBody"></div></details>`;
   if(openK.has('rank'))rRankBody()}
