@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Il Mio Ballo</title>
-<meta name="theme-color" content="#e0245e">
+<meta name="theme-color" content="#2a0a1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Il Mio Ballo">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,11 +21,11 @@
 /* VOICE everyday, light and motivating: an athlete's own studio notebook
    IDEA the dance-studio mirror wall: white light, one bright costume colour per role
    PICTURE today's hub on top: next competition countdown, weekly rings, partner, lesson recap
-   COLOUR white ground, ink #17131c; dancer rose #e0245e, teacher teal #0f8a7e, warm gold #f5b301
+   COLOUR white ground, ink #2a0a1f; dancer rose #e0245e, teacher teal #0f8a7e, warm gold #f5b301
    TYPE Plus Jakarta Sans 800 for numbers and titles, 400-600 for text
    LAYOUT slim top bar with role switch, content column, fixed bottom tab bar; phone first */
-:root{color-scheme:light;--bg:#f7f6f8;--card:#ffffff;--ink:#17131c;--mut:#6b6472;--line:#ebe7ee;--gold:#f5b301;--ruby:#e0245e;--ruby2:#fde8ef;--fd:"Plus Jakarta Sans",system-ui,sans-serif}
-:root.teach{--ruby:#0f8a7e;--ruby2:#e1f4f1}
+:root{color-scheme:light;--bg:#faf6f8;--card:#ffffff;--ink:#2a0a1f;--mut:#6f5a66;--line:#f0e4ea;--gold:#f5b301;--ruby:#e0245e;--ruby2:#fde8ef;--grad:linear-gradient(135deg,#e0245e,#ff7a59);--story:linear-gradient(160deg,#2a0a1f 0%,#8e1240 55%,#e0245e 85%,#ff7a59 120%);--fd:"Plus Jakarta Sans",system-ui,sans-serif}
+:root.teach{--ruby:#8e1240;--ruby2:#f6e3ea;--grad:linear-gradient(135deg,#8e1240,#e0245e)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fd);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -87,9 +87,9 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
   <div class="ahero"><div id="alvBrand"></div><h1 id="alvTitle">La tua area</h1><p id="alvSub"></p><p id="alvFrase" class="afrase"></p><div class="astats" id="alvStats"></div></div><div id="alvBody"></div>
 </div><nav id="alvNav" class="anav" hidden></nav></div>
 <div id="book" hidden><div class="bk">
-  <div id="bkBrand" style="margin-bottom:6px"></div>
+  <div class="bkhero"><div id="bkBrand" style="margin-bottom:6px"></div>
   <h1 id="bkTitle">Prenota una lezione</h1>
-  <p class="meta" id="bkSub" style="margin:0 0 16px">Scegli giorno e orario. La lezione è prenotata quando arriva la conferma.</p>
+  <p class="meta" id="bkSub" style="margin:0">Scegli giorno e orario. La lezione è prenotata quando arriva la conferma.</p></div>
   <form id="fBk">
     <div class="w bkt" role="group" aria-label="Tipo di lezione"><button type="button" data-bt="Privata" aria-pressed="true"><b>Lezione privata</b><span>in sala</span></button><button type="button" data-bt="Online" aria-pressed="false"><b>Online lesson</b><span>via Zoom</span></button></div>
     <label>Nome<input id="bkNome" required maxlength="40" autocomplete="given-name"></label>
@@ -110,7 +110,7 @@ body.booking>.bar,body.booking>main,body.booking>nav,body.booking>.auth,body.boo
 </div></div>
 <div class="pubwait" id="pubWait"><div class="logo">B</div><p id="pubWaitMsg">Caricamento…</p></div>
 <div class="auth" id="auth" hidden><div class="card">
-  <div class="logo">B</div>
+  <div class="logo" id="authMark"></div>
   <h1 style="margin:4px 0 0;font-size:30px">Il mio ballo</h1>
   <p class="meta" style="margin:0" id="authSub">Gare, allenamenti e lavoro. Tutto in un posto.</p>
   <div id="authForms">
@@ -195,7 +195,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .link{background:none;border:0;color:var(--ruby);font-weight:700;cursor:pointer;padding:8px 0;min-height:40px}
 </style>
 <header class="bar">
-  <div class="brand">Il mio <i>ballo</i></div>
+  <div class="brand"><span id="barMark"></span><span>Il mio <i>ballo</i></span></div>
   <div class="role" role="group" aria-label="Area"><button id="rB" aria-pressed="true">Ballerino</button><button id="rI" aria-pressed="false">Insegnante</button></div>
   <button class="me" id="meBtn" aria-label="Menu">D</button>
 </header>
@@ -752,7 +752,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .qopts button:disabled{opacity:1}.qexam{border:2px solid #e0245e!important;background:linear-gradient(180deg,#fff,#fff6f8)}
 .alvtabs.t5 button{display:flex;flex-direction:column;align-items:center;font-size:11.5px;padding:6px 2px;gap:1px;position:relative}.alvtabs.t5 .tic{font-size:18px;line-height:1}.alvtabs.t5 i{position:absolute;top:2px;right:6px}
 .qtot{font-size:13px;background:#f7f6f9;border-radius:12px;padding:8px 10px}.qlv{display:grid!important;grid-template-columns:repeat(3,1fr)}
-.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:13px}.qchip[aria-pressed=true]{background:#17131c;color:#fff;border-color:#17131c}
+.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:13px}.qchip[aria-pressed=true]{background:#2a0a1f;color:#fff;border-color:#2a0a1f}
 .qlist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:4px 8px}.qitem{display:flex!important;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:400!important}.qitem:last-child{border:0}.qitem input{width:22px!important;height:22px!important;min-height:0!important;flex:none;margin-top:2px}
 .anav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));display:grid;gap:2px;background:#fff;border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(23,19,28,.16);z-index:30}
 .anav[hidden]{display:none}.anav button{border:0;background:transparent;border-radius:16px;font:inherit;font-size:11px;font-weight:700;color:#8a8a95;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;position:relative;cursor:pointer}
@@ -762,12 +762,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
 .astats div.big{background:rgba(255,255,255,.28);flex:1.4}.astats div.big b{font-size:26px}
 .sect{font-weight:800;font-size:15px;margin:10px 2px 0;display:flex;align-items:center;gap:6px}.nb{font-style:normal;font-size:11px;background:#e0245e;color:#fff;border-radius:99px;padding:2px 8px}
 .hcta{display:flex!important;align-items:center;gap:12px;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;border:0}.hcta .go{margin-left:auto;font-size:26px;color:#c9c5cf}
-.cdcard{display:flex;gap:14px;align-items:center;padding:16px;background:linear-gradient(135deg,#17131c,#3a2340)!important;color:#fff}.cdcard .meta{color:rgba(255,255,255,.7)}.cdn{font-size:40px;font-weight:900;min-width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#e0245e,#ff7a59)}
+.cdcard{display:flex;gap:14px;align-items:center;padding:16px;background:linear-gradient(135deg,#2a0a1f,#3a2340)!important;color:#fff}.cdcard .meta{color:rgba(255,255,255,.7)}.cdn{font-size:40px;font-weight:900;min-width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#e0245e,#ff7a59)}
 .cdp{font-size:12px;font-weight:700;color:#e0245e;background:#fff0f4;border-radius:99px;padding:3px 9px;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px}.tiles button{border:0;background:#fff;border-radius:18px;padding:12px 4px;font:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 2px 10px rgba(23,19,28,.06);cursor:pointer;color:inherit}.tiles span{font-size:24px}
 .tipcard{padding:14px;background:linear-gradient(135deg,#fff8e6,#fff)!important}
 .cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px}.cgrid b{font-size:11px;color:#999;font-weight:700}.cgrid span{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;position:relative}
-.cgrid span.tod{background:#17131c;color:#fff;font-weight:800}.cgrid span.has{background:#fff0f4;color:#c01c50;font-weight:800}.cgrid span i{font-style:normal;font-size:9px;line-height:1}
+.cgrid span.tod{background:#2a0a1f;color:#fff;font-weight:800}.cgrid span.has{background:#fff0f4;color:#c01c50;font-weight:800}.cgrid span i{font-style:normal;font-size:9px;line-height:1}
 .evrow{display:flex;gap:12px;align-items:center;padding:12px}.evd{min-width:48px;height:52px;border-radius:14px;background:#fff0f4;color:#c01c50;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;text-transform:uppercase;font-weight:700}.evd b{font-size:20px;line-height:1}
 .avt{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#e0245e,#ff7a59);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
 .dform{grid-template-columns:repeat(2,minmax(0,1fr))}.dform .w{grid-column:1/-1}.dform .ck{display:flex!important;gap:8px;align-items:flex-start;font-size:13px;font-weight:400}.dform .ck input{width:20px!important;height:20px!important;min-height:0!important;flex:none}
@@ -812,7 +812,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .afrase{font-style:italic;font-size:14px!important;margin-top:8px!important;opacity:.95;line-height:1.35}.afrase:empty{display:none}
 .medg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.medg.sm{grid-template-columns:repeat(4,1fr);gap:6px}
 .med{border-radius:14px;padding:10px 6px;text-align:center;background:#f4f3f6;color:#a9a4b0;display:flex;flex-direction:column;align-items:center;gap:2px}.med b{font-size:11.5px;line-height:1.2}.med span:not(.mi){font-size:10px;line-height:1.2}
-.med .mi{font-size:22px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e9e7ed}.med.on{background:#fff8e6;color:#17131c}.med.on .mi{background:linear-gradient(135deg,#ffcf4d,#f29b0c);color:#fff;box-shadow:0 4px 12px rgba(242,155,12,.35)}
+.med .mi{font-size:22px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e9e7ed}.med.on{background:#fff8e6;color:#2a0a1f}.med.on .mi{background:linear-gradient(135deg,#ffcf4d,#f29b0c);color:#fff;box-shadow:0 4px 12px rgba(242,155,12,.35)}
 .medg.sm .med{padding:6px 2px}.medg.sm .mi{width:30px;height:30px;font-size:15px}.medg.sm b{font-size:9.5px}
 .medn{display:flex!important;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;border:0;cursor:pointer;padding:12px 14px!important;background:linear-gradient(135deg,#fff3c4,#ffe08a)!important;color:#5a3d00}.medn .mi{font-size:20px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffcf4d,#f29b0c);color:#fff;flex:none;margin-right:-14px}.medn .mi:last-of-type{margin-right:0}.medn .go{margin-left:auto;font-size:24px}
 .chkc{border:2px solid #e0245e!important}
@@ -826,8 +826,8 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .mfig svg{font-family:inherit}.mfig{margin:10px 0 12px;padding:10px;background:#fbfafc;border:1px solid var(--line);border-radius:16px;text-align:center}.mfig svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}.mfig figcaption{font-size:12px;color:#8a8a95;margin-top:4px}
 .prbtn{background:linear-gradient(135deg,#1d2b53,#5b8def)!important}
 .mt{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}.mt th{text-align:left;font-size:11px;color:#8a8a95;padding:4px}.mt td{padding:7px 4px;border-top:1px solid var(--line)}
-.lv{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.lv b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#17131c;color:#fff;font-size:12px;margin-right:6px}
-.manbtn{display:flex!important;align-items:center;gap:12px;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:0;background:linear-gradient(135deg,#17131c,#5b4b6b)!important;color:#fff!important}.manbtn .meta{color:rgba(255,255,255,.75)!important}.manbtn .go{margin-left:auto;font-size:24px;color:#fff}.mic2{font-size:26px}
+.lv{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.lv b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#2a0a1f;color:#fff;font-size:12px;margin-right:6px}
+.manbtn{display:flex!important;align-items:center;gap:12px;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;border:0;background:linear-gradient(135deg,#2a0a1f,#5b4b6b)!important;color:#fff!important}.manbtn .meta{color:rgba(255,255,255,.75)!important}.manbtn .go{margin-left:auto;font-size:24px;color:#fff}.mic2{font-size:26px}
 .anav.n6 button{font-size:9.5px;letter-spacing:-.02em}.anav.n6 .tic{font-size:19px}
 .voto{display:inline-grid;place-items:center;min-width:34px;height:26px;border-radius:9px;color:#fff;font-size:14px;padding:0 6px}
 .pillc{padding:14px!important;background:linear-gradient(180deg,#fff,#fbf8ff)!important;border:1px solid #ece6f7!important}.pq{font-size:16px;font-weight:700;margin:2px 0 10px;line-height:1.35}
@@ -842,7 +842,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .oic{font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#f4f3f6;flex:none}
 .wkg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.wkg>div{display:flex;flex-direction:column;gap:4px;align-items:stretch}.wkg b{font-size:11px;color:#8a8a95}
 .wkl{border:0;border-radius:10px;padding:8px 0;font:inherit;font-size:10px;font-weight:800;color:#fff;background:var(--c);cursor:pointer}.wkb{border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 0;font-size:15px;filter:grayscale(1);opacity:.45;cursor:pointer}.wkb.on{filter:none;opacity:1;border-color:#0f8a7e;background:#e6f5f3}
-.wkplan{margin-top:12px;display:grid;gap:6px}.wkrow{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;background:#faf9fb;border-left:4px solid var(--c)}.wkd{min-width:38px;text-align:center;font-size:12px;color:#8a8a95;display:flex;flex-direction:column}.wkd b{color:#17131c;font-size:12px;text-transform:capitalize}
+.wkplan{margin-top:12px;display:grid;gap:6px}.wkrow{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;background:#faf9fb;border-left:4px solid var(--c)}.wkd{min-width:38px;text-align:center;font-size:12px;color:#8a8a95;display:flex;flex-direction:column}.wkd b{color:#2a0a1f;font-size:12px;text-transform:capitalize}
 .apchips{display:flex;gap:6px;flex-wrap:wrap}.apchips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
 .apb{border:0;background:#fff8e6;border-radius:10px;width:32px;height:30px;font-size:15px;cursor:pointer}
 .wabtn{text-decoration:none;background:linear-gradient(135deg,#0f8a5f,#25b26d)!important;color:#fff!important}.wabtn .meta{color:rgba(255,255,255,.8)!important}.wabtn .go{color:#fff!important}
@@ -850,7 +850,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .andt{display:grid!important;grid-template-columns:repeat(3,1fr);margin-bottom:2px}.andt button{font-size:13px!important;padding:8px 2px!important}
 .impset>summary{cursor:pointer;font-weight:800;font-size:16px}.impin{margin-top:12px}.impin .panel{box-shadow:none;border:1px solid var(--line)}
 .sect2{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#8a8a95;margin:22px 2px 8px}
-.lzrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.lzd{width:42px;flex:none;text-align:center;font-size:11px;color:#8a8a95;text-transform:uppercase;line-height:1.1}.lzd b{display:block;font-size:20px;color:#17131c}
+.lzrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.lzd{width:42px;flex:none;text-align:center;font-size:11px;color:#8a8a95;text-transform:uppercase;line-height:1.1}.lzd b{display:block;font-size:20px;color:#2a0a1f}
 .lzst{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#e6f6ef;color:#0f7a52;flex:none}.lzst.done{background:#f1eff4;color:#57525e}.lzst.att{background:#fff4e0;color:#a35f00}
 .ahero.mini{padding-top:10px;padding-bottom:10px}.ahero.mini h1{font-size:19px;margin:0}.ahero.mini #alvSub,.ahero.mini #alvFrase,.ahero.mini #alvStats{display:none}
 .tabin{animation:tabin .22s ease-out}@keyframes tabin{from{opacity:.25;transform:translateY(6px)}}
@@ -871,7 +871,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .rcnav{position:absolute;inset:60px 0 0 0;display:grid;grid-template-columns:30% 70%;z-index:2}
 .ptl{position:relative;margin-top:6px}.ptl::before{content:"";position:absolute;left:17px;top:6px;bottom:6px;width:2px;background:#f1d6df}.pev{position:relative;display:flex;gap:12px;padding:8px 0}.pev b{display:block;font-size:14.5px}.pdot{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #f1d6df;font-size:16px;z-index:1}
 .pgoals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pgoals span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#e6f6ef;color:#0f7a52}
-.mission{padding:14px}.mshead{display:flex;gap:12px;align-items:center;margin-bottom:6px}.msring{width:54px;height:54px;flex:none;transform:rotate(-90deg)}.msring circle{fill:none;stroke-width:6}.msring .bg{stroke:#f1eff4}.msring .fg{stroke:#e0245e;stroke-linecap:round;transition:stroke-dasharray .6s}.msring text{transform:rotate(90deg);transform-origin:25px 25px;font-size:12px;font-weight:800;fill:#17131c}
+.mission{padding:14px}.mshead{display:flex;gap:12px;align-items:center;margin-bottom:6px}.msring{width:54px;height:54px;flex:none;transform:rotate(-90deg)}.msring circle{fill:none;stroke-width:6}.msring .bg{stroke:#f1eff4}.msring .fg{stroke:#e0245e;stroke-linecap:round;transition:stroke-dasharray .6s}.msring text{transform:rotate(90deg);transform-origin:25px 25px;font-size:12px;font-weight:800;fill:#2a0a1f}
 .msrow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.msrow b{display:block;font-size:14.5px}.msrow span span{display:block}.msrow>span:nth-child(2)>span{font-size:12.5px;color:#8a8a95}
 .msck{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fdeef3;color:#e0245e;font-size:15px}.msrow.ok .msck{background:#0f8a5f;color:#fff}.msrow.ok b{text-decoration:line-through;color:#8a8a95}
 .mission.done{background:linear-gradient(135deg,#fff7df,#ffe9f0)}.mission.done .msring .fg{stroke:#e0a400}.msok{margin:4px 0 0;font-size:14px;line-height:1.5}
@@ -884,7 +884,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .epos{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f1eff4;color:#57525e;font-size:11.5px;font-weight:800;margin-right:8px;vertical-align:1px}.epos.p1{background:#f5c542;color:#6b4e00}.epos.p2{background:#d6d9df;color:#4a4f57}.epos.p3{background:#e3a374;color:#5c3010}
 .schrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;cursor:pointer}
 .schrow2{padding:10px 2px;border-top:1px solid var(--line)}.schtop{display:flex;align-items:center;gap:8px}.schv{margin-top:8px;padding:10px;background:#fbfafc;border-radius:12px}
-.schvr{display:grid;gap:4px;padding:5px 0}.schvr>span{font-size:13px;font-weight:600}.schvr>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.schvr button{min-height:34px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:12.5px;cursor:pointer}.schvr button[aria-pressed=true]{background:#17131c;color:#fff;border-color:#17131c}
+.schvr{display:grid;gap:4px;padding:5px 0}.schvr>span{font-size:13px;font-weight:600}.schvr>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.schvr button{min-height:34px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:12.5px;cursor:pointer}.schvr button[aria-pressed=true]{background:#2a0a1f;color:#fff;border-color:#2a0a1f}
 .lkbad{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#e08a1e;color:#fff;font-size:12px;font-weight:800;margin-left:4px}.lkdone{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13px;border-top:1px solid var(--line)}
 .rkrow{border-top:1px solid var(--line)}.rkrow>summary{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer;list-style:none}.rkrow>summary::-webkit-details-marker{display:none}
 .rkn{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#8a8a95;font-size:14px}.rkn.m0{background:#f5c542;color:#6b4e00}.rkn.m1{background:#d6d9df;color:#4a4f57}.rkn.m2{background:#e3a374;color:#5c3010}.rkbar{display:block;height:5px;border-radius:9px;background:#f1eff4;margin-top:4px;overflow:hidden}.rkbar i{display:block;height:100%;background:linear-gradient(90deg,#0f8a7e,#5b8def)}.rkpt{font-size:16px}
@@ -1020,6 +1020,24 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .mini li .x{min-width:30px;min-height:30px;font-size:16px}
 .frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .frow:first-child{border-top:0}
+
+/* ===== tema Supernova ===== */
+.bar{background:var(--story);background-size:100% 100%;border-bottom:0;color:#fff;box-shadow:0 6px 24px rgba(42,10,31,.18)}
+.brand{display:flex;align-items:center;gap:8px;color:#fff}.brand i{color:#ffb8a0}#barMark{display:grid}
+.role{background:rgba(255,255,255,.14)}.role button{color:rgba(255,255,255,.8)}.role button[aria-pressed=true]{background:#fff;color:var(--ruby);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.me{background:rgba(255,255,255,.18);color:#fff}
+.btn{background:var(--grad);box-shadow:0 6px 16px -6px rgba(224,36,94,.55)}.btn.alt{background:var(--ruby2);color:var(--ruby);box-shadow:none}
+.panel{border-color:var(--line);box-shadow:0 1px 2px rgba(42,10,31,.04),0 8px 24px -18px rgba(42,10,31,.25)}
+.tabs{border-top-color:var(--line)}.tabs button[aria-current=page]{color:var(--ruby)}
+.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--grad)}
+.ahero{background:var(--story);box-shadow:0 14px 34px -12px rgba(142,18,64,.55)}
+.anav{box-shadow:0 12px 34px rgba(42,10,31,.2)}.anav button[aria-pressed=true]{color:#8e1240;background:#fbe9ef}
+.bkhero{background:var(--story);color:#fff;border-radius:24px;padding:20px 18px 18px;margin:-6px -4px 16px;box-shadow:0 14px 34px -12px rgba(142,18,64,.5)}.bkhero h1{color:#fff;margin:6px 0 4px}.bkhero .meta{color:rgba(255,255,255,.85)}
+.auth{background:var(--story)}.auth .card{box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.welic{background:var(--story)}
+.ncard.acard,.ncard{border-color:var(--line)}
+
+.auth .logo{background:var(--story)!important;display:grid;place-items:center}
 </style>
 <section id="pset" hidden>
   <h2>Private</h2>
@@ -2333,7 +2351,7 @@ async function pubEntry(){const H=document.documentElement;let adm=false,pub='';
   if(adm||new URLSearchParams(location.search).has('m')){H.classList.remove('pubgo');$('auth').hidden=false;return}
   // telefono di un'allieva: mai la schermata di accesso, solo la sua pagina con il codice
   H.classList.add('pubgo');if(pub){location.replace(pub);return}
-  const w=$('pubWait');w.innerHTML=`<div class="logo">B</div><h1 style="margin:6px 0 0;font-size:28px;color:#17131c">La tua area</h1><p style="margin:0 0 8px">Entra con il codice personale che ti ha dato il maestro.</p>
+  const w=$('pubWait');w.innerHTML=`<div class="logo">B</div><h1 style="margin:6px 0 0;font-size:28px;color:#2a0a1f">La tua area</h1><p style="margin:0 0 8px">Entra con il codice personale che ti ha dato il maestro.</p>
     <form id="fPubIn" style="display:grid;gap:10px;width:min(340px,100%);grid-template-columns:minmax(0,1fr)"><input id="pubCode" required placeholder="es. AB7K-2PQX" autocomplete="one-time-code" style="font-size:22px;text-align:center;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace"><button class="btn">Entra</button><p id="pubErr" style="color:#c0262d;margin:0;font-weight:600;min-height:1em"></p></form>`;
   $('fPubIn').onsubmit=async e=>{e.preventDefault();const c0=$('pubCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),c=c0.length===8?c0.slice(0,4)+'-'+c0.slice(4):c0,btn=e.target.querySelector('.btn');btn.disabled=true;$('pubErr').textContent='';
     try{const x=await firebase.firestore().doc('allieve/'+c).get();const d=x.exists?x.data():null;if(d&&d.coach){location.replace(`${location.pathname}?a=${encodeURIComponent(d.coach)}&c=${encodeURIComponent(c)}`);return}$('pubErr').textContent='Codice non trovato. Controlla di averlo scritto giusto.'}
@@ -2543,7 +2561,7 @@ function pubAllieve(){if(!db||!me||S.demo||alvTimer)return;alvTimer=setTimeout(a
 function startAlvAdmin(){unsubs.push(db.collection('allieve').where('coach','==',me).onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data();if(!(x.id in alvLast)){const d=x.data();alvLast[x.id]=JSON.stringify({coach:d.coach,nome:d.nome,scuolaId:d.scuolaId,classeId:d.classeId,scuola:d.scuola,classe:d.classe,sett:d.sett,pres:d.pres,avvisi:d.avvisi,u:d.u,proOn:d.proOn,pro:d.pro,proFino:d.proFino,quizOn:d.quizOn,esame:d.esame})}});alvDocs=o;if(curSec==='bach')keepR('bach',rBach);if(curSec==='quiz'&&!qSel)keepR('quiz',rQuiz);pubAllieve()},()=>{}));
   unsubs.push(db.collection('notizie').where('coach','==',me).onSnapshot(s=>{news=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.t-a.t);if(curSec==='bach')keepR('bach',rBach)},()=>{}))}
 const datiTxt=(a,d)=>[`${a.nome}`,d.nasc?`Nata il ${parse(d.nasc).toLocaleDateString('it-IT')}${d.luogo?' a '+d.luogo:''}`:'',d.cf?`CF: ${d.cf}`:'',d.ind?`Indirizzo: ${d.ind}${d.cap||d.citta?', '+[d.cap,d.citta].filter(Boolean).join(' '):''}`:'',d.tel?`Tel: ${d.tel}`:'',d.gen?`Tel. genitore: ${d.gen}`:'',d.mail?`Email: ${d.mail}`:'',catLab(d)?`Categoria: ${catLab(d)}`:'',d.tess?`Tessera: ${d.tess}`:''].filter(Boolean).join('\n');
-const NTIPI={norm:['📣','Notizia','#17131c'],urg:['🚨','Urgente','#d93025'],gara:['🏆','Gara','#e0245e'],stage:['🎓','Stage','#7b3fe4']};
+const NTIPI={norm:['📣','Notizia','#2a0a1f'],urg:['🚨','Urgente','#d93025'],gara:['🏆','Gara','#e0245e'],stage:['🎓','Stage','#7b3fe4']};
 const RISP={pres:[['si','✅ Ci sono'],['no','❌ Non ci sono'],['forse','🤔 Forse']],sn:[['si','👍 Sì'],['no','👎 No']],snf:[['si','👍 Sì'],['no','👎 No'],['forse','🤷 Non so']]};
 const nRisp=n=>n.chiedi===false?null:(RISP[n.rt]||RISP.pres),nTipo=n=>NTIPI[n.tipo]||NTIPI.norm;
 const catLab=d=>d?[d.cat,(d.cls||'').toUpperCase()].map(x=>(x||'').trim()).filter(Boolean).join(' '):'';
@@ -2931,7 +2949,7 @@ function percorsoHtml(A){const E=[],T=A.tot||{},pres=Math.max(T.p||0,(A.pres||[]
     ${fatti.length?`<div class="pgoals">${fatti.map(t=>`<span>✓ ${t} allenamenti</span>`).join('')}${((A.serie||{}).best||0)>=7?`<span>🔥 ${(A.serie||{}).best} giorni di fila</span>`:''}</div>`:''}</div>
     <div class="ncard acard"><div class="ahead"><b>📈 Il mio percorso</b></div>${E.length?`<div class="ptl">${E.slice(0,30).map(([d,ic,t,s])=>`<div class="pev"><span class="pdot">${ic}</span><div style="min-width:0"><span class="meta" style="font-size:11.5px">${esc(parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}))}</span><b>${esc(t)}</b>${s?`<span class="meta" style="display:block;font-size:12.5px">${esc(s)}</span>`:''}</div></div>`).join('')}</div>`:'<p class="meta" style="margin:4px 0 0">Il tuo percorso inizia adesso: ogni allenamento, quiz e gara comparirà qui.</p>'}</div>`}
 
-addEventListener('load',()=>{const bb=document.getElementById('bkBrand');if(bb)bb.innerHTML=snBrand();if(/[?&](a|p)=/.test(location.search))snApplyIcon()});
+addEventListener('load',()=>{const bm=document.getElementById('barMark');if(bm)bm.innerHTML=snMark(26,'#fff');const am=document.getElementById('authMark');if(am)am.innerHTML=snMark(34,'#fff');const bb=document.getElementById('bkBrand');if(bb)bb.innerHTML=snBrand(true);if(/[?&](a|p)=/.test(location.search))snApplyIcon()});
 function alvAndamento(A){const P=[...(A.pres||[])].reverse(),G=[...(A.gare||[])].filter(g=>g.pos||g.data<=today()).sort((a,b)=>a.data<b.data?-1:1);
   const fp=P.map(x=>({l:parse(x.m+'-01').toLocaleDateString('it-IT',{month:'short'}).replace('.',''),v:x.p+x.a?Math.round(x.p/(x.p+x.a)*100):0}));
   const gp=G.map(g=>({l:parse(g.data).toLocaleDateString('it-IT',{day:'numeric',month:'short'}).replace('.',''),v:garaScore(g)})).filter(x=>x.v!=null).slice(-8);
@@ -3369,7 +3387,7 @@ function scoreOf(A){const t=today(),m3=addD(t,-90),P=(A.pres||[]).slice(0,3),pp=
   const weak=[...use].sort((a,b)=>a[2]-b[2])[0];return{sc,parts,weak}}
 const scMsg=sc=>sc>=85?['Stai andando alla grande! 🔥','#0f8a5f']:sc>=65?['Ottimo lavoro, sei sulla strada giusta 💪','#0f8a5f']:sc>=45?['Buon lavoro: puoi fare ancora di più','#c77700']:['Dai, si riparte! Comincia da un piccolo obiettivo','#d93025'];
 const scTip={p:'Cerca di non saltare le lezioni: valgono metà del punteggio.',v:'Una lezione privata in più ti fa crescere più in fretta.',g:'Partecipa alla prossima gara: è lì che si vede il lavoro.',o:'Scrivi i tuoi obiettivi della settimana e spuntali quando li fai.'};
-const scRing=(v,c)=>{const r=34,C=2*Math.PI*r;return`<svg viewBox="0 0 80 80" width="84" height="84" style="flex:none"><circle cx="40" cy="40" r="${r}" fill="none" stroke="#f1eff4" stroke-width="9"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="22" font-weight="800" fill="#17131c">${v}</text></svg>`};
+const scRing=(v,c)=>{const r=34,C=2*Math.PI*r;return`<svg viewBox="0 0 80 80" width="84" height="84" style="flex:none"><circle cx="40" cy="40" r="${r}" fill="none" stroke="#f1eff4" stroke-width="9"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="22" font-weight="800" fill="#2a0a1f">${v}</text></svg>`};
 const OBI_SUG=['Mi alleno 2 volte','Ripasso i passi base','Guardo i video della lezione','Faccio un quiz','Stretching ogni giorno','Provo la coreografia a casa'];
 function alvScoreCards(A){const{sc,parts,weak}=scoreOf(A),[m,c]=scMsg(sc),t=today(),wk=weekKey(t),W=(A.obi||[]).find(w=>w.w===wk),it=W?W.it:[],mon=weekMon(t),prev=(A.obi||[]).find(w=>w.w===weekKey(addD(t,-7)));
   const fmt=d=>parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'short'}).replace('.','');
@@ -3631,17 +3649,17 @@ document.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest||!t.c
 const FIG=(w,h,body,cap)=>`<figure class="mfig"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap}">${body}</svg><figcaption>${cap}</figcaption></figure>`;
 // linea del tempo: n battiti, etichette, segmenti [inizio,durata,testo,colore], battiti accentati
 const TLF=(n,lab,seg,acc,cap,col)=>{const x0=16,W=288,u=W/n;col=col||'#e0245e';
-  return FIG(320,118,`${lab.map((l,i)=>`<path d="M${x0+i*u} 22V96" stroke="#ece9f0" stroke-width="1.5"/><circle cx="${x0+i*u+u/2}" cy="104" r="${acc.includes(i)?10:7}" fill="${acc.includes(i)?'#17131c':'#e3dfe8'}"/><text x="${x0+i*u+u/2}" y="108" text-anchor="middle" font-size="${acc.includes(i)?11:10}" font-weight="800" fill="${acc.includes(i)?'#fff':'#57525e'}">${l}</text>`).join('')}<path d="M${x0+W} 22V96" stroke="#ece9f0" stroke-width="1.5"/>
+  return FIG(320,118,`${lab.map((l,i)=>`<path d="M${x0+i*u} 22V96" stroke="#ece9f0" stroke-width="1.5"/><circle cx="${x0+i*u+u/2}" cy="104" r="${acc.includes(i)?10:7}" fill="${acc.includes(i)?'#2a0a1f':'#e3dfe8'}"/><text x="${x0+i*u+u/2}" y="108" text-anchor="middle" font-size="${acc.includes(i)?11:10}" font-weight="800" fill="${acc.includes(i)?'#fff':'#57525e'}">${l}</text>`).join('')}<path d="M${x0+W} 22V96" stroke="#ece9f0" stroke-width="1.5"/>
   ${seg.map(([s,d,t,c])=>`<rect x="${x0+s*u+2}" y="40" width="${d*u-4}" height="34" rx="9" fill="${c||col}"/><text x="${x0+s*u+d*u/2}" y="62" text-anchor="middle" font-size="${d<.5?11:14}" font-weight="800" fill="#fff">${t}</text>`).join('')}
   <text x="${x0}" y="16" font-size="10.5" fill="#8a8a95">passi</text>`,cap)};
 const SIL=(x,o)=>{// sagoma di profilo: o={k:inclinazione ginocchio,lean:busto,hip:bacino,w:'h'|'f'}
-  const kx=o.k||0,l=o.lean||0,hp=o.hip||0;return`<g transform="translate(${x},0)"><circle cx="${l}" cy="26" r="11" fill="#fff" stroke="#17131c" stroke-width="2.5"/>
-  <path d="M${l} 37L${hp} 92M${hp} 92l${kx} 30-${kx} 30M${hp} 92l${kx+10} 30-${kx-4} 30M${l*.6} 50l-14 34M${l*.6} 50l14 32" stroke="#17131c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  const kx=o.k||0,l=o.lean||0,hp=o.hip||0;return`<g transform="translate(${x},0)"><circle cx="${l}" cy="26" r="11" fill="#fff" stroke="#2a0a1f" stroke-width="2.5"/>
+  <path d="M${l} 37L${hp} 92M${hp} 92l${kx} 30-${kx} 30M${hp} 92l${kx+10} 30-${kx-4} 30M${l*.6} 50l-14 34M${l*.6} 50l14 32" stroke="#2a0a1f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <ellipse cx="${o.w==='h'?-4:8}" cy="154" rx="9" ry="4" fill="${o.c}"/><path d="M${o.w==='h'?-4:8} 166v8" stroke="${o.c}" stroke-width="3"/></g>`};
-const FOOT=(x,y,hi,c,rot)=>`<g transform="translate(${x},${y}) rotate(${rot||0})"><path d="M0-26c11 0 15 10 15 20 0 9-3 14-3 21 0 7-5 11-12 11s-12-4-12-11c0-7-3-12-3-21 0-10 4-20 15-20z" fill="#f4f1f7" stroke="#17131c" stroke-width="1.8"/>${hi.map(([py,n])=>`<circle cy="${py}" r="6" fill="${c}"/><text y="${py+3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${n}</text>`).join('')}</g>`;
-const PAIR=(x,y,ux,uy,ur,dx,dy,dr)=>`<g transform="translate(${x},${y})"><g transform="translate(${ux},${uy}) rotate(${ur})"><ellipse rx="15" ry="7" fill="#17131c"/><path d="M0-7v-9" stroke="#17131c" stroke-width="2.5"/></g><g transform="translate(${dx},${dy}) rotate(${dr})"><ellipse rx="13" ry="6" fill="#e0245e"/><path d="M0-6v-9" stroke="#e0245e" stroke-width="2.5"/></g></g>`;
+const FOOT=(x,y,hi,c,rot)=>`<g transform="translate(${x},${y}) rotate(${rot||0})"><path d="M0-26c11 0 15 10 15 20 0 9-3 14-3 21 0 7-5 11-12 11s-12-4-12-11c0-7-3-12-3-21 0-10 4-20 15-20z" fill="#f4f1f7" stroke="#2a0a1f" stroke-width="1.8"/>${hi.map(([py,n])=>`<circle cy="${py}" r="6" fill="${c}"/><text y="${py+3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${n}</text>`).join('')}</g>`;
+const PAIR=(x,y,ux,uy,ur,dx,dy,dr)=>`<g transform="translate(${x},${y})"><g transform="translate(${ux},${uy}) rotate(${ur})"><ellipse rx="15" ry="7" fill="#2a0a1f"/><path d="M0-7v-9" stroke="#2a0a1f" stroke-width="2.5"/></g><g transform="translate(${dx},${dy}) rotate(${dr})"><ellipse rx="13" ry="6" fill="#e0245e"/><path d="M0-6v-9" stroke="#e0245e" stroke-width="2.5"/></g></g>`;
 const MF={
- balli:FIG(320,170,`${[['Rumba',27,0],['Cha Cha Cha',31,0],['Jive',43,0],['Samba',51,1],['Paso Doble',61,1]].map(([n,v,m],i)=>`<g transform="translate(0,${14+i*30})"><text x="10" y="13" font-size="12" font-weight="700" fill="#17131c">${n}</text><rect x="100" y="2" width="${v*3.1}" height="14" rx="7" fill="${m?'#0f8a7e':'#e0245e'}"/><text x="${106+v*3.1}" y="13" font-size="11" font-weight="700" fill="#57525e">${v}</text></g>`).join('')}
+ balli:FIG(320,170,`${[['Rumba',27,0],['Cha Cha Cha',31,0],['Jive',43,0],['Samba',51,1],['Paso Doble',61,1]].map(([n,v,m],i)=>`<g transform="translate(0,${14+i*30})"><text x="10" y="13" font-size="12" font-weight="700" fill="#2a0a1f">${n}</text><rect x="100" y="2" width="${v*3.1}" height="14" rx="7" fill="${m?'#0f8a7e':'#e0245e'}"/><text x="${106+v*3.1}" y="13" font-size="11" font-weight="700" fill="#57525e">${v}</text></g>`).join('')}
   <g font-size="10.5" font-weight="700"><circle cx="110" cy="164" r="5" fill="#e0245e"/><text x="120" y="168" fill="#57525e">sul posto</text><circle cx="200" cy="164" r="5" fill="#0f8a7e"/><text x="210" y="168" fill="#57525e">si sposta</text></g>`,'Velocità media in battute al minuto: dal più lento al più veloce'),
  postura:FIG(330,200,`${SIL(60,{c:'#e0245e',w:'h'})}${SIL(165,{k:7,lean:6,hip:2,c:'#0f8a7e',w:'f'})}${SIL(270,{lean:-3,hip:3,c:'#7b3fe4',w:'f'})}
   <g font-size="11" font-weight="700" text-anchor="middle"><text x="60" y="194" fill="#e0245e">Rumba · Cha Cha</text><text x="165" y="194" fill="#0f8a7e">Samba · Jive</text><text x="270" y="194" fill="#7b3fe4">Paso Doble</text></g>`,'Gamba tesa e peso che arriva sul tallone · ginocchia morbide e peso avanti · busto alto e fiero'),
@@ -3649,23 +3667,23 @@ const MF={
   <g font-size="11.5" font-weight="700" text-anchor="middle" transform="translate(0,6)"><text x="70" y="114" fill="#e0245e">Passo avanti</text><text x="70" y="130" fill="#57525e" font-weight="400">punta · pianta · tallone</text><text x="240" y="114" fill="#5b8def">Passo indietro</text><text x="240" y="130" fill="#57525e" font-weight="400">pianta · punta · tallone</text></g>
   <path d="M120 40h70" stroke="#c9c3d1" stroke-width="2" stroke-dasharray="4 4"/>`,'L\'ordine in cui il piede tocca il pavimento (Rumba e Cha Cha Cha)'),
  coppia:FIG(360,150,`${PAIR(45,62,0,14,0,6,-14,180)}${PAIR(135,62,0,26,0,0,-28,180)}${PAIR(225,62,6,14,0,-34,-10,90)}${PAIR(315,62,-10,10,-35,12,10,35)}
-  <g font-size="11" font-weight="700" text-anchor="middle" fill="#17131c"><text x="45" y="120">Chiusa</text><text x="135" y="120">Aperta</text><text x="225" y="120">Fan</text><text x="315" y="120">Promenade</text></g>
+  <g font-size="11" font-weight="700" text-anchor="middle" fill="#2a0a1f"><text x="45" y="120">Chiusa</text><text x="135" y="120">Aperta</text><text x="225" y="120">Fan</text><text x="315" y="120">Promenade</text></g>
   <g font-size="10" text-anchor="middle" fill="#8a8a95"><text x="45" y="136">circa 15 cm</text><text x="135" y="136">un braccio</text><text x="225" y="136">ad angolo retto</text><text x="315" y="136">a forma di V</text></g>
-  <g font-size="10.5" font-weight="700"><circle cx="140" cy="10" r="5" fill="#17131c"/><text x="149" y="14" fill="#57525e">uomo</text><circle cx="200" cy="10" r="5" fill="#e0245e"/><text x="209" y="14" fill="#57525e">dama</text></g>`,'Le posizioni viste dall\'alto: la tacca indica dove guarda il corpo'),
- guida:FIG(320,110,`<circle cx="60" cy="50" r="18" fill="#17131c"/><circle cx="260" cy="50" r="18" fill="#e0245e"/><path d="M78 50h50" stroke="#17131c" stroke-width="5" stroke-linecap="round"/><path d="M192 50h50" stroke="#e0245e" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="50" r="10" fill="#fff" stroke="#17131c" stroke-width="2.5"/>
+  <g font-size="10.5" font-weight="700"><circle cx="140" cy="10" r="5" fill="#2a0a1f"/><text x="149" y="14" fill="#57525e">uomo</text><circle cx="200" cy="10" r="5" fill="#e0245e"/><text x="209" y="14" fill="#57525e">dama</text></g>`,'Le posizioni viste dall\'alto: la tacca indica dove guarda il corpo'),
+ guida:FIG(320,110,`<circle cx="60" cy="50" r="18" fill="#2a0a1f"/><circle cx="260" cy="50" r="18" fill="#e0245e"/><path d="M78 50h50" stroke="#2a0a1f" stroke-width="5" stroke-linecap="round"/><path d="M192 50h50" stroke="#e0245e" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="50" r="10" fill="#fff" stroke="#2a0a1f" stroke-width="2.5"/>
   <path d="M124 30h-30" stroke="#c77700" stroke-width="3" marker-end="url(#mga)"/><path d="M196 30h30" stroke="#c77700" stroke-width="3" marker-end="url(#mga)"/><defs><marker id="mga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#c77700"/></marker></defs>
   <text x="160" y="92" text-anchor="middle" font-size="11" fill="#57525e">stessa tensione dai due lati · la mano appoggia</text>`,'Guida fisica: le due braccia si "rispondono"'),
  rumbaT:TLF(8,['2','3','4','1','2','3','4','1'],[[0,1,'2'],[1,1,'3'],[2,2,'4 · 1'],[4,1,'2'],[5,1,'3'],[6,2,'4 · 1']],[2,6],'Rumba: 2 · 3 · 4-1 su due battute; l\'accento è sul 4'),
- rumbaK:FIG(320,150,`<path d="M120 20c6 22 8 44 6 70" stroke="#17131c" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M126 90l-2 44" stroke="#17131c" stroke-width="5" stroke-linecap="round"/><path d="M126 90l26 22 14 24" stroke="#c9c3d1" stroke-width="5" stroke-linecap="round" fill="none"/>
+ rumbaK:FIG(320,150,`<path d="M120 20c6 22 8 44 6 70" stroke="#2a0a1f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M126 90l-2 44" stroke="#2a0a1f" stroke-width="5" stroke-linecap="round"/><path d="M126 90l26 22 14 24" stroke="#c9c3d1" stroke-width="5" stroke-linecap="round" fill="none"/>
   <circle cx="126" cy="90" r="7" fill="#e0245e"/><path d="M134 80q30-10 40 4" stroke="#e0245e" stroke-width="2.5" fill="none" marker-end="url(#mrk)"/><defs><marker id="mrk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#e0245e"/></marker></defs>
-  <g font-size="11" font-weight="700"><text x="182" y="88" fill="#e0245e">l'anca si muove</text><text x="40" y="118" fill="#17131c">gamba tesa,</text><text x="40" y="132" fill="#17131c">ginocchio bloccato</text></g>`,'L\'azione d\'anca nasce dalla gamba d\'appoggio tesa'),
+  <g font-size="11" font-weight="700"><text x="182" y="88" fill="#e0245e">l'anca si muove</text><text x="40" y="118" fill="#2a0a1f">gamba tesa,</text><text x="40" y="132" fill="#2a0a1f">ginocchio bloccato</text></g>`,'L\'azione d\'anca nasce dalla gamba d\'appoggio tesa'),
  sambaT:TLF(4,['1','2','1','2'],[[0,.75,'1'],[.75,.25,'a'],[1,1,'2'],[2,.75,'1'],[2.75,.25,'a'],[3,1,'2']],[1,3],'Samba: "1 a 2" vale ¾ + ¼ + 1; l\'accento è sul 2','#0f8a7e'),
  bounce:FIG(320,130,`<path d="M20 50${[...Array(8)].map((_,i)=>` Q${20+i*35+17.5} ${i%2?20:80} ${20+(i+1)*35} 50`).join('')}" fill="none" stroke="#0f8a7e" stroke-width="4" stroke-linecap="round"/>
   ${['&','1','&','2','&','1','&','2'].map((t,i)=>`<text x="${20+i*35+17.5}" y="${i%2?16:100}" text-anchor="middle" font-size="13" font-weight="800" fill="${i%2?'#0f8a7e':'#8a8a95'}">${t}</text>`).join('')}
   <g font-size="10.5" fill="#57525e"><text x="20" y="124">giù = ginocchia e caviglie piegate · su = si distendono</text></g>`,'Il molleggio: ogni compressione dura mezzo tempo'),
  pasoT:TLF(8,['1','2','3','4','5','6','7','8'],[...Array(8)].map((_,i)=>[i,1,String(i+1),i%2?'#c0262d':'#7a0f2e']),[0,2,4,6],'Paso Doble: si conta a gruppi di 8 passi (4 battute); l\'accento è sull\'1 di ogni battuta','#7a0f2e'),
  pasoK:FIG(320,190,`${SIL(90,{lean:-3,hip:3,c:'#7b3fe4',w:'f'})}
-  <path d="M200 156h90" stroke="#17131c" stroke-width="2"/><rect x="218" y="144" width="34" height="12" rx="6" fill="#7a0f2e"/><path d="M235 106v30" stroke="#7a0f2e" stroke-width="3" marker-end="url(#map)"/><defs><marker id="map" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7a0f2e"/></marker></defs>
+  <path d="M200 156h90" stroke="#2a0a1f" stroke-width="2"/><rect x="218" y="144" width="34" height="12" rx="6" fill="#7a0f2e"/><path d="M235 106v30" stroke="#7a0f2e" stroke-width="3" marker-end="url(#map)"/><defs><marker id="map" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7a0f2e"/></marker></defs>
   <text x="245" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#7a0f2e">Appel: piede piatto, giù</text>`,'Busto alto e peso sulle piante; l\'Appel prepara con un forte abbassamento'),
  chaT:TLF(8,['2','3','4','1','2','3','4','1'],[[0,1,'2','#c77700'],[1,1,'3','#c77700'],[2,.5,'4'],[2.5,.5,'&'],[3,1,'1'],[4,1,'2','#c77700'],[5,1,'3','#c77700'],[6,.5,'4'],[6.5,.5,'&'],[7,1,'1']],[3,7],'Cha Cha Cha: 2 · 3 · 4 & 1, il 4 si divide in due metà uguali','#e0245e'),
  chasse:FIG(330,130,`${FOOT(55,60,[[-6,1]],'#e0245e',0)}${FOOT(165,60,[[-6,2]],'#c77700',0)}${FOOT(275,60,[[-6,3]],'#e0245e',0)}
@@ -3674,7 +3692,7 @@ const MF={
  jiveT:TLF(6,['1','2','3','4','5','6'],[[0,1,'1','#5b4b6b'],[1,1,'2','#5b4b6b'],[2,.75,'3'],[2.75,.25,'a'],[3,1,'4'],[4,.75,'5'],[4.75,.25,'a'],[5,1,'6']],[1,3,5],'Jive: il Rock (viola) e due chassé "3 a 4"; accenti sul 2 e sul 4','#e08a1e')
 };
 const MAN=[
-{id:'basi',t:'Le basi',sub:'Postura, piedi, posizioni e guida',c1:'#17131c',c2:'#5b4b6b',ic:'📖',
+{id:'basi',t:'Le basi',sub:'Postura, piedi, posizioni e guida',c1:'#2a0a1f',c2:'#5b4b6b',ic:'📖',
  key:[['5','balli'],['2','tipi di guida'],['23','posizioni base']],
  sez:[
  ['I cinque balli',`${MF.balli}<p>Il programma latino internazionale comprende <b>Rumba, Samba, Paso Doble, Cha Cha Cha e Jive</b>. Hanno radici diverse (africane, cubane, brasiliane, spagnole, americane) ma una tecnica comune che li rende riconoscibili in pista.</p>
@@ -3765,7 +3783,7 @@ const MAN=[
 ];
 let MV={ch:null};
 // ===================== Principi del Movimento (guida originale, testo scritto per l'app) =====================
-const SVBODY=`<circle cx="0" cy="-62" r="9" fill="#fff" stroke="#17131c" stroke-width="2.5"/><path d="M0-53V8M-22-40h44M-22-40l-6 34M22-40l6 34M0 8l-12 48M0 8l12 48" stroke="#17131c" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const SVBODY=`<circle cx="0" cy="-62" r="9" fill="#fff" stroke="#2a0a1f" stroke-width="2.5"/><path d="M0-53V8M-22-40h44M-22-40l-6 34M22-40l6 34M0 8l-12 48M0 8l12 48" stroke="#2a0a1f" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 const PRIN=[
 {id:'pr_corpo',t:'Corpo e spazio',sub:'Piani, assi e le 6 azioni del busto',c1:'#1d2b53',c2:'#5b8def',ic:'👤',
  key:[['3','piani'],['3','assi'],['6','azioni del busto']],
@@ -3781,7 +3799,7 @@ const PRIN=[
  <li><b>Piano sagittale</b>: divide il corpo in destra e sinistra. Si muove intorno all'asse orizzontale: qui nascono <b>Estensione</b> e <b>Flessione</b>.</li></ul>
  <p class="tip">Trucco per ricordarli: ogni piano è fatto da due assi, e il terzo asse lo attraversa diventando il suo perno.</p>`],
  ['Le zone del busto',FIG(330,170,`<g transform="translate(110,10)"><path d="M-48 20q48-16 96 0l-6 42h-84z" fill="#5b8def" fill-opacity=".35"/><path d="M-42 62h84l-4 40h-76z" fill="#0f8a7e" fill-opacity=".35"/><path d="M-38 102h76l6 44h-88z" fill="#e0245e" fill-opacity=".35"/>
-  <path d="M-48 20q48-16 96 0l-6 42-4 40 6 44h-88l6-44-4-40z" fill="none" stroke="#17131c" stroke-width="2.5"/><circle cy="2" r="12" fill="#fff" stroke="#17131c" stroke-width="2.5"/></g>
+  <path d="M-48 20q48-16 96 0l-6 42-4 40 6 44h-88l6-44-4-40z" fill="none" stroke="#2a0a1f" stroke-width="2.5"/><circle cy="2" r="12" fill="#fff" stroke="#2a0a1f" stroke-width="2.5"/></g>
   <text x="172" y="48" font-size="12" fill="#5b8def" font-weight="700">A · spalle</text><text x="172" y="88" font-size="12" fill="#0f8a7e" font-weight="700">B · gabbia toracica</text><text x="172" y="130" font-size="12" fill="#e0245e" font-weight="700">C · busto basso</text>`,'Le tre zone del busto, dalle spalle ai fianchi')+
  `<p>Ogni azione del busto lavora soprattutto in una zona. Saperlo ti aiuta a muovere <b>solo</b> quello che serve.</p>`],
  ['Le 6 azioni del busto',`<table class="mt"><tr><th>Azione</th><th>Cosa fa</th><th>Dove</th></tr>
@@ -3799,7 +3817,7 @@ const PRIN=[
  ['Passo o azione?',`<ul><li><b>Passo</b>: trasferisci tutto il peso o una parte da un piede all'altro.</li><li><b>Azione</b>: un movimento importante <b>senza</b> trasferire il peso (per esempio uno swivel o un brush).</li></ul>`],
  ['Dove metti il piede',`<p>La posizione del piede si guarda in due momenti: <b>fino al centro di equilibrio</b> e <b>dopo</b>, fino al recupero. Alla fine del passo il recupero può essere di quattro tipi:</p>
  <table class="mt"><tr><th>Recupero</th><th>Cosa succede</th></tr><tr><td>Del corpo</td><td>Il corpo va tutto sulla gamba d'appoggio, il piede libero non torna completamente sotto.</td></tr><tr><td>Del piede</td><td>Corpo sulla gamba d'appoggio e piede libero che torna sotto il corpo.</td></tr><tr><td>Peso sul piede</td><td>Il peso passa tutto, ma il corpo non sempre si porta sopra la gamba.</td></tr><tr><td>Parte del peso</td><td>Il peso passa solo in parte.</td></tr></table>`],
- ['I punti del piede',FIG(330,200,`<path d="M150 18c34 0 50 30 50 62 0 30-8 46-8 70 0 24-18 36-42 36s-40-12-40-36c0-24-8-42-8-70 0-32 14-62 48-62z" fill="#f4f1f7" stroke="#17131c" stroke-width="2.5"/>
+ ['I punti del piede',FIG(330,200,`<path d="M150 18c34 0 50 30 50 62 0 30-8 46-8 70 0 24-18 36-42 36s-40-12-40-36c0-24-8-42-8-70 0-32 14-62 48-62z" fill="#f4f1f7" stroke="#2a0a1f" stroke-width="2.5"/>
   <g font-size="11" font-weight="700"><circle cx="150" cy="24" r="6" fill="#e0245e"/><text x="164" y="20" fill="#e0245e">Punta estrema</text>
   <circle cx="150" cy="46" r="6" fill="#c77700"/><text x="210" y="48" fill="#c77700">Punta</text><path d="M158 46h48" stroke="#c77700"/>
   <circle cx="150" cy="80" r="7" fill="#0f8a7e"/><text x="214" y="84" fill="#0f8a7e">Pianta</text><path d="M159 80h52" stroke="#0f8a7e"/>
@@ -3807,10 +3825,10 @@ const PRIN=[
   <circle cx="110" cy="100" r="5" fill="#7b3fe4"/><text x="18" y="104" fill="#7b3fe4">Bordo interno</text><circle cx="191" cy="112" r="5" fill="#57525e"/><text x="214" y="116" fill="#57525e">Bordo esterno</text></g>`,'I principali punti di contatto del piede')+
  `<p>Si scrivono solo il primo e l'ultimo punto che toccano il pavimento; quelli in mezzo sono sottintesi. Le sigle più usate: <b>H</b> tallone, <b>T</b> punta, <b>B</b> pianta, <b>ET</b> punta estrema, <b>I/E</b> bordo interno, <b>O/E</b> bordo esterno, <b>F</b> piede piatto.</p>`],
  ['Quanto giri',FIG(300,170,`<g transform="translate(150,88)">${[...Array(8)].map((_,i)=>{const a=(i*45-90)*Math.PI/180,b=((i+1)*45-90)*Math.PI/180,r=66;return`<path d="M0 0L${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}A${r} ${r} 0 0 1 ${(r*Math.cos(b)).toFixed(1)} ${(r*Math.sin(b)).toFixed(1)}z" fill="${i<3?'#e0245e':'#f1eff4'}" fill-opacity="${i<3?.25+i*.15:1}" stroke="#fff" stroke-width="2"/>`}).join('')}
-  <circle r="8" fill="#17131c"/><path d="M0-8v-18" stroke="#fff" stroke-width="3"/>${['1/8','1/4','3/8','1/2','5/8','3/4','7/8','1'].map((t,i)=>{const a=((i+1)*45-90)*Math.PI/180;return`<text x="${(84*Math.cos(a)).toFixed(1)}" y="${(84*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#57525e">${t}</text>`}).join('')}</g>`,'Il giro si conta in ottavi, guardando il centro del petto')+
+  <circle r="8" fill="#2a0a1f"/><path d="M0-8v-18" stroke="#fff" stroke-width="3"/>${['1/8','1/4','3/8','1/2','5/8','3/4','7/8','1'].map((t,i)=>{const a=((i+1)*45-90)*Math.PI/180;return`<text x="${(84*Math.cos(a)).toFixed(1)}" y="${(84*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#57525e">${t}</text>`}).join('')}</g>`,'Il giro si conta in ottavi, guardando il centro del petto')+
  `<p>Il giro si misura dal <b>plesso solare</b>, cioè il centro del petto sotto lo sterno, non dai piedi. È un'indicazione: puoi girare un po' di più o un po' di meno.</p>
  <p>Un <b>giro leggero</b> è meno di 1/8. Se dopo giri ancora nello stesso verso lo togli dal totale; se giri nel verso opposto lo aggiungi.</p>`],
- ['Il controllo: la posizione "prima del piede"',FIG(300,130,`<path d="M20 100h260" stroke="#e3dfe8" stroke-width="2"/><path d="M40 36h210" stroke="#17131c" stroke-width="2" marker-end="url(#mar)"/><defs><marker id="mar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#17131c"/></marker></defs>
+ ['Il controllo: la posizione "prima del piede"',FIG(300,130,`<path d="M20 100h260" stroke="#e3dfe8" stroke-width="2"/><path d="M40 36h210" stroke="#2a0a1f" stroke-width="2" marker-end="url(#mar)"/><defs><marker id="mar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#2a0a1f"/></marker></defs>
   <text x="60" y="28" font-size="11" fill="#57525e">direzione del movimento</text>
   <ellipse cx="70" cy="96" rx="22" ry="8" fill="#d8d3de"/><ellipse cx="230" cy="96" rx="22" ry="8" fill="#d8d3de"/>
   <circle cx="150" cy="72" r="9" fill="#5b8def"/><text x="150" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#5b8def">centro</text>
@@ -3826,10 +3844,10 @@ const PRIN=[
  <p>Lo <b>Swivel Change</b> unisce uno swivel indietro e uno in avanti: a piedi uniti cambi peso e continui a girare.</p>`],
  ['Spirali',`<p>Sono camminate in avanti con giro, dove dopo i primi 3/8 il giro continua e <b>le caviglie si incrociano</b> a spirale.</p>
  <ul><li><b>Spiral Cross</b>: giro totale tra 3/4 e 7/8.</li><li><b>Spiral Turn</b>: giro totale oltre 7/8.</li></ul><p class="tip">L'azione "spirale" non va confusa con la figura di Rumba che ha lo stesso nome.</p>`],
- ['Latin Cross',FIG(300,170,`<g stroke-linecap="round" fill="none"><path d="M128 20l14 62-10 60" stroke="#17131c" stroke-width="9"/><path d="M172 20l-14 62 6 56" stroke="#e0245e" stroke-width="9"/></g>
-  <path d="M112 146h34l6-6" stroke="#17131c" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M160 140l16-10" stroke="#e0245e" stroke-width="7" stroke-linecap="round"/>
+ ['Latin Cross',FIG(300,170,`<g stroke-linecap="round" fill="none"><path d="M128 20l14 62-10 60" stroke="#2a0a1f" stroke-width="9"/><path d="M172 20l-14 62 6 56" stroke="#e0245e" stroke-width="9"/></g>
+  <path d="M112 146h34l6-6" stroke="#2a0a1f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M160 140l16-10" stroke="#e0245e" stroke-width="7" stroke-linecap="round"/>
   <circle cx="150" cy="82" r="14" fill="none" stroke="#c77700" stroke-width="2" stroke-dasharray="4 3"/><text x="172" y="86" font-size="11" font-weight="700" fill="#c77700">ginocchia unite</text>
-  <text x="182" y="124" font-size="11" fill="#e0245e" font-weight="700">tallone alzato,</text><text x="182" y="138" font-size="11" fill="#e0245e" font-weight="700">punta in fuori</text><text x="20" y="152" font-size="11" fill="#17131c" font-weight="700">piede davanti piatto</text>`,'Latin Cross: una gamba incrociata dietro all\'altra')+
+  <text x="182" y="124" font-size="11" fill="#e0245e" font-weight="700">tallone alzato,</text><text x="182" y="138" font-size="11" fill="#e0245e" font-weight="700">punta in fuori</text><text x="20" y="152" font-size="11" fill="#2a0a1f" font-weight="700">piede davanti piatto</text>`,'Latin Cross: una gamba incrociata dietro all\'altra')+
  `<p>Una gamba si incrocia davanti o dietro all'altra portandola verso l'interno. <b>Ginocchia unite</b>: quella davanti compressa, quella dietro piegata. Il piede davanti è piatto; quello dietro è sulla punta, con il tallone alzato e la punta in fuori. I fianchi restano neutri, le spalle possono ruotare a seconda della figura.</p>`],
  ['Girare: tre passi e giri continui',`<ul><li><b>Giro in tre passi</b>: un giro completo in tre passi. Il primo va avanti o di lato, il secondo chiude vicino all'altro piede. Piedi: pianta-piatto, pianta, pianta-piatto.</li>
  <li><b>Giri continui (spin)</b>: una serie di mezzi giri con piedi, gambe e bacino allineati in verticale, ginocchia tese ma non bloccate, peso sulle piante. Piedi paralleli come nella sesta posizione della danza classica. La testa "fissa" un punto e gira più veloce del corpo. L'ultimo passo usa la posizione "prima del piede" per fermarsi.</li></ul>`],
@@ -3849,7 +3867,7 @@ const PRIN=[
  <li><b>Rotazione</b> (piano orizzontale): i fianchi ruotano sotto le spalle e creano una torsione nel busto. Da qui nasce il <b>Twist</b>.</li>
  <li><b>Antiversione / retroversione</b> (piano sagittale): il bacino bascula avanti (aumenta la curva lombare) o indietro (la curva lombare si appiattisce). La retroversione va sempre insieme agli addominali contratti.</li></ul>`],
  ['L\'otto e l\'otto rovesciato',FIG(300,150,`<path d="M150 75C110 20 50 20 50 75s60 55 100 0 100-55 100 0-60 55-100 0" fill="none" stroke="#e08a1e" stroke-width="5" stroke-linecap="round"/>
-  <g font-size="12" font-weight="800" fill="#fff" text-anchor="middle">${[[96,34,1],[58,88,2],[118,104,3],[204,34,4],[242,88,5],[182,104,6]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="11" fill="#17131c"/><text x="${x}" y="${y+4}">${n}</text>`).join('')}</g>
+  <g font-size="12" font-weight="800" fill="#fff" text-anchor="middle">${[[96,34,1],[58,88,2],[118,104,3],[204,34,4],[242,88,5],[182,104,6]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="11" fill="#2a0a1f"/><text x="${x}" y="${y+4}">${n}</text>`).join('')}</g>
   <text x="150" y="142" text-anchor="middle" font-size="11" fill="#57525e">rotazione + traslazione, sul piano orizzontale</text>`,'L\'otto unisce rotazione e traslazione in 6 fasi')+
  `<p>L'<b>otto</b> unisce rotazione e traslazione delle anche. Ogni metà è un <b>mezzo otto</b>: prima ruoti, poi trasli in diagonale avanti mantenendo la rotazione, finché i fianchi tornano sotto il corpo. Se ti fermi alla posizione neutra si chiama <b>quarto d'otto</b>.</p>
  <p>L'<b>otto rovesciato</b> usa le stesse fasi ma traslando in diagonale <b>indietro</b>. In entrambi, un po' di antiversione e retroversione rende il movimento morbido e rotondo.</p>`],
@@ -3871,17 +3889,17 @@ const PRIN=[
   <text x="160" y="112" text-anchor="middle" font-size="11" fill="#57525e">4 frasi da 8 battute = ritornello da 32</text>`,'Il ritornello: quattro frasi, spesso A A B A')+
  `<p>Come un discorso ha frasi e paragrafi, la musica ha <b>frasi</b> di solito da <b>8 battute</b>. Quattro frasi fanno un <b>ritornello</b> da <b>32 battute</b>, spesso nell'ordine A, A, B, A. Prima c'è di solito un'introduzione di 4 battute.</p>
  <p class="tip">Allenati ad ascoltare la fine delle frasi: la tua coreografia dovrebbe finire proprio dove finisce il ritornello.</p>`],
- ['L\'accento di ogni ballo',FIG(320,170,`${[['Samba','2/4',[0,1]],['Paso Doble','2/4',[1,0]],['Rumba','4/4',[0,0,0,1]],['Cha Cha Cha','4/4',[1,0,0,0]],['Jive','4/4',[0,1,0,1]]].map(([n,t,A],r)=>`<g transform="translate(0,${14+r*31})"><text x="10" y="12" font-size="12" font-weight="700" fill="#17131c">${n}</text><text x="104" y="12" font-size="11" fill="#8a8a95">${t}</text>${A.map((on,k)=>`<circle cx="${160+k*40}" cy="8" r="${on?11:7}" fill="${on?'#7b3fe4':'#e3dfe8'}"/><text x="${160+k*40}" y="12" text-anchor="middle" font-size="10" font-weight="800" fill="${on?'#fff':'#8a8a95'}">${k+1}</text>`).join('')}</g>`).join('')}`,'Il battito accentato di ogni ballo')],
+ ['L\'accento di ogni ballo',FIG(320,170,`${[['Samba','2/4',[0,1]],['Paso Doble','2/4',[1,0]],['Rumba','4/4',[0,0,0,1]],['Cha Cha Cha','4/4',[1,0,0,0]],['Jive','4/4',[0,1,0,1]]].map(([n,t,A],r)=>`<g transform="translate(0,${14+r*31})"><text x="10" y="12" font-size="12" font-weight="700" fill="#2a0a1f">${n}</text><text x="104" y="12" font-size="11" fill="#8a8a95">${t}</text>${A.map((on,k)=>`<circle cx="${160+k*40}" cy="8" r="${on?11:7}" fill="${on?'#7b3fe4':'#e3dfe8'}"/><text x="${160+k*40}" y="12" text-anchor="middle" font-size="10" font-weight="800" fill="${on?'#fff':'#8a8a95'}">${k+1}</text>`).join('')}</g>`).join('')}`,'Il battito accentato di ogni ballo')],
  ['Contare "&" e "a"',`<table class="mt"><tr><th>Conto</th><th>Valore</th></tr><tr><td>1</td><td>un battito intero</td></tr><tr><td>&amp;</td><td>mezzo battito</td></tr><tr><td>a</td><td>un quarto di battito</td></tr></table>
  <p>Quando dividi un battito si parla di <b>sincopato</b>. La parte divisa si toglie sempre dal battito intero <b>prima</b>: "1 a 2" vale ¾, ¼, 1; "1 & 2" vale ½, ½, 1.</p>`],
  ['Il timing elastico',`<p>I grandi musicisti non suonano mai i valori tutti uguali: allungano e accorciano le note per dare espressione. Nel ballo succede lo stesso. Studi hanno misurato coppie di altissimo livello e hanno visto che spesso <b>non</b> rispettano i valori teorici dei battiti.</p>
  <p>La regola: un battito può allungarsi <b>fino al doppio</b> o accorciarsi <b>fino alla metà</b>. Quindi impara i valori scritti come base, ma usali come <b>guida</b>, non come gabbia. È qui che nasce la tua musicalità.</p>`]]},
 
-{id:'pr_coppia',t:'Postura e coppia',sub:'Linea del corpo, posizioni, guida e prese',c1:'#17131c',c2:'#5b4b6b',ic:'👥',
+{id:'pr_coppia',t:'Postura e coppia',sub:'Linea del corpo, posizioni, guida e prese',c1:'#2a0a1f',c2:'#5b4b6b',ic:'👥',
  key:[['3','punti in linea'],['4','rotazioni'],['4','altezze delle mani']],
  sez:[
  ['La postura',FIG(300,190,`<path d="M150 14v168" stroke="#e0245e" stroke-width="2" stroke-dasharray="5 4"/>
-  <circle cx="150" cy="34" r="16" fill="#fff" stroke="#17131c" stroke-width="2.5"/><path d="M150 50c8 18 10 34 4 56s-6 32-4 40l-6 30M150 146l10 30" stroke="#17131c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="150" cy="34" r="16" fill="#fff" stroke="#2a0a1f" stroke-width="2.5"/><path d="M150 50c8 18 10 34 4 56s-6 32-4 40l-6 30M150 146l10 30" stroke="#2a0a1f" stroke-width="4" fill="none" stroke-linecap="round"/>
   <g fill="#e0245e"><circle cx="150" cy="34" r="4.5"/><circle cx="152" cy="64" r="4.5"/><circle cx="152" cy="118" r="4.5"/></g>
   <g font-size="11" font-weight="700" fill="#e0245e"><text x="176" y="38">orecchio</text><text x="176" y="68">spalle</text><text x="176" y="122">fianchi</text></g>
   <text x="18" y="182" font-size="11" fill="#57525e">peso verso l'interno del piede</text>`,'Visto di lato: orecchio, spalle e fianchi sulla stessa verticale')+
@@ -3890,7 +3908,7 @@ const PRIN=[
  <li>In <b>Rumba e Cha Cha Cha</b> le ginocchia sono tese; i ballerini avanzati a volte le bloccano indietro. Negli altri balli il ginocchio è leggermente piegato senza abbassarsi: si dice <b>compresso</b>.</li>
  <li>Spalle e petto rilassati, addome con una leggera tensione: l'ombelico va verso la colonna e verso l'alto.</li>
  <li>Nella dama la gabbia toracica va un pochino avanti e il bacino un pochino indietro (1–2 cm).</li></ul>`],
- ['Le posizioni di coppia',FIG(300,200,`<g transform="translate(158,108)"><circle r="12" fill="#17131c"/><path d="M0-10v-18" stroke="#17131c" stroke-width="3"/><path d="M-5-24l5-8 5 8" fill="#17131c"/>
+ ['Le posizioni di coppia',FIG(300,200,`<g transform="translate(158,108)"><circle r="12" fill="#2a0a1f"/><path d="M0-10v-18" stroke="#2a0a1f" stroke-width="3"/><path d="M-5-24l5-8 5 8" fill="#2a0a1f"/>
   ${[[0,-42,'Chiusa',14,4,'start'],[0,-82,'Aperta',14,4,'start'],[54,-50,'Diag. destra',12,4,'start'],[-54,-50,'Diag. sinistra',-12,4,'end'],[66,0,'Fianco destro',0,24,'middle'],[-66,0,'Fianco sinistro',0,24,'middle'],[0,58,'Dietro',14,4,'start'],[-122,8,'Fan',-14,4,'end']].map(([x,y,l,dx,dy,an])=>`<circle cx="${x}" cy="${y}" r="9" fill="#e0245e" fill-opacity=".85"/><text x="${x+dx}" y="${y+dy}" text-anchor="${an}" font-size="10.5" font-weight="700" fill="#5a1430">${l}</text>`).join('')}</g>`,'L\'uomo al centro, rivolto in avanti: dove si trova la dama')+
  `<p>Ogni posizione si descrive con due cose: <b>dove si trova la dama</b> rispetto all'uomo, e <b>come è ruotata</b>. Si dice prima la posizione, poi la rotazione (per esempio "Chiusa, Opposta").</p>
  <table class="mt"><tr><th>Rotazione</th><th>La dama guarda…</th></tr><tr><td>Opposta</td><td>verso l'uomo, in direzione opposta</td></tr><tr><td>Stessa</td><td>nella stessa direzione dell'uomo</td></tr><tr><td>Angolo destro</td><td>a 90°, spalla destra lontana dall'uomo</td></tr><tr><td>Angolo sinistro</td><td>a 90°, spalla sinistra lontana dall'uomo</td></tr></table>
@@ -3902,7 +3920,7 @@ const PRIN=[
  <li>Le braccia sono più veloci del corpo: la mano deve muoversi alla velocità del <b>corpo del partner</b>, quindi piano.</li>
  <li>Per far andare più veloce la dama, l'uomo aumenta la pressione e lei la trasforma in velocità del corpo.</li>
  <li>La pressione serve solo per poco tempo, poi torna neutra. Per fermare o cambiare direzione si usa una piccola pressione nel verso opposto.</li></ul>`],
- ['Prese e altezze delle mani',FIG(300,190,`<g transform="translate(90,10)"><circle cx="0" cy="22" r="13" fill="#fff" stroke="#17131c" stroke-width="2.5"/><path d="M0 35v70M-18 50h36M0 105l-12 70M0 105l12 70" stroke="#17131c" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+ ['Prese e altezze delle mani',FIG(300,190,`<g transform="translate(90,10)"><circle cx="0" cy="22" r="13" fill="#fff" stroke="#2a0a1f" stroke-width="2.5"/><path d="M0 35v70M-18 50h36M0 105l-12 70M0 105l12 70" stroke="#2a0a1f" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
   ${[[30,'3 · occhi','#7b3fe4'],[60,'2 · spalle','#5b8def'],[100,'1 · ombelico','#0f8a7e'],[120,'0 · fianchi','#c77700']].map(([y,l,c])=>`<path d="M40 ${y}h170" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/><circle cx="210" cy="${y}" r="6" fill="${c}"/><text x="222" y="${y+4}" font-size="11" font-weight="700" fill="${c}">${l}</text>`).join('')}`,'Le quattro altezze delle mani, misurate sulla dama')+
  `<ul><li><b>Presa normale</b> (sinistra dell'uomo con destra della dama): l'indice dell'uomo al centro del palmo della dama, pollice sul dorso, dita chiuse, polsi dritti in una linea da gomito a gomito.</li>
  <li><b>Presa in Promenade</b>: mani all'altezza della spalla, un po' più larghe dei gomiti. Per entrarci la mano dell'uomo va prima <b>in su</b> poi <b>di lato</b> (una "L"); per tornare, al contrario.</li>
