@@ -4280,14 +4280,25 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
   if(t.closest('[data-lkreset]')){off();S.aliasNo=[];openK.add('link');lkAfter('Nomi di nuovo visibili');return}});
 // ===================== scheda mensile atleta (valutazione del maestro + PDF per allieva e genitori) =====================
 const VAREE=[['post','Postura'],['tempo','Tempo e musicalità'],['piedi','Lavoro dei piedi'],['linee','Linee e braccia'],['espr','Espressione']];
-const VTIP={
- post:['Postura solida e bella presenza del busto','la postura: busto alto, spalle basse e peso verso l\'interno del piede','5 minuti al giorno di postura allo specchio, prima di ogni allenamento'],
- tempo:['Ottimo senso del tempo e della musica','il tempo: ascoltare l\'accento e rispettare i conteggi di ogni ballo','contare ad alta voce i tempi della Rumba e del Cha Cha su una musica a scelta, 3 volte a settimana'],
- piedi:['Piedi curati e passi precisi','il lavoro dei piedi: punte tese e appoggi puliti','ripetere le camminate avanti e indietro curando punta, pianta e tallone'],
- linee:['Linee eleganti e braccia curate','le linee e le braccia: allungare fino alla punta delle dita','fissare a fine figura una linea da tenere per 2 secondi, allo specchio'],
- espr:['Bella espressività e presenza in pista','l\'espressione: guardare avanti e "raccontare" il ballo','ballare una volta a settimana una routine pensando solo all\'interpretazione'],
- coppia:['Buona intesa e ascolto del partner','il lavoro di coppia: sentire la guida e rispondere con il corpo','esercizi di connessione con il partner a inizio allenamento']};
-const VNEL={post:'nella postura',tempo:'nel tempo e nella musicalità',piedi:'nel lavoro dei piedi',linee:'nelle linee e nelle braccia',espr:'nell\'espressione',coppia:'nel lavoro di coppia'},VNOME=k=>VTIP[k][1].split(':')[0];
+const VTL={
+ post:{f:['Postura corretta secondo la tecnica Laird: peso in avanti verso l\'avampiede e busto alto','Buon allineamento di testa, spalle e bacino sopra il piede d\'appoggio','Ottima tenuta del busto anche nelle figure veloci, senza irrigidire le spalle'],
+  m:['la postura: peso verso l\'avampiede, addome attivo e spalle basse, come insegna la tecnica Laird','l\'allineamento: testa, spalle e bacino sempre sopra il piede d\'appoggio','la tenuta del busto nelle figure veloci, senza alzare le spalle'],
+  o:['5 minuti al giorno di postura allo specchio: peso sull\'avampiede, busto alto, spalle basse','Prima di ogni allenamento, 3 camminate lente controllando l\'allineamento sopra il piede d\'appoggio','Ripassare il capitolo Postura del Manuale di tecnica nell\'app']},
+ tempo:{f:['Rispetta bene i conteggi della tecnica Laird: Rumba 2,3,4-1 e Cha Cha 2,3,4&1','Buona musicalità: l\'azione delle anche arriva al momento giusto','Tempo preciso anche nei passi sincopati'],
+  m:['il tempo: in Rumba prima arriva il peso e poi l\'azione d\'anca (Cuban Motion), come descritto nella tecnica Laird','i conteggi dei passi sincopati (& e a), senza anticipare','l\'ascolto dell\'accento: sul 4 in Rumba, sull\'1 nel Cha Cha, sul 2 e 4 nel Jive'],
+  o:['Contare ad alta voce Rumba (2,3,4-1) e Cha Cha (2,3,4&1) su una musica, 3 volte a settimana','Ballare il Basic di Rumba su 3 canzoni diverse restando sempre sul tempo','Fare ogni settimana il quiz sui conteggi nell\'app']},
+ piedi:{f:['Azioni dei piedi pulite: camminate avampiede-piatto (Ball Flat) come da tecnica Laird','Buona pressione sul pavimento e piede libero sempre teso','Latin Cross e chiusure precise'],
+  m:['le azioni dei piedi: nelle camminate avanti prima l\'avampiede e poi il piatto (Ball Flat), con pressione sul pavimento, come da tecnica Laird','il piede libero: sempre teso e con la punta leggermente aperta (turn out)','il Latin Cross e le chiusure: ginocchia vicine e piede dietro sull\'avampiede'],
+  o:['Ogni giorno le camminate avanti e indietro di Rumba curando Ball Flat e pressione sul pavimento','10 Latin Cross per lato allo specchio, ginocchia vicine','Ripassare le azioni dei piedi nel capitolo Le basi del Manuale di tecnica']},
+ linee:{f:['Linee pulite e braccia che completano le figure, per esempio New York e Hand to Hand','Bella estensione nelle posizioni d\'arrivo','Braccia che seguono il corpo e la rotazione, come vuole la tecnica Laird'],
+  m:['le linee: allungare fino alla punta delle dita e tenere la posizione d\'arrivo (New York, Spot Turn)','le braccia: partono dal corpo e seguono la rotazione, non si muovono da sole','le estensioni di gamba e piede nelle posizioni finali delle figure'],
+  o:['Fissare allo specchio le linee d\'arrivo di New York e Hand to Hand per 2 secondi','A fine figura contare 2 tempi fermi sulla linea, prima di ripartire','Riprendersi in video una volta a settimana e controllare le linee']},
+ espr:{f:['Interpreta bene il carattere di ogni ballo: sensuale in Rumba, allegro nel Cha Cha, fiero nel Paso','Bella presenza in pista e sguardo sicuro','Comunica con il pubblico e con il partner'],
+  m:['l\'espressione: dare a ogni ballo il suo carattere, Rumba lenta e sensuale, Jive energico','lo sguardo: sempre avanti, verso il partner o il pubblico, mai a terra','la presenza in pista anche quando la figura è difficile'],
+  o:['Una volta a settimana ballare una routine pensando solo al carattere del ballo','Provare la routine davanti a qualcuno di casa, come fosse una gara','Leggere il carattere di ogni ballo nel Manuale di tecnica dell\'app']}};
+const VNOMI={post:'la postura',tempo:'il tempo e la musicalità',piedi:'il lavoro dei piedi',linee:'le linee e le braccia',espr:'l\'espressione'};
+const vPick=(k,t,m)=>{const L=VTL[k][t];return L[((+m.slice(5,7))+k.length+(t==='m'?1:t==='o'?2:0))%L.length]};
+const VNEL={post:'nella postura',tempo:'nel tempo e nella musicalità',piedi:'nel lavoro dei piedi',linee:'nelle linee e nelle braccia',espr:'nell\'espressione',coppia:'nel lavoro di coppia'},VNOME=k=>VNOMI[k];
 const MESIS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const mNome=m=>MESIS[+m.slice(5,7)-1]+' '+m.slice(0,4);
 const mPrev=m=>{const[y,mm]=m.split('-').map(Number),d=new Date(y,mm-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
@@ -4305,7 +4316,7 @@ function schedaDati(a,m){const da=m+'-01',fi=mFine(m),d=a.code&&alvDocs[a.code]|
 function schedaProposta(a,m,Vo){const D=schedaDati(a,m),P=schedaDati(a,mPrev(m)),V=Vo||(valOf(a,m)||{}).v||{},PV=(valOf(a,mPrev(m))||{}).v||{};
   const vs=VAREE.filter(([k])=>V[k]>0).map(([k,l])=>({k,l,v:V[k],d:PV[k]>0?V[k]-PV[k]:0})),top=[...vs].sort((x,y)=>y.v-x.v||y.d-x.d),low=[...vs].sort((x,y)=>x.v-y.v);
   const F=[],M=[],O=[];
-  top.filter(x=>x.v>=7).slice(0,2).forEach(x=>F.push(VTIP[x.k][0]));
+  top.filter(x=>x.v>=7).slice(0,2).forEach(x=>F.push(vPick(x.k,'f',m)));
   vs.filter(x=>x.d>=1).sort((x,y)=>y.d-x.d).slice(0,1).forEach(x=>F.push(`Grande passo avanti ${VNEL[x.k]} rispetto al mese scorso`));
   if(D.pp!=null&&D.pp>=85)F.push(`Costanza esemplare: ${D.pp}% di presenze agli allenamenti`);
   if(D.gare.some(g=>g.pos&&g.pos<=3))F.push('Bellissimo risultato in gara: il lavoro si vede');
@@ -4313,14 +4324,14 @@ function schedaProposta(a,m,Vo){const D=schedaDati(a,m),P=schedaDati(a,mPrev(m))
   if(D.op!=null&&D.op>=70)F.push('Porta a termine con impegno i suoi obiettivi settimanali');
   if(D.priv>=2)F.push('Sfrutta bene le lezioni private per crescere più in fretta');
   if(!F.length)F.push('Impegno e voglia di imparare');
-  low.filter(x=>x.v<8).slice(0,2).forEach(x=>M.push('Curare '+VTIP[x.k][1]));
+  low.filter(x=>x.v<8).slice(0,2).forEach(x=>M.push('Curare '+vPick(x.k,'m',m)));
   if(D.pp!=null&&D.pp<75)M.push('Essere più costante agli allenamenti: ogni lezione conta');
   if(!D.qn)M.push('Dedicare qualche minuto alla teoria con i quiz dell\'app');
-  if(!M.length&&low[0])M.push('Curare '+VTIP[low[0].k][1]);
-  low.slice(0,1).forEach(x=>O.push(VTIP[x.k][2][0].toUpperCase()+VTIP[x.k][2].slice(1)));
+  if(!M.length&&low[0])M.push('Curare '+vPick(low[0].k,'m',m));
+  low.slice(0,2).forEach(x=>O.push(vPick(x.k,'o',m)));
   if(D.pp==null||D.pp<90)O.push('Venire ad almeno 9 lezioni su 10');
   O.push('Fare almeno 2 quiz a settimana nell\'app e la pillola ogni giorno');
-  const C=low[0]?`Per crescere più velocemente consiglio 2 lezioni private questo mese, per migliorare ${VNOME(low[0].k)}.`:'';
+  const C=low[0]?`Per crescere più velocemente consiglio 2 lezioni private questo mese, per migliorare ${VNOME(low[0].k)} seguendo la tecnica Laird.`:'';
   return{f:F.slice(0,3).join('\n'),mg:M.slice(0,2).join('\n'),o:O.slice(0,3).join('\n'),c:C}}
 // ---- PDF
 function schedaPdf(a,m){const sc=(S.scuolePres||[]).find(x=>x.id===a.scuolaId),cl=sc&&sc.classi.find(c=>c.id===a.classeId),R=valOf(a,m)||{},V=R.v||{},PV=(valOf(a,mPrev(m))||{}).v||{},D=schedaDati(a,m),P=schedaDati(a,mPrev(m));
@@ -4363,11 +4374,11 @@ function schedaPdf(a,m){const sc=(S.scuolePres||[]).find(x=>x.id===a.scuolaId),c
   // testi
   const sez=(tit,txt,col,bul)=>{if(!txt||!txt.trim())return;T(tit,M,y,{s:10,b:1,c:col});y-=16;txt.split('\n').map(s=>s.trim()).filter(Boolean).forEach(r=>{pdfWrap(r,10.5,W-2*M-16).forEach((l,i)=>{if(i===0)T(bul,M+2,y,{s:10.5,b:1,c:col});T(l,M+16,y,{s:10.5});y-=14.5});y-=3});y-=8};
   sez('PUNTI DI FORZA',R.f,GN,'+');sez('DA MIGLIORARE',R.mg,OR,'>');sez('OBIETTIVI PER IL MESE PROSSIMO',R.o,PK,'•');
-  if(R.c&&R.c.trim()){const L=pdfWrap(R.c.trim(),10.5,W-2*M-28);const bh=22+L.length*14.5;R_(M,y-bh+12,W-2*M,bh,'1 0.94 0.96');T('IL CONSIGLIO DEL MAESTRO',M+14,y-4,{s:9,b:1,c:PK});let y2=y-20;L.forEach(l=>{T(l,M+14,y2,{s:10.5});y2-=14.5});y-=bh+8}
+  if(R.c&&R.c.trim()){const L=pdfWrap(R.c.trim(),10.5,W-2*M-28);const bh=30+L.length*14.5;R_(M,y-bh+12,W-2*M,bh,'1 0.94 0.96');T('IL CONSIGLIO DEL MAESTRO',M+14,y-4,{s:9,b:1,c:PK});let y2=y-20;L.forEach(l=>{T(l,M+14,y2,{s:10.5});y2-=14.5});y-=bh+8}
   // firma
-  const fy=Math.min(y-10,92);ops.push({l:[W-M-180,fy,W-M,fy],c:'0.75 0.73 0.78',w:.8});T(S.firmaScheda||('Il tuo maestro'+(S.nome?', '+S.nome:'')),W-M-180,fy-14,{s:9.5,b:1});
+  const fy=Math.max(34,Math.min(y-18,92));ops.push({l:[W-M-180,fy,W-M,fy],c:'0.75 0.73 0.78',w:.8});T(S.firmaScheda||('Il tuo maestro'+(S.nome?', '+S.nome:'')),W-M-180,fy-14,{s:9.5,b:1});
   T('Scheda creata il '+new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}),M,fy-14,{s:8,c:GR});
-  T('Questa scheda racconta il percorso del mese: ogni passo avanti conta.',M,40,{s:8,c:GR});
+  T('Questa scheda racconta il percorso del mese: ogni passo avanti conta.',M,fy-26,{s:8,c:GR});
   return makePdf(ops)}
 // ---- pannello admin
 let schM='',schSc='';
