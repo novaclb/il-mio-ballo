@@ -880,6 +880,12 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .ptrow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.ptrow b{white-space:nowrap;color:#0f8a5f}.ptrow b.neg{color:#d93025}.ptrow b.ice{color:#1d4f9a}
 .sq.r.gj{background:#5b8def;border-color:#5b8def}.sq.r.gj::after{content:'G'!important}
 .pilldone{display:flex;gap:10px;align-items:center;padding:12px 14px}.pilldone>span:first-child{font-size:22px}
+.evcard{padding:16px 14px!important}.evcard .evtit{font-size:21px!important;margin:4px 0 2px!important}.evcard .evdate{font-size:13.5px}
+.evmore{margin-top:8px}.evmore>summary{list-style:none;cursor:pointer}.evmore>summary::-webkit-details-marker{display:none}
+.evprev{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;opacity:.92}.evrd{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.evmore[open] .evprev{display:none}.evmore[open] .evrd{display:none}.evmore .evtx{margin:0!important;font-size:14.5px!important}
+.evchips{display:flex;flex-wrap:wrap;gap:6px}.evchips .evc{font-size:12px;padding:4px 10px}
+.evcard .evcta.big{padding:12px;font-size:16px}.evcard .evar button{min-height:38px;font-size:13px;padding:4px}
 .evbox{border:1px dashed #e9b9c9;border-radius:14px;padding:8px 12px;background:#fffafc}.evbox>summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0}.evbox label{display:grid;gap:4px;margin-top:8px}
 .evcard{border-radius:24px;padding:18px 16px;margin-bottom:14px;color:#fff;background:var(--story,linear-gradient(160deg,#2a0a1f,#8e1240,#e0245e));box-shadow:0 16px 36px -14px rgba(142,18,64,.6);position:relative;overflow:hidden}
 .evcard::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
@@ -2726,9 +2732,9 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       if((n.ny||0)>=2&&!yes)L.push(`<span class="evc soc">👥 ${n.ny} compagne hanno già detto sì</span>`);
       const bar=n.posti?`<div class="evbar"><i style="width:${Math.min(100,Math.round((n.ny||0)/n.posti*100))}%"></i></div>`:'';
       const cta=n.link&&!(n.scad&&n.scad<today())?`<a class="evcta${big?' big':''}" href="${esc(n.link)}" target="_blank" rel="noopener" data-nlink="${n.id}">${esc(n.linkT||'Iscriviti ora')} →</a>`:'';
-      return L.length||cta||bar?`<div class="evinfo">${L.join('')}${bar}${yes?'<div class="evyes">✓ Ci sei! Il maestro lo sa.</div>':''}${cta}</div>`:''};
+      return L.length||cta||bar?`<div class="evinfo">${L.length?`<div class="evchips">${L.join('')}</div>`:''}${bar}${yes?'<div class="evyes">✓ Ci sei! Il maestro lo sa.</div>':''}${cta}</div>`:''};
     const EVN=NN.filter(n=>n.evid&&(!n.data||n.data>=today())&&(!n.scad||n.scad>=today()));
-    const evCard=n=>{const T=nTipo(n);return`<div class="evcard"><div class="evtag">⭐ IN EVIDENZA · ${T[0]} ${esc(T[1])}</div><div class="evtit">${esc(n.titolo)}</div>${n.data?`<div class="evdate">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}${cdNum(n.data)>0?' · tra '+cdNum(n.data)+' giorni':''}</div>`:''}${n.testo?`<p class="evtx">${esc(n.testo)}</p>`:''}${evInfo(n,true)}
+    const evCard=n=>{const T=nTipo(n);return`<div class="evcard"><div class="evtag">⭐ IN EVIDENZA · ${T[0]} ${esc(T[1])}</div><div class="evtit">${esc(n.titolo)}</div>${n.data?`<div class="evdate">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}${cdNum(n.data)>0?' · tra '+cdNum(n.data)+' giorni':''}</div>`:''}${n.testo?`<details class="evmore"><summary><span class="evprev">${esc(n.testo.replace(/\s+/g,' ').slice(0,160))}</span><span class="evrd">Leggi tutto ▾</span></summary><p class="evtx">${esc(n.testo)}</p></details>`:''}${evInfo(n,true)}
       ${nRisp(n)?`<div class="arisp evar" style="grid-template-columns:repeat(${nRisp(n).length},1fr)">${nRisp(n).map(([k,l])=>`<button type="button" data-ar="${n.id}|${k}" aria-pressed="${!!(R[n.id]&&R[n.id].r===k)}">${l}</button>`).join('')}</div>`:''}</div>`};
     const IMP=AV.filter(v=>v.imp&&!isR(v.id));
     if(tab==='home'&&EVN.length)h+=EVN.map(evCard).join('');
