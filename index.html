@@ -1077,6 +1077,11 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .ncard.acard,.ncard{border-color:var(--line)}
 
 .auth .logo{background:var(--story)!important;display:grid;place-items:center}
+.wkst{display:flex;align-items:center;gap:8px;padding:4px 5px 4px 10px;border-radius:11px;background:linear-gradient(90deg,#fbeef4,#f3ecfa);border:1px solid rgba(142,18,64,.10);margin:-2px 0 2px}
+.wkl{font-size:10px;line-height:1.15;color:#8e1240;white-space:nowrap}.wkl b{font-weight:700;color:#2a0a1f}
+.wkc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.wkc::-webkit-scrollbar{display:none}
+.wkc button{flex:none;border:0;background:#fff;color:#2a0a1f;font-family:inherit;font-size:11px!important;font-weight:600;line-height:1.1;min-height:0!important;padding:3px 8px;border-radius:8px;box-shadow:0 1px 3px rgba(42,10,31,.08);text-align:center;cursor:pointer}
+.wkc button i{display:block;margin-top:1px;font-style:normal;font-weight:500;font-size:9.5px;color:#c2185b}
 </style>
 <section id="pset" hidden>
   <h2>Private</h2>
@@ -2118,6 +2123,12 @@ function planFor(D,d,tipo){const FA=D.fasce||[],strict=t=>FA.some(f=>f.tipo===t|
         const t=toT(m);if(!free.includes(t))free.push(t);m+=DUR}});
     return{W,taken,ranges,free:free.sort(),where}}
 // ultime lezioni disponibili: giornate dove resta un solo posto (in sala o online)
+function weekSlots(D){if(!D||D.attivo===false)return[];const t=today(),dw=parse(t).getDay(),n=dw===0?1:8-dw,out=[];
+  for(let i=0;i<n;i++){const d=addD(t,i);let c=0,first=null;for(const tipo of ['Privata']){if(tipo==='Privata'&&D.privOn===false||tipo==='Online'&&D.onlineOn===false)continue;
+    let P;try{P=planFor(D,d,tipo)}catch(e){continue}const f=P.free||[];if(f.length){c+=f.length;if(!first)first=[f[0],tipo]}}
+    if(c)out.push({d,c,o:first[0],tipo:first[1]})}return out}
+function weekStrip(D){const W=weekSlots(D);if(!W.length)return'';const g=d=>{const x=parse(d),w=x.toLocaleDateString('it-IT',{weekday:'short'}).replace('.','');return (d===today()?'Oggi':w[0].toUpperCase()+w.slice(1,3)+' '+x.getDate())};
+  return`<div class="wkst"><span class="wkl">Private libere<br><b>questa settimana</b></span><div class="wkc">${W.map(x=>`<button type="button" data-booknow="${x.d}|${esc(x.o)}|${x.tipo}">${g(x.d)}<i>${x.c} ${x.c===1?'posto':'posti'}</i></button>`).join('')}</div></div>`}
 function lastSlots(D,days=21){if(!D||D.attivo===false)return[];const out=[];
   for(let i=0;i<days;i++){const d=addD(today(),i);for(const tipo of ['Privata','Online']){if(tipo==='Privata'&&D.privOn===false||tipo==='Online'&&D.onlineOn===false)continue;
     let P;try{P=planFor(D,d,tipo)}catch(e){continue}if(P.free.length!==1)continue;const o=P.free[0],m=toM(o),rg=(P.ranges||[]).find(([a,b])=>m>=a&&m<b),loc=rg&&rg[2]||'';
@@ -2771,6 +2782,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     const evCard=n=>{const T=nTipo(n);return`<div class="evcard"><div class="evtag">⭐ IN EVIDENZA · ${T[0]} ${esc(T[1])}</div><div class="evtit">${esc(n.titolo)}</div>${n.data?`<div class="evdate">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}${cdNum(n.data)>0?' · tra '+cdNum(n.data)+' giorni':''}</div>`:''}${n.testo?`<details class="evmore"><summary><span class="evprev">${esc(n.testo.replace(/\s+/g,' ').slice(0,160))}</span><span class="evrd">Leggi tutto ▾</span></summary><p class="evtx">${esc(n.testo)}</p></details>`:''}${evInfo(n,true)}
       ${nRisp(n)?`<div class="arisp evar" style="grid-template-columns:repeat(${nRisp(n).length},1fr)">${nRisp(n).map(([k,l])=>`<button type="button" data-ar="${n.id}|${k}" aria-pressed="${!!(R[n.id]&&R[n.id].r===k)}">${l}</button>`).join('')}</div>`:''}</div>`};
     const IMP=AV.filter(v=>v.imp&&!isR(v.id));
+    if(tab==='home')h+=weekStrip(DSP);
     if(tab==='home'&&EVN.length)h+=EVN.map(evCard).join('');
     if(tab==='home'&&IMP.length)h+=IMP.map(v=>`<div class="ncard impbox"><div class="imphd">❗ COMUNICAZIONE IMPORTANTE</div><div class="meta" style="font-size:12px;color:#a3132f">${esc(new Date(v.t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · solo per te, ${esc(nm)}</div><p style="white-space:pre-wrap;margin:8px 0 12px;font-size:16px">${esc(v.txt)}</p><button class="btn" type="button" data-impok="${v.id}">✓ Ho letto</button></div>`).join('');
     if(tab==='home'){const UR=NN.filter(n=>n.tipo==='urg'&&(!n.data||n.data>=today()));const EV=[];
@@ -2784,7 +2796,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       {const M=medalsOf(A).filter(m=>m.on),K='ilmioballo.med.'+code;let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}const nw=M.filter(m=>!seen.includes(m.k)&&['gara1','podio','oro','pres25','pres50','esame','liv3'].includes(m.k));
         if(nw.length&&!PREV){EV.push(`<button type="button" class="ncard medn" data-at="me">${nw.slice(0,3).map(m=>`<span class="mi">${m.ic}</span>`).join('')}<span><b>${nw.length===1?'Nuova medaglia!':nw.length+' nuove medaglie!'}</b><br><span style="font-size:13px">${esc(nw.map(m=>m.n).join(', '))}</span></span><span class="go">›</span></button>`);setTimeout(()=>{try{localStorage.setItem(K,JSON.stringify(M.map(m=>m.k)))}catch(e){}},4000)}}
       {const G=E.filter(e=>(e.k==='gara'||e.lab==='Gara')&&cdNum(e.d)>=0&&cdNum(e.d)<=3)[0];if(G)EV.push(chkCard({id:G.id||(G.n&&G.n.id)||G.d,t:G.t},cdNum(G.d)))}
-      lastSlots(DSP).slice(0,1).forEach(x=>EV.push(`<div class="ncard lastbox"><div style="min-width:0;flex:1"><div class="lbl">🔥 Ultimo posto</div><b class="lastt">${esc((g=>g[0].toUpperCase()+g.slice(1))(parse(x.d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}).replace('.','')))} · ${esc(x.o)}</b><div class="lastl">${x.tipo==='Online'?'Online su Zoom':(x.luogo?esc(x.luogo):'In sala')}</div></div><button type="button" class="btn lastgo" data-booknow="${x.d}|${x.o}|${x.tipo}">Prenota</button></div>`));
+      (WK=>lastSlots(DSP).filter(x=>!WK.some(w=>w.d===x.d)))(weekSlots(DSP)).slice(0,1).forEach(x=>EV.push(`<div class="ncard lastbox"><div style="min-width:0;flex:1"><div class="lbl">🔥 Ultimo posto</div><b class="lastt">${esc((g=>g[0].toUpperCase()+g.slice(1))(parse(x.d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}).replace('.','')))} · ${esc(x.o)}</b><div class="lastl">${x.tipo==='Online'?'Online su Zoom':(x.luogo?esc(x.luogo):'In sala')}</div></div><button type="button" class="btn lastgo" data-booknow="${x.d}|${x.o}|${x.tipo}">Prenota</button></div>`));
       const msgC=v=>`<div class="ncard" style="padding:14px;${let_.includes(v.id)?'':'border-left:4px solid #e0245e'}"><div class="meta" style="font-size:12px">✉️ Messaggio del maestro · ${esc(new Date(v.t).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}</div><p style="white-space:pre-wrap;margin:4px 0 0">${esc(v.txt)}</p></div>`;
       AV.filter(v=>!v.imp&&!isR(v.id)).slice(0,2).forEach(v=>EV.push(msgC(v)));
       h+=EV.slice(0,3).join('');
