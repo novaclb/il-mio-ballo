@@ -1077,11 +1077,12 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .ncard.acard,.ncard{border-color:var(--line)}
 
 .auth .logo{background:var(--story)!important;display:grid;place-items:center}
-.wkst{display:flex;align-items:center;gap:8px;padding:4px 5px 4px 10px;border-radius:11px;background:linear-gradient(90deg,#fbeef4,#f3ecfa);border:1px solid rgba(142,18,64,.10);margin:-2px 0 2px}
-.wkl{font-size:10px;line-height:1.15;color:#8e1240;white-space:nowrap}.wkl b{font-weight:700;color:#2a0a1f}
+.wkst{display:flex;align-items:center;gap:8px;padding:4px 5px 4px 10px;border-radius:11px;background:linear-gradient(135deg,#c77700,#f0a020);border:0;box-shadow:0 3px 10px rgba(199,119,0,.22);margin:-2px 0 2px;position:relative;overflow:hidden}
+.wkst:after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:wkshine 5s ease-in-out infinite;pointer-events:none}@keyframes wkshine{0%,70%{left:-45%}100%{left:110%}}@media (prefers-reduced-motion:reduce){.wkst:after{animation:none;display:none}}
+.wkl{font-size:10px;line-height:1.15;color:#fff3dc;white-space:nowrap}.wkl b{font-weight:700;color:#fff}
 .wkc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.wkc::-webkit-scrollbar{display:none}
-.wkc button{flex:none;border:0;background:#fff;color:#2a0a1f;font-family:inherit;font-size:11px!important;font-weight:600;line-height:1.1;min-height:0!important;padding:3px 8px;border-radius:8px;box-shadow:0 1px 3px rgba(42,10,31,.08);text-align:center;cursor:pointer}
-.wkc button i{display:block;margin-top:1px;font-style:normal;font-weight:500;font-size:9.5px;color:#c2185b}
+.wkc button{flex:none;border:0;background:#fff;color:#5a3500;font-family:inherit;font-size:11px!important;font-weight:600;line-height:1.1;min-height:0!important;padding:3px 8px;border-radius:8px;box-shadow:0 1px 3px rgba(90,53,0,.18);text-align:center;cursor:pointer}
+.wkc button i{display:block;margin-top:1px;font-style:normal;font-weight:500;font-size:9.5px;color:#c77700}
 </style>
 <section id="pset" hidden>
   <h2>Private</h2>
