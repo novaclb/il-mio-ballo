@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Il Mio Ballo">
 <link rel="manifest" href="manifest.webmanifest">
 <script>/* pagine delle allieve: l'icona sulla Home deve aprire questa pagina, non l'accesso del maestro */
-(function(){try{var q=new URLSearchParams(location.search),isP=q.get('p'),isA=q.get('a');if(!isP&&!isA){if(!q.has('m')&&localStorage.getItem('ilmioballo.admin')!=='1')document.documentElement.classList.add('pubgo');return}
+(function(){try{var q=new URLSearchParams(location.search),isP=q.get('p'),isA=q.get('a')||q.has('esame');if(!isP&&!isA){if(!q.has('m')&&localStorage.getItem('ilmioballo.admin')!=='1')document.documentElement.classList.add('pubgo');return}
   var m=document.querySelector('link[rel=manifest]');if(m)m.parentNode.removeChild(m);
   var t=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(t)t.content=isP?'Prenota lezioni':'La mia area';document.title=isP?'Prenota lezioni':'La mia area';
   if(q.get('anteprima')!=='1'){var u=new URL(location.href);['da','anteprima','demo'].forEach(function(k){u.searchParams.delete(k)});localStorage.setItem('ilmioballo.pub',u.toString())}}catch(e){}})();</script>
@@ -1137,6 +1137,24 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .bdpanel{margin:0 0 12px}.bdph{display:flex;justify-content:space-between;align-items:center}.bdon{font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#c77700,#f0a020);border-radius:999px;padding:3px 8px}
 .bdrow{display:grid;grid-template-columns:1.3fr 1fr;gap:6px;margin-top:4px}.bdrow select,#bdMsg{min-height:40px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
 .bdsug{border:0;background:#fff3dc;color:#8a5200;font:inherit;font-weight:700;font-size:13px;border-radius:999px;padding:5px 10px;min-height:0;cursor:pointer}
+.expanel .excard{border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden;background:#fff}.excard.on{border-color:rgba(15,138,95,.35)}
+.exhd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}.exst{flex:none;font-size:12px;font-weight:700}
+.exbd{padding:0 12px 12px}.excode{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:#fff7e8;border-radius:12px;padding:8px 10px;margin-bottom:8px}.excode b{font-size:22px;letter-spacing:.18em;color:#2a0a1f}.excode .btn{min-height:36px;font-size:12px;padding:4px 10px}
+.exbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.exbtns .btn{min-height:40px;font-size:13px}
+.exres{background:#fbf8fa;border-radius:12px;padding:10px;margin-top:4px}.extab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.extab th{text-align:left;font-size:11px;color:#8a5200;font-weight:700;padding:4px}.extab td{padding:6px 4px;border-top:1px solid rgba(42,10,31,.07)}.extab .voto{color:#fff;border-radius:8px;padding:2px 8px}
+body.exmode{background:linear-gradient(170deg,#fde8ef,#f7f6f8 45%)}.expg{min-height:100vh;padding:24px 16px 50px;max-width:560px;margin:0 auto;box-sizing:border-box}
+.excardp{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 10px 30px rgba(42,10,31,.08)}.excardp form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px}.excardp form .btn{min-height:48px}.excardp label{display:grid;gap:4px;font-weight:600;font-size:14px}.excardp input{min-height:46px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.exbrand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;color:#8e1240;margin-bottom:6px}.exbrand svg{width:22px;height:22px}.exsub{color:#6b5560;margin:0 0 12px;font-size:14px;line-height:1.5}.exti{margin:4px 0 8px;font-size:22px;color:#2a0a1f}
+.exinfo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.exinfo span{background:#fff3dc;color:#8a5200;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+.exrules{margin:0;padding-left:18px;font-size:13px;color:#6b5560;line-height:1.6}.exmsg{color:#d93025;font-weight:600;margin:0;font-size:14px}
+.exq{background:#fff;border-radius:20px;padding:14px 14px 16px;box-shadow:0 10px 30px rgba(42,10,31,.08)}.exbar{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:#2a0a1f}.extime{font-variant-numeric:tabular-nums;background:#2a0a1f;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px}.extime.low{background:#d93025;animation:exbl 1s infinite}@keyframes exbl{50%{opacity:.6}}
+.exprog{height:6px;background:#f2e8ed;border-radius:99px;margin:10px 0 8px;overflow:hidden}.exprog i{display:block;height:100%;background:linear-gradient(90deg,#8e1240,#f0a020);border-radius:99px;transition:width .3s}
+.exn{font-size:12px;color:#8a5200;font-weight:700;margin:6px 0 2px;text-transform:uppercase;letter-spacing:.05em}.exqq{font-size:18px;line-height:1.4;margin:0 0 12px;color:#2a0a1f}
+.exopts{display:grid;gap:8px}.exopt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid rgba(42,10,31,.12);background:#fff;border-radius:14px;padding:12px;font:inherit;font-size:15px;line-height:1.4;color:#2a0a1f;cursor:pointer;min-height:0;transition:all .15s}
+.exopt span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#f4eef1;font-weight:800;font-size:12px}.exopt.on{border-color:#8e1240;background:#fbf1f5}.exopt.on span{background:#8e1240;color:#fff}
+.exnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.exnav .btn{min-height:46px}
+.exdots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.exdots button{width:12px;height:12px;min-height:0;padding:0;border-radius:50%;border:0;background:#eadfe5;cursor:pointer}.exdots .d{background:#c77700}.exdots .c{outline:2px solid #8e1240;outline-offset:2px}
+.exdone{text-align:center}.exok{width:72px;height:72px;margin:10px auto;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#fff;background:linear-gradient(135deg,#0f8a5f,#2bb57e)}
 </style>
 <section id="pset" hidden>
   <h2>Private</h2>
@@ -3492,6 +3510,116 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const qX=()=>(S.quizX||[]).map(x=>({...x,mia:1})),QBA=()=>[...QB,...QT,...qX()],qGet=id=>QBI[id]||qX().find(x=>x.id===id);
 const esameFor=a=>{const E=S.esame;if(!E||!E.on||!destOk(E,a))return null;return{id:E.id,titolo:E.titolo,min:E.min,err:E.err,q:E.qs.map(id=>qGet(id)).filter(Boolean).map(x=>({id:x.id,q:x.q,a:x.a}))}};
+// ===== 🌐 Esami per allieve esterne =====
+let exSel=null,exRes={},exOpen=null;
+const exCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
+const exLink=()=>location.origin+location.pathname+'?esame';
+const voto10=(ok,tot)=>tot?Math.max(1,Math.round(ok/tot*20)/2):1;
+const v10Col=v=>v>=8?'#0f8a5f':v>=6?'#c77700':'#d93025';
+function exPublish(E){if(!db||!me||S.demo)return Promise.resolve();return db.doc('esami/'+E.code).set({coach:me,scuola:E.scuola,titolo:E.titolo,min:E.min,open:!!E.open,q:E.pub,t:E.t})}
+function exGrade(E,r){const ans=r.ans||[];let ok=0;E.key.forEach((k,i)=>{if(ans[i]===k)ok++});return{ok,tot:E.key.length,v:voto10(ok,E.key.length)}}
+function exLoad(E,force){if(!db||!me){exRes[E.code]=exRes[E.code]||[];return Promise.resolve()}if(exRes[E.code]&&!force)return Promise.resolve();
+  return db.collection('esamiRisp').where('coach','==',me).where('code','==',E.code).get().then(qs=>{exRes[E.code]=qs.docs.map(d=>d.data())}).catch(()=>{exRes[E.code]=exRes[E.code]||[]})}
+function exRows(E){return(exRes[E.code]||[]).map(r=>({nome:((r.cognome||'')+' '+(r.nome||'')).trim(),r,...exGrade(E,r)})).sort((a,b)=>b.v-a.v||a.nome.localeCompare(b.nome))}
+function exPanel(){const L=(S.esExt||[]).slice().reverse();
+  let h=`<div class="panel expanel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🌐 Esami per allieve esterne</h3>${exSel?'':'<button class="btn" type="button" data-exnew style="min-height:38px;padding:6px 12px">+ Nuovo</button>'}</div>
+  <p class="meta" style="font-size:13px;margin:4px 0 8px">Per le ragazze senza area personale: mandi il link e il codice, loro scrivono nome e cognome e fanno l'esame. Ogni esame ha un codice nuovo. Voti da 1 a 10, solo tu li vedi.</p>`;
+  if(exSel){const E=exSel,Lq=QBA().filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)),cnt=l=>E.qs.filter(id=>(qGet(id)||{}).l===l).length;
+    h+=`<form id="fExt" class="ricf" style="grid-template-columns:minmax(0,1fr)">
+      <label>Nome della scuola<input name="sc" required maxlength="60" value="${esc(E.scuola)}" placeholder="es. Scuola Danza Stella"></label>
+      <label>Titolo<input name="ti" required maxlength="60" value="${esc(E.titolo)}"></label>
+      <label>Timer (minuti)<input name="mi" type="number" min="1" max="120" required value="${E.min}" inputmode="numeric"></label>
+      <div class="qtot">Scelte: <b>${E.qs.length}</b> &nbsp; ${['f','m','d'].map(l=>`<span style="color:${QLC[l]}">● ${cnt(l)} ${QLV[l].toLowerCase()}</span>`).join(' &nbsp; ')}</div>
+      <div class="seg2 qlv">${['f','m','d'].map(l=>`<button type="button" data-exlv="${l}" aria-pressed="${qFilt.l===l}">${QLV[l]}</button>`).join('')}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${['',...Object.keys(QBL)].map(k=>`<button type="button" class="qchip" data-exbl="${k}" aria-pressed="${qFilt.b===k}">${k?QBL[k]:'Tutti'}</button>`).join('')}</div>
+      <div style="display:flex;gap:6px"><button class="btn alt" type="button" data-exrnd="5" style="flex:1;min-height:38px">+5 a caso</button><button class="btn alt" type="button" data-exrnd="10" style="flex:1;min-height:38px">+10 a caso</button><button class="btn alt" type="button" data-exclr style="flex:1;min-height:38px">Svuota</button></div>
+      <div class="qlist">${Lq.map(x=>`<label class="qitem"><input type="checkbox" data-expick="${x.id}" ${E.qs.includes(x.id)?'checked':''}><span><span class="meta" style="font-size:11px">${QBL[x.b]}</span><br>${esc(x.q)}</span></label>`).join('')||'<p class="meta">Nessuna domanda in questo filtro</p>'}</div>
+      <div style="display:flex;gap:8px"><button class="btn" style="flex:1">🌐 Crea esame e codice</button><button class="btn alt" type="button" data-exx>Annulla</button></div></form>`}
+  h+=L.map(E=>{const R=exRows(E),op=exOpen===E.code;return`<div class="excard${E.open?' on':''}"><div class="exhd" data-extog="${E.code}"><div style="min-width:0"><b>${esc(E.scuola)}</b><div class="meta" style="font-size:12px">${esc(E.titolo)} · ${E.key.length} domande · ⏱ ${E.min} min · ${new Date(E.t).toLocaleDateString('it-IT')}</div></div><span class="exst">${E.open?'🟢 Aperto':'🔒 Chiuso'}</span></div>
+    ${op?`<div class="exbd">
+      ${E.open?`<div class="excode"><span class="meta">Codice</span><b>${E.code}</b><button type="button" class="btn alt" data-excopy="${E.code}">Copia codice</button></div>
+      <div class="exbtns"><button type="button" class="btn alt" data-exlink>🔗 Copia link</button><button type="button" class="btn alt" data-exwa="${E.code}">📲 WhatsApp</button></div>`:''}
+      <div class="exres"><div style="display:flex;justify-content:space-between;align-items:center"><b>Consegnati: ${R.length}</b><button type="button" class="link" data-exref="${E.code}" style="min-height:0;padding:0">↻ Aggiorna</button></div>
+      ${R.length?`<table class="extab"><thead><tr><th>#</th><th>Allieva</th><th>Giuste</th><th>Voto</th></tr></thead><tbody>${R.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.nome)}${x.r.scad?' <span class="meta" style="font-size:11px">⏱ tempo scaduto</span>':''}</td><td>${x.ok}/${x.tot}</td><td><b class="voto" style="background:${v10Col(x.v)}">${String(x.v).replace('.',',')}</b></td></tr>`).join('')}</tbody></table>`:'<p class="meta" style="margin:6px 0">Ancora nessuna consegna.</p>'}</div>
+      <div class="exbtns">${E.open?`<button type="button" class="btn" data-exclose="${E.code}">🔒 Chiudi esame</button>`:`<button type="button" class="btn alt" data-exreopen="${E.code}">Riapri</button>`}<button type="button" class="btn alt" data-expdf="${E.code}" ${R.length?'':'disabled'}>📄 Scarica PDF</button></div>
+      <button type="button" class="link" data-exdel="${E.code}" style="min-height:0;padding:8px 0 0;color:#d93025">Elimina esame</button></div>`:''}</div>`}).join('');
+  return h+'</div>'}
+function exPdf(E){const R=exRows(E);const enc=s=>{let o='';for(const ch of String(s)){const c=ch.charCodeAt(0);const m={8364:128,8217:146,8220:147,8221:148,8211:150,8212:151}[c];o+=m?String.fromCharCode(m):c<256?ch:'?'}return o.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')};
+  const pages=[],per=30;for(let i=0;i<Math.max(1,R.length);i+=per)pages.push(R.slice(i,i+per));
+  const media=R.length?(R.reduce((s,x)=>s+x.v,0)/R.length).toFixed(1).replace('.',','):'-';
+  const streams=pages.map((rows,pi)=>{let s='';const T=(x,y,sz,t,b)=>{s+=`BT /${b?'F2':'F1'} ${sz} Tf ${x} ${y} Td (${enc(t)}) Tj ET\n`};
+    s+='0.557 0.071 0.251 rg 0 792 595 50 re f\n';s+='1 1 1 rg\n';T(40,812,18,E.titolo,1);T(40,798,10,'Supernova Dance Team - risultati esame');s+='0 0 0 rg\n';
+    if(pi===0){T(40,760,12,'Scuola: '+E.scuola,1);T(40,744,10,'Data: '+new Date(E.t).toLocaleDateString('it-IT')+'   Domande: '+E.key.length+'   Timer: '+E.min+' min   Consegnati: '+R.length+'   Media voti: '+media)}
+    let y=pi===0?712:760;s+='0.95 0.93 0.94 rg 36 '+(y-6)+' 523 20 re f\n0 0 0 rg\n';T(44,y,10,'#',1);T(70,y,10,'Allieva',1);T(380,y,10,'Giuste',1);T(470,y,10,'Voto',1);y-=22;
+    rows.forEach((x,i)=>{const n=pi*per+i+1;if(i%2)s+=`0.98 0.97 0.98 rg 36 ${y-6} 523 18 re f\n0 0 0 rg\n`;T(44,y,10,String(n));T(70,y,10,x.nome+(x.r.scad?'  (tempo scaduto)':''));T(380,y,10,x.ok+'/'+x.tot);
+      const c=x.v>=8?'0.06 0.54 0.37':x.v>=6?'0.78 0.47 0':'0.85 0.19 0.15';s+=c+' rg\n';T(470,y,11,String(x.v).replace('.',','),1);s+='0 0 0 rg\n';y-=18});
+    s+='0.5 0.5 0.5 rg\n';T(40,30,8,'Voti da 1 a 10 - pagina '+(pi+1)+' di '+pages.length);return s});
+  const objs=[];const add=o=>{objs.push(o);return objs.length};
+  const cat=add(''),pg=add(''),f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids=streams.map(st=>{const c=add(`<< /Length ${st.length} >>\nstream\n${st}endstream`);return add(`<< /Type /Page /Parent ${pg} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${c} 0 R >>`)});
+  objs[cat-1]=`<< /Type /Catalog /Pages ${pg} 0 R >>`;objs[pg-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+  let out='%PDF-1.4\n',off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});const x=out.length;
+  out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${x}\n%%EOF`;
+  const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;
+  const blob=new Blob([bytes],{type:'application/pdf'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=('Esame '+E.scuola+' '+new Date(E.t).toISOString().slice(0,10)).replace(/[^\w\s.-]/g,'')+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000);return out}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('.expanel'))return;let b;
+  if(t.closest('[data-exnew]')){exSel={scuola:'',titolo:'Esame di tecnica',min:15,qs:[]};qFilt={l:'f',b:''};rQuiz();return}
+  if(t.closest('[data-exx]')){exSel=null;rQuiz();return}
+  if(b=t.closest('[data-exlv]')){qFilt.l=b.dataset.exlv;exKeep();rQuiz();return}
+  if(b=t.closest('[data-exbl]')){qFilt.b=b.dataset.exbl;exKeep();rQuiz();return}
+  if(b=t.closest('[data-exrnd]')){exKeep();const L=shuf(QBA().filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)&&!exSel.qs.includes(x.id))).slice(0,+b.dataset.exrnd);exSel.qs.push(...L.map(x=>x.id));rQuiz();return}
+  if(t.closest('[data-exclr]')){exKeep();exSel.qs=[];rQuiz();return}
+  if(b=t.closest('[data-extog]')){const c=b.dataset.extog;exOpen=exOpen===c?null:c;const E=(S.esExt||[]).find(x=>x.code===c);if(exOpen&&E)exLoad(E,true).then(rQuiz);rQuiz();return}
+  if(b=t.closest('[data-exref]')){const E=(S.esExt||[]).find(x=>x.code===b.dataset.exref);if(E)exLoad(E,true).then(()=>{rQuiz();fatto('Aggiornato')});return}
+  if(b=t.closest('[data-excopy]')){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.excopy).then(()=>fatto('Codice copiato'),()=>{});return}
+  if(t.closest('[data-exlink]')){navigator.clipboard&&navigator.clipboard.writeText(exLink()).then(()=>fatto('Link copiato'),()=>{});return}
+  if(b=t.closest('[data-exwa]')){const E=(S.esExt||[]).find(x=>x.code===b.dataset.exwa);if(!E)return;const tx=`Ciao! Ecco l'esame di tecnica 💃\n\n1) Apri il link: ${exLink()}\n2) Scrivi il codice: ${E.code}\n3) Inserisci nome e cognome e inizia\n\nHai ${E.min} minuti. In bocca al lupo!`;window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank');return}
+  if(b=t.closest('[data-exclose]')){const c=b.dataset.exclose;showConfirm('Chiudere l\'esame? Nessuno potrà più consegnare.',()=>{const E=(S.esExt||[]).find(x=>x.code===c);if(!E)return;off();E.open=false;save();exPublish(E).catch(()=>{});exLoad(E,true).then(rQuiz);fatto('Esame chiuso 🔒')},'Chiudi');return}
+  if(b=t.closest('[data-exreopen]')){const E=(S.esExt||[]).find(x=>x.code===b.dataset.exreopen);if(!E)return;off();E.open=true;save();exPublish(E).catch(()=>{});rQuiz();return}
+  if(b=t.closest('[data-expdf]')){const E=(S.esExt||[]).find(x=>x.code===b.dataset.expdf);if(E){exPdf(E);fatto('PDF scaricato')}return}
+  if(b=t.closest('[data-exdel]')){const c=b.dataset.exdel;showConfirm('Eliminare questo esame e i suoi risultati?',()=>{off();S.esExt=(S.esExt||[]).filter(x=>x.code!==c);save();if(db){db.doc('esami/'+c).delete().catch(()=>{});(exRes[c]||[]);db.collection('esamiRisp').where('coach','==',me).where('code','==',c).get().then(q=>q.docs.forEach(d=>d.ref.delete())).catch(()=>{})}delete exRes[c];rQuiz()},'Elimina');return}});
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-expick]');if(!c||!exSel)return;const id=c.dataset.expick;exKeep();if(c.checked){if(!exSel.qs.includes(id))exSel.qs.push(id)}else exSel.qs=exSel.qs.filter(x=>x!==id);const q=document.querySelector('#fExt .qtot b');if(q)q.textContent=exSel.qs.length});
+function exKeep(){const f=$('fExt');if(!f||!exSel)return;exSel.scuola=f.sc.value;exSel.titolo=f.ti.value;exSel.min=+f.mi.value||15}
+document.addEventListener('submit',e=>{if(e.target.id!=='fExt')return;e.preventDefault();exKeep();const E0=exSel;if(!E0.qs.length){fatto('Scegli almeno una domanda');return}
+  const Q=E0.qs.map(id=>qGet(id)).filter(Boolean),pub=[],key=[];Q.forEach(x=>{const o=shuf(x.a.map((t,i)=>({t,ok:i===0})));pub.push({q:x.q,a:o.map(y=>y.t)});key.push(o.findIndex(y=>y.ok))});
+  let code=exCode();while((S.esExt||[]).some(x=>x.code===code))code=exCode();
+  const E={code,scuola:E0.scuola.trim(),titolo:E0.titolo.trim()||'Esame di tecnica',min:Math.min(120,Math.max(1,E0.min)),qs:E0.qs.slice(),pub,key,open:true,t:Date.now()};
+  off();S.esExt=[...(S.esExt||[]),E].slice(-30);save();exSel=null;exOpen=code;exRes[code]=[];exPublish(E).then(()=>fatto('Esame creato: codice '+code),()=>fatto('Salvato, ma non pubblicato: controlla la connessione'));rQuiz()});
+// ---- pagina esterna ----
+async function startEsame(fdb){document.body.classList.add('booking','exmode');const P=document.createElement('div');P.id='exPage';P.className='expg';document.body.appendChild(P);
+  const q0=new URLSearchParams(location.search).get('esame')||'';let E=null,code='',st=null,timer=null,cur=0;
+  const head=sub=>`<div class="exbrand">${typeof snMark==='function'?snMark():''}<span>SUPERNOVA <b>DANCE TEAM</b></span></div>${sub?`<p class="exsub">${sub}</p>`:''}`;
+  const KS=c=>'ilmioballo.ext.'+c;
+  function vCode(msg){P.innerHTML=`<div class="excardp">${head('Esame di tecnica')}<form id="exfC"><label>Codice dell'esame<input name="c" required maxlength="8" autocapitalize="characters" autocomplete="off" value="${esc(q0)}" placeholder="es. K7MPQ3" style="text-transform:uppercase;letter-spacing:.15em;font-weight:700;text-align:center;font-size:22px"></label>${msg?`<p class="exmsg">${msg}</p>`:''}<button class="btn" style="width:100%">Continua</button></form></div>`;
+    P.querySelector('#exfC').addEventListener('submit',async ev=>{ev.preventDefault();const c=ev.target.c.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return;ev.target.querySelector('button').disabled=true;
+      try{const d=await fdb.doc('esami/'+c).get();if(!d.exists)return vCode('Codice non valido. Controlla e riprova.');E=d.data();code=c;
+        if(!E.open)return vCode('Questo esame è chiuso.');let sv=null;try{sv=JSON.parse(localStorage.getItem(KS(c))||'null')}catch(e){}
+        if(sv&&sv.done)return vDone(true);if(sv&&sv.st){st=sv.st;return vQ()}vName()}catch(err){vCode('Connessione assente. Riprova.')}})}
+  function vName(){P.innerHTML=`<div class="excardp">${head(esc(E.scuola))}<h2 class="exti">${esc(E.titolo)}</h2><div class="exinfo"><span>📝 ${E.q.length} domande</span><span>⏱ ${E.min} ${E.min==1?'minuto':'minuti'}</span></div>
+    <form id="exfN"><label>Nome<input name="n" required maxlength="40" autocomplete="given-name"></label><label>Cognome<input name="c" required maxlength="40" autocomplete="family-name"></label>
+    <ul class="exrules"><li>Una domanda alla volta, puoi tornare indietro.</li><li>Allo scadere del tempo l'esame si consegna da solo.</li><li>Il voto lo comunica il maestro.</li></ul>
+    <button class="btn" style="width:100%">Inizia l'esame</button></form></div>`;
+    P.querySelector('#exfN').addEventListener('submit',ev=>{ev.preventDefault();const n=ev.target.n.value.trim(),c=ev.target.c.value.trim();if(!n||!c)return;st={nome:n.slice(0,40),cognome:c.slice(0,40),ans:E.q.map(()=>-1),t0:Date.now()};persist();vQ()})}
+  const persist=()=>{try{localStorage.setItem(KS(code),JSON.stringify({st}))}catch(e){}};
+  const left=()=>E.min*60-(Date.now()-st.t0)/1000;
+  function vQ(){if(left()<=0)return send(true);clearInterval(timer);timer=setInterval(()=>{const l=left(),el=P.querySelector('.extime');if(el){el.textContent='⏱ '+mmss(l);el.classList.toggle('low',l<60)}if(l<=0){clearInterval(timer);send(true)}},500);paint()}
+  function paint(){const x=E.q[cur],n=E.q.length,done=st.ans.filter(a=>a>=0).length;
+    P.innerHTML=`<div class="exq"><div class="exbar"><span>${esc(st.nome)}</span><span class="extime">⏱ ${mmss(left())}</span></div><div class="exprog"><i style="width:${Math.round((cur+1)/n*100)}%"></i></div>
+    <p class="exn">Domanda ${cur+1} di ${n}</p><h3 class="exqq">${esc(x.q)}</h3><div class="exopts">${x.a.map((t,i)=>`<button type="button" class="exopt${st.ans[cur]===i?' on':''}" data-o="${i}"><span>${'ABCD'[i]}</span>${esc(t)}</button>`).join('')}</div>
+    <div class="exnav"><button type="button" class="btn alt" data-nav="-1" ${cur?'':'disabled'}>‹ Indietro</button>${cur<n-1?`<button type="button" class="btn" data-nav="1">Avanti ›</button>`:`<button type="button" class="btn" data-fin>Consegna (${done}/${n})</button>`}</div>
+    <div class="exdots">${E.q.map((_,i)=>`<button type="button" class="${i===cur?'c ':''}${st.ans[i]>=0?'d':''}" data-go="${i}" aria-label="Domanda ${i+1}"></button>`).join('')}</div></div>`}
+  P.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t||!st||!E||P.querySelector('.exdone'))return;
+    if(t.dataset.o!=null){st.ans[cur]=+t.dataset.o;persist();if(cur<E.q.length-1){P.querySelectorAll('.exopt').forEach(b=>b.classList.toggle('on',b===t));setTimeout(()=>{cur++;paint()},220)}else paint();return}
+    if(t.dataset.nav){cur=Math.max(0,Math.min(E.q.length-1,cur+(+t.dataset.nav)));paint();return}
+    if(t.dataset.go!=null){cur=+t.dataset.go;paint();return}
+    if(t.dataset.fin!=null){const miss=st.ans.filter(a=>a<0).length;if(miss&&!confirm(`Hai ancora ${miss} domand${miss===1?'a':'e'} senza risposta. Consegnare lo stesso?`))return;send(false)}});
+  let sending=false;
+  async function send(scad){if(sending)return;sending=true;clearInterval(timer);P.innerHTML=`<div class="excardp">${head()}<p class="exsub">Consegna in corso…</p></div>`;
+    try{await fdb.collection('esamiRisp').add({code,coach:E.coach,nome:st.nome,cognome:st.cognome,ans:st.ans,t0:st.t0,t1:Date.now(),scad:!!scad});try{localStorage.setItem(KS(code),JSON.stringify({done:1}))}catch(e){}vDone(false,scad)}
+    catch(err){sending=false;P.innerHTML=`<div class="excardp">${head()}<p class="exmsg">Non sono riuscita a consegnare${E.open?'':' : l\'esame è stato chiuso'}. Controlla la connessione.</p><button type="button" class="btn" id="exRetry" style="width:100%">Riprova a consegnare</button></div>`;P.querySelector('#exRetry').onclick=()=>send(scad)}}
+  function vDone(already,scad){P.innerHTML=`<div class="excardp exdone">${head()}<div class="exok">✓</div><h2 class="exti">${already?'Esame già consegnato':'Esame consegnato!'}</h2><p class="exsub">${scad?'Il tempo è scaduto e le tue risposte sono state consegnate. ':''}Grazie${st?', '+esc(st.nome):''}. Il voto te lo comunicherà il maestro.</p></div>`;if(!already&&typeof confetti==='function')confetti(70)}
+  vCode()}
+
 // ---- lato admin ----
 let qSel=null,qFilt={l:'f',b:''},qxEdit=null,qxOpen=false;
 function rQuiz(){const b=$('quizBody');if(!b)return;const A=S.allievi.filter(a=>a.code),E=S.esame;
@@ -3519,6 +3647,7 @@ function rQuiz(){const b=$('quizBody');if(!b)return;const A=S.allievi.filter(a=>
       <div style="display:flex;gap:6px"><button class="btn alt" type="button" data-qrnd="5" style="flex:1;min-height:38px">+5 a caso</button><button class="btn alt" type="button" data-qrnd="10" style="flex:1;min-height:38px">+10 a caso</button><button class="btn alt" type="button" data-qclr style="min-height:38px">Svuota</button></div>
       <div class="qlist">${L.map(x=>`<label class="qitem"><input type="checkbox" data-qpick="${x.id}" ${qSel.qs.includes(x.id)?'checked':''}><span><span class="meta" style="font-size:11px">${QBL[x.b]}${x.mia?' · <b style="color:#0f8a7e">tua</b>':''}</span><br>${esc(x.q)}<br><span style="font-size:12px;color:#0f8a5f">✓ ${esc(x.a[0])}</span></span></label>`).join('')}</div>
       <div style="display:flex;gap:8px"><button class="btn" style="flex:1">⚡ Avvia esame ora</button><button class="btn alt" type="button" data-qx>Annulla</button></div></form></div>`}
+  h+=exPanel();
   const past=(S.esamiOld||[]).slice(-5).reverse();
   if(past.length)h+=`<details class="panel" style="margin-bottom:14px"><summary><b>Esami passati</b></summary>${past.map(e=>`<div style="margin-top:10px"><b>${esc(e.titolo)}</b> <span class="meta" style="font-size:12px">${esc(new Date(e.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span>${(()=>{const RR=A.map(a=>({a,r:res(a,e.id)[0]})).filter(o=>o.r&&o.r.esito!=='in corso');return RR.length?`<div class="meta" style="font-size:12px;margin-top:2px">Media ${votoTxt(Math.round(RR.reduce((s,o)=>s+votoOf(o.r),0)/RR.length*2)/2)} · ${RR.length} consegnat${RR.length===1?'o':'i'}</div>`:''})()}${A.map(a=>({a,r:res(a,e.id)[0]})).filter(o=>o.r&&o.r.esito!=='in corso').sort((x,y)=>votoOf(y.r)-votoOf(x.r)||x.a.nome.localeCompare(y.a.nome)).map(({a},ix,arr)=>{const r=res(a,e.id)[0],pos=arr.filter(o=>votoOf(o.r)>votoOf(r)).length+1;return r&&r.esito!=='in corso'?`<div class="srow"><span style="min-width:0"><span class="epos${pos<4?' p'+pos:''}">${pos}</span>${esc(a.nome)}</span><span style="font-size:14px">${votoPill(r)}</span><span></span></div>`:''}).join('')}</div>`).join('')}</details>`;
   const PA=A.filter(a=>res(a).length);
@@ -4967,6 +5096,7 @@ const ADMIN_EMAIL='paolelladomenicomail@gmail.com';
   firebase.initializeApp(FB);const fdb=firebase.firestore();
   if(BOOK){startBook(fdb);return}
   if(ALV){startAllieva(fdb);return}
+  if(new URLSearchParams(location.search).has('esame')){startEsame(fdb);return}
   const auth=firebase.auth();
   try{fdb.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
