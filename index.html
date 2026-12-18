@@ -1000,6 +1000,7 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
   <h2 id="iTitle">Oggi</h2>
   <p class="sub" id="iSub"></p>
   <div id="todayStrip"></div>
+  <div id="bdayBox"></div>
   <div id="reqBox"></div>
   <div id="domBox"></div>
   <div id="fullBox"></div>
@@ -1126,6 +1127,16 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
 .lpchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}.lpchips button{border:0;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;font-weight:600;color:#5a3500;box-shadow:0 1px 3px rgba(90,53,0,.15);cursor:pointer;min-height:0}.lpchips .arr{color:#c77700;font-size:12px}
 .gdb{background:#fff;border:1px solid rgba(42,10,31,.08);border-radius:14px;padding:10px 12px;margin-bottom:8px}.gdb h4{margin:0 0 4px;font-size:14px;color:#8e1240}.gdb p{margin:4px 0;font-size:14px;line-height:1.5}.gdb .lu{color:#8e1240}.gdb .le{color:#c77700}
 .posg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.posi{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.35}.posi b{font-size:13px}.possvg{width:100%;height:auto;border-radius:10px}
+.cfcv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10050}
+.bdcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-radius:16px;margin:0 0 8px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#f0a020 0%,rgba(240,160,32,0) 45%),linear-gradient(135deg,#8e1240,#c2185b 60%,#e05a8a);box-shadow:0 6px 18px rgba(142,18,64,.25)}
+.bdcard.io{background:radial-gradient(120% 140% at 100% 0%,#ffd27a 0%,rgba(255,210,122,0) 50%),linear-gradient(135deg,#c77700,#f0a020 55%,#c2185b)}
+.bdtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;position:relative;z-index:1}.bdk{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.bdtx b{font-size:17px;line-height:1.2}.bdm{font-size:12.5px;opacity:.92;line-height:1.35;margin-top:2px}
+.bdbtn{position:relative;z-index:1;flex:none;border:0;border-radius:999px;background:#fff;color:#8e1240;font:inherit;font-weight:700;font-size:13px;padding:9px 14px;min-height:0;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}.bdcard.io .bdbtn{color:#8a5200}
+.bdbal{position:absolute;right:92px;top:-6px;opacity:.28;pointer-events:none}.bdbal i{position:absolute;width:22px;height:28px;border-radius:50% 50% 48% 48%;background:#fff}.bdbal i:nth-child(1){left:0;top:10px}.bdbal i:nth-child(2){left:18px;top:-2px;transform:scale(.8)}.bdbal i:nth-child(3){left:-20px;top:22px;transform:scale(.65)}
+@media (prefers-reduced-motion:no-preference){.bdbal{animation:bdfl 4s ease-in-out infinite}@keyframes bdfl{50%{transform:translateY(-4px)}}}
+.bdpanel{margin:0 0 12px}.bdph{display:flex;justify-content:space-between;align-items:center}.bdon{font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#c77700,#f0a020);border-radius:999px;padding:3px 8px}
+.bdrow{display:grid;grid-template-columns:1.3fr 1fr;gap:6px;margin-top:4px}.bdrow select,#bdMsg{min-height:40px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+.bdsug{border:0;background:#fff3dc;color:#8a5200;font:inherit;font-weight:700;font-size:13px;border-radius:999px;padding:5px 10px;min-height:0;cursor:pointer}
 </style>
 <section id="pset" hidden>
   <h2>Private</h2>
@@ -2826,6 +2837,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     const evCard=n=>{const T=nTipo(n);return`<div class="evcard"><div class="evtag">⭐ IN EVIDENZA · ${T[0]} ${esc(T[1])}</div><div class="evtit">${esc(n.titolo)}</div>${n.data?`<div class="evdate">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}${cdNum(n.data)>0?' · tra '+cdNum(n.data)+' giorni':''}</div>`:''}${n.testo?`<details class="evmore"><summary><span class="evprev">${esc(n.testo.replace(/\s+/g,' ').slice(0,160))}</span><span class="evrd">Leggi tutto ▾</span></summary><p class="evtx">${esc(n.testo)}</p></details>`:''}${evInfo(n,true)}
       ${nRisp(n)?`<div class="arisp evar" style="grid-template-columns:repeat(${nRisp(n).length},1fr)">${nRisp(n).map(([k,l])=>`<button type="button" data-ar="${n.id}|${k}" aria-pressed="${!!(R[n.id]&&R[n.id].r===k)}">${l}</button>`).join('')}</div>`:''}</div>`};
     const IMP=AV.filter(v=>v.imp&&!isR(v.id));
+    if(tab==='home')h+=bdayCard(CT,A,code);
     if(tab==='home')h+=weekStrip(DSP);
     if(tab==='home'&&EVN.length)h+=EVN.map(evCard).join('');
     if(tab==='home'&&IMP.length)h+=IMP.map(v=>`<div class="ncard impbox"><div class="imphd">❗ COMUNICAZIONE IMPORTANTE</div><div class="meta" style="font-size:12px;color:#a3132f">${esc(new Date(v.t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · solo per te, ${esc(nm)}</div><p style="white-space:pre-wrap;margin:8px 0 12px;font-size:16px">${esc(v.txt)}</p><button class="btn" type="button" data-impok="${v.id}">✓ Ho letto</button></div>`).join('');
@@ -2966,7 +2978,36 @@ function embedUrl(u){u=String(u||'').trim();let m=u.match(/drive\.google\.com\/(
   m=u.match(/vimeo\.com\/(\d+)/);if(m)return`https://player.vimeo.com/video/${m[1]}`;return''}
 const proAttivo=a=>!!(a.pro&&(!a.proFino||a.proFino>=today()));
 function cCount(f){let v=0,t=0;(f.items||[]).forEach(i=>i.tipo==='video'?v++:t++);(f.sub||[]).forEach(s=>{const c=cCount(s);v+=c.v;t+=c.t});return{v,t}}
-function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,wa:S.wa||'',frase:S.frase&&S.frase.d===today()?S.frase:null,freeOn:!!S.freeOn,proOn:!!S.proOn,stag:S.stag||'auto',priv:S.privTxt||'',free:S.freeOn?(C.free||[]):[],quizX:S.quizOn||S.quizRip?(S.quizX||[]).map(x=>({id:x.id,l:x.l,b:x.b,q:x.q,a:x.a})):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
+// 🎂 Auguri di compleanno
+function bdayOggi(){const md=today().slice(5);return S.allievi.filter(a=>a.code&&((alvDocs[a.code]||{}).dati||{}).nasc&&String(alvDocs[a.code].dati.nasc).slice(5)===md)}
+function rBday(){const el=$('bdayBox');if(!el)return;const B=S.bday&&S.bday.d===today()?S.bday:null,sug=bdayOggi().filter(a=>!B||B.code!==a.code);
+  const opts=S.allievi.filter(a=>a.code).slice().sort((x,y)=>x.nome.localeCompare(y.nome)).map(a=>`<option value="${esc(a.code)}">${esc(a.nome)}</option>`).join('');
+  el.innerHTML=`<div class="panel bdpanel"><div class="bdph"><b>🎂 Auguri di compleanno</b>${B?'<span class="bdon">ATTIVI OGGI</span>':''}</div>
+  ${B?`<p class="meta" style="margin:4px 0 8px">Le allieve ${B.sc?'di <b>'+esc(scName(B.sc))+'</b>':'di <b>tutte le scuole</b>'} vedono la card per <b>${esc(B.nome)}</b> fino a mezzanotte.</p><button type="button" class="btn alt" data-bdoff style="width:100%">Togli gli auguri</button>`:
+  `${sug.length?`<p class="meta" style="margin:4px 0 6px">Oggi compie gli anni: ${sug.map(a=>`<button type="button" class="bdsug" data-bdgo="${esc(a.code)}">🎉 ${esc(a.nome)}</button>`).join(' ')}</p>`:''}
+  <div class="bdrow"><select id="bdAlv" aria-label="Allieva">${opts}</select><select id="bdDove" aria-label="Chi la vede"><option value="sc">Solo la sua scuola</option><option value="">Tutte le scuole</option></select></div>
+  <input id="bdMsg" maxlength="90" placeholder="Messaggio (facoltativo): es. Tanti auguri dalla tua squadra!" style="width:100%;margin:6px 0">
+  <button type="button" class="btn" data-bdpub style="width:100%">🎉 Pubblica gli auguri di oggi</button>`}</div>`}
+function bdayPub(code){const a=S.allievi.find(x=>x.code===code);if(!a)return;const dv=$('bdDove'),mg=$('bdMsg');
+  off();S.bday={d:today(),code:a.code,nome:(a.nome||'').split(' ')[0],sc:(dv&&dv.value==='')?'':(a.scuolaId||''),msg:mg?mg.value.trim().slice(0,90):''};save();pubCont();rBday();fatto('Auguri pubblicati per '+S.bday.nome+' 🎉');confetti()}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let b;
+  if(b=t.closest('[data-bdfest]')){confetti();try{localStorage.setItem(b.dataset.bdfest,'1')}catch(e){}if(!b.closest('.bdcard.io'))b.textContent='💛 Auguri fatti';return}
+  if(b=t.closest('[data-bdgo]')){bdayPub(b.dataset.bdgo);return}
+  if(t.closest('[data-bdpub]')){const s=$('bdAlv');if(s&&s.value)bdayPub(s.value);return}
+  if(t.closest('[data-bdoff]')){off();S.bday=null;save();pubCont();rBday();fatto('Auguri tolti')}});
+function bdayCard(CT,A,code){const B=CT&&CT.bday;if(!B||B.d!==today())return'';if(B.sc&&B.sc!==(A.scuolaId||''))return'';
+  const io=B.c===code,k='ilmioballo.bd.'+code+'.'+B.d;let done=false;try{done=!!localStorage.getItem(k)}catch(e){}
+  if(io&&!done&&!window._bdAuto&&!(typeof PREV!=='undefined'&&PREV)){window._bdAuto=1;setTimeout(()=>{confetti();try{localStorage.setItem(k,'1')}catch(e){}},700)}
+  return`<div class="bdcard${io?' io':''}"><div class="bdbal" aria-hidden="true"><i></i><i></i><i></i></div><div class="bdtx"><span class="bdk">${io?'Oggi è il tuo giorno':'Oggi si festeggia'}</span><b>${io?'Buon compleanno, '+esc(B.n)+'!':'Compleanno di '+esc(B.n)}</b>${B.msg?`<span class="bdm">${esc(B.msg)}</span>`:''}</div>
+  <button type="button" class="bdbtn" data-bdfest="${esc(k)}">${io?'🎉 Festeggia':(done?'💛 Auguri fatti':'🎉 Auguri')}</button></div>`}
+function confetti(n){try{if(document.getElementById('cfCv'))return;const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;n=n||(rm?40:150);
+  const cv=document.createElement('canvas');cv.id='cfCv';cv.className='cfcv';document.body.appendChild(cv);const dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
+  const col=['#8e1240','#c2185b','#f0a020','#ffd27a','#ffffff','#e8a0bf'],P=[];for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.6,w:5+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1+Math.random()*2,r:Math.random()*6.3,vr:-.2+Math.random()*.4,c:col[i%col.length],s:Math.random()<.3});
+  const t0=performance.now(),dur=rm?1400:3600;(function fr(t){const el=t-t0;c.clearRect(0,0,W,H);c.globalAlpha=el>dur-600?Math.max(0,(dur-el)/600):1;
+    for(const p of P){p.x+=p.vx+Math.sin((el/300)+p.r)*.6;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;if(p.s){c.beginPath();c.arc(0,0,p.w/2,0,6.3);c.fill()}else c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}
+    if(el<dur)requestAnimationFrame(fr);else cv.remove()})(t0)}catch(e){}}
+
+function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,wa:S.wa||'',frase:S.frase&&S.frase.d===today()?S.frase:null,freeOn:!!S.freeOn,proOn:!!S.proOn,stag:S.stag||'auto',priv:S.privTxt||'',bday:S.bday&&S.bday.d===today()?{d:S.bday.d,c:S.bday.code,n:S.bday.nome,sc:S.bday.sc||'',msg:S.bday.msg||''}:null,free:S.freeOn?(C.free||[]):[],quizX:S.quizOn||S.quizRip?(S.quizX||[]).map(x=>({id:x.id,l:x.l,b:x.b,q:x.q,a:x.a})):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
 function rCont(){const b=$('contBody');if(!b)return;const A=S.allievi.filter(a=>a.code);
   const area=(k,lab,desc)=>{const path=cPath[k],cur=cFind(cTree(k),path)||{sub:cTree(k),items:[]},crumbs=[];let c={sub:cTree(k)};for(const id of path){c=(c.sub||[]).find(x=>x.id===id);if(!c)break;crumbs.push(c)}
     const ed=cEdit&&cEdit.k===k?cEdit:null;
@@ -4643,7 +4684,7 @@ function rTeach(){
     const nl=(S.avvisi||[]).filter(v=>v.imp&&Date.now()-v.t<14*864e5&&!((alvDocs[v.code]||{}).letti||[]).some(x=>x===v.id||x.startsWith(v.id+'@'))).length;if(nl)C.push(['❗',nl+' comunicazion'+(nl===1?'e importante non letta':'i importanti non lette'),'bach']);
     const cdN=d=>Math.round((parse(d)-parse(today()))/864e5);(news||[]).filter(n=>n.scad&&n.scad>=t&&cdN(n.scad)<=3).forEach(n=>C.push(['⭐',`Iscrizioni «${n.titolo.slice(0,28)}»: ${cdN(n.scad)===0?'chiudono oggi':'tra '+cdN(n.scad)+' giorni'}`,'bach']));
     if(!S.demo&&(S.allievi.length||S.lavoro.length)&&Date.now()-(S.lastBk||0)>30*864e5)C.push(['📦','È ora del backup del mese','backup']);
-    $('todayStrip').innerHTML=C.length?`<div class="tstrip">${C.map(([ic,tx,go])=>`<button type="button" class="tchipb" data-tgo="${go}"><span>${ic}</span>${esc(tx)}<span class="chv">›</span></button>`).join('')}</div>`:''}
+    $('todayStrip').innerHTML=C.length?`<div class="tstrip">${C.map(([ic,tx,go])=>`<button type="button" class="tchipb" data-tgo="${go}"><span>${ic}</span>${esc(tx)}<span class="chv">›</span></button>`).join('')}</div>`:'';rBday()}
   let nc=0;try{if(!window.__cc||Date.now()-window.__cc.t>30000)window.__cc={t:Date.now(),n:consigli().length};nc=window.__cc.n}catch(e){}
   let h=(nc?`<button type="button" class="wday conslink" data-gocons><span>💡 <b>${nc} ${nc===1?'consiglio':'consigli'}</b> per le tue allieve</span><span class="chv">›</span></button>`:'')+progBox(t)+W.map(w=>dayCard(t,w)).join('')||'<div class="wday"><p class="meta" style="margin:0">Giornata libera dal lavoro. Scrivi sopra se hai qualcosa.</p></div>';
   for(let i=1;i<=2;i++){const d=addD(t,i),X=workFor(d);h+=`<h3 style="margin:18px 0 8px">${i===1?'Domani':GG[dow(d)][0].toUpperCase()+GG[dow(d)].slice(1)} <span class="meta" style="font-weight:500">${esc(parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}</span></h3>`+(X.length?progBox(d)+X.map(w=>dayCard(d,w)).join(''):'<p class="meta">Libero</p>')}
