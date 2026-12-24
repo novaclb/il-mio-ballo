@@ -1,8 +1,8 @@
 // Il mio ballo · service worker
 // L'app si apre subito dalla copia salvata sul telefono (anche senza rete);
 // intanto controlla in sottofondo se c'è una versione nuova e, se c'è, avvisa la pagina.
-const C='imb-v3';
-const SHELL=['./','index.html','firebase-config.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='imb-v4';
+const SHELL=['./','index.html','firebase-config.js','dmsans.woff','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL).catch(()=>{})).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const avvisa=async()=>{for(const ms of [2500,6000]){await new Promise(r=>setTimeout(r,ms));const L=await self.clients.matchAll({type:'window'});L.forEach(c=>c.postMessage({t:'upd'}))}};

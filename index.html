@@ -20,10 +20,9 @@
     else if(isP&&!localStorage.getItem('ilmioballo.area'))localStorage.setItem('ilmioballo.pub',u.toString())}}catch(e){}})();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"DM Sans";src:url(dmsans.woff) format("woff");font-weight:100 1000;font-style:normal;font-display:swap}</style>
 <style>
 /* VOICE everyday, light and motivating: an athlete's own studio notebook
    IDEA the dance-studio mirror wall: white light, one bright costume colour per role
@@ -71,6 +70,17 @@ body.booking #fabBtn,#tabs[hidden]~#fabBtn{display:none!important}
 .nlz{padding:14px 16px;border:1px solid rgba(200,165,94,.55)}.nlz .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;color:#8C6D2C;text-transform:uppercase}.nlzt{display:block;font-size:20px;margin:2px 0}
 .nlzc{display:inline-flex;margin-top:10px;min-height:40px;padding:6px 14px;text-decoration:none;align-items:center}
 .bkc{padding:12px 14px}.bkch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.bkc .wkst{margin:0}
+.pvov{position:fixed;inset:0;z-index:460;background:rgba(10,10,10,.55);display:flex;align-items:flex-end;justify-content:center}.pvov[hidden]{display:none}
+.pvsh{background:#fff;width:min(620px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));font-size:14px;line-height:1.5;color:#0A0A0A}
+.pvdoc h3{margin:0 0 4px;font-size:18px}.pvdoc h4{margin:14px 0 4px;font-size:14.5px}.pvdoc p,.pvdoc ul{margin:0 0 6px}.pvdoc ul{padding-left:18px}.pvdoc li{margin:2px 0}.pvdoc a{color:#8C6D2C}
+.pvlink{background:none;border:0;color:#8C6D2C;text-decoration:underline;padding:0;min-height:0;font:inherit;cursor:pointer}
+.pvck{display:flex!important;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:500;line-height:1.4}.pvck input{width:20px;height:20px;min-height:0;flex:none;margin-top:1px}
+.cnsov{position:fixed;inset:0;z-index:455;background:rgba(10,10,10,.6);display:flex;align-items:flex-end;justify-content:center}
+.cnssh{background:#F2EEE6;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(16px + env(safe-area-inset-bottom))}
+.cnssh h3{margin:0 0 6px;font-size:20px}.cnsopt{display:grid;gap:8px;margin:10px 0}.cnsopt label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:500}
+.cnsopt input[type=radio],.cnsopt input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;margin-top:1px}
+.pvtbl{width:100%;border-collapse:collapse;font-size:13px}.pvtbl td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+#cnsF{display:block!important}#cnsF .cnsopt label{display:flex!important;flex-direction:row!important;gap:10px}#cnsGenL{display:grid!important;gap:4px}#cnsGenL[hidden]{display:none!important}#cnsF .cnsopt{display:grid!important}
 </style>
 </head>
 <body>
@@ -143,6 +153,7 @@ body.booking>#cfm:not([hidden]){display:flex!important}#cfm{z-index:400!importan
     <div class="w" id="bkInfo"></div>
     <label class="w">Cellulare WhatsApp <span style="font-weight:400">(facoltativo, ti arriva la conferma)</span><input id="bkCont" maxlength="60" type="tel" inputmode="tel" autocomplete="tel" placeholder="es. 347 123 4567"></label>
     <label class="w">Note (facoltativo)<textarea id="bkNote" maxlength="300" style="min-height:60px"></textarea></label>
+    <label class="w pvck"><input type="checkbox" id="bkPv" required> <span>Ho letto l'<button type="button" class="pvlink" id="bkPvL">informativa privacy</button>. Se la lezione è per una persona con meno di 14 anni, la richiesta la invia un genitore.</span></label>
     <button class="btn w" id="bkGo">Invia richiesta</button>
   </form>
   <p class="meta" id="bkMsg"></p>
@@ -1044,7 +1055,6 @@ html,body{overscroll-behavior-y:none}img,svg{-webkit-user-drag:none}
   <h2 id="iTitle">Oggi</h2>
   <p class="sub" id="iSub"></p>
   <div id="todayStrip"></div>
-  <div id="bdayBox"></div>
   <div id="reqBox"></div>
   <div id="domBox"></div>
   <div id="fullBox"></div>
@@ -2354,7 +2364,7 @@ function disp(){const t=today(),end=addD(t,180),occ={};
     lav:S.lavoro.filter(l=>l.data>=t&&l.data<=addD(t,90)&&!/^online$/i.test(l.luogo)).map(l=>({data:l.data,luogo:l.luogo,dalle:l.dalle||'',alle:l.alle||'',skip:!!l.skip})),
     fasce:S.fasce.filter(f=>f.fisso||f.data>=t).map(f=>({tipo:f.tipo,fisso:!!f.fisso,gg:f.fisso?f.gg:-1,data:f.fisso?'':f.data,dalle:f.dalle,alle:f.alle,luogo:f.tipo==='Online'?'':(f.luogo||'')})).slice(0,200),
     attivo:S.prenOn!==false,privOn:S.privOn!==false,onlineOn:S.onlineOn!==false,paypal:(S.paypal||'').slice(0,40),prezzo:+S.prezzoOn||0}}
-function pubDisp(){if(!db||!me||S.demo)return;const v=disp(),j=JSON.stringify(v);if(j===lastD)return;lastD=j;put(db.doc('disponibilita/'+me),{...v,t:Date.now()},'disp')}
+function pubDisp(){if(!db||!me||S.demo)return;const v={...disp(),pv:pvPub()},j=JSON.stringify(v);if(j===lastD)return;lastD=j;put(db.doc('disponibilita/'+me),{...v,t:Date.now()},'disp')}
 function askCancel(r){showConfirm(`Annullare la lezione con ${r.nome} ${r.cognome}, ${parse(r.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})} alle ${r.ora}? Sul suo link vedrà "Annullata"${r.email?' e ti preparo l\'email per avvisarla':''}.`,()=>cancelReq(r),'Annulla lezione')}
 const reqMatch=(r,l,p)=>p.req===r.id||(l.data===r.data&&p.ora===r.ora&&p.nome.toLowerCase().startsWith(`${r.nome} ${r.cognome}`.trim().toLowerCase()));
 function purgeReq(list){let ch=false;S.lavoro.forEach(l=>{const n=(l.private||[]).length;l.private=(l.private||[]).filter(p=>!list.some(r=>reqMatch(r,l,p)));if(l.private.length!==n)ch=true});
@@ -2468,6 +2478,7 @@ async function startBook(fdb){document.body.classList.add('booking');$('book').h
     try{const pf=JSON.parse(sessionStorage.getItem('ilmioballo.pref')||'null');if(pf){const[n,...c]=(pf.nome||'').split(' ');if(!$('bkNome').value)$('bkNome').value=n||'';if(!$('bkCogn').value)$('bkCogn').value=c.join(' ');if(pf.tel&&!$('bkCont').value)$('bkCont').value=pf.tel;if(pf.scuola&&!$('bkScuola').value)$('bkScuola').value=pf.scuola}}catch(e){}}
   const msg=$('bkMsg'),key='ilmioballo.req.'+BOOK;let D=null,tipo='Privata';
   try{const x=await fdb.doc('disponibilita/'+BOOK).get();D=x.exists?x.data():null}catch(e){}
+  {const l=$('bkPvL');if(l)l.onclick=()=>privShow((D&&D.pv)||{})}
   const planOn=D?(D.fasce||[]).filter(f=>!f.fisso&&f.data>=today()&&(f.tipo==='Online'||f.tipo==='Entrambe')).sort((a,b)=>(a.data+a.dalle)<(b.data+b.dalle)?-1:1):[];
   if(!D||D.attivo===false||(D.privOn===false&&D.onlineOn===false&&!planOn.length)){$('fBk').hidden=true;$('bkSub').textContent='Le prenotazioni online non sono aperte in questo momento. Contatta direttamente il maestro.';return}
   const off2={Privata:D.privOn===false,Online:D.onlineOn===false};
@@ -2828,11 +2839,63 @@ function waAvvisa(n,upd){let num='';if(n.dest&&n.dest.k==='allieva'){const d=(al
   const txt=waNews(n,upd),url=`https://wa.me/${num}?text=${encodeURIComponent(txt)}`;
   showConfirm(`Avvisa le ragazze su WhatsApp\n\n${txt}\n\n${num?'Si apre la chat di questa allieva.':'Scegli il gruppo, la community o la lista broadcast delle ragazze.'}`,()=>{window.open(url,'_blank')},'📲 Apri WhatsApp')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nwa]');if(!b)return;const n=(news||[]).find(x=>x.id===b.dataset.nwa);if(n)waAvvisa(n,!!(n.up&&n.up>n.t))});
-const PRIVDEF="Chi tratta i dati: il tuo maestro, titolare del trattamento.\nQuali dati: quelli che scrivi qui (dati anagrafici, codice fiscale, contatti, categoria di gara).\nPerché: solo per iscriverti a gare, stage ed eventi e per le comunicazioni sull'attività di ballo.\nChi li vede: solo il maestro. Le altre allieve non li vedono. Vengono comunicati alla federazione o agli organizzatori solo quando ti iscrivi a una gara.\nDove: sono conservati sui servizi Google Firebase.\nPer quanto: finché frequenti. Puoi chiedere in qualsiasi momento di vederli, correggerli o cancellarli scrivendo al maestro.\nSe sei minorenne: serve che un genitore legga questa informativa e dia il consenso.";
+const PRIVDEF="Chi tratta i dati: il tuo maestro, titolare del trattamento.\nQuali dati: nome e cognome e la categoria di gara che scegli.\nPerché: solo per iscriverti a gare, stage ed eventi e per le comunicazioni sull'attività di ballo.\nChi li vede: solo il maestro. Le altre allieve non li vedono. Vengono comunicati alla federazione o agli organizzatori solo quando ti iscrivi a una gara.\nDove: sono conservati sui servizi Google Firebase.\nPer quanto: finché frequenti. Puoi chiedere in qualsiasi momento di vederli, correggerli o cancellarli scrivendo al maestro.\nSe sei minorenne: serve che un genitore legga questa informativa e dia il consenso.";
+
+// ===================== PRIVACY (GDPR, Codice privacy) =====================
+const PRIV_VER=3,PRIV_DATA='24 dicembre 2026';
+const pvPub=()=>{const V=S.pv||{};return{tit:(V.tit||myName()||(S.rcv&&S.rcv.nome)||'il maestro').slice(0,80),mail:(V.mail||ADMIN_EMAIL).slice(0,80),ass:(V.ass||'').slice(0,100),v:PRIV_VER}};
+function privFull(pv,extra){pv=pv||{};const T=esc(pv.tit||'il maestro'),M=esc(pv.mail||''),A=pv.ass?' ('+esc(pv.ass)+')':'';
+  const sec=(h,b)=>`<h4>${h}</h4>${b}`;
+  return`<div class="pvdoc"><h3>Informativa sul trattamento dei dati personali</h3><p class="meta">Ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003 (Codice privacy). Versione ${PRIV_VER} del ${PRIV_DATA}.</p>
+  ${sec('1. Chi è il titolare',`<p>Titolare del trattamento è <b>${T}</b>${A}${M?`, contattabile all'indirizzo <a href="mailto:${M}">${M}</a>`:''}. Non è stato nominato un responsabile della protezione dei dati (DPO), perché non obbligatorio: per qualsiasi richiesta scrivi al titolare.</p>`)}
+  ${sec('2. Quali dati trattiamo',`<ul><li><b>Area allieve</b>: nome e cognome, scuola e classe di corso, categoria e classe di gara, presenze, punti e medaglie, risposte a quiz ed esami e relativi voti, obiettivi, gare e risultati, lezioni prenotate. <b>Non raccogliamo</b> data di nascita, codice fiscale, indirizzo né altri dati anagrafici.</li><li><b>Prenotazione lezioni</b>: nome, cognome, scuola, giorno e orario, cellulare (facoltativo), email (per le lezioni online), note.</li><li><b>Esami esterni</b>: nome, cognome, scuola, risposte date e tempi.</li><li><b>Foto e video</b>: <b>non</b> facciamo né pubblichiamo foto o video delle allieve. I video di studio nell'app mostrano solo il maestro.</li><li><b>Dati tecnici</b>: l'app salva sul tuo telefono solo ciò che serve a farla funzionare (codice di accesso, preferenze, copia offline). Non usiamo cookie di profilazione, pubblicità o strumenti di tracciamento.</li></ul>`)}
+  ${sec('3. Perché e su quale base giuridica',`<ul><li>Organizzare lezioni, presenze, materiale di studio, quiz ed esami: esecuzione dell'accordo per le lezioni (art. 6.1.b GDPR).</li><li>Iscrizioni a gare, stage ed eventi: esecuzione dell'accordo e tue richieste (art. 6.1.b).</li><li>Comunicazioni sull'attività (bacheca e messaggi): legittimo interesse a organizzare l'attività (art. 6.1.f).</li><li>Ricevute e adempimenti fiscali: obbligo di legge (art. 6.1.c).</li></ul>`)}
+  ${sec('4. Minori',`<p>Per chi ha meno di 14 anni l'accettazione la dà chi esercita la responsabilità genitoriale (art. 8 GDPR e art. 2-quinquies Codice privacy).</p>`)}
+  ${sec('5. Obbligatorietà',`<p>Nome e cognome sono necessari per seguirti nelle lezioni. Categoria e classe di gara sono facoltative: servono solo a mostrarti gli orari della tua categoria.</p>`)}
+  ${sec('6. Chi vede i dati',`<ul><li>Solo il titolare. Le altre allieve non vedono i tuoi dati, i tuoi voti o le tue risposte.</li><li><b>Google</b> (servizi Firebase) conserva i dati come responsabile del trattamento (art. 28 GDPR), secondo i suoi termini sul trattamento dei dati.</li><li>I video di studio (solo del maestro) sono su Google Drive o YouTube: quando ne apri uno, Google riceve dati tecnici della connessione (es. indirizzo IP).</li><li>L'app non comunica dati a federazioni od organizzatori: le iscrizioni alle gare si fanno fuori dall'app.</li><li>Il commercialista, per le ricevute.</li></ul><p>I dati non vengono venduti né diffusi.</p>`)}
+  ${sec('7. Trasferimenti fuori dall\'UE',`<p>Google può trattare dati anche negli Stati Uniti. Il trasferimento avviene sulla base della decisione di adeguatezza della Commissione europea del 10 luglio 2023 (EU-US Data Privacy Framework) e delle clausole contrattuali tipo previste dai termini di Google.</p>`)}
+  ${sec('8. Per quanto tempo',`<ul><li>Area allieve: per tutto il periodo in cui frequenti e al massimo 24 mesi dall'ultima attività, poi vengono cancellati.</li><li>Richieste di prenotazione: cancellate 30 giorni dopo la data della lezione.</li><li>Esami esterni: cancellati 6 mesi dopo l'esame.</li><li>Ricevute: 10 anni, come richiesto dalla legge (art. 2220 c.c.).</li></ul>`)}
+  ${sec('9. I tuoi diritti',`<p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso, riceverli in un file (portabilità) e opporti al trattamento (artt. 15-21 GDPR), e revocare l'accettazione. Dall'area allieve puoi scaricare subito i tuoi dati. Scrivi a ${M?`<a href="mailto:${M}">${M}</a>`:'il titolare'}: rispondiamo entro un mese. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>).</p>`)}
+  ${sec('10. Decisioni automatiche e sicurezza',`<p>Non ci sono decisioni basate unicamente su trattamenti automatizzati, né profilazione. Punti e voti dei quiz sono strumenti didattici controllati dal maestro. I dati sono protetti da accesso riservato, codici personali e regole che impediscono a chiunque altro di leggerli.</p>`)}
+  ${extra?sec('Note del titolare',`<p>${esc(extra).replace(/\n/g,'<br>')}</p>`):''}</div>`}
+
+function pvCard(A,CT){const c=A.cons||{},pv=(CT&&CT.pv)||{};
+  return`<div class="ncard acard"><b>🔒 Privacy e i tuoi dati</b>
+  <p class="meta" style="font-size:13px;margin:4px 0 8px">${c.v?`Informativa accettata il ${new Date(c.t).toLocaleDateString('it-IT')}${c.chi==='gen'?' da '+esc(c.gen||'un genitore'):''}.`:'Informativa non ancora accettata.'}</p>
+  <div style="display:grid;gap:6px"><button type="button" class="btn alt" data-pvread style="min-height:40px">📄 Leggi l'informativa</button>
+  <button type="button" class="btn alt" data-pvdl style="min-height:40px">⬇️ Scarica i miei dati</button>
+  ${pv.mail?`<a class="btn alt" href="mailto:${esc(pv.mail)}?subject=${encodeURIComponent('Richiesta privacy - '+A.nome)}&body=${encodeURIComponent('Ciao, vorrei chiedere: (cancellazione / correzione / altro) dei miei dati.\n\n'+A.nome)}" style="min-height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none">✉️ Chiedi di correggere o cancellare i dati</a>`:''}</div></div>`}
+function cnsOpen(o){if(document.getElementById('cnsOv'))return;const ov=document.createElement('div');ov.id='cnsOv';ov.className='cnsov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Privacy');
+  const nm=String(o.A.nome||'').split(' ')[0];
+  ov.innerHTML=`<form class="cnssh" id="cnsF"><h3>Prima di iniziare 🔒</h3><p class="meta" style="margin:0 0 6px;font-size:14px">Ciao ${esc(nm)}! Per usare la tua area serve leggere come trattiamo i tuoi dati. Teniamo solo nome e cognome, visibili solo al maestro.</p>
+  <p style="margin:6px 0"><button type="button" class="pvlink" data-pvread style="font-weight:700">📄 Leggi l'informativa privacy</button></p>
+  <div class="cnsopt" role="radiogroup" aria-label="Chi accetta"><label><input type="radio" name="chi" value="self" required> <span>Ho <b>14 anni o più</b> e accetto io</span></label>
+  <label><input type="radio" name="chi" value="gen"> <span>Sono il <b>genitore</b> (o chi ne fa le veci) e accetto per mia figlia/mio figlio, che ha meno di 14 anni</span></label></div>
+  <label id="cnsGenL" hidden style="display:block;margin-bottom:8px">Nome e cognome del genitore<input name="gen" maxlength="60" autocomplete="name"></label>
+  <div class="cnsopt"><label><input type="checkbox" name="ok" required> <span>Ho letto l'informativa privacy</span></label>
+</div>
+  <button class="btn" style="width:100%">Conferma ed entra</button><p class="meta" id="cnsMsg" style="font-size:13px;text-align:center;margin:8px 0 0"></p></form>`;
+  document.body.appendChild(ov);const f=ov.querySelector('#cnsF');ov.addEventListener('click',e=>{if(e.target.closest('[data-pvread]'))privShow(o.pv||{},o.extra)});
+  f.addEventListener('change',()=>{const g=f.chi.value==='gen';ov.querySelector('#cnsGenL').hidden=!g;f.gen.required=g});
+  f.addEventListener('submit',async e=>{e.preventDefault();const chi=f.chi.value;if(!chi)return;const gen=f.gen.value.trim().slice(0,60);if(chi==='gen'&&!gen){f.gen.focus();return}
+    const b=f.querySelector('.btn');b.disabled=true;ov.querySelector('#cnsMsg').textContent='Salvo…';
+    const c={v:PRIV_VER,t:Date.now(),chi,img:false};if(chi==='gen')c.gen=gen;
+    try{await o.fdb.doc('allieve/'+o.code).update({cons:c});ov.remove()}catch(err){b.disabled=false;ov.querySelector('#cnsMsg').textContent='Non salvato: controlla la connessione e riprova.'}})}
+function privShow(pv,extra){let o=document.getElementById('pvOv');if(!o){o=document.createElement('div');o.id='pvOv';o.className='pvov';document.body.appendChild(o)}
+  o.hidden=false;o.innerHTML=`<div class="pvsh" role="dialog" aria-label="Informativa privacy">${privFull(pv,extra)}<button type="button" class="btn" data-pvx style="width:100%;margin-top:12px">Ho letto</button></div>`;
+  o.onclick=e=>{if(e.target===o||e.target.closest('[data-pvx]')){o.hidden=true;o.innerHTML=''}}}
 document.addEventListener('change',e=>{if(e.target.id==='stagSel'){off();S.stag=e.target.value;save();fatto('Addobbo: '+STAGN[S.stag].replace(/^\S+ /,''))}});
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-privsave]')){const v=($('privTxt').value||'').trim().slice(0,1800);off();S.privTxt=v===PRIVDEF?'':v;save();fatto('Informativa salvata ✓')}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tgo]');if(!b)return;const g=b.dataset.tgo;if(g==='backup'){const m=document.querySelector('[data-menu=backup]');if(m)m.click();setTimeout(()=>{if(curSec==='ioggi')rTeach()},300);return}go(g)});
-function startAlvAdmin(){unsubs.push(db.collection('allieve').where('coach','==',me).onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data();if(!(x.id in alvLast)){const d=x.data();alvLast[x.id]=JSON.stringify({coach:d.coach,nome:d.nome,scuolaId:d.scuolaId,classeId:d.classeId,scuola:d.scuola,classe:d.classe,sett:d.sett,pres:d.pres,avvisi:d.avvisi,u:d.u,proOn:d.proOn,pro:d.pro,proFino:d.proFino,quizOn:d.quizOn,esame:d.esame})}});alvDocs=o;syncNy();if(curSec==='bach')keepR('bach',rBach);if(curSec==='quiz'&&!qSel)keepR('quiz',rQuiz);pubAllieve()},()=>{}));
+let pvClean=0;
+async function privCleanup(){if(pvClean||!db||!me||S.demo)return;pvClean=1;let n=0;
+  // dati anagrafici vecchi nelle aree allieve: resta solo categoria e classe di gara
+  for(const [code,d] of Object.entries(alvDocs)){const D=d.dati;if(D&&Object.keys(D).some(k=>!['cat','cls','t'].includes(k))){const o={};if(D.cat)o.cat=String(D.cat).slice(0,20);if(D.cls)o.cls=String(D.cls).slice(0,10);if(D.t)o.t=D.t;try{await db.doc('allieve/'+code).update({dati:o});n++}catch(e){}}}
+  // vecchia area coppia e auguri: via
+  try{await db.doc('vetrine/'+me).delete()}catch(e){}
+  if(S.coppia){try{await db.doc('coppie/'+S.coppia).delete()}catch(e){}}
+  if(S.bday||S.coppia||S.lastPrivClean!==PRIV_VER){off();delete S.bday;delete S.coppia;S.lastPrivClean=PRIV_VER;save()}
+  if(n)fatto(`Privacy: tolti i dati anagrafici vecchi da ${n} ${n===1?'allieva':'allieve'} ✓`)}
+function startAlvAdmin(){unsubs.push(db.collection('allieve').where('coach','==',me).onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data();if(!(x.id in alvLast)){const d=x.data();alvLast[x.id]=JSON.stringify({coach:d.coach,nome:d.nome,scuolaId:d.scuolaId,classeId:d.classeId,scuola:d.scuola,classe:d.classe,sett:d.sett,pres:d.pres,avvisi:d.avvisi,u:d.u,proOn:d.proOn,pro:d.pro,proFino:d.proFino,quizOn:d.quizOn,esame:d.esame})}});alvDocs=o;if(!pvClean)setTimeout(privCleanup,2000);syncNy();if(curSec==='bach')keepR('bach',rBach);if(curSec==='quiz'&&!qSel)keepR('quiz',rQuiz);pubAllieve()},()=>{}));
   unsubs.push(db.collection('notizie').where('coach','==',me).onSnapshot(s=>{news=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.up||b.t)-(a.up||a.t));syncNy();if(curSec==='bach')keepR('bach',rBach)},()=>{}))}
 const datiTxt=(a,d)=>[`${a.nome}`,d.nasc?`Nata il ${parse(d.nasc).toLocaleDateString('it-IT')}${d.luogo?' a '+d.luogo:''}`:'',d.cf?`CF: ${d.cf}`:'',d.ind?`Indirizzo: ${d.ind}${d.cap||d.citta?', '+[d.cap,d.citta].filter(Boolean).join(' '):''}`:'',d.tel?`Tel: ${d.tel}`:'',d.gen?`Tel. genitore: ${d.gen}`:'',d.mail?`Email: ${d.mail}`:'',catLab(d)?`Categoria: ${catLab(d)}`:'',d.tess?`Tessera: ${d.tess}`:''].filter(Boolean).join('\n');
 const NTIPI={norm:['📣','Notizia','#0A0A0A'],urg:['🚨','Urgente','#D7262E'],gara:['🏆','Gara','#D7262E'],stage:['🎓','Stage','#1C1C1E']};
@@ -2881,7 +2944,7 @@ function rBach(){if(!chatCl&&(S.chat||S.chatDel)){chatCl=1;setTimeout(chatCleanu
     <p class="meta" style="font-size:11.5px;margin:6px 0 0">La vedono le allieve in alto nella loro pagina. Domani torna automatica.</p></div>
   <div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>📝 Dati per iscrizioni gara</b><div class="meta" style="font-size:13px">${DT.length} su ${conC} allieve li hanno inseriti</div></div>${DT.length?'<button class="btn alt" type="button" data-alvdati style="min-height:40px;padding:4px 14px">📋 Copia tutti</button>':''}</div></div>
   <details class="panel impset" data-k="imp" ${openK.has('imp')?'open':''} style="margin-bottom:14px"><summary>⚙️ Impostazioni area allieve <span class="meta" style="font-weight:400;font-size:12px">link, codici, anteprima, WhatsApp</span></summary><div class="impin"><div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 6px">✨ Addobbo della testata</h3><p class="meta" style="margin:0 0 8px;font-size:13px">Un piccolo disegno sfumato a destra nella testata delle allieve.</p><select id="stagSel" style="width:100%;min-height:42px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff">${Object.entries(STAGN).map(([k,l])=>`<option value="${k}" ${(S.stag||'auto')===k?'selected':''}>${l}${k==='auto'?' · ora: '+STAGN[stagOggi()].replace(/^\S+ /,''):''}</option>`).join('')}</select></div>
-    <div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 6px">🔒 Informativa privacy</h3><p class="meta" style="margin:0 0 8px;font-size:13px">La vedono le allieve prima di salvare i loro dati. È una bozza: falla controllare da chi segue l'associazione e modificala qui.</p><textarea id="privTxt" rows="6" style="width:100%;font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:12px;padding:8px 10px">${esc(S.privTxt||PRIVDEF)}</textarea><button class="btn alt" type="button" data-privsave style="margin-top:8px">Salva informativa</button></div>
+    ${pvAdm()}
     <div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 6px">📲 Pagina delle allieve</h3><p class="meta" style="margin:0 0 10px;font-size:14px">Un solo link per tutte: ognuna entra con il suo codice personale e vede notizie, avvisi e le sue presenze.</p>
       <div style="display:flex;gap:8px"><button class="btn alt" type="button" data-alvcopy style="flex:1">Copia il link</button><a class="btn alt" href="${esc(alvLink())}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Apri ›</a></div>
       ${conC?`<select data-cprev aria-label="Anteprima" style="margin-top:10px"><option value="">👀 Anteprima: vedi la pagina come…</option>${A.filter(a=>a.code).sort((x,y)=>x.nome.localeCompare(y.nome)).map(a=>`<option value="${esc(a.code)}">${esc(a.nome)}</option>`).join('')}</select>`:''}<div class="meta" style="margin-top:10px;font-size:14px">${conC}/${A.length} allieve hanno il codice. ${A.length>conC?`<button class="link" type="button" data-alvgen style="min-height:0;padding:0;font-size:14px">Crea i codici mancanti</button>`:''}${!A.length?'Prima aggiungi le allieve in <b>Presenze</b>.':''}</div></div>
@@ -2956,7 +3019,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     if(!NSEEN0){NSEEN0={};if(m)Object.assign(NSEEN0,m);else L.forEach(n=>{if(Date.now()-(n.up||n.t||0)>=3*864e5)NSEEN0[n.id]=n.up||n.t||1})}
     const m2={};L.forEach(n=>{m2[n.id]=n.up||n.t||1});try{localStorage.setItem(NSK,JSON.stringify(m2))}catch(e){}};
   const draw=()=>{if(!A)return;const nm=A.nome.split(' ')[0],NN=N.filter(n=>destOk(n,A)),R=A.risp||{},let_=A.letti||[],isR=id=>let_.some(x=>x===id||x.startsWith(id+'@')),AV=[...(A.avvisi||[])].reverse(),nNew=NN.filter(n=>n.chiedi!==false&&!R[n.id]&&(!n.data||n.data>=today())).length,nAv=AV.filter(v=>!isR(v.id)).length;
-    const E=evts(NN),EF=E.filter(e=>e.d>=today()),nx=EF[0],D_=A.dati||{},datiOk=!!(D_.cf&&D_.tel&&D_.ind);
+    const E=evts(NN),EF=E.filter(e=>e.d>=today()),nx=EF[0],D_=A.dati||{},datiOk=!!D_.cat;
     {const ab=$('alvBrand');if(ab&&!ab.innerHTML)ab.innerHTML=snBrand(true)}decoApply((CT&&CT.stag)||'auto');
     {const hh=document.querySelector('#alv .ahero');if(hh)hh.classList.toggle('mini',tab!=='home')}
     $('alvTitle').textContent=tab==='home'?'Ciao '+nm+'! 👋':nm+' · '+({cal:'Calendario',pres:'Andamento',vid:'Studio',quiz:'Studio',stu:'Studio',me:'Profilo'}[tab]||'');$('alvSub').textContent=[A.scuola,A.classe].filter(Boolean).join(' · ')+(A.u?' · con '+A.u:'');
@@ -2989,7 +3052,8 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     const evCard=n=>{const T=nTipo(n);return`<div class="evcard"><div class="evtag">⭐ IN EVIDENZA · ${T[0]} ${esc(T[1])}</div><div class="evtit">${esc(n.titolo)}</div>${n.data?`<div class="evdate">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}${cdNum(n.data)>0?' · tra '+cdNum(n.data)+' giorni':''}</div>`:''}${n.testo?`<details class="evmore"><summary><span class="evprev">${esc(n.testo.replace(/\s+/g,' ').slice(0,160))}</span><span class="evrd">Leggi tutto ▾</span></summary><p class="evtx">${esc(n.testo)}</p></details>`:''}${evInfo(n,true)}
       ${nRisp(n)?`<div class="arisp evar" style="grid-template-columns:repeat(${nRisp(n).length},1fr)">${nRisp(n).map(([k,l])=>`<button type="button" data-ar="${n.id}|${k}" aria-pressed="${!!(R[n.id]&&R[n.id].r===k)}">${l}</button>`).join('')}</div>`:''}</div>`};
     const IMP=AV.filter(v=>v.imp&&!isR(v.id));
-    if(tab==='home')h+=bdayCard(CT,A,code)+(A.prova&&!provaAtt(A)?'':provaCard(A));
+    if(tab==='home')h+=(A.prova&&!provaAtt(A)?'':provaCard(A));
+    if(!PREV&&!(A.cons&&A.cons.v>=PRIV_VER))setTimeout(()=>cnsOpen({fdb,code,A,pv:(CT&&CT.pv)||{},extra:CT&&CT.priv}),300);
     if(tab==='home')h+=nextLezCard(A)+bookCard(DSP);
     if(tab==='home'&&EVN.length)h+=EVN.map(evCard).join('');
     if(tab==='home'&&IMP.length)h+=IMP.map(v=>`<div class="ncard impbox"><div class="imphd">❗ COMUNICAZIONE IMPORTANTE</div><div class="meta" style="font-size:12px;color:#a3132f">${esc(new Date(v.t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · solo per te, ${esc(nm)}</div><p style="white-space:pre-wrap;margin:8px 0 12px;font-size:16px">${esc(v.txt)}</p><button class="btn" type="button" data-impok="${v.id}">✓ Ho letto</button></div>`).join('');
@@ -3010,7 +3074,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       // 2) i tuoi punti
       h+=puntiCard(A,false);
       h+=EV.slice(3).join('');
-      if(!datiOk)h+=`<div class="hlinks"><button type="button" class="ncard hcta smallcta" data-at="me"><span>📝</span><span><b>Completa i dati gare</b></span><span class="go">›</span></button></div>`;
+      if(!datiOk)h+=`<div class="hlinks"><button type="button" class="ncard hcta smallcta" data-at="me"><span>🏆</span><span><b>Scegli la tua categoria di gara</b></span><span class="go">›</span></button></div>`;
       // 4) notizie e messaggi già letti
       {newsSeen(NN);const NL=NN.filter(n=>!UR.includes(n)&&!EVN.includes(n));if(NL.length)h+=`<div class="sect">📣 Notizie${nNew?` <i class="nb">${nNew} da rispondere</i>`:''}</div>`+NL.map(newsCard).join('')}
       const AVR=AV.filter(v=>let_.includes(v.id));if(AVR.length)h+=`<details class="ncard oldmsg"><summary>✉️ Messaggi del maestro <span class="meta">(${AVR.length})</span></summary>${AVR.slice(0,10).map(msgC).join('')}</details>`}
@@ -3027,25 +3091,22 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       ${(A.app||[]).length?`<div class="ncard acard"><div class="ahead"><b>👏 I miei applausi</b><span class="tchip">${A.app.length}</span></div>${[...A.app].reverse().slice(0,5).map(x=>`<div class="arow"><span>${esc(x.txt)}</span><span class="meta" style="font-size:12px;white-space:nowrap">${esc(new Date(x.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span></div>`).join('')}</div>`:''}
       ${(M2=>`<div class="ncard acard"><div class="ahead"><b>🏅 Le mie medaglie</b><span class="tchip">${M2.filter(m=>m.on).length}/${MEDS.length}</span></div>${M2.some(m=>m.on)?medGrid(M2.filter(m=>m.on)):'<p class="meta" style="margin:0 0 6px;font-size:13px">Ancora nessuna: la prima arriva presto!</p>'}${M2.some(m=>!m.on)?`<details class="medmore"><summary>Da sbloccare (${M2.filter(m=>!m.on).length})</summary>${medGrid(M2.filter(m=>!m.on))}</details>`:''}</div>`)(medalsOf(A))}
       <button type="button" class="ncard acard hcta" data-book><span style="font-size:28px">📅</span><span><b>Prenota una lezione privata</b><br><span class="meta">In sala o online, scegli giorno e orario</span></span><span class="go">›</span></button>
-      <details class="ncard acard datibox" ${datiOk?'':'open'}><summary class="ahead" style="cursor:pointer"><b>📝 I miei dati per le gare</b>${datiOk?'<span class="tchip" style="color:#0f8a5f">✓ completi</span>':'<span class="tchip" style="color:#D7262E">da completare</span>'}</summary><p class="meta" style="font-size:13px;margin:0 0 8px">Li vede solo il maestro e li usa per iscriverti alle gare.</p>
-      <form id="fDati" class="dform"><label>Data di nascita<input name="nasc" type="date" value="${esc(d.nasc||'')}"></label><label>Luogo di nascita<input name="luogo" maxlength="60" value="${esc(d.luogo||'')}"></label>
-        <label class="w">Codice fiscale<input name="cf" maxlength="16" value="${esc(d.cf||'')}" style="text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:.05em" placeholder="16 caratteri"></label>
-        <label class="w">Indirizzo<input name="ind" maxlength="80" value="${esc(d.ind||'')}" placeholder="Via e numero" autocomplete="street-address"></label><label>CAP<input name="cap" maxlength="5" inputmode="numeric" value="${esc(d.cap||'')}" autocomplete="postal-code"></label><label>Città<input name="citta" maxlength="40" value="${esc(d.citta||'')}" autocomplete="address-level2"></label>
-        <label>Telefono<input name="tel" type="tel" maxlength="20" value="${esc(d.tel||'')}" autocomplete="tel"></label><label>Email<input name="mail" type="email" maxlength="80" value="${esc(d.mail||'')}" autocomplete="email"></label>
-        <label>Categoria (età)<input name="cat" maxlength="20" list="dlCat" value="${esc(d.cat||'')}" placeholder="es. 12/13 o Under 21"></label><label>Classe<input name="cls" maxlength="10" list="dlCls" value="${esc(d.cls||'')}" placeholder="es. B"></label>
+      <details class="ncard acard datibox" ${datiOk?'':'open'}><summary class="ahead" style="cursor:pointer"><b>🏆 La mia categoria di gara</b>${datiOk?'<span class="tchip" style="color:#0f8a5f">✓ fatto</span>':'<span class="tchip" style="color:#D7262E">da scegliere</span>'}</summary><p class="meta" style="font-size:13px;margin:0 0 8px">Solo categoria e classe: niente dati personali.</p>
+      <form id="fDati" class="dform"><label>Categoria (età)<input name="cat" maxlength="20" list="dlCat" value="${esc(d.cat||'')}" placeholder="es. 12/13 o Under 21"></label><label>Classe<input name="cls" maxlength="10" list="dlCls" value="${esc(d.cls||'')}" placeholder="es. B"></label>
         <datalist id="dlCat">${['Under 8','8/9','10/11','12/13','14/15','16/18','Under 21','19/34','35/44','45/54','Over 55'].map(x=>`<option value="${x}">`).join('')}</datalist><datalist id="dlCls">${['A','AS','B','B1','B2','B3','C','D','S','Open'].map(x=>`<option value="${x}">`).join('')}</datalist>
         <p class="meta w" style="font-size:12px;margin:-4px 0 0">Categoria e classe con cui gareggi: servono per vedere l'orario della tua gara.</p>
-        <label>N° tessera federale <span class="meta">(se ce l'hai)</span><input name="tess" maxlength="20" value="${esc(d.tess||'')}"></label><label>Tel. genitore <span class="meta">(se minorenne)</span><input name="gen" type="tel" maxlength="20" value="${esc(d.gen||'')}"></label>
-        <details class="w privbox"><summary>🔒 Informativa privacy: leggi qui</summary><p>${esc((CT&&CT.priv)||PRIVDEF).replace(/\n/g,'<br>')}</p></details>
-        <label class="w ck"><input type="checkbox" name="ok" ${d.ok?'checked':''} required> Ho letto l'informativa e acconsento. <b>Se sono minorenne, un genitore l'ha letta e acconsente.</b></label>
-        <button class="btn w">Salva i miei dati</button><p class="meta w" id="dMsg" style="margin:0;font-size:13px"></p></form></details>
+        
+        <button class="btn w">Salva</button><p class="meta w" id="dMsg" style="margin:0;font-size:13px"></p></form></details>
+      ${pvCard(A,CT)}
       <p style="text-align:center;margin:8px 0 0"><button class="link" type="button" data-alvout style="font-size:13px">Esci</button></p>`}
     body.innerHTML=`<div style="display:grid;gap:10px">${h}</div>`;
-    const fd=$('fDati');if(fd)fd.onsubmit=ev=>{ev.preventDefault();const g=k=>fd[k].value.trim(),cf=g('cf').toUpperCase().replace(/\s/g,'');if(cf&&!/^[A-Z0-9]{16}$/.test(cf)){$('dMsg').textContent='Il codice fiscale deve avere 16 caratteri.';$('dMsg').style.color='#B81E25';return}
-      const o={nasc:g('nasc'),luogo:g('luogo').slice(0,60),cf,ind:g('ind').slice(0,80),cap:g('cap').slice(0,5),citta:g('citta').slice(0,40),tel:g('tel').slice(0,20),mail:g('mail').slice(0,80),tess:g('tess').slice(0,20),cat:g('cat').slice(0,20),cls:g('cls').toUpperCase().slice(0,10),gen:g('gen').slice(0,20),ok:fd.ok.checked?(typeof (A.dati||{}).ok==='number'?A.dati.ok:Date.now()):false,t:Date.now()};
-      if(PREV){$('dMsg').textContent='Anteprima: non viene salvato.';return}fdb.doc('allieve/'+code).update({dati:o}).then(()=>{try{sessionStorage.setItem('ilmioballo.pref',JSON.stringify({nome:A.nome,tel:o.tel,scuola:A.scuola||''}))}catch(e){}}).catch(()=>{$('dMsg').textContent='Non riuscito, riprova.';$('dMsg').style.color='#B81E25'})};
+    const fd=$('fDati');if(fd)fd.onsubmit=ev=>{ev.preventDefault();const g=k=>fd[k].value.trim();
+      const o={cat:g('cat').slice(0,20),cls:g('cls').toUpperCase().slice(0,10),t:Date.now()};
+      if(PREV){$('dMsg').textContent='Anteprima: non viene salvato.';return}fdb.doc('allieve/'+code).update({dati:o}).then(()=>{try{sessionStorage.setItem('ilmioballo.pref',JSON.stringify({nome:A.nome,scuola:A.scuola||''}))}catch(e){}}).catch(()=>{$('dMsg').textContent='Non riuscito, riprova.';$('dMsg').style.color='#B81E25'})};
     if(tab==='home'&&!PREV){const un=AV.slice(0,5).filter(v=>!v.imp&&!isR(v.id)).map(v=>v.id);if(un.length)setTimeout(()=>fdb.doc('allieve/'+code).update({letti:[...let_,...un].slice(-200)}).catch(()=>{}),2500)}};
   body.addEventListener('click',e=>{const t=e.target;let b;
+    if(t.closest('[data-pvread]')){privShow((CT&&CT.pv)||{},CT&&CT.priv);return}
+    if(t.closest('[data-pvdl]')){const blob=new Blob([JSON.stringify({esportato:new Date().toISOString(),titolare:(CT&&CT.pv)||{},codice:code,dati:A},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='i-miei-dati-'+code+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);return}
     if(t.closest('[data-provago]')){if(PREV){fatto('In anteprima non si avvia');return}showConfirm('Iniziare la prova gratuita Pro?\n\nPer 3 giorni vedi alcuni video e contenuti Pro. Poi si chiude e per continuare serve l\'attivazione del maestro. La prova si può fare una volta sola.',async()=>{try{await fdb.doc('allieve/'+code).update({prova:Date.now()});fatto('Prova attivata ⭐ Buono studio!')}catch(err){fatto('Non riuscito: riprova')}},'Inizia la prova');return}
     if(b=t.closest('[data-booknow]')){const[d,o,tp]=b.dataset.booknow.split('|');try{sessionStorage.setItem('ilmioballo.pref',JSON.stringify({nome:A.nome,tel:(A.dati||{}).tel||'',scuola:A.scuola||''}))}catch(e){}
       location.href=`${location.pathname}?p=${encodeURIComponent(ALV)}&da=1&c=${encodeURIComponent(code)}${PREV?'&anteprima=1':''}${DEMO?'&demo=1':''}&d=${d}&o=${encodeURIComponent(o)}&t=${tp}`;return}
@@ -3145,7 +3206,7 @@ function provaCard(A){if(!A||!A.proOn||proVis(A.pro).length)return'';const T=pro
 function cCount(f){let v=0,t=0;(f.items||[]).forEach(i=>i.tipo==='video'?v++:t++);(f.sub||[]).forEach(s=>{const c=cCount(s);v+=c.v;t+=c.t});return{v,t}}
 // 🎂 Auguri di compleanno
 function bdayOggi(){const md=today().slice(5);return S.allievi.filter(a=>a.code&&((alvDocs[a.code]||{}).dati||{}).nasc&&String(alvDocs[a.code].dati.nasc).slice(5)===md)}
-function rBday(){const el=$('bdayBox');if(!el)return;const B=S.bday&&S.bday.d===today()?S.bday:null,sug=bdayOggi().filter(a=>!B||B.code!==a.code);
+function rBday(){return;const el=$('bdayBox');if(!el)return;const B=S.bday&&S.bday.d===today()?S.bday:null,sug=bdayOggi().filter(a=>!B||B.code!==a.code);
   const opts=S.allievi.filter(a=>a.code).slice().sort((x,y)=>x.nome.localeCompare(y.nome)).map(a=>`<option value="${esc(a.code)}">${esc(a.nome)}</option>`).join('');
   el.innerHTML=`<div class="panel bdpanel"><div class="bdph"><b>🎂 Auguri di compleanno</b>${B?'<span class="bdon">ATTIVI OGGI</span>':''}</div>
   ${B?`<p class="meta" style="margin:4px 0 8px">Le allieve ${B.sc?'di <b>'+esc(scName(B.sc))+'</b>':'di <b>tutte le scuole</b>'} vedono la card per <b>${esc(B.nome)}</b> fino a mezzanotte.</p><button type="button" class="btn alt" data-bdoff style="width:100%">Togli gli auguri</button>`:
@@ -3165,7 +3226,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
 async function chatCleanup(){const L=[...(S.chatDel||[]),...(S.chat&&S.chat.room?[S.chat.room]:[])];if(!L.length||!db||!me)return;
   for(const room of L){try{const q=await db.collection('chat/'+room+'/m').get();await Promise.all(q.docs.map(d=>db.doc('chat/'+room+'/m/'+d.id).delete()));await db.doc('chat/'+room).delete()}catch(e){}}
   off();delete S.chat;delete S.chatDel;save()}
-function bdayCard(CT,A,code){const B=CT&&CT.bday;if(!B||B.d!==today())return'';if(B.sc&&B.sc!==(A.scuolaId||''))return'';
+function bdayCard(CT,A,code){return'';const B=CT&&CT.bday;if(!B||B.d!==today())return'';if(B.sc&&B.sc!==(A.scuolaId||''))return'';
   const io=B.c===code,k='ilmioballo.bd.'+code+'.'+B.d;let done=false;try{done=!!localStorage.getItem(k)}catch(e){}
   if(io&&!done&&!window._bdAuto&&!(typeof PREV!=='undefined'&&PREV)){window._bdAuto=1;setTimeout(()=>{confetti();try{localStorage.setItem(k,'1')}catch(e){}},700)}
   return`<div class="bdcard${io?' io':''}"><div class="bdbal" aria-hidden="true"><i></i><i></i><i></i></div><div class="bdtx"><span class="bdk">${io?'Oggi è il tuo giorno':'Oggi si festeggia'}</span><b>${io?'Buon compleanno, '+esc(B.n)+'!':'Compleanno di '+esc(B.n)}</b>${B.msg?`<span class="bdm">${esc(B.msg)}</span>`:''}</div>
@@ -3177,7 +3238,7 @@ function confetti(n){try{if(document.getElementById('cfCv'))return;const rm=wind
     for(const p of P){p.x+=p.vx+Math.sin((el/300)+p.r)*.6;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;if(p.s){c.beginPath();c.arc(0,0,p.w/2,0,6.3);c.fill()}else c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}
     if(el<dur)requestAnimationFrame(fr);else cv.remove()})(t0)}catch(e){}}
 
-function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,wa:S.wa||'',frase:S.frase&&S.frase.d===today()?S.frase:null,freeOn:!!S.freeOn,proOn:!!S.proOn,stag:S.stag||'auto',priv:S.privTxt||'',bday:S.bday&&S.bday.d===today()?{d:S.bday.d,c:S.bday.code,n:S.bday.nome,sc:S.bday.sc||'',msg:S.bday.msg||''}:null,free:S.freeOn?(C.free||[]):[],fvid:S.lpOn?(S.figVid||{}):{},quizX:S.quizOn||S.quizRip?(S.quizX||[]).map(x=>({id:x.id,l:x.l,b:x.b,q:x.q,a:x.a})):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
+function pubCont(){if(!db||!me||S.demo)return;const C=S.cont||{},P={coach:me,wa:S.wa||'',frase:S.frase&&S.frase.d===today()?S.frase:null,freeOn:!!S.freeOn,proOn:!!S.proOn,stag:S.stag||'auto',priv:S.privTxt||'',pv:pvPub(),free:S.freeOn?(C.free||[]):[],fvid:S.lpOn?(S.figVid||{}):{},quizX:S.quizOn||S.quizRip?(S.quizX||[]).map(x=>({id:x.id,l:x.l,b:x.b,q:x.q,a:x.a})):[]},j=JSON.stringify(P);if(j===cLastPub)return;cLastPub=j;db.doc('contenuti/'+me).set(P).catch(()=>{cLastPub=''})}
 function cDateBadge(f){const t=today(),fm=d=>parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'short'});let h='';
   if(f.da||f.al){const st=f.al&&f.al<t?'finita':f.da&&f.da>t?'non ancora':'';h+=`<span class="cdb${st?' off':''}">${f.da?'dal '+fm(f.da):''}${f.da&&f.al?' ':''}${f.al?'al '+fm(f.al):''}${st?' · '+st:''}</span>`}
   if(f.prova)h+='<span class="cdb pv">🎁 prova</span>';return h}
@@ -3682,7 +3743,7 @@ const exHash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;re
 const exLink=()=>location.origin+location.pathname+'?esame';
 const voto10=(ok,tot)=>tot?Math.max(1,Math.round(ok/tot*20)/2):1;
 const v10Col=v=>v>=8?'#0f8a5f':v>=6?'#A8843C':'#D7262E';
-function exPublish(E){if(!db||!me||S.demo)return Promise.resolve();if(E.open&&!(E.fine>Date.now()))E.fine=Date.now()+EX_DUR;return db.doc('esami/'+E.code).set({coach:me,scuola:E.scuola,titolo:E.titolo,min:E.min,open:!!E.open,q:E.open?E.pub:[],nq:E.pub.length,t:E.t,fine:E.fine||0})}
+function exPublish(E){if(!db||!me||S.demo)return Promise.resolve();if(E.open&&!(E.fine>Date.now()))E.fine=Date.now()+EX_DUR;return db.doc('esami/'+E.code).set({coach:me,scuola:E.scuola,titolo:E.titolo,min:E.min,open:!!E.open,q:E.open?E.pub:[],nq:E.pub.length,t:E.t,fine:E.fine||0,pv:pvPub()})}
 function exGrade(E,r){const ans=r.ans||[];let ok=0;E.key.forEach((k,i)=>{if(ans[i]===k)ok++});return{ok,tot:E.key.length,v:voto10(ok,E.key.length)}}
 function exLoad(E,force){if(!db||!me){exRes[E.code]=exRes[E.code]||[];return Promise.resolve()}if(exRes[E.code]&&!force)return Promise.resolve();
   return db.collection('esamiRisp').where('coach','==',me).where('code','==',E.code).get().then(qs=>{exRes[E.code]=qs.docs.map(d=>Object.assign(d.data(),{_id:d.id}))}).catch(()=>{exRes[E.code]=exRes[E.code]||[]})}
@@ -3692,8 +3753,11 @@ function exAnsHtml(E,r){const A=r.ans||[];const L='ABCD';
   return`<div class="exans"><div class="exansh">${w.length?`<b style="color:#D7262E">${w.length} sbagliat${w.length===1?'a':'e'}</b>`:'<b style="color:#0f8a5f">Tutte giuste 🎉</b>'} · ${A.filter(a=>a<0).length} senza risposta</div>${E.pub.map((q,i)=>{const a=A[i]??-1,ok=a===E.key[i];return`<div class="exa ${ok?'ok':'ko'}"><div class="exaq"><i>${ok?'✓':'✗'}</i><span><b>${i+1}.</b> ${esc(q.q)}</span></div>${ok?`<div class="exaa">✓ ${esc(q.a[a])}</div>`:`<div class="exaa"><span class="exk">${a<0?'— nessuna risposta':'✗ '+L[a]+') '+esc(q.a[a])}</span><span class="exg">✓ ${L[E.key[i]]}) ${esc(q.a[E.key[i]])}</span></div>`}</div>`}).join('')}</div>`}
 function exStatHtml(E,R){const n=R.length;const st=E.pub.map((q,i)=>({i,q,err:R.filter(x=>(x.r.ans||[])[i]!==E.key[i]).length})).sort((a,b)=>b.err-a.err);
   return`<div class="exstat">${st.map(x=>{const pc=Math.round(x.err/n*100);return`<div class="exst1"><div class="exsth"><span><b>${x.i+1}.</b> ${esc(x.q.q)}</span><b style="color:${pc>=50?'#D7262E':pc>=25?'#A8843C':'#0f8a5f'}">${pc}%</b></div><div class="exbarw"><i style="width:${pc}%;background:${pc>=50?'#D7262E':pc>=25?'#A8843C':'#0f8a5f'}"></i></div><span class="meta" style="font-size:11.5px">${x.err} su ${n} hanno sbagliato · giusta: ${esc(x.q.a[E.key[x.i]])}</span></div>`}).join('')}</div>`}
+async function exPurge(){const lim=Date.now()-182*864e5,L=(S.esExt||[]).filter(E=>!E.purged&&E.t&&E.t<lim);if(!L.length)return;
+  for(const E of L){try{const q=await db.collection('esamiRisp').where('coach','==',me).where('code','==',E.code).get();await Promise.all(q.docs.map(d=>db.doc('esamiRisp/'+d.id).delete()));await db.doc('esami/'+E.code).delete().catch(()=>{})}catch(e){continue}
+    off();E.purged=true;E.open=false;if(S.exNomi)delete S.exNomi[E.code];save()}}
 let exMig=0;
-function exPanel(){if(!exMig&&me&&!S.demo){exMig=1;const L=(S.esExt||[]).filter(E=>E.open&&!(E.fine>0));if(L.length)setTimeout(()=>{off();L.forEach(E=>E.fine=Date.now()+EX_DUR);save();L.forEach(E=>exPub(E,'Sicurezza esami aggiornata ✓'))},0)}const L=(S.esExt||[]).slice().reverse();
+function exPanel(){if(!exMig&&me&&!S.demo){exMig=1;setTimeout(exPurge,1500);const L=(S.esExt||[]).filter(E=>E.open&&!(E.fine>0));if(L.length)setTimeout(()=>{off();L.forEach(E=>E.fine=Date.now()+EX_DUR);save();L.forEach(E=>exPub(E,'Sicurezza esami aggiornata ✓'))},0)}const L=(S.esExt||[]).slice().reverse();
   let h=`<div class="panel expanel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">🌐 Esami per allieve esterne</h3>${exSel?'':'<button class="btn" type="button" data-exnew style="min-height:38px;padding:6px 12px">+ Nuovo</button>'}</div>
   <p class="meta" style="font-size:13px;margin:4px 0 8px">Per le ragazze senza area personale: mandi il link e il codice, loro scrivono nome e cognome e fanno l'esame. Ogni esame ha un codice nuovo. Voti da 1 a 10, solo tu li vedi.</p>`;
   if(exSel){const E=exSel,Lq=QBA().filter(x=>x.l===qFilt.l&&(!qFilt.b||x.b===qFilt.b)),cnt=l=>E.qs.filter(id=>(qGet(id)||{}).l===l).length;
@@ -3781,7 +3845,9 @@ async function startEsame(fdb){document.body.classList.add('booking','exmode');c
   function vName(){P.innerHTML=`<div class="excardp">${head(esc(E.scuola))}<h2 class="exti">${esc(E.titolo)}</h2><div class="exinfo"><span>📝 ${E.q.length} domande</span><span>⏱ ${E.min} ${E.min==1?'minuto':'minuti'}</span></div>
     <form id="exfN"><label>Nome<input name="n" required maxlength="40" autocomplete="given-name"></label><label>Cognome<input name="c" required maxlength="40" autocomplete="family-name"></label>
     <ul class="exrules"><li>Una domanda alla volta, puoi tornare indietro.</li><li>Allo scadere del tempo l'esame si consegna da solo.</li><li>Il voto lo comunica il maestro.</li></ul>
+    <label class="pvck" style="margin:4px 0 10px"><input type="checkbox" name="pv" required> <span>Ho letto l'<button type="button" class="pvlink" data-expv>informativa privacy</button>: nome, risposte e voto li vede solo il maestro e vengono cancellati dopo 6 mesi. Ho almeno 14 anni, oppure un genitore è d'accordo.</span></label>
     <button class="btn" style="width:100%">Inizia l'esame</button></form></div>`;
+    {const l=P.querySelector('[data-expv]');if(l)l.onclick=()=>privShow(E.pv||{})}
     P.querySelector('#exfN').addEventListener('submit',ev=>{ev.preventDefault();const n=ev.target.n.value.trim(),c=ev.target.c.value.trim();if(!n||!c)return;st={nome:n.slice(0,40),cognome:c.slice(0,40),ans:E.q.map(()=>-1),t0:Date.now()};persist();vQ()})}
   const persist=()=>{try{localStorage.setItem(KS(code),JSON.stringify({st}))}catch(e){}};
   const left=()=>E.min*60-(Date.now()-st.t0)/1000;
@@ -4369,6 +4435,38 @@ document.addEventListener('input',e=>{if(e.target&&e.target.name==='n'&&e.isTrus
 let LPV={},LPADM=false;
 function lpVidBlock(k){const v=LPV[k];if(v&&v.l)return`<div class="lpvid"><b>🎬 ${esc(v.n||'Video della figura')}</b><div class="vwrap${v.fmt==='o'?'':' vv'}"><iframe src="${esc(embedUrl(v.l))}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>${LPADM?`<button class="link" type="button" data-fvdel="${esc(k)}" style="min-height:0;padding:8px 0 0;color:#D7262E">🗑 Togli video</button>`:''}</div>`;
   return LPADM?`<form class="fvform ricf lpvid" data-fvk="${esc(k)}"><b>🎬 Aggiungi il video di questa figura</b><label>Link Google Drive<input name="l" type="url" required placeholder="https://drive.google.com/file/d/…"></label><label>Titolo<input name="n" maxlength="80" placeholder="si compila da solo col nome su Drive"></label><span class="meta drvh" style="font-size:12px"></span><label>Formato<select name="fm"><option value="v">📱 Verticale</option><option value="o">🖥️ Orizzontale</option></select></label><button class="btn">Salva video</button></form>`:''}
+
+function lastAct(a){let L='';for(const k in S.pres){if(S.pres[k]&&a.id in S.pres[k]){const d=k.slice(0,10);if(/^\d{4}-\d\d-\d\d$/.test(d)&&d>L)L=d}}
+  const doc=alvDocs[a.code]||{};const t=Math.max(doc.visto||0,(doc.cons&&doc.cons.t)||0);if(t){const d=new Date(t).toISOString().slice(0,10);if(d>L)L=d}return L}
+function pvAdm(){const V=pvPub(),Ls=S.allievi.filter(a=>a.code),ok=Ls.filter(a=>((alvDocs[a.code]||{}).cons||{}).v>=PRIV_VER),no=Ls.filter(a=>!ok.includes(a)),lim=addD(today(),-730),old=S.allievi.filter(a=>{const l=lastAct(a);return l&&l<lim});
+  return`<div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 6px">🔒 Privacy e consensi</h3>
+  <p class="meta" style="margin:0 0 8px;font-size:13px">Questi dati compaiono nell'informativa che vedono allieve, prenotazioni ed esami esterni. È scritta secondo GDPR e Codice privacy, ma falla controllare da un consulente.</p>
+  <div style="display:grid;gap:8px"><label>Titolare del trattamento<input id="pvTit" maxlength="80" value="${esc(V.tit)}" placeholder="Nome e cognome"></label>
+  <label>Associazione <span class="meta">(se le lezioni passano dall'associazione)</span><input id="pvAss" maxlength="100" value="${esc(V.ass)}" placeholder="es. Associazione culturale …, C.F. …"></label>
+  <label>Email per le richieste privacy<input id="pvMail" type="email" maxlength="80" value="${esc(V.mail)}"></label>
+  <details><summary class="meta" style="cursor:pointer">Note aggiuntive nell'informativa (facoltative)</summary><textarea id="privTxt" rows="3" style="width:100%;font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px">${esc(S.privTxt&&S.privTxt!==PRIVDEF?S.privTxt:'')}</textarea></details>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-pvsave style="min-height:40px;padding:6px 14px">Salva</button><button class="btn alt" type="button" data-pvadm style="min-height:40px;padding:6px 14px">👀 Vedi informativa</button><button class="btn alt" type="button" data-pvreg style="min-height:40px;padding:6px 14px">📄 Registro dei trattamenti</button></div></div>
+  <h4 style="margin:14px 0 4px">Consensi delle allieve <span class="meta">(${ok.length} su ${Ls.length})</span></h4>
+  ${Ls.length?`<table class="pvtbl">${Ls.map(a=>{const c=(alvDocs[a.code]||{}).cons||{};const yes=c.v>=PRIV_VER;return`<tr><td><b>${esc(a.nome)}</b></td><td>${yes?`✓ ${c.chi==='gen'?'genitore: '+esc(c.gen||''):'lei'} <span class="meta">${new Date(c.t).toLocaleDateString('it-IT')}</span>`:'<span style="color:#B81E25">⏳ non ancora</span>'}</td></tr>`}).join('')}</table>`:'<p class="meta">Nessuna allieva con codice.</p>'}
+  ${no.length?`<p class="meta" style="font-size:12.5px;margin:6px 0 0">Chi non ha ancora accettato lo farà al prossimo accesso alla sua area: senza accettazione l'area non si apre.</p>`:''}
+  ${old.length?`<h4 style="margin:14px 0 4px;color:#B81E25">Da cancellare: nessuna attività da oltre 24 mesi</h4>${old.map(a=>`<div class="srow"><span>${esc(a.nome)} <span class="meta">ultima attività ${fdate(lastAct(a))}</span></span><button type="button" class="btn alt" data-pvdel="${a.id}" style="min-height:36px;padding:4px 12px">Cancella dati</button></div>`).join('')}`:''}</div>`}
+function regPdf(){const V=pvPub(),M=50,pages=[];let ops=[],y=0;const T=(t,o={})=>ops.push({t:String(t),x:o.x!=null?o.x:M,y,s:o.s||9.5,b:o.b,c:o.c});
+  const np=()=>{ops=[];pages.push(ops);y=842-56};const need=h=>{if(y-h<56)np()};const para=(t,o={})=>{pdfWrap(t,o.s||9.5,595-2*M-(o.ind||0)).forEach(l=>{need(13);T(l,{...o,x:M+(o.ind||0)});y-=12.5})};
+  np();T('REGISTRO DELLE ATTIVITÀ DI TRATTAMENTO',{s:16,b:true});y-=16;para(`Art. 30 GDPR · Titolare: ${V.tit}${V.ass?' · '+V.ass:''} · Contatto: ${V.mail} · Aggiornato al ${parse(today()).toLocaleDateString('it-IT')}`,{c:'0.35 0.35 0.35'});y-=6;
+  const R=[['1. Gestione allieve e attività didattica','Allieve e allievi (anche minori), loro genitori','Nome e cognome, scuola e classe di corso, categoria e classe di gara, presenze, punti, quiz ed esami e voti, obiettivi, gare e risultati, lezioni. Nessun dato anagrafico (data di nascita, codice fiscale, indirizzo)','Esecuzione accordo per le lezioni (6.1.b); legittimo interesse per comunicazioni (6.1.f)','Google (Firebase) come responsabile del trattamento','Google LLC USA: EU-US Data Privacy Framework (decisione 10/07/2023) e clausole contrattuali tipo','Fino a fine frequenza, massimo 24 mesi dall\'ultima attività'],
+   ['2. Prenotazione lezioni private e online','Persone che chiedono una lezione','Nome, cognome, scuola, giorno e orario, cellulare (facoltativo), email per lezioni online, note','Misure precontrattuali ed esecuzione accordo (6.1.b)','Google (Firebase); Zoom per le lezioni online','Come sopra','30 giorni dopo la data della lezione'],
+   ['3. Esami per allieve esterne','Allieve di altre scuole','Nome, cognome, scuola, risposte, tempi, voto','Richiesta dell\'interessata (6.1.b)','Google (Firebase)','Come sopra','6 mesi dall\'esame'],
+   ['4. Ricevute e adempimenti fiscali','Allieve e genitori paganti','Nome, codice fiscale, importi, date','Obbligo di legge (6.1.c)','Commercialista; Amministrazione finanziaria','Nessuno (salvo copia di sicurezza su Google)','10 anni (art. 2220 c.c.)']];
+  const L=['Finalità','Interessati','Dati','Base giuridica','Destinatari','Trasferimenti extra UE','Conservazione'];
+  R.forEach(row=>{need(120);y-=6;T(row[0],{s:11.5,b:true});y-=14;L.slice(1).forEach((l,i)=>{need(26);T(l+':',{b:true,s:9});y-=11.5;para(row[i+1],{ind:10})});y-=4;ops.push({l:[M,y,595-M,y],c:'0.85 0.85 0.85',w:0.5});y-=10});
+  need(90);T('Misure di sicurezza (art. 32)',{s:11.5,b:true});y-=14;para('Accesso amministrativo con un solo account Google autorizzato; allieve con codice personale difficile da indovinare; regole del database che impediscono a chiunque altro di leggere i dati; codici esame casuali con scadenza; consegne esame uniche per nome; nessun cookie di profilazione né tracciamento; carattere tipografico ospitato nell\'app; copia di backup mensile scaricata dal titolare; minimizzazione: solo nome e cognome, nessun dato anagrafico, nessuna foto o video delle allieve; cancellazione automatica di prenotazioni ed esami esterni scaduti.',{ind:0});
+  return makePdf(pages)}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('[data-pvsave]')){const g=id=>($(id)&&$(id).value||'').trim();const mail=g('pvMail');if(mail&&!/.+@.+\..+/.test(mail)){fatto('Email non valida');return}
+    off();S.pv={tit:g('pvTit').slice(0,80),ass:g('pvAss').slice(0,100),mail:mail.slice(0,80)};S.privTxt=g('privTxt').slice(0,1800);save();pubCont();pubDisp();(S.esExt||[]).filter(E=>E.open).forEach(E=>exPublish(E).catch(()=>{}));fatto('Privacy salvata ✓');return}
+  if(t.closest('[data-pvadm]')){privShow(pvPub(),S.privTxt);return}
+  if(t.closest('[data-pvreg]')){condividiPdf(regPdf(),'Registro trattamenti '+today()+'.pdf');return}
+  const d=t.closest('[data-pvdel]');if(d){const a=S.allievi.find(x=>x.id===d.dataset.pvdel);if(!a)return;showConfirm(`Cancellare tutti i dati di ${a.nome}?\n\nVengono tolti la sua area, le presenze, i messaggi e le richieste di lezione. Non si può annullare. Le ricevute restano (obbligo fiscale).`,()=>{eliminaAllieva(a.id,true);rBach();fatto('Dati cancellati')},'Cancella tutto')}});
 function lproView(st){if(st.v==='guide')return lpGuide();if(st.v==='dict')return lpDict();const D=LPD.find(d=>d.k===st.b);
   if(!D)return`<div class="lphd"><b>⭐ Manuale Pro</b><span class="meta">Schede tecniche figura per figura · nomi e azioni in inglese</span></div><div class="mgrid">${LPD.map(d=>`<button type="button" class="mcard lpcard" data-lpb="${d.k}"><span class="mic">${d.ic}</span><b>${d.n}</b><span>${d.f.length} figure</span></button>`).join('')}</div><div class="lptools"><button type="button" class="btn" data-lpv="guide">📖 Come si legge</button><button type="button" class="btn alt" data-lpv="dict">🔤 Dizionario azioni</button></div><button type="button" class="link" data-lpgl style="min-height:0;padding:12px 0 0">📘 Glossario delle parole tecniche</button>${st.gl?lpGlos():''}`;
   const F=st.f!=null?D.f.find(x=>String(x[0])===String(st.f)):null;
@@ -6286,7 +6384,7 @@ function allInattive(){const t=today(),cut=addD(t,-INATT_GG),R={};
     return{a,last,regs}}).filter(x=>x.regs>=3&&(!x.last||x.last<cut))}
 function eliminaAllieva(id){const a=S.allievi.find(x=>x.id===id);if(!a)return;off();S.allievi=S.allievi.filter(x=>x.id!==id);
   for(const k in S.pres){const v=S.pres[k];if(v&&id in v){delete v[id];if(!Object.keys(v).length)delete S.pres[k]}}
-  if(a.code)S.avvisi=(S.avvisi||[]).filter(v=>v.code!==a.code);save()}
+  if(a.code){S.avvisi=(S.avvisi||[]).filter(v=>v.code!==a.code);if(db&&me&&!S.demo)db.collection('prenotazioni').where('coach','==',me).where('alv','==',a.code).get().then(q=>q.docs.forEach(x=>db.doc('prenotazioni/'+x.id).delete().catch(()=>{}))).catch(()=>{})}save()}
 // ===================== consigli: calo private e allieve da rimotivare =====================
 let newsDraft=null;
 const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
