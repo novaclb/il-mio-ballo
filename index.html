@@ -21,6 +21,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, light and motivating: an athlete's own studio notebook
@@ -49,21 +51,26 @@ h1,h2{color:#0A0A0A}
 .ahero h1{color:#0A0A0A!important}.ahero p,.ahero .meta{color:rgba(10,10,10,.78)!important}.ahero .snb.lt{color:#0A0A0A!important}.ahero .snb.lt b{color:#0A0A0A}
 .ahero .snm{background:#0A0A0A;border-radius:50%;padding:2px;box-sizing:content-box}
 .wkst{background:linear-gradient(135deg,#0A0A0A,#1C1C1E)!important;box-shadow:0 3px 10px rgba(10,10,10,.25)!important}.wkst>span,.wkst>b,.wkst>div:first-child{color:#E3CF9F!important}
-.chatov{position:fixed;inset:0;z-index:300;background:#F2EEE6;display:flex;flex-direction:column}
-.chathd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:#0A0A0A;color:#F2EEE6}
-.chatx{background:rgba(242,238,230,.12);color:#F2EEE6;border:0;border-radius:50%;width:38px;height:38px;font-size:16px;min-height:0;padding:0}
-.chatls{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
-.cmsg{position:relative;max-width:82%;min-width:96px;align-self:flex-start;background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px 6px;box-shadow:0 1px 2px rgba(10,10,10,.06);font-size:15px;overflow-wrap:anywhere}
-.cmsg>b{display:block;font-size:12.5px;color:#8C6D2C;margin-bottom:2px}.cmsg.cme{align-self:flex-end;background:#E9D9AE;border-radius:16px 16px 4px 16px}
-.cmsg.mae:not(.cme){background:#0A0A0A;color:#F2EEE6}.cmsg.mae:not(.cme)>b{color:#C8A55E}.cbadge{font-size:10px;background:#C8A55E;color:#0A0A0A;border-radius:6px;padding:1px 5px;margin-left:4px;font-weight:700}
-.cmt{display:block;font-size:10.5px;opacity:.55;margin-top:2px;text-align:right;white-space:nowrap}.cdel{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:12px}
-.chatfm{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E4DDD0}.chatfm input{flex:1;min-width:0;border-radius:22px;padding:10px 14px}.chatfm .btn{min-height:44px;padding:0 18px;border-radius:22px}
-.chatin{display:flex;align-items:center;gap:12px;width:100%;border:1px solid rgba(200,165,94,.5);background:linear-gradient(135deg,#0A0A0A,#1C1C1E);color:#F2EEE6;border-radius:18px;padding:12px 14px;margin:0 0 12px;text-align:left}
-.chatin .meta{color:rgba(242,238,230,.7)}.chati{font-size:26px}.chatgo{margin-left:auto;font-size:22px;color:#C8A55E}
 .cdb{display:inline-block;font-size:11px;font-weight:600;background:#F4ECDB;color:#7A5E26;border-radius:8px;padding:1px 7px;margin-left:4px;vertical-align:middle}.cdb.off{background:#EEE9E0;color:#6B665E}.cdb.pv{background:#0A0A0A;color:#E3CF9F}
 .provac{display:grid;gap:2px;width:100%;text-align:left;border-radius:18px;padding:12px 14px;margin:0 0 12px;border:1px solid rgba(200,165,94,.55);background:#FBF8F2;color:#0A0A0A;font-size:13.5px}
 .provac b{font-size:15px}.provac.go{background:linear-gradient(135deg,#A8843C,#C8A55E 50%,#E8D6A8);border:0;position:relative}.provac.go i{font-style:normal;font-weight:700;position:absolute;right:14px;top:50%;transform:translateY(-50%);background:#0A0A0A;color:#E3CF9F;border-radius:14px;padding:6px 12px}
 .provac.go span{padding-right:80px}.provac.on{background:#0A0A0A;color:#F2EEE6}.provac.on b{color:#E3CF9F}.provac.end{background:#EEE9E0}
+.budc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0 0;color:var(--ink)}
+.budc>i{font-style:normal;color:#C8A55E;font-size:22px}.budc .meta{display:block}.budl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.budl .num{font-size:17px}
+.budb{display:block;height:8px;border-radius:5px;background:#EEE9E0;margin:6px 0 4px;overflow:hidden}.budb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#B08A45,#C8A55E,#E3CF9F)}
+.budc.warn .budb i{background:linear-gradient(90deg,#C8A55E,#E08A1E)}.budc.over{border-color:#D7262E}.budc.over .budb i{background:#D7262E}
+#fabBtn{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:25;width:56px;height:56px;border-radius:50%;border:0;background:#D7262E;color:#fff;font-size:30px;line-height:1;box-shadow:0 8px 22px rgba(215,38,46,.38);display:grid;place-items:center;padding:0;min-height:0}
+body.booking #fabBtn,#tabs[hidden]~#fabBtn{display:none!important}
+.fabov{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.35);display:flex;align-items:flex-end;justify-content:center}.fabov[hidden]{display:none}
+.fabsh{background:#F2EEE6;width:min(520px,100%);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.fabsh input{width:100%;border-radius:14px;margin-bottom:10px}.fabgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fabgr[hidden]{display:none}
+.fabgr button{display:grid;justify-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 4px;font-weight:600;font-size:13px;color:var(--ink);min-height:0}.fabgr button span{font-size:24px}
+.gqr{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:6px;color:var(--ink);min-height:0}.gqr .meta{display:block;font-size:12px}.gqr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flash{animation:flash 1.6s}@keyframes flash{0%,60%{background:#F4ECDB}}
+.updbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:500;background:#0A0A0A;color:#F2EEE6;border:1px solid rgba(200,165,94,.6);border-radius:22px;padding:10px 16px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);min-height:0}.updbar b{color:#E3CF9F}
+.nlz{padding:14px 16px;border:1px solid rgba(200,165,94,.55)}.nlz .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;color:#8C6D2C;text-transform:uppercase}.nlzt{display:block;font-size:20px;margin:2px 0}
+.nlzc{display:inline-flex;margin-top:10px;min-height:40px;padding:6px 14px;text-decoration:none;align-items:center}
+.bkc{padding:12px 14px}.bkch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.bkc .wkst{margin:0}
 </style>
 </head>
 <body>
@@ -247,6 +254,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <p class="meta" id="saveState"></p>
 </div></div>
 <nav class="tabs" id="tabs" aria-label="Sezioni"></nav>
+<button type="button" id="fabBtn" aria-label="Azioni rapide e ricerca">+</button>
 <main>
 <div id="memWarn" hidden></div>
 <div class="seg" id="seg" hidden></div>
@@ -296,6 +304,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <h2 id="oTitle">Oggi</h2>
   <p class="sub" id="oSub"></p>
   <div id="oNext"></div>
+  <div id="oBud"></div>
   <div class="alerts" id="oAlerts"></div>
   <div class="hub">
     <div class="panel">
@@ -1358,7 +1367,6 @@ body.exmode{background:linear-gradient(170deg,#F4ECDB,#F7F4EE 45%)}.expg{min-hei
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
@@ -1840,8 +1848,38 @@ $('sfidaNext').onclick=()=>{S.sfidaOff=(S.sfidaOff||0)+1;rCoppia()};
 $('mioNome').onchange=e=>{S.nome=e.target.value.trim().slice(0,40);save()};
 
 // ---- oggi ----
+
+// ===================== pulsante + rapido e ricerca unica =====================
+function fabOpen(){let o=$('fabOv');if(!o){o=document.createElement('div');o.id='fabOv';o.className='fabov';document.body.appendChild(o)}
+  o.hidden=false;o.innerHTML=`<div class="fabsh" role="dialog" aria-label="Azioni rapide"><input id="gq" type="search" placeholder="🔍 Cerca allieva, gara, stage, ricevuta…" autocomplete="off" aria-label="Cerca"><div id="gqR"></div>
+  <div class="fabgr" id="fabGr">${[['spesa','💶','Spesa'],['gara','🏆','Gara'],['giorno','📅','Lezioni del giorno'],['ricevuta','🧾','Ricevuta'],['allieva','👩','Allieve'],['allena','💪','Allenamento'],['backup','📦','Backup dati']].map(([k,i,l])=>`<button type="button" data-fab="${k}"><span>${i}</span>${l}</button>`).join('')}</div>
+  <button type="button" class="btn alt" data-fabx style="width:100%;margin-top:10px">Chiudi</button></div>`;
+  setTimeout(()=>{const q=$('gq');if(q&&matchMedia('(hover:hover)').matches)q.focus()},50)}
+function fabClose(){const o=$('fabOv');if(o){o.hidden=true;o.innerHTML=''}}
+function gSearch(q){q=q.trim().toLowerCase();if(q.length<2)return[];const R=[],has=x=>String(x||'').toLowerCase().includes(q);
+  S.allievi.forEach(a=>{if(has(a.nome))R.push(['👩',a.nome,'Allieva'+(a.code?' · '+a.code:''),'pres',a.nome])});
+  S.prossime.forEach(g=>{if(has(g.nome)||has(g.citta))R.push(['🏆',g.nome,fdate(g.data)+(g.citta?' · '+g.citta:''),'prossime'])});
+  (S.gare||[]).forEach(g=>{if(has(g.nome)||has(g.citta))R.push(['🥇',g.nome,(g.data?fdate(g.data):'')+' · gara fatta','gare'])});
+  S.stage.forEach(g=>{if(has(g.nome)||has(g.citta))R.push(['🎓',g.nome,(g.dal?fdate(g.dal):'')+' · stage','stage'])});
+  (S.ricevute||[]).forEach(x=>{if(has(x.nome))R.push(['🧾',`Ricevuta ${x.num}/${x.anno} · ${x.nome}`,fdate(x.data)+' · '+eur(x.imp),'spese'])});
+  S.spese.forEach(x=>{if(has(x.note))R.push(['💶',x.note,fdate(x.data)+' · '+eur(x.imp),'spese'])});
+  return R.slice(0,12)}
+document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const R=gSearch(e.target.value),o=$('gqR'),g=$('fabGr');if(!o)return;
+  g.hidden=!!e.target.value.trim();o.innerHTML=e.target.value.trim().length<2?'':R.length?R.map(([i,t,m,sec,f],k)=>`<button type="button" class="gqr" data-gqgo="${sec}" data-gqf="${esc(f||'')}"><span>${i}</span><span style="min-width:0"><b>${esc(t)}</b><span class="meta">${esc(m)}</span></span></button>`).join(''):'<p class="meta" style="padding:8px 4px">Niente trovato.</p>'});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#fabBtn')){fabOpen();return}
+  if(t.closest('[data-fabx]')||t.id==='fabOv'){fabClose();return}
+  const r=t.closest('[data-gqgo]');if(r){const sec=r.dataset.gqgo,f=r.dataset.gqf;fabClose();go(sec);if(sec==='pres'&&f)setTimeout(()=>{const el=[...document.querySelectorAll('#pres .srow, #pres li, #pres .arow')].find(x=>x.textContent.includes(f));if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},120);return}
+  const b=t.closest('[data-fab]');if(!b)return;const k=b.dataset.fab;fabClose();
+  const foc=id=>setTimeout(()=>{const x=$(id);if(x){x.scrollIntoView({block:'center'});x.focus()}},150);
+  if(k==='spesa'){go('spese');foc('sqTxt')}else if(k==='gara'){go('prossime');foc('prNome')}else if(k==='giorno'){go('ioggi');foc('wTxt')}
+  else if(k==='ricevuta'){apriRicevuta({})}else if(k==='allieva'){go('pres')}else if(k==='allena'){go('allena')}else if(k==='backup'){const mb=document.querySelector('#menu [data-menu=backup]');if(mb)mb.click();fatto('Copia dei dati scaricata 📦')}});
+function budCard(){const tot=S.spese.filter(x=>spTipo(x)==='ballo').reduce((a,x)=>a+x.imp,0),bu=+S.budget||0;
+  if(!bu)return`<button type="button" class="budc" data-go="spese"><span><b>💶 Budget ballo</b><span class="meta">Speso finora ${esc(eur(tot))} · tocca per impostare il budget della stagione</span></span><i>›</i></button>`;
+  const pc=Math.min(1,tot/bu),cl=tot>bu?'over':pc>=.85?'warn':'';
+  return`<button type="button" class="budc ${cl}" data-go="spese"><span style="flex:1;min-width:0"><span class="budl"><b>💶 Budget ballo</b><b class="num">${esc(eur(tot))} <span class="meta">su ${esc(eur(bu))}</span></b></span><span class="budb"><i style="width:${Math.round(pc*100)}%"></i></span><span class="meta" style="font-size:12.5px">${tot>bu?'Hai superato il budget di '+esc(eur(tot-bu)):'Restano '+esc(eur(bu-tot))}</span></span><i>›</i></button>`}
 function rOggi(){
-  const t=today(),h=new Date().getHours(),n=myName();
+  const t=today(),h=new Date().getHours(),n=myName();if($('oBud'))$('oBud').innerHTML=budCard();
   $('oTitle').textContent=(h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera')+(n?', '+n:'');
   const nx=S.prossime.filter(p=>p.data>=t&&(p.stato==='Iscritto'||p.stato==='Pagato')).sort(byDate)[0];
   const sk=streak();$('oSub').textContent=parse(t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+(sk?` · ${sk} giorn${sk===1?'o':'i'} di allenamento di fila`:'');
@@ -2284,6 +2322,16 @@ function weekSlots(D){if(!D||D.attivo===false)return[];const t=today(),dw=parse(
   for(let i=0;i<n;i++){const d=addD(t,i);let c=0,first=null;for(const tipo of ['Privata']){if(tipo==='Privata'&&D.privOn===false||tipo==='Online'&&D.onlineOn===false)continue;
     let P;try{P=planFor(D,d,tipo)}catch(e){continue}const f=P.free||[];if(f.length){c+=f.length;if(!first)first=[f[0],tipo]}}
     if(c)out.push({d,c,o:first[0],tipo:first[1]})}return out}
+function nextLez(A){return(A.lez||[]).filter(l=>l.d>=today()&&l.s!=='fatta'&&l.s!=='no').sort((a,b)=>(a.d+(a.o||''))<(b.d+(b.o||''))?-1:1)[0]}
+function icsHref(l){const d=l.d.replace(/-/g,''),o=(l.o||'18:00').replace(':',''),m=toM(l.o||'18:00')+(l.on?DUR_ON:DUR),e=String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Supernova//Il mio ballo//IT','BEGIN:VEVENT','UID:'+d+o+'@ilmioballo','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d+'T'+o+'00','DTEND:'+d+'T'+e+'00','SUMMARY:Lezione privata di ballo'+(l.on?' (online)':''),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Lezione','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}
+function nextLezCard(A){const l=nextLez(A);if(!l)return'';const n=Math.round((parse(l.d)-parse(today()))/864e5),dd=parse(l.d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  return`<div class="ncard nlz"><div class="lbl">📅 La tua prossima lezione</div><b class="nlzt">${n===0?'Oggi':n===1?'Domani':esc(dd[0].toUpperCase()+dd.slice(1))}${l.o?' · ore '+esc(l.o):''}</b>
+  <div class="meta">${l.on?'Online su Zoom · 40 minuti':'In sala · 45 minuti'} · ${l.s==='att'?'<b style="color:#A8843C">in attesa di conferma</b>':'<b style="color:#0f8a5f">confermata</b>'}</div>
+  ${l.s!=='att'?`<a class="btn alt nlzc" href="${icsHref(l)}" download="lezione-${l.d}.ics">📆 Aggiungi al calendario</a>`:''}</div>`}
+function bookCard(D){const W=weekSlots(D);const strip=weekStrip(D);
+  return`<div class="ncard bkc"><div class="bkch"><b>📅 Prenota una lezione</b><button type="button" class="link" data-book style="min-height:0;padding:0">Tutti gli orari ›</button></div>${strip||'<p class="meta" style="margin:4px 0 0;font-size:13px">Tocca «Tutti gli orari» per vedere i prossimi giorni liberi.</p>'}</div>`}
 function weekStrip(D){const W=weekSlots(D);if(!W.length)return'';const g=d=>{const x=parse(d),w=x.toLocaleDateString('it-IT',{weekday:'short'}).replace('.','');return (d===today()?'Oggi':w[0].toUpperCase()+w.slice(1,3)+' '+x.getDate())};
   return`<div class="wkst"><span class="wkl">Private libere<br><b>questa settimana</b></span><div class="wkc">${W.map(x=>`<button type="button" data-booknow="${x.d}|${esc(x.o)}|${x.tipo}">${g(x.d)}<i>${x.c} ${x.c===1?'posto':'posti'}</i></button>`).join('')}</div></div>`}
 function lastSlots(D,days=21){if(!D||D.attivo===false)return[];const out=[];
@@ -2398,7 +2446,8 @@ document.body.addEventListener('click',async e=>{const a=e.target.closest('[data
     const body=`Ciao ${r.nome},\n\nla tua lezione online è confermata: ${when} alle ${r.ora} (40 minuti).\n\n${S.zoom?'Link Zoom: '+S.zoom+'\n\n':''}${r.codice?'Codice lezione: '+r.codice+(S.paypal?' (nella nota del pagamento PayPal scrivi: Lezione Online ballo - '+r.codice+')':'')+'\n\n':''}A presto!\n${myName()||''}`;
     location.href=`mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('Lezione online confermata · '+when+' '+r.ora)}&body=${encodeURIComponent(body)}`}});
 
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.addEventListener('message',e=>{if(!e.data||e.data.t!=='upd'||document.getElementById('updBar'))return;const d=document.createElement('button');d.id='updBar';d.type='button';d.className='updbar';d.innerHTML='✨ Nuova versione pronta · <b>Aggiorna</b>';d.onclick=()=>location.reload();document.body.appendChild(d)});try{navigator.serviceWorker.startMessages()}catch(e){}}
 // ===================== pagina prenotazione (allieve, senza account) =====================
 const BOOK=new URLSearchParams(location.search).get('p');
 const ALV=new URLSearchParams(location.search).get('a');
@@ -2757,7 +2806,7 @@ function alvPres(a){const out=[];const t=today();for(let k=0;k<6;k++){const m=ad
     Object.keys(S.pres).forEach(key=>{if(!key.startsWith(m)||key.slice(11)!==a.scuolaId)return;const v=S.pres[key][a.id];if(v==='p')p++;else if(v==='a'){ab++;ass.push(key.slice(0,10))}});
     if(p||ab)out.push({m,p,a:ab,ass:ass.sort()})}return out}
 function alvPayload(a){return{coach:me,nome:a.nome,scuolaId:a.scuolaId||'',classeId:a.classeId||'',scuola:scName(a.scuolaId),classe:clName(a.scuolaId,a.classeId),sett:!!a.sett,
-  pres:alvPres(a),pd:alvPd(a),pv:lezioni(stagIni(),today()).filter(x=>lzHas(a,x.p,x.nome)).map(x=>x.data).slice(-150),avvisi:(S.avvisi||[]).filter(v=>v.code===a.code).slice(-30).map(v=>({id:v.id,t:v.t,txt:v.txt,imp:v.imp?1:0})),u:myName()||'',proOn:!!S.proOn,pro:S.proOn&&proAttivo(a)?proFilt((S.cont||{}).pro,false):[],proTryOn:!!S.proTryOn,proTry:S.proOn&&S.proTryOn&&!proAttivo(a)&&!provaFinita(a)?proFilt((S.cont||{}).pro,true):[],proFino:a.pro?(a.proFino||''):'',quizOn:!!S.quizOn,quizRip:!!S.quizRip,qlv:S.quizLv||'',app:(S.applausi||[]).filter(x=>x.code===a.code).slice(-20).map(({id,t,txt})=>({id,t,txt})),man:!!(S.manOn&&(S.manAll||proAttivo(a))),lp:!!(S.lpOn&&proAttivo(a)),prin:!!S.prinOn,qlib:!!S.quizLibro,esame:esameFor(a),chat:chatPayload(),priv:privCount(a),tot:totOf(a),lez:lezOf(a)}}
+  pres:alvPres(a),pd:alvPd(a),pv:lezioni(stagIni(),today()).filter(x=>lzHas(a,x.p,x.nome)).map(x=>x.data).slice(-150),avvisi:(S.avvisi||[]).filter(v=>v.code===a.code).slice(-30).map(v=>({id:v.id,t:v.t,txt:v.txt,imp:v.imp?1:0})),u:myName()||'',proOn:!!S.proOn,pro:S.proOn&&proAttivo(a)?proFilt((S.cont||{}).pro,false):[],proTryOn:!!S.proTryOn,proTry:S.proOn&&S.proTryOn&&!proAttivo(a)&&!provaFinita(a)?proFilt((S.cont||{}).pro,true):[],proFino:a.pro?(a.proFino||''):'',quizOn:!!S.quizOn,quizRip:!!S.quizRip,qlv:S.quizLv||'',app:(S.applausi||[]).filter(x=>x.code===a.code).slice(-20).map(({id,t,txt})=>({id,t,txt})),man:!!(S.manOn&&(S.manAll||proAttivo(a))),lp:!!(S.lpOn&&proAttivo(a)),prin:!!S.prinOn,qlib:!!S.quizLibro,esame:esameFor(a),priv:privCount(a),tot:totOf(a),lez:lezOf(a)}}
 function lezOf(a){const t=today(),fin=addD(t,60),M=new Map(),F=[];
   lezioni(addD(t,-183),addD(t,-1)).forEach(x=>{if(lzHas(a,x.p,x.nome))F.push({d:x.data,o:x.ora||'',on:/\(online/i.test(x.nome||'')?1:0,s:'fatta'})});
   lezioni(t,fin).forEach(x=>{if(!lzHas(a,x.p,x.nome))return;const on=/\(online/i.test(x.nome||'');M.set(x.data+'|'+(x.ora||''),{d:x.data,o:x.ora||'',on:on?1:0,s:'ok'})});
@@ -2794,7 +2843,8 @@ const catKey=d=>{const l=catLab(d).toLowerCase().replace(/\s+/g,'').replace(/[-\
 const hMinus=(t,h)=>{const[a,b]=t.split(':').map(Number);let m=a*60+b-h*60;if(m<0)m+=1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const destOk=(n,a)=>!n.dest||n.dest.k==='tutte'||(n.dest.k==='allieva'&&n.dest.id===a.code)||(n.dest.k==='scuola'&&n.dest.id===a.scuolaId)||(n.dest.k==='classe'&&n.dest.id===a.classeId);
 const destTxt=n=>!n.dest||n.dest.k==='tutte'?'tutte':n.dest.k==='allieva'?((S.allievi.find(a=>a.code===n.dest.id)||{}).nome||'un\'allieva'):n.dest.k==='scuola'?scName(n.dest.id):(()=>{for(const sc of S.scuolePres||[]){const c=sc.classi.find(c=>c.id===n.dest.id);if(c)return sc.nome+' · '+c.nome}return'una classe'})();
-function rBach(){const b=$('bachBody');if(!b)return;const A=S.allievi.filter(a=>a.scuolaId),conC=A.filter(a=>a.code).length;
+let chatCl=0;
+function rBach(){if(!chatCl&&(S.chat||S.chatDel)){chatCl=1;setTimeout(chatCleanup,500)}const b=$('bachBody');if(!b)return;const A=S.allievi.filter(a=>a.scuolaId),conC=A.filter(a=>a.code).length;
   const destOpts=`<option value="tutte">Tutte le allieve</option>${(S.scuolePres||[]).map(sc=>`<option value="scuola:${sc.id}">${esc(sc.nome)} (tutta la scuola)</option>${sc.classi.map(c=>`<option value="classe:${c.id}">${esc(sc.nome)} · ${esc(c.nome)}</option>`).join('')}`).join('')}`;
   const nOrari=(n,R)=>{const V=R.filter(x=>!nRisp(n)||x.r&&x.r.r!=='no'),G={},senza=[];V.forEach(x=>{const d=(alvDocs[x.a.code]||{}).dati,k=catKey(d);if(!k){senza.push(x.a.nome);return}(G[k]=G[k]||{lab:catLab(d),L:[]}).L.push(x)});const O=n.orari||{};
     return`<div class="orcat"><b>Orari di inizio per categoria</b><p class="meta" style="font-size:12px;margin:2px 0 8px">Le allieve di quella categoria vedono l'orario e l'avviso di arrivare almeno 2 ore prima.</p>
@@ -2821,7 +2871,7 @@ function rBach(){const b=$('bachBody');if(!b)return;const A=S.allievi.filter(a=>
   const AV=[...(S.avvisi||[])].reverse().slice(0,12);
   const DT=A.filter(a=>a.code&&(alvDocs[a.code]||{}).dati);
   const fo=S.frase&&S.frase.d===today()?S.frase.txt:'';
-  b.innerHTML=chatAdm()+`<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">📣 Notizie</h3>${newsEdit?'':`<button class="btn alt" type="button" data-nnew style="min-height:38px;padding:4px 14px">+ Nuova</button>`}</div>
+  b.innerHTML=`<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">📣 Notizie</h3>${newsEdit?'':`<button class="btn alt" type="button" data-nnew style="min-height:38px;padding:4px 14px">+ Nuova</button>`}</div>
       ${newsEdit?nForm:''}${news.map(nCard).join('')||(newsEdit?'':'<p class="meta" style="margin:8px 0 0">Nessuna notizia. Pubblica gare, stage, eventi: le allieve rispondono con un tocco.</p>')}</div>
     <div class="panel" style="margin-bottom:14px"><h3 style="margin:0 0 8px">✉️ Avviso personale</h3><form id="fAvv" style="display:grid;gap:8px;grid-template-columns:minmax(0,1fr)"><select name="a" required style="min-height:44px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff"><option value="">A chi? Scegli l'allieva…</option>${(S.scuolePres||[]).map(sc=>sc.classi.map(c=>{const G=A.filter(a=>a.code&&a.scuolaId===sc.id&&a.classeId===c.id).sort((x,y)=>x.nome.localeCompare(y.nome));return G.length?`<optgroup label="${esc(sc.nome+' · '+c.nome)}">${G.map(a=>`<option value="${a.code}">${esc(a.nome)}</option>`).join('')}</optgroup>`:''}).join('')).join('')}</select><textarea name="t" required maxlength="600" rows="3" placeholder="Messaggio solo per lei"></textarea><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" name="imp" checked style="width:20px;height:20px"> <span><b style="color:#D7262E">❗ Comunicazione importante</b><br><span class="meta" style="font-size:12px">In rosso in cima alla sua pagina, finché non tocca "Ho letto"</span></span></label><button class="btn">Invia</button></form>
       ${AV.length?`<div style="margin-top:10px">${AV.map(v=>{const a=A.find(x=>x.code===v.code),LL=((alvDocs[v.code]||{}).letti||[]).find(x=>x===v.id||x.startsWith(v.id+'@')),letto=!!LL,lt=LL&&LL.includes('@')?+LL.split('@')[1]:0;return`<div class="srow"><div style="min-width:0"><b style="font-weight:600">${v.imp?'<span style="color:#D7262E">❗</span> ':''}${esc(a?a.nome:'(allieva tolta)')}</b><div class="meta" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.txt)}</div></div><span class="meta" style="font-size:12px;white-space:nowrap;text-align:right;${letto?'color:#0f8a5f;font-weight:700':v.imp?'color:#D7262E;font-weight:700':''}">${letto?'✓✓ Letto'+(lt?'<br>'+esc(new Date(lt).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''):v.imp?'Non ancora letto':'✓ inviato'}</span><button class="x" data-del="avvisi:${v.id}" aria-label="Elimina avviso">×</button></div>`}).join('')}</div>`:''}</div>
@@ -2895,7 +2945,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     fdb.doc('allieve/'+code).update({serie:S1}).catch(()=>alert('Non salvato, controlla la connessione.'))}
   body.addEventListener('submit',e=>{if(e.target.id==='fPlV'){e.preventDefault();const d=e.target.d.value;if(d)planSet(P=>({...P,v:[...new Set([...(P.v||[]),d])]}))}});
   const welcome=()=>{if(PREV||!A)return;const K='ilmioballo.welc.'+code;try{if(localStorage.getItem(K))return;localStorage.setItem(K,'1')}catch(e){return}
-    const nm=A.nome.split(' ')[0],SL=[[snMark(44,'#fff'),`Benvenuta, ${esc(nm)}!`,'Questa è la tua area: notizie del maestro, i tuoi punti, le tue gare e i tuoi progressi.'],['🏠','Tutto è nella barra in basso','<b>Home</b> per le novità · <b>Calendario</b> per gare e lezioni · <b>Andamento</b> per punti, obiettivi e percorso · <b>Profilo</b> per medaglie e dati.'],['📝','Ultimo passo','Completa il <b>Profilo</b> con i dati per le gare e aggiungi questa pagina alla <b>schermata Home</b> del telefono: la apri con un tocco.']];
+    const nm=A.nome.split(' ')[0],SL=[[snMark(44,'#fff'),`Benvenuta, ${esc(nm)}!`,'Questa è la tua area: notizie del maestro, i tuoi punti, le tue gare e i tuoi progressi.'],['🏠','Tutto è nella barra in basso','<b>Home</b> per la prossima lezione, le prenotazioni e le novità · <b>Calendario</b> per gare e lezioni · <b>Andamento</b> per punti, obiettivi e percorso · <b>Profilo</b> per medaglie e dati.'],['📝','Ultimo passo','Completa il <b>Profilo</b> con i dati per le gare e aggiungi questa pagina alla <b>schermata Home</b> del telefono: la apri con un tocco.']];
     let i=0;const ov=document.createElement('div');ov.className='welc';document.body.appendChild(ov);
     const show=()=>{const[ic,ti,tx]=SL[i];ov.innerHTML=`<div class="welcin"><div class="welic">${ic}</div><h2>${ti}</h2><p>${tx}</p><div class="weldots">${SL.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn" type="button">${i<SL.length-1?'Avanti':'Inizia'}</button></div>`;
       ov.querySelector('.btn').onclick=()=>{if(++i<SL.length)show();else ov.remove()}};show()};
@@ -2939,14 +2989,13 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     const evCard=n=>{const T=nTipo(n);return`<div class="evcard"><div class="evtag">⭐ IN EVIDENZA · ${T[0]} ${esc(T[1])}</div><div class="evtit">${esc(n.titolo)}</div>${n.data?`<div class="evdate">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}${cdNum(n.data)>0?' · tra '+cdNum(n.data)+' giorni':''}</div>`:''}${n.testo?`<details class="evmore"><summary><span class="evprev">${esc(n.testo.replace(/\s+/g,' ').slice(0,160))}</span><span class="evrd">Leggi tutto ▾</span></summary><p class="evtx">${esc(n.testo)}</p></details>`:''}${evInfo(n,true)}
       ${nRisp(n)?`<div class="arisp evar" style="grid-template-columns:repeat(${nRisp(n).length},1fr)">${nRisp(n).map(([k,l])=>`<button type="button" data-ar="${n.id}|${k}" aria-pressed="${!!(R[n.id]&&R[n.id].r===k)}">${l}</button>`).join('')}</div>`:''}</div>`};
     const IMP=AV.filter(v=>v.imp&&!isR(v.id));
-    if(tab==='home')h+=bdayCard(CT,A,code)+chatCard(A)+(A.prova&&!provaAtt(A)?'':provaCard(A));
-    if(tab==='home')h+=weekStrip(DSP);
+    if(tab==='home')h+=bdayCard(CT,A,code)+(A.prova&&!provaAtt(A)?'':provaCard(A));
+    if(tab==='home')h+=nextLezCard(A)+bookCard(DSP);
     if(tab==='home'&&EVN.length)h+=EVN.map(evCard).join('');
     if(tab==='home'&&IMP.length)h+=IMP.map(v=>`<div class="ncard impbox"><div class="imphd">❗ COMUNICAZIONE IMPORTANTE</div><div class="meta" style="font-size:12px;color:#a3132f">${esc(new Date(v.t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))} · solo per te, ${esc(nm)}</div><p style="white-space:pre-wrap;margin:8px 0 12px;font-size:16px">${esc(v.txt)}</p><button class="btn" type="button" data-impok="${v.id}">✓ Ho letto</button></div>`).join('');
     if(tab==='home'){const UR=NN.filter(n=>n.tipo==='urg'&&(!n.data||n.data>=today()));const EV=[];
       // 1) in evidenza: massimo 3 riquadri, in ordine di importanza
       UR.forEach(n=>EV.push(`<div class="ncard urgbox"><div style="font-size:12px;font-weight:800;letter-spacing:.08em">🚨 URGENTE</div><b style="font-size:18px;display:block;margin-top:2px">${esc(n.titolo)}</b>${n.data?`<div style="font-size:13px;opacity:.9">📅 ${esc(parse(n.data).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</div>`:''}${n.testo?`<p style="white-space:pre-wrap;margin:6px 0 0">${esc(n.testo)}</p>`:''}${nRisp(n)?`<div class="arisp urga" style="grid-template-columns:repeat(${nRisp(n).length},1fr)">${nRisp(n).map(([k,l])=>`<button type="button" data-ar="${n.id}|${k}" aria-pressed="${!!(R[n.id]&&R[n.id].r===k)}">${l}</button>`).join('')}</div>${R[n.id]?'<div style="font-size:12px;margin-top:6px;opacity:.9">✓ Risposta inviata al maestro</div>':''}`:''}</div>`));
-      {const L=(A.lez||[]).filter(l=>l.s==='ok'&&cdNum(l.d)>=0&&cdNum(l.d)<=1)[0];if(L)EV.push(`<button type="button" class="ncard acard hcta" data-at="cal"><span style="font-size:28px">📅</span><span><b>${cdNum(L.d)===0?'Oggi':'Domani'} hai lezione privata${L.o?' alle '+esc(L.o):''}</b><br><span class="meta">${L.on?'Online':'In sala'} · tocca per vedere tutte</span></span><span class="go">›</span></button>`)}
       {const rm=mPrevK(today().slice(0,7));if(+today().slice(8)<=10){let sn=null;try{sn=localStorage.getItem('ilmioballo.rcp.'+code+rm)}catch(e){}const R=recapData(A,rm);if(!sn&&recapHas(R))EV.unshift(`<button type="button" class="ncard rcard" data-recap="${rm}"><span class="rcic">${snMark(30,'#fff')}</span><span><b>Il tuo mese di ${esc(mLabel(rm))} è pronto ✨</b><br><span>Guardalo in 20 secondi ▶</span></span></button>`)}}
       if(qPend)EV.push(`<button type="button" class="ncard acard hcta qexam" data-at="quiz"><span style="font-size:30px">⚡</span><span><b>Esame a sorpresa!</b><br><span class="meta">${esc(A.esame.titolo)} · ${A.esame.min} minuti</span></span><span class="go">›</span></button>`);
       {const AP=[...(A.app||[])].reverse(),K='ilmioballo.ap.'+code;let seen=[];try{seen=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}const nw=AP.find(x=>!seen.includes(x.id));
@@ -2961,7 +3010,7 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
       // 2) i tuoi punti
       h+=puntiCard(A,false);
       h+=EV.slice(3).join('');
-      h+=`<div class="hlinks"><button type="button" class="ncard hcta smallcta" data-book><span>📅</span><span><b>Prenota una lezione</b></span><span class="go">›</span></button>${!datiOk?`<button type="button" class="ncard hcta smallcta" data-at="me"><span>📝</span><span><b>Completa i dati gare</b></span><span class="go">›</span></button>`:''}</div>`;
+      if(!datiOk)h+=`<div class="hlinks"><button type="button" class="ncard hcta smallcta" data-at="me"><span>📝</span><span><b>Completa i dati gare</b></span><span class="go">›</span></button></div>`;
       // 4) notizie e messaggi già letti
       {newsSeen(NN);const NL=NN.filter(n=>!UR.includes(n)&&!EVN.includes(n));if(NL.length)h+=`<div class="sect">📣 Notizie${nNew?` <i class="nb">${nNew} da rispondere</i>`:''}</div>`+NL.map(newsCard).join('')}
       const AVR=AV.filter(v=>let_.includes(v.id));if(AVR.length)h+=`<details class="ncard oldmsg"><summary>✉️ Messaggi del maestro <span class="meta">(${AVR.length})</span></summary>${AVR.slice(0,10).map(msgC).join('')}</details>`}
@@ -2998,7 +3047,6 @@ async function startAllieva(fdb){document.body.classList.add('booking');$('alv')
     if(tab==='home'&&!PREV){const un=AV.slice(0,5).filter(v=>!v.imp&&!isR(v.id)).map(v=>v.id);if(un.length)setTimeout(()=>fdb.doc('allieve/'+code).update({letti:[...let_,...un].slice(-200)}).catch(()=>{}),2500)}};
   body.addEventListener('click',e=>{const t=e.target;let b;
     if(t.closest('[data-provago]')){if(PREV){fatto('In anteprima non si avvia');return}showConfirm('Iniziare la prova gratuita Pro?\n\nPer 3 giorni vedi alcuni video e contenuti Pro. Poi si chiude e per continuare serve l\'attivazione del maestro. La prova si può fare una volta sola.',async()=>{try{await fdb.doc('allieve/'+code).update({prova:Date.now()});fatto('Prova attivata ⭐ Buono studio!')}catch(err){fatto('Non riuscito: riprova')}},'Inizia la prova');return}
-    if(t.closest('[data-chopen]')){if(PREV){fatto('In anteprima la chat non si apre');return}if(A&&A.chat)chatOpen({db:fdb,room:A.chat.r,code,nome:A.nome,coach:A.coach,title:A.chat.t});return}
     if(b=t.closest('[data-booknow]')){const[d,o,tp]=b.dataset.booknow.split('|');try{sessionStorage.setItem('ilmioballo.pref',JSON.stringify({nome:A.nome,tel:(A.dati||{}).tel||'',scuola:A.scuola||''}))}catch(e){}
       location.href=`${location.pathname}?p=${encodeURIComponent(ALV)}&da=1&c=${encodeURIComponent(code)}${PREV?'&anteprima=1':''}${DEMO?'&demo=1':''}&d=${d}&o=${encodeURIComponent(o)}&t=${tp}`;return}
     if(t.closest('[data-book]')){try{sessionStorage.setItem('ilmioballo.pref',JSON.stringify({nome:A.nome,tel:(A.dati||{}).tel||'',scuola:A.scuola||''}))}catch(e){}location.href=`${location.pathname}?p=${encodeURIComponent(ALV)}&da=1&c=${encodeURIComponent(code)}${PREV?'&anteprima=1':''}${DEMO?'&demo=1':''}`;return}
@@ -3113,45 +3161,10 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
   if(t.closest('[data-bdpub]')){const s=$('bdAlv');if(s&&s.value)bdayPub(s.value);return}
   if(t.closest('[data-bdoff]')){off();S.bday=null;save();pubCont();rBday();fatto('Auguri tolti')}});
 
-// ===================== chat di gruppo per gli auguri =====================
-function chatOn(){const C=S.chat;return!!(C&&C.on&&C.room)}
-const chatTit=()=>(S.chat&&S.chat.titolo)||'Chat Supernova';
-function chatPayload(){return chatOn()?{r:S.chat.room,t:chatTit()}:null}
-const chatRoom=()=>{const A='abcdefghijkmnpqrstuvwxyz23456789',u=new Uint32Array(24);crypto.getRandomValues(u);return Array.from(u,x=>A[x%A.length]).join('')};
-const chatNm=n=>{const p=String(n||'').trim().split(/\s+/);return p[0]+(p[1]?' '+p[1][0]+'.':'')};
-let chatUn=null,chatLast=0;
-function chatClose(){if(chatUn){try{chatUn()}catch(e){}chatUn=null}const o=document.getElementById('chatOv');if(o)o.remove();document.body.style.overflow=''}
-function chatOpen(o){chatClose();const ov=document.createElement('div');ov.id='chatOv';ov.className='chatov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',o.title||'Chat di gruppo');
-  ov.innerHTML=`<div class="chathd"><div style="display:flex;align-items:center;gap:10px;min-width:0">${snMark(30)}<div style="min-width:0"><b>${esc(o.title||'Chat Supernova')}</b><div class="meta" style="font-size:12px;color:rgba(242,238,230,.7)">Chat di tutto il team Supernova</div></div></div><button type="button" class="chatx" data-chatx aria-label="Chiudi">✕</button></div>
-  <div class="chatls" id="chatLs"><p class="meta" style="text-align:center">Carico…</p></div>
-  <form class="chatfm" id="chatFm"><input id="chatIn" maxlength="300" autocomplete="off" placeholder="Scrivi un messaggio…" aria-label="Messaggio"><button class="btn" aria-label="Invia">Invia</button></form>`;
-  document.body.appendChild(ov);document.body.style.overflow='hidden';
-  const ls=ov.querySelector('#chatLs');let first=true;
-  chatUn=o.db.collection('chat/'+o.room+'/m').orderBy('t','desc').limit(200).onSnapshot(q=>{const M=q.docs.map(d=>Object.assign({_id:d.id},d.data())).sort((a,b)=>a.t-b.t);
-    const near=ls.scrollHeight-ls.scrollTop-ls.clientHeight<120;
-    ls.innerHTML=M.length?M.map(m=>{const mine=o.admin?m.code==='MAESTRO':m.code===o.code,mae=m.code==='MAESTRO';
-      return`<div class="cmsg${mine?' cme':''}${mae?' mae':''}">${mine?'':`<b>${esc(mae?(m.nome||'Maestro'):chatNm(m.nome))}${mae?' <span class="cbadge">Maestro</span>':''}</b>`}<div>${esc(m.txt)}</div><span class="cmt">${new Date(m.t).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>${o.admin?`<button type="button" class="cdel" data-chdel="${esc(m._id)}" aria-label="Cancella messaggio">🗑</button>`:''}</div>`}).join(''):'<p class="meta" style="text-align:center;margin-top:30px">💬 Nessun messaggio ancora.<br>Scrivi tu il primo!</p>';
-    if(first||near)ls.scrollTop=ls.scrollHeight;first=false},err=>{ls.innerHTML='<p class="meta" style="text-align:center">La chat non è disponibile in questo momento.</p>'});
-  ov.querySelector('#chatFm').onsubmit=async e=>{e.preventDefault();const inp=ov.querySelector('#chatIn'),txt=inp.value.trim().slice(0,300);if(!txt)return;
-    if(Date.now()-chatLast<3000){fatto('Aspetta un attimo prima del prossimo messaggio');return}chatLast=Date.now();inp.value='';
-    try{await o.db.collection('chat/'+o.room+'/m').add({code:o.admin?'MAESTRO':o.code,nome:o.nome,txt,t:Date.now(),coach:o.coach})}
-    catch(err){inp.value=txt;fatto((err&&err.code)==='permission-denied'?'La chat è chiusa':'Messaggio non inviato: controlla la connessione')}};
-  ov.addEventListener('click',async e=>{if(e.target.closest('[data-chatx]')){chatClose();return}const d=e.target.closest('[data-chdel]');if(d&&o.admin){showConfirm('Cancellare questo messaggio per tutte?',async()=>{try{await o.db.doc('chat/'+o.room+'/m/'+d.dataset.chdel).delete()}catch(err){fatto('Non cancellato')}},'Cancella')}})}
-function chatAdm(){const on=chatOn();if((S.chatDel||[]).length)setTimeout(chatRetry,0);
-  return`<div class="panel chatcard" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">💬 Chat di gruppo</h3>${on?'<span class="badge" style="background:#0f8a5f;color:#fff">aperta</span>':''}</div>
-  ${on?`<p style="margin:6px 0 2px"><b>${esc(chatTit())}</b></p><p class="meta" style="margin:0 0 10px;font-size:13px">La vedono tutte le allieve con il codice e possono scrivere. Puoi cancellare qualsiasi messaggio. Quando la chiudi i messaggi vengono cancellati per liberare spazio.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-chview style="min-height:40px;padding:6px 16px">💬 Apri la chat</button><button class="btn alt" type="button" data-choff style="min-height:40px;padding:6px 14px">Chiudi la chat</button></div>`
-  :`<p class="meta" style="margin:6px 0 8px;font-size:13px">Una chat con tutte le allieve, per gli auguri o per un evento. La apri e la chiudi tu; alla chiusura i messaggi vengono cancellati.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="chTit" maxlength="40" placeholder="Titolo, es. Auguri di Natale 🎄" style="flex:1;min-width:180px"><button class="btn" type="button" data-chon style="min-height:44px;padding:6px 16px">Apri la chat</button></div>`}</div>`}
-async function chatWipe(room){try{const q=await db.collection('chat/'+room+'/m').get();await Promise.all(q.docs.map(d=>db.doc('chat/'+room+'/m/'+d.id).delete()));await db.doc('chat/'+room).delete();return true}catch(e){return false}}
-document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
-  if(t.closest('[data-chon]')){const ti=($('chTit')&&$('chTit').value.trim()||'Chat Supernova').slice(0,40);off();S.chat={on:true,titolo:ti,room:chatRoom()};save();
-    try{await db.doc('chat/'+S.chat.room).set({coach:me,titolo:ti})}catch(err){fatto('Firebase non ha accettato la chat: pubblica le regole nuove');return}rBach();fatto('Chat aperta ✓');return}
-  if(t.closest('[data-choff]')){showConfirm('Chiudere la chat?\n\nLe allieve non la vedranno più e tutti i messaggi vengono cancellati per sempre.',async()=>{const room=S.chat.room;off();S.chat={on:false};save();rBach();const ok=await chatWipe(room);fatto(ok?'Chat chiusa e messaggi cancellati':'Chat chiusa (i messaggi si cancellano alla prossima connessione)');if(!ok){off();S.chatDel=(S.chatDel||[]).concat(room);save()}},'Chiudi e cancella');return}
-  if(t.closest('[data-chview]')){chatOpen({db,room:S.chat.room,admin:true,nome:myName()||'Maestro',coach:me,title:chatTit()});return}});
-function chatRetry(){const L=S.chatDel||[];if(!L.length||!db||!me)return;Promise.all(L.map(chatWipe)).then(R=>{const rest=L.filter((x,i)=>!R[i]);off();S.chatDel=rest;save()})}
-function chatCard(A){const C=A&&A.chat;if(!C||!C.r)return'';
-  return`<button type="button" class="chatin" data-chopen><span class="chati">💬</span><span style="min-width:0;text-align:left"><b>${esc(C.t||'Chat Supernova')}</b><span class="meta" style="display:block;font-size:12.5px">La chat di tutto il team Supernova</span></span><span class="chatgo">›</span></button>`}
+// chat di gruppo tolta: alla prima apertura cancella i messaggi rimasti
+async function chatCleanup(){const L=[...(S.chatDel||[]),...(S.chat&&S.chat.room?[S.chat.room]:[])];if(!L.length||!db||!me)return;
+  for(const room of L){try{const q=await db.collection('chat/'+room+'/m').get();await Promise.all(q.docs.map(d=>db.doc('chat/'+room+'/m/'+d.id).delete()));await db.doc('chat/'+room).delete()}catch(e){}}
+  off();delete S.chat;delete S.chatDel;save()}
 function bdayCard(CT,A,code){const B=CT&&CT.bday;if(!B||B.d!==today())return'';if(B.sc&&B.sc!==(A.scuolaId||''))return'';
   const io=B.c===code,k='ilmioballo.bd.'+code+'.'+B.d;let done=false;try{done=!!localStorage.getItem(k)}catch(e){}
   if(io&&!done&&!window._bdAuto&&!(typeof PREV!=='undefined'&&PREV)){window._bdAuto=1;setTimeout(()=>{confetti();try{localStorage.setItem(k,'1')}catch(e){}},700)}
@@ -6503,6 +6516,9 @@ const ADMIN_EMAIL='paolelladomenicomail@gmail.com';
 (function boot(){
   const FB=window.FIREBASE_CONFIG;
   if(!window.firebase||!FB||!FB.apiKey||/INCOLLA/.test(FB.apiKey)){document.documentElement.classList.remove('pubgo');$('auth').hidden=false;$('authForms').hidden=true;$('authSub').textContent='Manca la configurazione di Firebase. Apri il file firebase-config.js e incolla i dati del tuo progetto (trovi i passaggi nel file LEGGIMI).';return}
+  // il modulo di accesso serve solo a te: le allieve, le prenotazioni e gli esami non lo scaricano
+  if(!BOOK&&!ALV&&!new URLSearchParams(location.search).has('esame')&&!firebase.auth){const sc=document.createElement('script');sc.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';
+    sc.onload=()=>boot();sc.onerror=()=>{document.documentElement.classList.remove('pubgo');$('auth').hidden=false;authMsg('Niente connessione: riprova tra poco.')};document.head.appendChild(sc);return}
   firebase.initializeApp(FB);const fdb=firebase.firestore();
   if(BOOK){startBook(fdb);return}
   if(ALV){startAllieva(fdb);return}
