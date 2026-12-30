@@ -88,6 +88,7 @@ input[type=checkbox],input[type=radio]{accent-color:#0A0A0A}summary{padding-top:
 @media(max-width:430px){.role button{font-size:13px!important;padding:7px 4px!important}.seg button{padding:9px 6px!important;font-size:13px!important}.rings b{font-size:12px!important;letter-spacing:-.02em}.seg{gap:2px!important}}
 .qchip,[data-obis],[data-obsug]{min-height:36px!important}
 .budm{display:block;margin:2px 0 0 auto;min-height:36px!important;padding:4px 6px!important;font-size:14px}
+#walOv,#budOv{align-items:flex-start;padding:calc(70px + env(safe-area-inset-top)) 12px 0}#walOv .fabsh,#budOv .fabsh{border-radius:22px;padding-bottom:14px}
 </style>
 </head>
 <body>
@@ -436,7 +437,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
           <label>Data gara<input type="date" id="prData" required></label>
           <label>Scadenza iscrizione<input type="date" id="prScad"></label>
           <label>Città<input id="prCitta"></label>
-          <label>Costo stimato (€)<input type="number" id="prCosto" min="0" step="any"></label>
+          <label>Costo stimato (€)<input type="text" data-dec inputmode="decimal" autocomplete="off" id="prCosto"></label>
           <label class="w">Link<input type="url" id="prLink" placeholder="https://"></label>
           <button class="btn w">Aggiungi gara</button>
         </form>
@@ -446,7 +447,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
         <form id="fPref">
           <label class="w">Zone o regioni preferite<input id="pfZone" placeholder="es. Nord Italia, max 300 km"></label>
           <label>Categoria/classe<input id="pfCat" placeholder="es. 19-34 A Latino"></label>
-          <label>Budget max per gara (€)<input type="number" id="pfBud" min="0" step="any"></label>
+          <label>Budget max per gara (€)<input type="text" data-dec inputmode="decimal" autocomplete="off" id="pfBud"></label>
           <label class="w">Cosa cerchi<textarea id="pfNote" style="min-height:70px" placeholder="es. gare con punti ranking, pochi weekend di fila, niente gare la settimana prima di un esame"></textarea></label>
         </form>
       </div>
@@ -476,7 +477,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
         <label>Al<input type="date" id="stAl"></label>
         <label class="w">Maestri<input id="stMae" placeholder="es. Rossi, Bianchi"></label>
         <label>Iscrizioni entro<input type="date" id="stScad"></label>
-        <label>Costo (€) <span style="font-weight:400">· solo area privata</span><input type="number" id="stCosto" min="0" step="any"></label>
+        <label>Costo (€) <span style="font-weight:400">· solo area privata</span><input type="text" data-dec inputmode="decimal" autocomplete="off" id="stCosto"></label>
         <label class="w chk"><input type="checkbox" id="stCop" checked> Di coppia (lo vede anche il partner)</label>
         <button class="btn w">Salva stage</button>
       </form>
@@ -560,7 +561,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
         <label>Maestro<input id="lMae" list="maestri" placeholder="es. Rossi"><datalist id="maestri"></datalist></label>
         <div class="w"><label>Balli</label><div class="chips" id="lBalli"></div></div>
         <label>Durata (min)<input type="number" id="lMin" min="10" step="any" value="45"></label>
-        <label>Costo (€)<input type="number" id="lCosto" min="0" step="any"></label>
+        <label>Costo (€)<input type="text" data-dec inputmode="decimal" autocomplete="off" id="lCosto"></label>
         <label class="w">Racconta la lezione, anche disordinato<textarea id="lTxt" placeholder="es. rumba: il peso va sul piede prima di girare l'anca, braccia dal centro schiena…"></textarea></label>
         <div class="w" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn alt mic" data-mic="lTxt" hidden>Detta</button><button type="button" class="btn alt" id="lAi">Fammi la scheda</button></div>
         <label class="w">Punto chiave 1<input id="lP1" required></label>
@@ -1357,7 +1358,7 @@ body.exmode{background:linear-gradient(170deg,#F4ECDB,#F7F4EE 45%)}.expg{min-hei
     <p class="meta" id="smHint" style="margin:6px 0 0;font-size:13px" hidden></p>
     <details style="margin-top:8px" id="manDet"><summary class="link" style="cursor:pointer;font-size:14px">Inserisci a mano</summary>
       <form id="fSpesa" style="margin-top:10px">
-        <label>Importo (€)<input type="number" id="sImp" min="0" step="any" required inputmode="decimal"></label>
+        <label>Importo (€)<input type="text" data-dec inputmode="decimal" autocomplete="off" id="sImp" required></label>
         <label>Data<input type="date" id="sData" required></label>
         <label class="w">Per cosa<input id="sNote" placeholder="es. iscrizione gara Roma"></label>
         <label>Categoria (ballo)<select id="sCat"></select></label>
@@ -1548,7 +1549,7 @@ document.body.addEventListener('change',e=>{const id=e.target.dataset?.ok;if(id)
 // cambio budget: finestrella che si apre da Oggi o da Budget (accetta qualsiasi importo)
 function budOpen(){let o=$('budOv');if(!o){o=document.createElement('div');o.id='budOv';o.className='fabov';document.body.appendChild(o)}
   o.hidden=false;o.innerHTML=`<div class="fabsh" role="dialog" aria-label="Budget ballo"><h3 style="margin:0 0 4px">Budget ballo della stagione</h3><p class="meta" style="margin:0 0 10px;font-size:13px">Quanto vuoi spendere in tutto. Scrivi 0 per toglierlo.</p>
-  <form id="fBud" style="display:block"><input id="budget" type="number" min="0" step="any" inputmode="decimal" value="${+S.budget||''}" placeholder="es. 2000" aria-label="Budget in euro" required style="font-size:22px;font-weight:700"><button class="btn" style="width:100%">Salva</button></form>
+  <form id="fBud" style="display:block"><input id="budget" type="text" data-dec inputmode="decimal" autocomplete="off" value="${+S.budget||''}" placeholder="es. 2000" aria-label="Budget in euro" required style="font-size:22px;font-weight:700"><button class="btn" style="width:100%">Salva</button></form>
   <button type="button" class="btn alt" data-budx style="width:100%;margin-top:8px">Annulla</button></div>`;
   const i=$('budget');i.focus();i.select();$('fBud').onsubmit=ev=>{ev.preventDefault();const v=Math.max(0,Math.round((+i.value||0)*100)/100);off();S.budget=v;save();budClose();if($('oBud'))$('oBud').innerHTML=budCard();fatto(v?'Budget aggiornato ✓':'Budget tolto')}}
 function budClose(){const o=$('budOv');if(o){o.hidden=true;o.innerHTML=''}}
@@ -2443,7 +2444,7 @@ function rPset(){const link=me?location.origin+location.pathname+'?p='+me:'Acced
   <label class="chk" style="margin-top:6px"><input type="checkbox" id="privOn" ${S.privOn!==false?'checked':''}> Private in sala</label>
   <label class="chk" style="margin-top:6px"><input type="checkbox" id="onlOn" ${S.onlineOn!==false?'checked':''}> Lezione online via Zoom</label>
   <p class="meta" style="margin:6px 0 0">Quello che spegni le allieve lo vedono come "non disponibile".</p>`;
-  $('psOnline').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:8px"><label>PayPal.me (solo il nome)<input id="ppUser" value="${esc(S.paypal||'')}" placeholder="es. domenicopaolella"></label><label>Prezzo (€)<input type="number" id="ppPrice" min="0" step="any" value="${S.prezzoOn||''}"></label></div>
+  $('psOnline').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:8px"><label>PayPal.me (solo il nome)<input id="ppUser" value="${esc(S.paypal||'')}" placeholder="es. domenicopaolella"></label><label>Prezzo (€)<input type="text" data-dec inputmode="decimal" autocomplete="off" id="ppPrice" value="${S.prezzoOn||''}"></label></div>
   <label style="margin-top:8px">Link Zoom fisso <span style="font-weight:400">(facoltativo: lo trovi già scritto quando confermi)</span><input id="zoomL" value="${esc(S.zoom||'')}" placeholder="https://zoom.us/j/..."></label>`;
   if(me)$('psPreview').href=link;else $('psPreview').removeAttribute('href');
   const cp=$('reqCopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);cp.textContent='Copiato'}catch(e){cp.textContent='Tieni premuto sul link per copiarlo'}};
@@ -6202,7 +6203,7 @@ function apriRicevuta(pre){pre=pre||{};const R=S.rcv||{},anno=new Date().getFull
       <label>Indirizzo<input name="pInd" required value="${esc(R.ind||'')}" placeholder="Via Roma 1"></label><label>CAP e città<input name="pCitta" required value="${esc(R.citta||'')}" placeholder="56100 Pisa"></label></div></details>
     <label class="w">Allieva/o (nome e cognome)<input name="cNome" required value="${esc(pre.nome||'')}"></label>
     <label>Data della lezione<input name="data" type="date" required value="${esc(pre.data||today())}"></label>
-    <label>Importo (€)<input name="imp" type="number" min="0" step="any" inputmode="decimal" required value="${esc(pre.imp!=null?pre.imp:(+S.prezzoOn||tarBase()))}"></label>
+    <label>Importo (€)<input name="imp" type="text" data-dec inputmode="decimal" autocomplete="off" required value="${esc(pre.imp!=null?pre.imp:(+S.prezzoOn||tarBase()))}"></label>
     <label class="w">Descrizione<input name="descr" required value="${esc(pre.descr||'Lezione online di danza sportiva via Zoom (40 minuti)')}"></label>
     <label class="w">Pagato con<select name="pag"><option>PayPal</option><option>Bonifico</option><option>Contanti</option><option>Carta</option></select></label>
     <details class="w"><summary class="link" style="cursor:pointer;font-size:14px">Altro (facoltativo)</summary><div style="display:grid;gap:8px;margin-top:8px">
@@ -6274,7 +6275,7 @@ function ricForm(r){const n=!r;r=r||{tipo:'entrata',nome:'',imp:'',giorno:+today
   return`<form id="fRic" class="ricf" data-id="${n?'':r.id}">
     <div class="seg2"><button type="button" data-rt="entrata" aria-pressed="${r.tipo==='entrata'}">+ Entrata</button><button type="button" data-rt="uscita" aria-pressed="${r.tipo!=='entrata'}">− Uscita</button></div>
     <label>Cos'è<input name="nome" required maxlength="60" value="${esc(r.nome)}" placeholder="${r.tipo==='entrata'?'es. Collaborazione Dimensione Musica':'es. Affitto, palestra, telefono'}"></label>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Importo (€)<input name="imp" type="number" min="0" step="any" inputmode="decimal" required value="${esc(r.imp)}"></label><label>Giorno del mese<input name="giorno" type="number" min="1" max="31" inputmode="numeric" required value="${esc(r.giorno)}"></label></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Importo (€)<input name="imp" type="text" data-dec inputmode="decimal" autocomplete="off" required value="${esc(r.imp)}"></label><label>Giorno del mese<input name="giorno" type="number" min="1" max="31" inputmode="numeric" required value="${esc(r.giorno)}"></label></div>
     <div class="seg2 sm"><button type="button" data-rp="carta" aria-pressed="${r.pag!=='contanti'}">💳 Carta / conto</button><button type="button" data-rp="contanti" aria-pressed="${r.pag==='contanti'}">💶 Contanti</button></div>
     <div class="seg2 sm" data-rvg ${r.tipo==='entrata'?'hidden':''}><button type="button" data-rv="0" aria-pressed="${!r.vita}">💃 Ballo</button><button type="button" data-rv="1" aria-pressed="${!!r.vita}">🏠 Vita</button></div>
     ${n?`<div class="seg2 sm"><button type="button" data-rs="0" aria-pressed="true">Da questo mese</button><button type="button" data-rs="1" aria-pressed="false">Dal prossimo mese</button></div><p class="meta" style="margin:0;font-size:12px">"Da questo mese": se il giorno è già passato la segno subito. Scegli "dal prossimo" se l'hai già contata nel saldo.</p>`:''}
@@ -6301,7 +6302,7 @@ function rSoldi(){if(!$('wHero'))return;rRic();const t=today(),m0=t.slice(0,8)+'
   document.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===spP));rMode();
   const neg=v=>v<0?'color:#B81E25':'';
   $('wHero').innerHTML=sl?`<div class="meta" style="margin:0">Hai in tutto</div><div class="big num" style="${neg(sl.tot)}">${esc(eur(sl.tot))}</div>
-    <div class="wt"><button type="button" data-wedit><span>💶 Contanti</span><b class="num" style="${neg(sl.c)}">${esc(eur(sl.c))}</b></button><button type="button" data-wedit><span>💳 Carte</span><b class="num" style="${neg(sl.k)}">${esc(eur(sl.k))}</b></button></div>
+    <div class="wt"><button type="button" data-wedit="c"><span>💶 Contanti</span><b class="num" style="${neg(sl.c)}">${esc(eur(sl.c))}</b></button><button type="button" data-wedit="k"><span>💳 Carte</span><b class="num" style="${neg(sl.k)}">${esc(eur(sl.k))}</b></button></div>
     <div class="meta" style="margin-top:8px;font-size:13px">Lezioni e spese si aggiornano da sole · tocca un importo per correggerlo</div>`
     :`<div style="font-weight:800;font-size:18px">Quanto hai adesso?</div><div class="meta" style="margin:2px 0 10px">Scrivi una volta contanti e carte: poi le lezioni si aggiungono e le spese si scalano da sole.</div><button class="btn" type="button" data-wedit style="width:100%">Inserisci contanti e carte</button>`;
   const LM=lezioni(m0,t),XM=S.spese.filter(x=>x.data>=m0&&x.data<=t),EM=(S.entrate||[]).filter(x=>x.tipo!=='prelievo'&&x.data>=m0&&x.data<=t),eM=LM.filter(x=>x.pag!=='dapagare').reduce((a,x)=>a+x.val,0)+EM.reduce((a,x)=>a+x.imp,0),bM=XM.filter(x=>spTipo(x)==='ballo').reduce((a,x)=>a+x.imp,0),vM=XM.filter(x=>spTipo(x)==='vita').reduce((a,x)=>a+x.imp,0);
@@ -6344,11 +6345,25 @@ document.body.addEventListener('click',e=>{const st=e.target.closest('[data-st]'
   if(st)spT=st.dataset.st;if(sp)spP=sp.dataset.sp;S.soldiUlt={tipo:spT,pag:spP};
   document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===spT));
   document.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===spP))});
-document.body.addEventListener('click',e=>{if(!e.target.closest('[data-wedit]'))return;const sl=saldo()||{c:'',k:''},h=$('wHero'),v=x=>x===''?'':Math.round(x*100)/100;
-  h.innerHTML=`<form id="fWal" style="grid-template-columns:1fr 1fr;gap:10px"><div class="w" style="font-weight:800;font-size:17px">Quanto hai adesso?</div><label>💶 Contanti<input id="wC" type="number" step="any" inputmode="decimal" value="${v(sl.c)}" required></label><label>💳 Carte<input id="wK" type="number" step="any" inputmode="decimal" value="${v(sl.k)}" required></label><p class="meta w" style="margin:0;font-size:13px">Da qui in poi le lezioni si aggiungono e le spese si scalano da sole.</p><button class="btn w">Salva</button></form>`;
-  $('wC').focus();$('fWal').onsubmit=ev=>{ev.preventDefault();off();S.soldi={contanti:+$('wC').value||0,carte:+$('wK').value||0,set:Date.now(),dal:today()};save();fatto()}});
+// importi: accetta virgola o punto (720,50 · 720.50 · 1.234,50) e li trasforma prima di salvare
+function numIt(v){v=String(v==null?'':v).replace(/[€\s]/g,'');if(v==='')return'';
+  if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');
+  return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?String(+v):null}
+const isDec=x=>x&&x.dataset&&x.dataset.dec!=null;
+document.addEventListener('change',e=>{if(isDec(e.target)){const n=numIt(e.target.value);if(n!=null)e.target.value=n}},true);
+document.addEventListener('submit',e=>{for(const x of e.target.querySelectorAll('[data-dec]')){const n=numIt(x.value);if(n==null||(+n<0&&x.dataset.dec!=='neg')){e.preventDefault();e.stopImmediatePropagation();x.focus();fatto('Importo non valido: scrivi per esempio 720,50');return}x.value=n}},true);
+// saldo contanti e carte: finestrella, col cursore sull'importo toccato
+function walOpen(k){let o=$('walOv');if(!o){o=document.createElement('div');o.id='walOv';o.className='fabov';document.body.appendChild(o)}
+  const sl=saldo()||{c:'',k:''},v=x=>x===''?'':String(Math.round(x*100)/100).replace('.',',');
+  o.hidden=false;o.innerHTML=`<div class="fabsh" role="dialog" aria-label="Quanto hai adesso"><h3 style="margin:0 0 4px">Quanto hai adesso?</h3><p class="meta" style="margin:0 0 10px;font-size:13px">Scrivi gli importi veri di oggi. Da qui in poi le lezioni si aggiungono e le spese si scalano da sole.</p>
+  <form id="fWal" style="display:block"><label>Contanti (€)<input id="wC" type="text" data-dec="neg" inputmode="decimal" autocomplete="off" value="${v(sl.c)}" required style="font-size:20px;font-weight:700"></label><label>Carte (€)<input id="wK" type="text" data-dec="neg" inputmode="decimal" autocomplete="off" value="${v(sl.k)}" required style="font-size:20px;font-weight:700"></label><button class="btn" style="width:100%">Salva</button></form>
+  <button type="button" class="btn alt" data-walx style="width:100%;margin-top:8px">Annulla</button></div>`;
+  const i=$(k==='k'?'wK':'wC');i.focus();i.select();
+  $('fWal').onsubmit=ev=>{ev.preventDefault();off();S.soldi={contanti:+$('wC').value||0,carte:+$('wK').value||0,set:Date.now(),dal:today()};save();walClose();rSoldi();fatto('Saldo aggiornato ✓')}}
+function walClose(){const o=$('walOv');if(o){o.hidden=true;o.innerHTML=''}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-wedit]');if(b){walOpen(b.dataset.wedit);return}if(t.closest('[data-walx]')||t.id==='walOv')walClose()});
 document.body.addEventListener('click',e=>{if(!e.target.closest('[data-tar]'))return;const l=$('tarLine');
-  l.innerHTML=`<form id="fTar" style="grid-template-columns:1fr 1fr auto;gap:8px;align-items:end"><label>Singola (€)<input id="tB" type="number" min="0" step="any" inputmode="numeric" value="${tarBase()}" required></label><label>In due (€)<input id="tN" type="number" min="0" step="any" inputmode="numeric" value="${tarNota()}" required></label><button class="btn">OK</button></form>`;
+  l.innerHTML=`<form id="fTar" style="grid-template-columns:1fr 1fr auto;gap:8px;align-items:end"><label>Singola (€)<input id="tB" type="text" data-dec inputmode="decimal" autocomplete="off" value="${tarBase()}" required></label><label>In due (€)<input id="tN" type="text" data-dec inputmode="decimal" autocomplete="off" value="${tarNota()}" required></label><button class="btn">OK</button></form>`;
   $('fTar').onsubmit=ev=>{ev.preventDefault();off();S.tariffe={base:+$('tB').value||0,nota:+$('tN').value||0};save();fatto()}});
 function rTeach(){
   const t=today(),W=workFor(t),np=W.reduce((s,w)=>s+(w.private||[]).length,0);
