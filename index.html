@@ -263,6 +263,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <button data-menu="agenda">Agenda completa <span class="meta" style="padding:0">›</span></button>
   <button data-menu="spese">Area privata <span class="meta" style="padding:0">spese ed entrate</span></button>
   <button data-menu="coach">Analisi della stagione <span class="meta" style="padding:0">›</span></button>
+  <div class="meta" style="font-size:12px" id="verLbl">Versione 30 dic · 11:30</div>
   <button type="button" data-menu="semp">Semplifica le schermate <span class="meta" style="padding:0">scegli cosa vedere</span></button>
   <button data-menu="libera" id="menuArch">Libera spazio <span class="meta" style="padding:0">(sposta in archivio gli anni passati)</span></button>
   <button data-menu="badge">Pallino sull'icona <span class="meta" style="padding:0" id="menuBadge"></span></button>
@@ -1477,13 +1478,30 @@ let S=demo();
 let store=null,lsKey='ilmioballo.anon';
 try{const l=localStorage.getItem(lsKey);if(l)S=JSON.parse(l)}catch(e){}
 
-let saveT;
+let saveT,booted=false,saveErr='';
+// ogni salvataggio ha un'ora (S.upd). Il telefono ricorda cosa non è ancora arrivato online, così non si perde niente.
+const mGet=()=>{try{return JSON.parse(localStorage.getItem(lsKey+'.m')||'{}')||{}}catch(e){return{}}};
+const mSet=o=>{try{localStorage.setItem(lsKey+'.m',JSON.stringify(Object.assign(mGet(),o)))}catch(e){}};
+function stTxt(t){const e=$('saveState');if(e)e.textContent=t}
+function flush(){clearTimeout(saveT);saveT=null;if(!store||!booted||S.demo)return Promise.resolve(false);memAvviso();const u=S.upd||0;mSet({sent:u});
+  const p=put(store,S,'stato').then(ok=>{if(ok){const m=mGet();if((m.dirty||0)<=u)mSet({sync:u,sent:u,dirty:0});else mSet({sync:u});stTxt('Salvato nel tuo account.')}else stTxt('⚠️ Non salvato online'+(saveErr?' ('+saveErr+')':'')+': resta su questo telefono e riprovo.');return ok});
+  pubVetrina();pubDisp();return p}
 function save(){
+  if(!S.demo){S.upd=Math.max(Date.now(),(S.upd||0)+1);mSet({dirty:S.upd})}
   try{localStorage.setItem(lsKey,JSON.stringify(S))}catch(e){}
-  clearTimeout(saveT);
-  saveT=setTimeout(()=>{if(!store)return;memAvviso();put(store,S,'stato').then(ok=>{$('saveState').textContent=ok?'Salvato nel tuo account.':'Salvato solo su questo dispositivo.'});pubVetrina();pubDisp()},600);
+  clearTimeout(saveT);saveT=setTimeout(flush,400);
   render();
 }
+// sceglie la copia giusta fra telefono e online: vince il telefono solo se ha modifiche mai arrivate e online non è cambiato nulla nel frattempo
+async function syncPull(first){const st=store;if(!st)return;const snap=await st.get();if(st!==store)return;const v=snap.exists?snap.data():null,m=mGet();
+  if(!v||!v.gare){if(first){booted=true;await flush()}return}
+  const ru=v.upd||0,mine=m.dirty&&!S.demo&&(ru===m.sync||(m.sent&&ru===m.sent));booted=true;
+  if(mine){flush();return}
+  if(first||ru!==(m.sync||0)){S=JSON.parse(JSON.stringify(v));norm();try{localStorage.setItem(lsKey,JSON.stringify(S))}catch(e){}mSet({sync:ru,sent:0,dirty:0});if(!first)render()}}
+document.addEventListener('visibilitychange',()=>{if(!store)return;if(document.hidden){if(saveT||mGet().dirty)flush();return}
+  if(!booted)return;if(mGet().dirty){flush();return}const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;syncPull(false).then(()=>{if(curSec==='spese')rSoldi()}).catch(()=>{})});
+addEventListener('pagehide',()=>{if(saveT)flush()});
+addEventListener('online',()=>{if(store&&booted&&mGet().dirty)flush()});
 const rel=g=>g.tot>1?Math.round((1-(g.pos-1)/(g.tot-1))*100):100;
 const byDate=(a,b)=>a.data<b.data?-1:a.data>b.data?1:0;
 
@@ -1675,7 +1693,7 @@ const W={};
 function put(ref,data,key){
   const w=W[key]||(W[key]={last:null,next:null,chain:Promise.resolve(true)});
   w.next=JSON.stringify(data);
-  w.chain=w.chain.then(async()=>{const n=w.next;if(n===w.last)return true;try{await ref.set(JSON.parse(n));w.last=n;return true}catch(e){return false}});
+  w.chain=w.chain.then(async()=>{const n=w.next;if(n===w.last)return true;try{await ref.set(JSON.parse(n));w.last=n;saveErr='';return true}catch(e){saveErr=String(e&&e.code||'errore');return false}});
   return w.chain;
 }
 const jsonOf=t=>{const m=t.match(/[\[{][\s\S]*[\]}]/);return JSON.parse(m?m[0]:t)};
@@ -6240,13 +6258,15 @@ function lezVal(p,l){return p.due?tarNota():isOnline(p,l)?(+S.prezzoOn||tarBase(
 const pagDef=(p,l)=>isOnline(p,l)?'carta':'contanti',pagOf=(p,l)=>p.pag||pagDef(p,l);
 function lezioni(da,a){const out=[];S.lavoro.forEach(l=>{if(l.skip||l.data<da||l.data>a)return;(l.private||[]).forEach(p=>out.push({data:l.data,luogo:l.luogo,nome:p.nome,ora:p.ora||'',nota:p.note||'',val:lezVal(p,l),pag:pagOf(p,l),pagT:p.pagT||0,p,l}))});return out}
 const spTipo=x=>x.tipo==='vita'?'vita':'ballo',spPag=x=>x.pag==='contanti'?'contanti':'carta';
+// quando finisce la lezione: da quel momento entra nel saldo
+function lezFine(x){const o=x.ora?toM(x.ora)+(isOnline(x.p,x.l)?DUR_ON:DUR):x.l.alle?toM(x.l.alle):1439;const d=parse(x.data);d.setHours(0,Math.min(o,1439),0,0);return +d}
 function saldo(){const W=S.soldi;if(!W)return null;const t=today(),dopo=x=>x.t?x.t>W.set:x.data>W.dal;
   // lezione: conta quando è pagata (data lezione, o momento in cui l'hai segnata pagata)
-  const L=lezioni('0000-01-01',t).filter(x=>x.pag!=='dapagare'&&(x.pagT?x.pagT>W.set:x.data>W.dal)),X=S.spese.filter(dopo),E=(S.entrate||[]).filter(dopo),sum=(A,f)=>A.filter(f).reduce((a,x)=>a+(x.val!=null?x.val:x.imp),0);
+  const L=lezioni('0000-01-01',t).filter(x=>x.pag!=='dapagare'&&(x.pagT?x.pagT>W.set:lezFine(x)<=Date.now()&&Math.max(lezFine(x),x.p.t||0)>W.set)),X=S.spese.filter(dopo),E=(S.entrate||[]).filter(dopo),sum=(A,f)=>A.filter(f).reduce((a,x)=>a+(x.val!=null?x.val:x.imp),0);
   const pr=sum(E,x=>x.tipo==='prelievo');
   const c=(+W.contanti||0)+sum(L,x=>x.pag==='contanti')+sum(E,x=>x.tipo!=='prelievo'&&x.pag==='contanti')+pr-sum(X,x=>spPag(x)==='contanti');
   const k=(+W.carte||0)+sum(L,x=>x.pag==='carta')+sum(E,x=>x.tipo!=='prelievo'&&x.pag!=='contanti')-pr-sum(X,x=>spPag(x)==='carta');
-  return{c,k,tot:c+k}}
+  return{c,k,tot:c+k,nL:L.length,vL:sum(L,()=>true),vX:sum(X,()=>true),vE:sum(E,x=>x.tipo!=='prelievo')}}
 let spT=null,spP=null,spM='spesa';
 function rMode(){document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===spM));
   $('stGrp').hidden=spM!=='spesa';$('spGrp').hidden=spM==='prelievo';$('manDet').hidden=spM!=='spesa';
@@ -6303,7 +6323,7 @@ function rSoldi(){if(!$('wHero'))return;rRic();const t=today(),m0=t.slice(0,8)+'
   const neg=v=>v<0?'color:#B81E25':'';
   $('wHero').innerHTML=sl?`<div class="meta" style="margin:0">Hai in tutto</div><div class="big num" style="${neg(sl.tot)}">${esc(eur(sl.tot))}</div>
     <div class="wt"><button type="button" data-wedit="c"><span>💶 Contanti</span><b class="num" style="${neg(sl.c)}">${esc(eur(sl.c))}</b></button><button type="button" data-wedit="k"><span>💳 Carte</span><b class="num" style="${neg(sl.k)}">${esc(eur(sl.k))}</b></button></div>
-    <div class="meta" style="margin-top:8px;font-size:13px">Lezioni e spese si aggiornano da sole · tocca un importo per correggerlo</div>`
+    <div class="meta" style="margin-top:8px;font-size:13px">${sl.nL||sl.vX||sl.vE?`Dall'ultima correzione: ${[sl.nL?`+${esc(eur(sl.vL))} da ${sl.nL} privat${sl.nL===1?'a':'e'}`:'',sl.vE?`+${esc(eur(sl.vE))} altre entrate`:'',sl.vX?`−${esc(eur(sl.vX))} spese`:''].filter(Boolean).join(' · ')}. `:''}Le private entrano quando la lezione finisce, se non sono «da incassare». Tocca un importo per correggerlo.</div>`
     :`<div style="font-weight:800;font-size:18px">Quanto hai adesso?</div><div class="meta" style="margin:2px 0 10px">Scrivi una volta contanti e carte: poi le lezioni si aggiungono e le spese si scalano da sole.</div><button class="btn" type="button" data-wedit style="width:100%">Inserisci contanti e carte</button>`;
   const LM=lezioni(m0,t),XM=S.spese.filter(x=>x.data>=m0&&x.data<=t),EM=(S.entrate||[]).filter(x=>x.tipo!=='prelievo'&&x.data>=m0&&x.data<=t),eM=LM.filter(x=>x.pag!=='dapagare').reduce((a,x)=>a+x.val,0)+EM.reduce((a,x)=>a+x.imp,0),bM=XM.filter(x=>spTipo(x)==='ballo').reduce((a,x)=>a+x.imp,0),vM=XM.filter(x=>spTipo(x)==='vita').reduce((a,x)=>a+x.imp,0);
   const mn=parse(t).toLocaleDateString('it-IT',{month:'long'}),ms=parse(t).toLocaleDateString('it-IT',{month:'short'}).replace('.','');
@@ -6397,7 +6417,7 @@ function rTeach(){
   rLock();
 }
 document.body.addEventListener('submit',e=>{const f=e.target.closest('[data-addp]');if(!f)return;e.preventDefault();off();const[d,luogo]=f.dataset.addp.split('|');
-  const l=ensureDay(d,luogo,f.dataset.dalle,f.dataset.alle);l.private.push({nome:f.n.value.trim().slice(0,60),ora:f.o.value||''});save();fatto()});
+  const l=ensureDay(d,luogo,f.dataset.dalle,f.dataset.alle);l.private.push({nome:f.n.value.trim().slice(0,60),ora:f.o.value||'',t:Date.now()});save();fatto()});
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-pnote]');if(!b)return;const[k,n,o]=b.dataset.pnote.split('#'),[d,luogo]=k.split('|'),nome=decodeURIComponent(n);
   const l=S.lavoro.find(x=>x.data===d&&x.luogo===luogo),pv=l&&l.private.find(x=>x.nome===nome&&(x.ora||'')===o);if(!pv)return;
   const sp=b.parentElement;sp.innerHTML=`${esc(pv.nome)}<form data-pnf style="display:flex;gap:6px;margin-top:4px"><input name="t" value="${esc(pv.note||'')}" placeholder="nota per te" aria-label="Nota lezione" style="min-height:38px;padding:6px 10px;font-size:14px;min-width:0;flex:1"><button class="btn alt" style="min-height:38px;padding:4px 10px">OK</button></form>`;
@@ -6599,7 +6619,7 @@ function salvaLavoro(list,doIt){const msg=list.flatMap(g=>conflitti(g).map(m=>(l
 function addWork(g){const d=g.data,luogo=g.luogo.trim();if(!luogo)return;
   if(g.fisso){if(!S.lavoroFissi.some(f=>f.gg===dow(d)&&f.luogo.toLowerCase()===luogo.toLowerCase()))S.lavoroFissi.push({id:uid(),gg:dow(d),luogo,dalle:g.dalle,alle:g.alle});if(!g.private.length)return}
   const l=ensureDay(d,luogo,g.dalle,g.alle);if(g.dalle)l.dalle=g.dalle;if(g.alle)l.alle=g.alle;
-  g.private.forEach(p=>{if(!l.private.some(x=>x.nome.toLowerCase()===p.nome.toLowerCase()&&x.ora===p.ora))l.private.push(p)})}
+  g.private.forEach(p=>{if(!l.private.some(x=>x.nome.toLowerCase()===p.nome.toLowerCase()&&x.ora===p.ora))l.private.push(Object.assign(p,{t:Date.now()}))})}
 let wFound=[];
 $('fW').onsubmit=async e=>{e.preventDefault();const txt=$('wTxt').value.trim(),o=$('wOut');if(!txt)return;o.innerHTML='<p class="meta">Sto capendo…</p>';
   try{const r=({text:JSON.stringify(BR.lavoro(txt))});
@@ -6676,18 +6696,16 @@ const ADMIN_EMAIL='paolelladomenicomail@gmail.com';
     if(!u){if(pUns)pUns();pUns=null;pCur=null;db=null;me=null;store=null;vref=null;cdoc=null;others={};spinte=[];lastV='';for(const k in W)delete W[k];lsKey='ilmioballo.anon';S=demo();render();pubEntry();return}
     if((u.email||'').toLowerCase()!==ADMIN_EMAIL){try{await auth.signOut()}catch(e){}$('auth').hidden=false;document.documentElement.classList.remove('pubgo');authMsg('Questo account non è abilitato. L\'area riservata è solo per il maestro.');return}
     $('auth').hidden=true;document.documentElement.classList.remove('pubgo');try{localStorage.setItem('ilmioballo.admin','1')}catch(e){}db=fdb;me=u.uid;names[me]=(u.displayName||'').split(' ')[0];$('menuMail').textContent=u.email||'';
-    lsKey='ilmioballo.v1.'+me;
+    lsKey='ilmioballo.v1.'+me;booted=false;
     const fresh=()=>{S={demo:true,nome:''};off();if(u.displayName)S.nome=u.displayName.split(' ')[0]};
     try{const l=localStorage.getItem(lsKey);if(l)S=JSON.parse(l);else fresh()}catch(e){fresh()}
     if(S.demo)fresh();
     norm();render();
     store=db.collection('data/users/'+me).doc('stato');vref=db.doc('vetrine/'+me);
     $('saveState').textContent='Sincronizzo…';
-    try{const snap=await store.get();
-      if(snap.exists){const v=snap.data();if(v&&v.gare){S=JSON.parse(JSON.stringify(v));norm();try{localStorage.setItem(lsKey,JSON.stringify(S))}catch(e){}}}
-      else{put(store,S,'stato')}
+    try{await syncPull(true);
       $('saveState').textContent='Dati salvati nel tuo account. Al partner arrivano solo risultati, ore, record e impegni di coppia.'}
-    catch(e){$('saveState').textContent='Offline: i dati restano sul telefono e si sincronizzano appena torni online.'}
+    catch(e){booted=true;$('saveState').textContent='Offline: i dati restano sul telefono e si sincronizzano appena torni online.'}
     let sA=[],sB=[];const mergeS=()=>{const m=new Map();[...sA,...sB].forEach(x=>m.set(x.id,x));spinte=[...m.values()].sort((a,b)=>b.t-a.t).slice(0,120);render()};
     unsubs.push(db.collection('spinte').where('a','==',me).onSnapshot(s=>{sA=s.docs.map(x=>({id:x.id,...x.data()}));mergeS()},()=>{}));
     unsubs.push(db.collection('spinte').where('da','==',me).onSnapshot(s=>{sB=s.docs.map(x=>({id:x.id,...x.data()}));mergeS();
