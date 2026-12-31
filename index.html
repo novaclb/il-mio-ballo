@@ -89,6 +89,7 @@ input[type=checkbox],input[type=radio]{accent-color:#0A0A0A}summary{padding-top:
 .qchip,[data-obis],[data-obsug]{min-height:36px!important}
 .budm{display:block;margin:2px 0 0 auto;min-height:36px!important;padding:4px 6px!important;font-size:14px}
 #walOv,#budOv{align-items:flex-start;padding:calc(70px + env(safe-area-inset-top)) 12px 0}#walOv .fabsh,#budOv .fabsh{border-radius:22px;padding-bottom:14px}
+.swb{background:none;border:0;padding:6px 2px;min-height:36px;font:inherit;font-weight:700;font-family:var(--fd);white-space:nowrap;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:#CFC7B8}.swb.pl{color:#0f8a5f}
 </style>
 </head>
 <body>
@@ -263,7 +264,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <button data-menu="agenda">Agenda completa <span class="meta" style="padding:0">›</span></button>
   <button data-menu="spese">Area privata <span class="meta" style="padding:0">spese ed entrate</span></button>
   <button data-menu="coach">Analisi della stagione <span class="meta" style="padding:0">›</span></button>
-  <div class="meta" style="font-size:12px" id="verLbl">Versione 30 dic · 11:30</div>
+  <div class="meta" style="font-size:12px" id="verLbl">Versione 31 dic · 18:45</div>
   <button type="button" data-menu="semp">Semplifica le schermate <span class="meta" style="padding:0">scegli cosa vedere</span></button>
   <button data-menu="libera" id="menuArch">Libera spazio <span class="meta" style="padding:0">(sposta in archivio gli anni passati)</span></button>
   <button data-menu="badge">Pallino sull'icona <span class="meta" style="padding:0" id="menuBadge"></span></button>
@@ -1588,10 +1589,16 @@ function parseSpese(txt){const out=[],AM=/€\s*\d|\d+(?:[.,]\d{1,2})?\s*(?:€|
     const g=S.gare.find(g=>words.some(w=>!stop.test(w)&&(`${g.nome} ${g.citta||''}`.toLowerCase().includes(w))));
     out.push({id:uid(),t:Date.now()+out.length,data,imp,cat:spT==='vita'?'Vita':cat,gara:spT==='vita'?'':(g?g.id:''),note:(note||(spT==='vita'?'Spesa':cat)).slice(0,120),tipo:spT||'ballo',pag:spP||'carta'})});
   return out}
-$('fSq').onsubmit=e=>{e.preventDefault();let v=$('sqTxt').value;if(spM==='prelievo'&&/^\s*\d+(?:[.,]\d+)?\s*$/.test(v))v+=' €';const L=parseSpese(v),o=$('sqOut');
-  if(spM!=='spesa'&&L.length){off();const pre=spM==='prelievo';L.forEach(x=>S.entrate.push({id:x.id,t:x.t,data:x.data,imp:x.imp,note:pre?'Prelievo':x.note,tipo:pre?'prelievo':'entrata',pag:pre?'':(spP==='contanti'?'contanti':'carta')}));$('sqTxt').value='';save();
+// riconosce un'entrata anche se è selezionato «Spesa»: «+50 regalo papà», «50 € che mi ha dato nonna», «rimborso 20 €»
+const isEntr=n=>/^\s*\+/.test(n)||/\bmi\s+(ha|hanno|h?a)\s+(\w+\s+)?(dato|fatto|regalato|mandato|pagato|rimborsato|restituito|ridato)|\bregalat[oi]\s+da\b|\bregalo\s+(di|da|del|della|dei)\s+(pap|mamm|nonn|zi[oa]|suocer|compleanno|natale)|\bregalo\s+(pap|mamm|nonn|zi[oa]\b|suocer)|\bho\s+(ricevuto|incassato|guadagnato)|^\s*(rimborso|stipendio|entrata|incasso|vincita|ricevut[oi])\b/i.test(n);
+const conEuro=v=>{if(/€|euro?\b/i.test(v))return v;const N=v.match(/\d+(?:[.,]\d+)*/g)||[];return N.length===1&&!/\d\s*(\/|gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)/i.test(v)?v.replace(N[0],N[0]+' €'):v};
+$('fSq').onsubmit=e=>{e.preventDefault();const v=conEuro($('sqTxt').value),o=$('sqOut');let L=parseSpese(v);const pulisci=x=>{x.note=x.note.replace(/^\s*\+?\s*(di\s+(?=r[ae]gal))?/i,'').trim();if(x.note)x.note=x.note[0].toUpperCase()+x.note.slice(1)};
+  if(spM==='spesa'&&L.length){const E=L.filter(x=>isEntr(x.note)||(L.length===1&&isEntr(v)));
+    if(E.length){off();L=L.filter(x=>!E.includes(x));L.forEach(pulisci);E.forEach(pulisci);E.forEach(x=>S.entrate.push({id:x.id,t:x.t,data:x.data,imp:x.imp,note:x.note||'Entrata',tipo:'entrata',pag:spP==='contanti'?'contanti':'carta'}));S.spese.push(...L);$('sqTxt').value='';save();
+      o.innerHTML=E.map(x=>`<div>✓ ${esc(x.note||'Entrata')} · <b style="color:#0f8a5f">+${esc(eur(x.imp))}</b> <span class="meta">entrata · ${spP==='contanti'?'contanti':'carta'}</span></div>`).join('')+L.map(x=>`<div>✓ ${esc(x.note)} · <b>−${esc(eur(x.imp))}</b></div>`).join('');fatto('Aggiunta come entrata ✓');return}}
+  if(spM!=='spesa'&&L.length){off();const pre=spM==='prelievo';if(!pre)L.forEach(x=>{pulisci(x);x.note=x.note||'Entrata'});L.forEach(x=>S.entrate.push({id:x.id,t:x.t,data:x.data,imp:x.imp,note:pre?'Prelievo':x.note,tipo:pre?'prelievo':'entrata',pag:pre?'':(spP==='contanti'?'contanti':'carta')}));$('sqTxt').value='';save();
     o.innerHTML=L.map(x=>`<div style="color:var(--mut)">✓ ${pre?'Prelievo':esc(x.note)} · <b style="color:${pre?'var(--ink)':'#0f8a5f'}">${pre?'':'+'}${esc(eur(x.imp))}</b></div>`).join('');clearTimeout(o._t);o._t=setTimeout(()=>o.innerHTML='',6000);fatto();return}
-  if(!L.length){o.textContent='Non ho trovato l\'importo. Scrivi per esempio: "50 € iscrizione gara Roma".';return}
+  if(!L.length){o.textContent='Non ho trovato l\'importo. Scrivi per esempio: "50 € iscrizione gara Roma" oppure "+50 € regalo papà".';return}
   off();S.spese.push(...L);$('sqTxt').value='';save();
   const tot=S.spese.reduce((a,x)=>a+x.imp,0),bu=+S.budget||0;
   o.innerHTML=L.map(x=>`<div style="color:var(--mut)">✓ ${esc(x.note)} · <b style="color:var(--ink)">−${esc(eur(x.imp))}</b> <span class="meta">${x.tipo==='vita'?'vita':'ballo'} · ${x.pag==='contanti'?'contanti':'carta'}</span></div>`).join('');clearTimeout(o._t);o._t=setTimeout(()=>o.innerHTML='',6000);fatto(L.length>1?`Fatto! ${L.length} spese ✓`:'Fatto! ✓')};
@@ -6160,9 +6167,9 @@ function riepilogoPdf(Y){const M=56,Wd=595-2*M,pages=[];let ops=[],y=0;const R=S
   Object.keys(byM).sort().forEach(m=>{const v=byM[m];row(parse(`${Y}-${m}-01`).toLocaleDateString('it-IT',{month:'long'}),eurP(v.v),`${v.n} lezion${v.n===1?'e':'i'}${v.on?` (${v.on} online)`:''}`)});if(!L.length){T('Nessuna lezione.',{c:'0.45 0.45 0.5'});y-=16}
   row('Totale lezioni',eurP(tL),'',true);y-=14;
   // altre entrate
-  const E=(S.entrate||[]).filter(x=>x.tipo!=='prelievo'&&x.data>=da&&x.data<=al).sort((a,b)=>a.data<b.data?-1:1),tE=E.reduce((a,x)=>a+x.imp,0);
+  const E0=(S.entrate||[]).filter(x=>x.tipo!=='prelievo'&&x.data>=da&&x.data<=al).sort((a,b)=>a.data<b.data?-1:1),reg=x=>/\br[ae]gal|\bpap[aà](?![a-z])|\bmamma\b|\bnonn[aoi]\b/i.test(x.note||''),E=E0.filter(x=>!reg(x)),ER=E0.filter(reg),tE=E.reduce((a,x)=>a+x.imp,0);
   sec(`Altre entrate (${E.length})`);E.forEach(x=>row(parse(x.data).toLocaleDateString('it-IT'),eurP(x.imp),String(x.note||'').slice(0,50)));if(!E.length){T('Nessuna.',{c:'0.45 0.45 0.5'});y-=16}
-  row('Totale altre entrate',eurP(tE),'',true);y-=20;
+  row('Totale altre entrate',eurP(tE),'',true);if(ER.length)row('Regali di famiglia, non conteggiati',eurP(ER.reduce((a,x)=>a+x.imp,0)),'');y-=20;
   need(40);ops.push({r:[M,y-10,Wd,30],c:'0.96 0.95 0.97'});T('TOTALE ENTRATE DELL\'ANNO',{x:M+10,b:true,s:12});right(eurP(tL+tE),{b:true,s:12,x:0});y-=40;
   need(30);T(`Creato il ${parse(today()).toLocaleDateString('it-IT')} con Il mio ballo. Le lezioni online con ricevuta sono comprese anche nel totale lezioni.`,{s:8.5,c:'0.45 0.45 0.5'});
   return makePdf(pages)}
@@ -6350,12 +6357,16 @@ function rSoldi(){if(!$('wHero'))return;rRic();const t=today(),m0=t.slice(0,8)+'
   let lm='',h='';const fd=d=>parse(d).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
   M.forEach(m=>{const mm=m.data.slice(0,7);if(mm!==lm){lm=mm;const net=M.filter(y=>y.data.slice(0,7)===mm).reduce((a,y)=>a+(y.k==='l'?y.x.val:y.k==='e'?y.x.imp:y.k==='p'?0:-y.x.imp),0);h+=`<div class="smon"><span>${esc(parse(mm+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</span><span class="${net>=0?'pl':''}">${net>=0?'+':'−'}${esc(eur(Math.abs(net)))}</span></div>`}
     if(m.k==='l')h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600">Lezioni · ${esc(m.x.luogo)}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:#0f8a5f"></i>${esc(fd(m.data))} · ${m.x.n} lezion${m.x.n===1?'e':'i'} · ${/^online$/i.test(m.x.luogo)?'💳':'💶'}</div></div><b class="num pl" style="white-space:nowrap">+${esc(eur(m.x.val))}</b><span style="width:28px"></span></div>`;
-    else if(m.k==='e'||m.k==='p'){const x=m.x,e=m.k==='e';h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(e?(x.note||'Entrata'):'Prelievo')}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:${e?'#0f8a5f':'#9aa3ad'}"></i>${e?(x.rid?'🔁 Fissa':'Entrata'):'💳 → 💶'} · ${esc(fd(x.data))}${e?' · '+(x.pag==='contanti'?'💶':'💳'):''}</div></div><b class="num ${e?'pl':''}" style="white-space:nowrap;${e?'':'color:var(--mut)'}">${e?'+':''}${esc(eur(x.imp))}</b><button class="x" data-del="entrate:${x.id}" aria-label="Elimina">×</button></div>`}
-    else{const x=m.x,v=spTipo(x)==='vita';h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(x.note||x.cat)}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:${v?'#7a8aa0':'var(--ruby)'}"></i>${x.rid?'🔁 ':''}${v?'Vita':'Ballo'} · ${esc(fd(x.data))} · ${spPag(x)==='contanti'?'💶':'💳'}</div></div><b class="num" style="white-space:nowrap">−${esc(eur(x.imp))}</b><button class="x" data-del="spese:${x.id}" aria-label="Elimina spesa">×</button></div>`}});
+    else if(m.k==='e'||m.k==='p'){const x=m.x,e=m.k==='e';h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(e?(x.note||'Entrata'):'Prelievo')}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:${e?'#0f8a5f':'#9aa3ad'}"></i>${e?(x.rid?'🔁 Fissa':'Entrata'):'💳 → 💶'} · ${esc(fd(x.data))}${e?' · '+(x.pag==='contanti'?'💶':'💳'):''}</div></div>${e?`<button type="button" class="num pl swb" data-swap="entrate:${x.id}" aria-label="Cambia in spesa">+${esc(eur(x.imp))}</button>`:`<b class="num" style="white-space:nowrap;color:var(--mut)">${esc(eur(x.imp))}</b>`}<button class="x" data-del="entrate:${x.id}" aria-label="Elimina">×</button></div>`}
+    else{const x=m.x,v=spTipo(x)==='vita';h+=`<div class="srow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(x.note||x.cat)}</div><div class="meta" style="font-size:13px"><i class="dot" style="background:${v?'#7a8aa0':'var(--ruby)'}"></i>${x.rid?'🔁 ':''}${v?'Vita':'Ballo'} · ${esc(fd(x.data))} · ${spPag(x)==='contanti'?'💶':'💳'}</div></div><button type="button" class="num swb" data-swap="spese:${x.id}" aria-label="Cambia in entrata">−${esc(eur(x.imp))}</button><button class="x" data-del="spese:${x.id}" aria-label="Elimina spesa">×</button></div>`}});
+  if(M.some(m=>m.k!=='l'))h='<p class="meta" style="margin:4px 0 0;font-size:13px">Segno sbagliato? Tocca l\'importo per passare da spesa a entrata.</p>'+h;
   $('sList').innerHTML=h||'<p class="meta" style="margin:6px 0 0">Ancora nessun movimento.</p>';
   $('speseTitle').textContent='Budget';$('riepB').dataset.riep=new Date().getFullYear();
 }
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;spM=b.dataset.sm;if(spM==='prelievo')spP='carta';rMode();$('sqTxt').focus()});
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-swap]');if(!b)return;const[k,id]=b.dataset.swap.split(':'),x=(S[k]||[]).find(y=>y.id===id);if(!x)return;const sp=k==='spese';
+  showConfirm(`${x.note||x.cat||'Movimento'} · ${eur(x.imp)}\n\n${sp?'È una spesa. La trasformo in entrata?':'È un\'entrata. La trasformo in spesa?'} Il saldo si corregge da solo.`,()=>{off();S[k]=S[k].filter(y=>y.id!==id);const c={id:x.id,t:x.t||0,data:x.data,imp:x.imp,note:String(x.note||x.cat||'').replace(/^\s*\+\s*/,''),pag:x.pag==='contanti'?'contanti':'carta'};if(x.rid)c.rid=x.rid;
+    if(sp)S.entrate.push(Object.assign(c,{tipo:'entrata'}));else S.spese.push(Object.assign(c,{tipo:'vita',cat:'Vita',gara:''}));save();rSoldi();fatto('Corretto ✓')},sp?'È un\'entrata':'È una spesa')});
 function findPriv(k){const[dl,n,o]=k.split('#'),[d,luogo]=dl.split('|'),nome=decodeURIComponent(n),l=S.lavoro.find(x=>x.data===d&&x.luogo===luogo);return l&&l.private.find(x=>x.nome===nome&&(x.ora||'')===o)}
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-pdue]');if(!b)return;const pv=findPriv(b.dataset.pdue);if(!pv)return;off();if(pv.due)delete pv.due;else pv.due=true;save();fatto(pv.due?`In due · ${eur(tarNota())} ✓`:`Singola · ${eur(tarBase())} ✓`)});
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-paid]');if(!b)return;const v=b.dataset.paid,i=v.lastIndexOf('|'),pv=findPriv(v.slice(0,i));if(!pv)return;off();pv.pag=v.slice(i+1);pv.pagT=Date.now();save();fatto('Pagata ✓')});
