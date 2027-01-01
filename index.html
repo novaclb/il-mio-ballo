@@ -103,6 +103,7 @@ input[type=checkbox],input[type=radio]{accent-color:#0A0A0A}summary{padding-top:
 .elhf{position:absolute;right:-22px;top:10px;width:180px;opacity:.96}.elhf svg line[stroke="#1B1B1D"]{stroke:#C8A55E}.elhf svg>line{stroke:#4a4030}
 .eltag{display:inline-block;background:linear-gradient(135deg,#E3CF9F,#C8A55E);color:#1b1508;font-weight:700;font-size:12.5px;border-radius:99px;padding:5px 12px}
 .elwk{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(227,207,159,.22)}.elwk b{display:block;font-size:17px;color:#E3CF9F}.elwk span{font-size:12.5px;color:#CFC7B8}.eldots{display:flex;gap:7px}.eldots i{width:14px;height:14px;border-radius:50%;border:2px solid #8a7340}.eldots i.on{background:#C8A55E;border-color:#C8A55E}
+.pvsh>[data-pvx],.fabsh>[data-semx]{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px 6px rgba(242,238,230,.92)}
 .elnr{display:flex;align-items:center;justify-content:center;gap:18px}.elnr button{width:52px;height:52px;border-radius:50%;border:1px solid #CDBE9C;background:#fff;font-size:26px;color:#1C1C1E;padding:0}.elhalt{background:none;border:0;min-height:42px;font:600 14.5px 'DM Sans',sans-serif;color:#7A5E26;text-decoration:underline;text-underline-offset:3px;padding:0 12px}
 .elte{display:inline!important;font-size:13.5px!important;color:#7A5E26}.elpb{height:8px;border-radius:9px;background:#E6DFD0;overflow:hidden;margin:6px 0}.elpb i{display:block;height:100%;background:linear-gradient(90deg,#C8A55E,#8C6D2C)}.elpr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-top:1px solid #EEE6D6}.elpr b{white-space:nowrap;margin:0!important}.elpr .up,.elpd.up{color:#0B6B49}.elmio summary{list-style:none;cursor:pointer}.elmio summary::-webkit-details-marker{display:none}.elpa{border-top:1px solid var(--line);padding:10px 0}.elpa>summary{list-style:none;cursor:pointer}.elpa>summary::-webkit-details-marker{display:none}.elpt{display:flex;justify-content:space-between;gap:8px;font-size:15px}.elpd{font-weight:700;color:#5E594F;white-space:nowrap}
 .eldays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.eldays button{min-height:60px;border:1px solid #E3DBCB;border-radius:16px;background:#fff;font-family:inherit;color:#1C1C1E;padding:6px 4px}.eldays span{display:block;font-size:12.5px;color:#5E594F}.eldays b{font-size:15.5px}.eldays [aria-pressed=true]{background:#0A0A0A;border-color:#C8A55E;color:#E3CF9F}.eldays [aria-pressed=true] span{color:#CFC7B8}
@@ -307,7 +308,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ruby);outline-of
   <button data-menu="agenda">Agenda completa <span class="meta" style="padding:0">›</span></button>
   <button data-menu="spese">Area privata <span class="meta" style="padding:0">spese ed entrate</span></button>
   <button data-menu="coach">Analisi della stagione <span class="meta" style="padding:0">›</span></button>
-  <div class="meta" style="font-size:12px" id="verLbl">Versione 1 gen · Elite su misura</div>
+  <div class="meta" style="font-size:12px" id="verLbl">Versione 1 gen · Fluida</div>
   <button type="button" data-menu="semp">Semplifica le schermate <span class="meta" style="padding:0">scegli cosa vedere</span></button>
   <button data-menu="libera" id="menuArch">Libera spazio <span class="meta" style="padding:0">(sposta in archivio gli anni passati)</span></button>
   <button data-menu="badge">Pallino sull'icona <span class="meta" style="padding:0" id="menuBadge"></span></button>
@@ -3564,7 +3565,7 @@ const elThumb=(k,o)=>{const A=ELA[k],i={kick:2,kvel:2,cint:0,aff:2,rem:1,pman:1,
 // ===================== PIANO ELITE: musica creata dall'app (nessun brano di altri) =====================
 const EL_BPM={cha:124,jive:172,rumba:104,ritmo:120,veloce:150,samba:102,paso:122,calma:60};
 const ELM={ctx:null,src:null,gain:null,key:'',t0:0,bpm:0,buf:{},rdy:{},st:'',on:true,tok:0};
-function elSynth(C,style,bpm,bars){const q=60/bpm,out=C.createGain();out.gain.value=.8;const cp=C.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=4;out.connect(cp);cp.connect(C.destination);
+function*elSynth(C,style,bpm,bars){const q=60/bpm,out=C.createGain();out.gain.value=.8;const cp=C.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=4;out.connect(cp);cp.connect(C.destination);
   let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const nb=C.createBuffer(1,C.sampleRate,C.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=rnd()*2-1;
   const gb=C.createBuffer(1,C.sampleRate*.5|0,C.sampleRate),gd=gb.getChannelData(0),gp=C.sampleRate*.016;for(let i=0;i<gd.length;i++){const x=(i%gp)/gp;gd[i]=(rnd()*2-1)*Math.exp(-x*5)}
   const hz=m=>440*Math.pow(2,(m-69)/12),env=(t,v,a,d)=>{const g=C.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+a+d);return g};
@@ -3581,7 +3582,7 @@ function elSynth(C,style,bpm,bars){const q=60/bpm,out=C.createGain();out.gain.va
    pad=(t,M,d,v=.06)=>M.forEach(m=>{const o=C.createOscillator(),g=C.createGain();o.type='triangle';o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(.0001,t+d*1.25);o.connect(g);g.connect(out);o.start(t);o.stop(t+d*1.3)});
   const at=(b,x)=>(b*4+x)*q;
   if(style==='cha'){const CH=[[38,[62,65,69]],[43,[62,67,70]],[45,[61,64,67]],[38,[62,65,69]],[46,[62,65,70]],[43,[62,67,70]],[45,[61,64,69]],[45,[61,67,69]]];
-    for(let b=0;b<bars;b++){const[r,c]=CH[b%8],lo=c[0]-12,hi=c[0]+12;[0,1,2,3].forEach(x=>bell(at(b,x),x%2?.11:.17));
+    for(let b=0;b<bars;b++){yield;const[r,c]=CH[b%8],lo=c[0]-12,hi=c[0]+12;[0,1,2,3].forEach(x=>bell(at(b,x),x%2?.11:.17));
       [0,2].forEach(x=>{guiro(at(b,x),q*.62);guiro(at(b,x+1),q*.16,.13);guiro(at(b,x+1.5),q*.16,.13)});
       slap(at(b,1),.26);[0,.5,1.5,2,2.5].forEach(x=>conga(at(b,x),x===2?150:205,.13,.07));conga(at(b,3),196,.42,.24);conga(at(b,3.5),b%2?148:196,.42,.24);if(b%2===0)conga(at(b,2.5),148,.3,.2);
       kick(at(b,0),.34);bass(at(b,0),r,q*.9);bass(at(b,1.5),r+7>50?r-5:r+7,q*.8);bass(at(b,3),r+12>54?r:r+12,q*.9,.42);
@@ -3589,11 +3590,11 @@ function elSynth(C,style,bpm,bars){const q=60/bpm,out=C.createGain();out.gain.va
       if(b%4===3){[[0,81],[.5,79],[1,77],[2,76],[3,74],[3.5,76]].forEach(([x,m])=>flt(at(b,x),m,q*.42,.1))}if(b%4===1)[[1,74],[1.5,77],[2,79]].forEach(([x,m])=>flt(at(b,x),m,x===2?q*1.4:q*.42,.085));
       if(b%8===7)[3,3.25,3.5,3.75].forEach((x,i)=>snare(at(b,x),.1+.03*i))}}
   if(style==='rumba'){const CH=[[45,[57,60,64,69]],[41,[57,60,65,69]],[43,[59,62,67,71]],[40,[56,59,64,68]],[45,[57,60,64,69]],[38,[57,62,65,69]],[40,[56,59,62,68]],[45,[57,60,64,72]]],ME=[[[1,76,2.6]],[[0,77,1],[1,76,.9],[2,72,1.8]],[[1,74,2.6]],[[0,76,1],[1,74,.9],[2,71,1.8]],[[1,72,1.4],[2.5,76,1.3]],[[0,81,1.8],[2,77,1.8]],[[0,76,1],[1,74,1],[2,71,1.6]],[[0,69,3.2]]];
-    for(let b=0;b<bars;b++){const[r,c]=CH[b%8];for(let i=0;i<8;i++)mar(at(b,i/2),i%2?.05:.1);
+    for(let b=0;b<bars;b++){yield;const[r,c]=CH[b%8];for(let i=0;i<8;i++)mar(at(b,i/2),i%2?.05:.1);
       (b%2?[1,2]:[0,1.5,3]).forEach(x=>clave(at(b,x),.15));[[.5,c[1]],[1,c[2]],[1.5,c[3]],[2,c[2]],[2.5,c[1]],[3,c[2]],[3.5,c[3]]].forEach(([x,m])=>gtr(at(b,x),m,.12));gtr(at(b,0),c[0],.16,1);
       conga(at(b,0),200,.14,.08);slap(at(b,1),.16);conga(at(b,2),150,.14,.1);conga(at(b,3),190,.36,.26);conga(at(b,3.5),b%2?145:190,.34,.26);
       bass(at(b,0),r,q*1.7,.5);bass(at(b,2),r+7>50?r-5:r+7,q*.9,.38);bass(at(b,3),r,q*.9,.42);pad(at(b,0),c.slice(1),q*4,.022);ME[b%8].forEach(([x,m,d])=>flt(at(b,x),m,d*q*.95,.09))}}
-  if(style==='jive'){const CH=[0,5,0,0,5,5,0,0,7,5,0,7],sw=.66;for(let b=0;b<bars;b++){const k=CH[b%12],r=36+k,c=[60+k,64+k,67+k,70+k].map(m=>m>71?m-12:m);
+  if(style==='jive'){const CH=[0,5,0,0,5,5,0,0,7,5,0,7],sw=.66;for(let b=0;b<bars;b++){yield;const k=CH[b%12],r=36+k,c=[60+k,64+k,67+k,70+k].map(m=>m>71?m-12:m);
       [0,1,2,3].forEach(x=>{noi(at(b,x),x%2?.085:.06,.001,.2,'highpass',6200);if(x%2)noi(at(b,x+sw),.05,.001,.12,'highpass',6200)});kick(at(b,0),.5);kick(at(b,2),.45);if(b%4===3)kick(at(b,2+sw),.35);snare(at(b,1),.27);snare(at(b,3),.29);
       [0,4,7,(b%2?9:10)].forEach((n,x)=>bass(at(b,x),r+n,q*.82,.48));
       [[0,[c[0],c[1]]],[sw,[c[2]]],[1,[c[0],c[2]]],[1+sw,[c[3]]],[2,[c[0],c[1]]],[2+sw,[c[2]]],[3,[c[1],c[2]]]].forEach(([x,M])=>pno(at(b,x),M,.15,.085));
@@ -3601,23 +3602,26 @@ function elSynth(C,style,bpm,bars){const q=60/bpm,out=C.createGain();out.gain.va
       if(b%12===11)[2,2+sw,3,3+sw].forEach(x=>snare(at(b,x),.2))}}
   if(style==='samba'){const CH=[[48,[60,64,67,69]],[45,[61,64,67,69]],[50,[60,62,65,69]],[43,[59,62,65,67]],[48,[60,64,67,71]],[41,[60,65,69,72]],[50,[60,62,65,69]],[43,[59,62,65,67]]];
     const TB=[0,.5,.75,1.25,1.75,2,2.5,3,3.25,3.75],ME=[[[0,76,.6],[.75,79,.4],[1.5,76,.4],[2,74,.9]],[[.5,73,.4],[1.25,76,.4],[2,79,1.4]],[[0,77,.6],[.75,81,.4],[1.5,77,.4],[2,74,1]],[[.5,74,.4],[1.25,77,.4],[2,71,1.4]]];
-    for(let b=0;b<bars;b++){const[r,c]=CH[b%8];for(let i=0;i<16;i++){const g=i%4;mar(at(b,i/4+(g===1?.03:g===3?-.02:0)),[.12,.045,.06,.1][g])}[0,2].forEach(x=>{osc('sine',78,at(b,x),.3,.004,.18,60);osc('sine',64,at(b,x+1),.75,.004,.34,48)});
+    for(let b=0;b<bars;b++){yield;const[r,c]=CH[b%8];for(let i=0;i<16;i++){const g=i%4;mar(at(b,i/4+(g===1?.03:g===3?-.02:0)),[.12,.045,.06,.1][g])}[0,2].forEach(x=>{osc('sine',78,at(b,x),.3,.004,.18,60);osc('sine',64,at(b,x+1),.75,.004,.34,48)});
       TB.forEach(x=>rim(at(b,x),.13));[[0,1],[.75,0],[1.5,1],[2,0],[2.75,0],[3.5,1]].forEach(([x,h])=>osc('square',h?1180:880,at(b,x),.045,.001,.09,0,3200));[1.75,3.75].forEach(x=>conga(at(b,x),190,.22,.12));[1,3].forEach(x=>slap(at(b,x),.14));
       bass(at(b,0),r,q*.6,.42);bass(at(b,.75),r+7>52?r-5:r+7,q*.3,.36);bass(at(b,1),r+7>52?r-5:r+7,q*.7,.42);bass(at(b,2),r,q*.6,.42);bass(at(b,2.75),r+7>52?r-5:r+7,q*.3,.36);bass(at(b,3),r+7>52?r-5:r+7,q*.7,.42);
       [0,.75,1.5,2.25,3,3.5].forEach(x=>pno(at(b,x),c,.13,.055));if(b>=4||b%4>1)ME[b%4].forEach(([x,m,d])=>flt(at(b,x),m,d*q,.085))}}
   if(style==='paso'){const CH=[[45,[57,60,64]],[43,[55,59,62]],[41,[57,60,65]],[40,[56,59,64]],[45,[57,60,64]],[41,[57,60,65]],[40,[56,59,64]],[40,[56,59,64]]],ME=[[[0,76,.9],[1,77,.4],[1.5,76,.4],[2,74,.4],[2.5,72,.4],[3,74,.9]],[[0,74,1.4],[1.5,71,.4],[2,74,1.8]],[[0,72,.9],[1,74,.4],[1.5,72,.4],[2,69,.4],[2.5,72,.4],[3,77,.9]],[[0,76,2.4],[3,71,.4],[3.5,74,.4]],[[0,76,.4],[.5,77,.4],[1,76,.4],[1.5,74,.4],[2,72,1.8]],[[0,77,.9],[1,76,.4],[1.5,74,.4],[2,72,1.8]],[[0,71,.4],[.5,72,.4],[1,74,.4],[1.5,76,.4],[2,77,.9],[3,74,.9]],[[0,76,3]]];
     const cst=(t,v)=>{osc('triangle',1320,t,v,.001,.03);noi(t,v*.5,.001,.018,'bandpass',2000,2.5)};
-    for(let b=0;b<bars;b++){const[r,c]=CH[b%8];[0,2].forEach(x=>{kick(at(b,x),.55);bass(at(b,x),x?(r+7>50?r-5:r+7):r,q*.75,.5)});[1,3].forEach(x=>{snare(at(b,x),.17);brs(at(b,x),c,.12,.045)});[0,2].forEach(x=>[1.5,1.667,1.833].forEach(z=>snare(at(b,x+z-1),.06)));
+    for(let b=0;b<bars;b++){yield;const[r,c]=CH[b%8];[0,2].forEach(x=>{kick(at(b,x),.55);bass(at(b,x),x?(r+7>50?r-5:r+7):r,q*.75,.5)});[1,3].forEach(x=>{snare(at(b,x),.17);brs(at(b,x),c,.12,.045)});[0,2].forEach(x=>[1.5,1.667,1.833].forEach(z=>snare(at(b,x+z-1),.06)));
       [0,1,1.333,1.667,2,3,3.5].forEach(x=>cst(at(b,x),.13));ME[b%8].forEach(([x,m,d])=>brs(at(b,x),[m],d*q*.95,.13));if(b%8===7)for(let i=0;i<12;i++)snare(at(b,2+i/6),.05+.012*i);if(b%4===0)noi(at(b,0),.14,.001,.7,'highpass',5200)}}
-  if(style==='ritmo'||style==='veloce'){const CH=[[45,[57,60,64,67]],[41,[57,60,65,69]],[48,[55,60,64,67]],[43,[55,59,62,67]]];for(let b=0;b<bars;b++){const[r,c]=CH[(b>>1)%4];[0,1,2,3].forEach(x=>{kick(at(b,x),.62);hat(at(b,x+.5),.13,.07);hat(at(b,x+.25),.035);hat(at(b,x+.75),.045)});[1,3].forEach(x=>noi(at(b,x),.2,.001,.11,'bandpass',1600,.8));
+  if(style==='ritmo'||style==='veloce'){const CH=[[45,[57,60,64,67]],[41,[57,60,65,69]],[48,[55,60,64,67]],[43,[55,59,62,67]]];for(let b=0;b<bars;b++){yield;const[r,c]=CH[(b>>1)%4];[0,1,2,3].forEach(x=>{kick(at(b,x),.62);hat(at(b,x+.5),.13,.07);hat(at(b,x+.25),.035);hat(at(b,x+.75),.045)});[1,3].forEach(x=>noi(at(b,x),.2,.001,.11,'bandpass',1600,.8));
       [.5,1.5,2.5,3,3.5].forEach((x,i)=>bass(at(b,x),r-(i===3?0:12)+12-(r>47?12:0),q*.38,.4));[.75,1.5,2.75,3.5].forEach(x=>pno(at(b,x),c,.2,.05));pad(at(b,0),c,q*4,.018);if(b%4>1)[[0,76],[.75,79],[1.5,81],[2.5,79],[3.25,76]].forEach(([x,m])=>gtr(at(b,x),m,.08,.3));if(b%8===7)[3,3.25,3.5,3.75].forEach((x,i)=>snare(at(b,x),.1+.04*i))}}
-  if(style==='calma'){const CH=[[48,[60,64,67,71]],[45,[57,60,64,67]],[41,[57,60,64,65]],[43,[59,62,67,69]]];for(let b=0;b<bars;b++){const[r,c]=CH[b%4];pad(at(b,0),c,q*4,.055);pad(at(b,0),[r],q*4,.11);[[0,c[0]+12],[1,c[2]+12],[2,c[3]+12],[3,c[1]+12]].forEach(([x,m])=>gtr(at(b,x),m,.07,1.8))}}
+  if(style==='calma'){const CH=[[48,[60,64,67,71]],[45,[57,60,64,67]],[41,[57,60,64,65]],[43,[59,62,67,69]]];for(let b=0;b<bars;b++){yield;const[r,c]=CH[b%4];pad(at(b,0),c,q*4,.055);pad(at(b,0),[r],q*4,.11);[[0,c[0]+12],[1,c[2]+12],[2,c[3]+12],[3,c[1]+12]].forEach(([x,m])=>gtr(at(b,x),m,.07,1.8))}}
 }
 const elBuf=(st,b)=>{const k=st+b;if(!ELM.buf[k]){const ks=Object.keys(ELM.buf);if(ks.length>5)delete ELM.buf[ks[0]];ELM.buf[k]=elRen(st,b);ELM.buf[k].then(()=>{ELM.rdy[k]=1},()=>{delete ELM.buf[k]})}return ELM.buf[k]};
-async function elRen(style,bpm){const bars=style==='jive'?12:style==='calma'?4:8,len=bars*4*60/bpm,sr=ELM.ctx?ELM.ctx.sampleRate:44100,tail=2,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,C=new OC(1,Math.ceil((len+tail)*sr),sr);
-  elSynth(C,style,bpm,bars);const full=await C.startRendering(),n=Math.round(len*sr),B=(ELM.ctx||C).createBuffer(1,n,sr),d=B.getChannelData(0),s=full.getChannelData(0);let pk=0;
-  for(let i=0;i<n;i++){d[i]=s[i]+(n+i<s.length?s[n+i]:0);pk+=d[i]*d[i]}const g=.135/(Math.sqrt(pk/n)||1);for(let i=0;i<n;i++)d[i]=Math.tanh(d[i]*g);
-  return B}
+const elPausa=()=>new Promise(r=>setTimeout(r,0));
+async function elRen(style,bpm){const bars=style==='jive'?12:style==='calma'?4:8,len=bars*4*60/bpm,tail=2,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;let sr=22050,C;
+  try{C=new OC(1,Math.ceil((len+tail)*sr),sr)}catch(e){sr=ELM.ctx?ELM.ctx.sampleRate:44100;C=new OC(1,Math.ceil((len+tail)*sr),sr)}
+  let t=performance.now();for(const _ of elSynth(C,style,bpm,bars))if(performance.now()-t>8){await elPausa();t=performance.now()}
+  const full=await C.startRendering(),n=Math.round(len*sr),B=(ELM.ctx||C).createBuffer(1,n,sr),d=B.getChannelData(0),s=full.getChannelData(0),K=60000;let pk=0;
+  for(let a=0;a<n;a+=K){for(let i=a,z=Math.min(n,a+K);i<z;i++){d[i]=s[i]+(n+i<s.length?s[n+i]:0);pk+=d[i]*d[i]}await elPausa()}
+  const g=.135/(Math.sqrt(pk/n)||1);for(let a=0;a<n;a+=K){for(let i=a,z=Math.min(n,a+K);i<z;i++)d[i]=Math.tanh(d[i]*g);await elPausa()}return B}
 function elCtx(){if(!ELM.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ELM.ctx=new AC();ELM.gain=ELM.ctx.createGain();ELM.gain.gain.value=.75;ELM.gain.connect(ELM.ctx.destination)}if(ELM.ctx.state!=='running')ELM.ctx.resume().catch(()=>{});return ELM.ctx}
 function elStop(){ELM.tok++;if(ELM.src){try{ELM.src.stop()}catch(e){}ELM.src=null}ELM.key='';ELM.st=''}
 async function elPlay(style,bpm){if(!elCtx())return false;const key=style+bpm;if(ELM.src&&ELM.key===key)return true;if(ELM.st!==style)elStop();const tk=++ELM.tok;let B;try{B=await elBuf(style,bpm)}catch(e){return false}if(tk!==ELM.tok)return false;
@@ -3741,8 +3745,8 @@ function elOpen(){if(EL.adm){go('elite');return}let o=document.getElementById('e
 // ---- palco: figura animata + musica ----
 let elTm=0,elP=null,elRaf=0,elWake=null;
 const elBpm=x=>Math.round(EL_BPM[x.m]*(ELA[x.k].b&&!['calma','ritmo','veloce'].includes(x.m)?(x.fv||x.vel):1));
-function elTick(){if(!elP)return;elRaf=requestAnimationFrame(elTick);const now=performance.now(),dt=Math.min(.25,(now-elP.last)/1000);elP.last=now;if(elP.pause)return;
-  const k=elP.k,A=ELA[k];if(A){const bpm=elBpm(elP);let t;if(A.b){t=ELM.src&&ELM.key===elP.m+bpm?Math.max(0,(ELM.ctx.currentTime-ELM.t0)*bpm/60):(elP.bt+=dt*bpm/60);elP.bt=t;if(A===ELA.tors||A===ELA.cuca||A===ELA.cc)t+=(A===ELA.cuca?7:3)}else t=(elP.at+=dt);
+function elTick(){if(!elP)return;elRaf=requestAnimationFrame(elTick);const now=performance.now();if(now-elP.last<30)return;const dt=Math.min(.25,(now-elP.last)/1000);elP.last=now;if(elP.pause)return;
+  const k=elP.k,A=ELA[k];if(A){const bpm=elBpm(elP);let t;if(A.b){const ct=ELM.ctx?ELM.ctx.currentTime:0;if(ct!==elP.ct){elP.ct=ct;elP.cw=now}const vivo=ELM.src&&ELM.key===elP.m+bpm&&now-elP.cw<250;t=vivo?Math.max(0,(ct-ELM.t0)*bpm/60):elP.bt+dt*bpm/60;elP.bt=t;if(A===ELA.tors||A===ELA.cuca||A===ELA.cc)t+=(A===ELA.cuca?7:3)}else t=(elP.at+=dt);
     const r=elSvg(k,t,{bun:EL.bun}),g=elP.g;if(g)g.innerHTML=r.s;if(A===ELA.kick&&bpm>125)r.c='Calcia e richiama subito';if(A===ELA.samba&&bpm>80)r.c='1 a 2: morbido e continuo';if(elP.cap&&r.c!==elP.lc){elP.lc=r.c;elP.cap.textContent=r.c}}
   if(elP.step&&elP.step.t){const o=Math.ceil(elP.left);elP.left-=dt;const c=Math.max(0,Math.ceil(elP.left));if(c!==o){const e=document.getElementById('elTm');if(e)e.textContent=mmss(c);if(c<=3&&c>0)elBeep(660,.12);const q=document.getElementById('elBr');if(q)q.style.width=(100-c/elP.step.t*100)+'%'}if(elP.left<=0){elBeep(990,.3);elRec();elNext(1)}}}
 async function elMus(){const x=elP;if(!x||x.pause||!elS().mus){elStop();return}const b=elBpm(x),e=document.getElementById('elMs');if(e&&!ELM.rdy[x.m+b])e.textContent='Preparo la musica…';await elPlay(x.m,b);if(e)e.textContent='';if(elP===x&&x.L){const nx=x.L.slice(x.i+1).find(q=>!q.r);if(nx){const y=elEx(nx.k),m=nx.m||y.m;elBuf(m,elBpm({k:nx.k,m,fv:y.v,vel:x.vel})).catch(()=>{})}}}
@@ -3779,7 +3783,7 @@ function elPres(win){const P=EL.P||{pt:0,mx:0,lv:1},el=EL.el||{lv:6},tp=(el.lv-1
    <h3>Cosa trovi dentro</h3><div class="elfe"><div><b>3 giornate diverse</b><span>Completa, forza e gara. Ogni movimento è animato, lo segui mentre lo fai</span></div><div><b>La musica giusta</b><span>Tutti e 5 i balli: parti lento e arrivi alla velocità di gara</span></div><div><b>Simulazione gara</b><span>Samba, cha cha, rumba, paso e jive di fila, con le pause vere</span></div><div><b>Allenamento guidato</b><span>Tempi, pause e ripetizioni: premi Inizia e pensa solo a muoverti</span></div><div><b>Un piano che si adatta a te</b><span>Segni quanto riesci a fare e lui si regola. Vicino a una gara si alleggerisce da solo</span></div></div>
    ${win?'':`<h3>Come si entra</h3><div class="elhow"><div><i>1</i><span><b>Fino al livello 3</b> conta tutto: lezioni, private, gare, quiz, esami e obiettivi.</span></div><div><i>2</i><span><b>Dal livello 3</b> contano solo i fatti: presenza <b>+10</b>, privata <b>+15</b>, gara <b>+20</b>. I quiz restano per studiare, ma non danno punti.</span></div><div><i>3</i><span><b>Al livello ${el.lv}</b> si apre il Piano Elite. Resta tuo fino a fine stagione, anche se poi perdi qualche punto.</span></div></div><p class="elms">I punti che hai già non cambiano. Per chi ha meno di 14 anni c'è la versione Junior, più leggera.</p>`}
    <button type="button" class="btn elcta" ${win||!mc?'data-elgo':'data-elprx'}>${win||!mc?'Entra nel Piano Elite':'Ho capito, ci arrivo'}</button>${win||!mc?'':'<p class="elms">La ritrovi quando vuoi nella Home.</p>'}</div>`;o.scrollTop=0;
-  const t0=performance.now(),g=document.getElementById('elPrG');const f=()=>{if(!g.isConnected||o.hidden)return;g.innerHTML=elSvg('cuca',(performance.now()-t0)/1000*1.45,{bun:1}).s;requestAnimationFrame(f)};f();if(win)try{confetti()}catch(e){}}
+  const t0=performance.now(),g=document.getElementById('elPrG');let lp=0;const f=()=>{if(!g.isConnected||o.hidden)return;const n=performance.now();if(n-lp>30){lp=n;g.innerHTML=elSvg('cuca',(n-t0)/1000*1.45,{bun:1}).s}requestAnimationFrame(f)};f();if(win)try{confetti()}catch(e){}}
 function elPresX(){const o=document.getElementById('elPr');if(o){o.hidden=true;o.innerHTML=''}document.body.style.overflow=''}
 // card nella home delle allieve
 function elCard(){const el=EL.el;if(!el||!el.on)return'';if(EL.ok)return`<button type="button" class="ncard elcard ok" data-elgo><span class="elci">${elThumb('cuca',{bun:1})}</span><span><b>Piano Elite</b><span>Il tuo allenamento è pronto</span></span><span class="elch">›</span></button>`;
@@ -3801,7 +3805,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
   if(b=t.closest('[data-elun]')){const a=S.allievi.find(x=>x.id===b.dataset.elun);if(a){off();if(a.elite)delete a.elite;else a.elite=1;save();rCont();fatto(a.elite?'Piano Elite sbloccato ✓':'Tolto')}return}
   if(t.closest('[data-elprx]')){elPresX();return}if(t.closest('[data-elpres]')){elPres(false);return}
   if(t.closest('[data-elgo]')){elPresX();if(EL.ok)elOpen();return}if(t.closest('[data-elback]')){const o=document.getElementById('elOv');if(o){o.hidden=true;o.innerHTML=''}document.body.style.overflow='';return}
-  if(!EL.ok)return;if(b=t.closest('[data-elx]')){elCtx();elTut(b.dataset.elx);return}if(t.closest('[data-elstart]')){elStart();return}
+  if(!EL.ok)return;if(elP&&ELM.ctx&&ELM.ctx.state!=='running')elCtx();if(b=t.closest('[data-elx]')){elCtx();elTut(b.dataset.elx);return}if(t.closest('[data-elstart]')){elStart();return}
   if(b=t.closest('[data-elw]')){const s=elS();s.w=+b.dataset.elw;elSS(s,1);elDraw();return}if(b=t.closest('[data-elg]')){elDay=+b.dataset.elg;elMod=null;elDraw();return}if(b=t.closest('[data-elmd]')){elMod=b.dataset.elmd===elAuto()?null:b.dataset.elmd;elDraw();return}
   if(t.closest('[data-elclose]')){const sf=$('elSf');if(sf){const f=Math.min(10,Math.max(0,Math.round(+sf.value||0))),b=$('elSb').value,c=$('elSc').value.trim();if(f||b||c){const s=elS(),u=s.done[s.done.length-1];if(u){u.sim={f:f||'–',b,c};elSS(s)}}}if(elP&&elP.L&&elP.i>1){if(elP.step.t&&!elP.pause){elP.pause=true;elStop();const q=document.querySelector('[data-elpau]');if(q)q.textContent='Riprendi'}showConfirm('Interrompere l\'allenamento?',()=>elClose(),'Interrompi')}else elClose();return}
   if(b=t.closest('[data-elv]')){if(elP){elP.vel=+b.dataset.elv;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));elMus()}return}
@@ -3810,7 +3814,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
   if(b=t.closest('[data-eln]')){if(elP){elP.n=Math.max(0,Math.min(99,elP.n+ +b.dataset.eln));const e=$('elNn');if(e)e.textContent=elP.n}return}
   if(t.closest('[data-elok],[data-elhalt]')){if(elP&&elP.L){elRec();elNext(1)}return}
   if(b=t.closest('[data-elstep]')){if(!elP||!elP.L)return;const d=+b.dataset.elstep;if(d>0&&elP.step&&!elP.step.r)elRec(elP.step.t&&elP.step.t-elP.left>=5?undefined:null);elNext(d)}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&elP){if(elP.L){elP.pause=true;const b=document.querySelector('[data-elpau]');if(b)b.textContent='Riprendi'}elStop()}else if(!document.hidden&&elP&&!(elP.step&&elP.step.t)){elP.pause=false;elMus()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&elP){if(elP.L){elP.pause=true;const b=document.querySelector('[data-elpau]');if(b)b.textContent='Riprendi'}elStop()}else if(!document.hidden&&elP){if(ELM.ctx&&ELM.ctx.state!=='running')ELM.ctx.resume().catch(()=>{});elP.last=performance.now();if(!(elP.step&&elP.step.t)){elP.pause=false;elMus()}}});
 
 function elAlv(A,code,prev,sv){const el=A.el||null,P=puntiOf(A),g=(A.gare||[]).filter(x=>!x.pos&&x.data>=today()).sort(byDate)[0];EL={who:prev?'anteprima':code,jr:!!(A.cons&&A.cons.chi==='gen'),gara:g?g.data:'',bun:1,adm:false,ok:!!(el&&el.on&&(el.ok||P.mx>=((el.lv||6)-1)*100)),P,el,nome:String(A.nome||'').split(' ')[0],save:prev?null:sv};if(!prev&&EL.ok)elSync(A);
   if(!EL.ok){const o=document.getElementById('elOv');if(o&&!o.hidden){elClose();o.hidden=true;o.innerHTML='';document.body.style.overflow=''}}if(!prev&&A.cons&&A.cons.v>=PRIV_VER)elAutoShow()}
